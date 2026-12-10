@@ -61,6 +61,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
   rangoReportesNomina: Date[] | undefined;
   
   public nomina_detalle_folio: string = "";
+  public ver_nomina_datos_generales: boolean = false;
   public ver_nomina_seguimiento_pagos: boolean = false;
   public ver_nomina_especie_seguimiento_pagos: boolean = false;
   public ver_nomina_desglose: boolean = false;
@@ -150,6 +151,13 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
     );
   }
 
+  declararNominaModificada() {
+    this.ver_nomina_datos_generales = false;
+    this.dataReporteNomina = [];
+    this.nomina_detalle_folio = "";
+    this.listando_reportes_de_nomina();
+  }
+
   listando_reportes_de_nomina() {
     this.ver_reportes_de_nomina(this.indicadorReportesNomina);
   }
@@ -203,6 +211,13 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
         this.list_nomina_reportes = [];
       }
     });
+  }
+
+  verNominaEditDatosGenerales(nomina: any) {
+    this.ver_nomina_datos_generales = true;
+    this.dataReporteNomina = [];
+    this.nomina_detalle_folio = nomina.folio_interior;
+    this.dataReporteNomina = nomina;
   }
 
   verNominaEfectivoSeguimientoOrdenPago(nomina: any) {

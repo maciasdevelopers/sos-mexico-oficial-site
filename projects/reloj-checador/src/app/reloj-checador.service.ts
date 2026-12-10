@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { Capacitor } from '@capacitor/core';
 import { global } from '../../../../src/app/servicios/global_ssic';
 
@@ -211,6 +211,19 @@ export class RelojChecadorService {
   }
 
   verificarApk(url: string): Observable<void> {
-    return this.http.head<void>(url);
+    return this.http.head(url, { observe: 'response' }).pipe(
+      map(response => {
+        const contentType = response.headers.get('content-type')
+          ?.split(';', 1)[0]
+          .trim()
+          .toLowerCase();
+        if (
+          contentType !== 'application/vnd.android.package-archive'
+          && contentType !== 'application/octet-stream'
+        ) {
+          throw new Error('El archivo publicado no es un APK válido.');
+        }
+      })
+    );
   }
 }

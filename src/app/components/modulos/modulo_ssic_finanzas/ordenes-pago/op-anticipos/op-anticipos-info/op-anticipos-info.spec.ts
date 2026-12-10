@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OpAnticiposComponent } from './op-anticipos.component';
+import { OpAnticiposInfo } from './op-anticipos-info';
 
-describe('OpAnticiposComponent', () => {
-  let component: OpAnticiposComponent;
-  let fixture: ComponentFixture<OpAnticiposComponent>;
+describe('OpAnticiposInfo', () => {
+  let component: OpAnticiposInfo;
+  let fixture: ComponentFixture<OpAnticiposInfo>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [OpAnticiposComponent]
+      declarations: [OpAnticiposInfo]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(OpAnticiposComponent);
+    fixture = TestBed.createComponent(OpAnticiposInfo);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

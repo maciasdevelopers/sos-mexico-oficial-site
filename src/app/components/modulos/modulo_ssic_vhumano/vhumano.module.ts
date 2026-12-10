@@ -80,6 +80,7 @@ import { NominaEspeciePagSeg } from './reportes/analisis_de_nomina/nomina-especi
 import { NominaDesglose } from './reportes/analisis_de_nomina/nomina-desglose/nomina-desglose';
 import { AportSegSocialInfo } from './registros_vinculados_a_valor_humano/aportaciones-e-isn/aport_seg_social/aport-seg-social-info/aport-seg-social-info';
 import { ImpSobreNomiInfo } from './registros_vinculados_a_valor_humano/aportaciones-e-isn/imp_sobre_nomi/imp-sobre-nomi-info/imp-sobre-nomi-info';
+import { NominaInfoDatosGenerales } from './reportes/analisis_de_nomina/nomina-info-datos-generales/nomina-info-datos-generales';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -132,6 +133,7 @@ const dbConfig: DBConfig = {
     NominaDesglose,
     AportSegSocialInfo,
     ImpSobreNomiInfo,
+    NominaInfoDatosGenerales,
   ],
   imports: [
     //BrowserModule,

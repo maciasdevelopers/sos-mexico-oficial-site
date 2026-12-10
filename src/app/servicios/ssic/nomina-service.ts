@@ -133,6 +133,19 @@ export class NominaService {
     );
   }
 
+  update_generales_reporte_nomina(token_nominas_periodos:string,numero_de_nomina:number,fecha_contabilizacion:string,nomina_observacion:string): Observable<any>{
+    let data = {
+      "token_nominas_periodos":token_nominas_periodos,
+      "numero_de_nomina":numero_de_nomina,
+      "fecha_contabilizacion":fecha_contabilizacion,
+      "nomina_observacion":nomina_observacion
+    };
+    console.log(data);
+    return this.httpcliente.post(this.url+'valor_humano_nomina_update_generales',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
 //ISN
   registra_impuesto_sobre_nomina(modelNominaImp:nominaImpuestoModelo,documentos_evidencia:any):Observable<any>{
     const formDataPago = new FormData();

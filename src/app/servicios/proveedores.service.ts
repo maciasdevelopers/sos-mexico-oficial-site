@@ -1618,6 +1618,13 @@ export class ProveedoresService {
     );
   }
 
+  listarAnticiposProvParaAutorizar(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_soli_for_auth',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   listarAnticiposProvCatalogoGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_catalogo',data).pipe(

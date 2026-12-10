@@ -80,7 +80,7 @@ import { DeudoresListaComponent } from './catalogos/deudores/deudores-lista/deud
 import { DeudoresRegistroComponent } from './catalogos/deudores/deudores-registro/deudores-registro.component';
 import { ListboxModule } from 'primeng/listbox';
 import { DialogModule } from 'primeng/dialog';
-import { OpAnticiposComponent } from './ordenes-pago/op-anticipos/op-anticipos.component';
+import { OpAnticiposListGralComponent } from './ordenes-pago/op-anticipos/op_anticipos_list_gral/op_anticipos_list_gral.component';
 import { DatePickerModule } from 'primeng/datepicker';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
@@ -153,6 +153,8 @@ import { OpDeudorDeuda } from './ordenes-pago/op-deudores/op-deudor-deuda/op-deu
 import { OpDeudorRegmovim } from './ordenes-pago/op-deudores/op-deudor-regmovim/op-deudor-regmovim';
 import { SoliCancelacionMovAcree } from './finanzas-solicitudes-cancelacion/soli-cancelacion-mov-acree/soli-cancelacion-mov-acree';
 import { SoliCancelacionMovDeu } from './finanzas-solicitudes-cancelacion/soli-cancelacion-mov-deu/soli-cancelacion-mov-deu';
+import { OpAnticiposListAutorizar } from './ordenes-pago/op-anticipos/op-anticipos-list-autorizar/op-anticipos-list-autorizar';
+import { OpAnticiposInfo } from './ordenes-pago/op-anticipos/op-anticipos-info/op-anticipos-info';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -192,7 +194,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AcreedoresRegistroComponent,
     DeudoresListaComponent,
     DeudoresRegistroComponent,
-    OpAnticiposComponent,
+    OpAnticiposListGralComponent,
     OpLiberadas,
     DispersionNominasComponent,
     FederacionEstadosMunicipios,
@@ -260,6 +262,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     OpDeudorRegmovim,
     SoliCancelacionMovAcree,
     SoliCancelacionMovDeu,
+    OpAnticiposListAutorizar,
+    OpAnticiposInfo,
   ],
   imports: [
     //BrowserModule,

@@ -77,6 +77,7 @@
                   </ng-template>
                   <ng-template #header>
                     <tr>
+                      <th rowspan="2" class="ultimo"></th>
                       <th rowspan="2" pResizableColumn pSortableColumn="folio_interior">folio&nbsp;<p-sortIcon field="folio_interior" /></th>
                       <th rowspan="2" pResizableColumn pSortableColumn="nomina_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="nomina_fecha_contabilizacion" /></th>
                       <th rowspan="2" pResizableColumn pSortableColumn="nomina_numero">N&uacute;mero de n&oacute;mina&nbsp;<p-sortIcon field="nomina_numero" /></th>
@@ -110,6 +111,15 @@
                   </ng-template>
                   <ng-template #body let-nom>
                     <tr>
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600"
+                          [ngClass]="nom.vinculacion_a_pagos ? 'disabled' : ''"
+                          [attr.disabled]="nom.vinculacion_a_pagos ? true : null"
+                          [attr.aria-disabled]="nom.vinculacion_a_pagos ? true : null"
+                          (click)="!nom.vinculacion_a_pagos && verNominaEditDatosGenerales(nom);">
+                          <i class="fa-solid fa-info"></i>
+                        </a>
+                      </td>
                       <td>{{nom.folio_interior}}</td>
                       <td>{{ nom.nomina_fecha_contabilizacion | date: 'yyyy-MM-dd' }}</td>
                       <td>{{nom.nomina_numero}}</td>
@@ -184,7 +194,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="21" class="text-center py-4">
+                      <td colspan="22" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}
@@ -259,6 +269,14 @@
     </div>
   </div>
 </div>
+
+<p-dialog header="Informaci&oacute;n de n&oacute;mina {{nomina_detalle_folio}}" class="responsive" [(visible)]="ver_nomina_datos_generales" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (ver_nomina_datos_generales) {
+    <vhum_nomina_datos_generales 
+      [registroNominaInfo]="dataReporteNomina" 
+      (emitNominaUpdated)="declararNominaModificada()"></vhum_nomina_datos_generales>
+  }
+</p-dialog>
 
 <p-dialog header="Informaci&oacute;n de n&oacute;mina {{nomina_detalle_folio}}" [(visible)]="ver_nomina_seguimiento_pagos" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (ver_nomina_seguimiento_pagos) {

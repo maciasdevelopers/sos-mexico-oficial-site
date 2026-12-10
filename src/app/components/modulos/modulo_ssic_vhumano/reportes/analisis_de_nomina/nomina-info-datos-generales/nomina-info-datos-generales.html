@@ -1,0 +1,30 @@
+@if (nomiData) {
+}
+@let nom = $any(dataReporteNomina);
+<form class="formCancelCompra" #formCancelCompra="ngForm" name="formCancelCompra" enctype="multipart/form-data" (ngSubmit)="validaRegistroNominaReport(nom) && updateNominaReporte(formCancelCompra,nom);">
+  <div class="col-12 row">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 input-group">
+      <label for="new_nomina_numero" class="activeInput">N&uacute;mero de n&oacute;mina</label>
+      <input id="new_nomina_numero" class="validate" #newNominaNumero name="new_nomina_numero" type="text" [value]="nom.nomina_numero" (keyup)="keyupNominaNumero($event.target,nom);">
+    </div>
+  
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 input-group">
+      <label class="activeInput">{{'fecha_cont' | translate}}</label>
+      <input id="fechaContabilizacionNomina" #newNominaFechaCont name="fechaContabilizacionNomina" type="date" [value]="nom.nomina_fecha_contabilizacion" (change)="select_fecha_contabilizacion($event.target,nom);">
+    </div>
+
+    <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+      <label for="new_nomina_observaciones" class="activeInput">{{'observ' | translate}}</label>
+      <textarea id="new_nomina_observaciones" #newNominaObservaciones class="validate" [value]="nom.nomina_observaciones" (keyup)="keyupObservacionNomina($event.target,nom);"></textarea>
+    </div>
+
+    <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+      <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroNominaReport(nom) ? 'disabled' : ''" 
+        [attr.disabled]="!validaRegistroNominaReport(nom) ? true : null" [attr.aria-disabled]="!validaRegistroNominaReport(nom) ? true : null">
+        <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+      </button>
+    </div>
+  </div>
+</form>
+<!--@for (nom of dataReporteNomina; track $index) {
+}-->

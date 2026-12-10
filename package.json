@@ -8,6 +8,7 @@
     "build:reloj-checador": "ng build reloj-checador",
     "android:reloj-checador:sync": "npm run build:reloj-checador && cd projects/reloj-checador && npx cap sync android",
     "android:reloj-checador:debug": "npm run android:reloj-checador:sync && cd projects/reloj-checador/android && gradlew.bat assembleDebug",
+    "android:reloj-checador:apk": "npm run android:reloj-checador:debug && node scripts/publish-reloj-checador-apk.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
