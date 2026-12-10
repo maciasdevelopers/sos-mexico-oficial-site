@@ -96,7 +96,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -110,7 +110,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -142,7 +142,7 @@ export class DashboardPrincipalComponent implements OnInit {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -153,7 +153,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -167,7 +167,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -181,7 +181,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -211,7 +211,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -256,7 +256,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -278,7 +278,7 @@ export class DashboardPrincipalComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -336,7 +336,7 @@ export class DashboardPrincipalComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -354,7 +354,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -418,7 +418,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -449,7 +449,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -480,7 +480,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -684,7 +684,7 @@ export class DashboardPrincipalComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {

@@ -100,7 +100,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -112,7 +112,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
         //console.log(this.paisesLista)
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -232,7 +232,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     } else {
@@ -346,7 +346,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

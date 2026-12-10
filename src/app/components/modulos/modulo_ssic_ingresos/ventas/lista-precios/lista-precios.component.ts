@@ -93,7 +93,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -107,7 +107,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -120,7 +120,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -133,7 +133,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -147,7 +147,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -161,7 +161,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -207,7 +207,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -350,7 +350,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         } else {
@@ -395,7 +395,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -469,7 +469,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       }, 
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -576,7 +576,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -641,7 +641,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -697,7 +697,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -762,7 +762,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }

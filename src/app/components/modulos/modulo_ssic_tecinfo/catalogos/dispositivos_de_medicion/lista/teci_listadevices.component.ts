@@ -67,7 +67,7 @@ export class TECIListaDeviceComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -80,7 +80,7 @@ export class TECIListaDeviceComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -96,7 +96,7 @@ export class TECIListaDeviceComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -109,7 +109,7 @@ export class TECIListaDeviceComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -141,7 +141,7 @@ export class TECIListaDeviceComponent implements OnInit {
       timer: 3000
     })
   }
-  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
 
 
   getDispositivoQr(){
@@ -198,7 +198,7 @@ export class TECIListaDeviceComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -281,7 +281,7 @@ export class TECIListaDeviceComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
 
           }
         )*/
@@ -326,7 +326,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         } else {
@@ -381,7 +381,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
 
             }
           )
@@ -437,7 +437,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
 
             }
           )
@@ -493,7 +493,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
 
             }
           )
@@ -549,7 +549,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
 
             }
           )
@@ -605,7 +605,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
 
             }
           )
@@ -661,7 +661,7 @@ export class TECIListaDeviceComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -707,7 +707,7 @@ export class TECIListaDeviceComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );*/
       }
@@ -753,7 +753,7 @@ export class TECIListaDeviceComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );*/
       }

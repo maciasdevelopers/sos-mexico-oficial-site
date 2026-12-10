@@ -102,7 +102,7 @@ export class InventServComprasAltaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -125,7 +125,7 @@ export class InventServComprasAltaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -139,7 +139,7 @@ export class InventServComprasAltaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -165,7 +165,7 @@ export class InventServComprasAltaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -304,7 +304,7 @@ export class InventServComprasAltaComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }

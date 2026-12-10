@@ -98,7 +98,7 @@ export class InstruccionCompraComponent implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -117,7 +117,7 @@ export class InstruccionCompraComponent implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
         this.cotizacion_selected.push(row);
@@ -182,7 +182,9 @@ export class InstruccionCompraComponent implements OnInit{
                 timer: 3000
               })
             }
-          }, error => {//console.log(error);}
+          }, error => {
+        console.log(error);
+      }
         );
       }
     });

@@ -81,7 +81,7 @@ export class NominaEspeciePagSeg implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

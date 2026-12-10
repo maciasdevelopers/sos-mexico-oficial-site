@@ -129,7 +129,9 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
         if (response.status == 'success') {
           this.arrayComisionados = response.comisionados_lista;
         }
-      }, error => { //console.log(error); }
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -258,7 +260,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -450,7 +452,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

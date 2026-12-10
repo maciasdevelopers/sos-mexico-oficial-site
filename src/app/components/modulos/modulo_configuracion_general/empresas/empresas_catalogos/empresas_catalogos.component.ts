@@ -74,7 +74,7 @@ export class ConfigGralEmpresasComponent implements OnInit {
           this.catalogo_general_empresas = response.companies;
           //console.log(this.catalogo_general_empresas);
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -87,7 +87,7 @@ export class ConfigGralEmpresasComponent implements OnInit {
           this.catalogo_empresas_eliminadas = response.companies;
           //console.log(this.catalogo_empresas_eliminadas);
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -106,7 +106,7 @@ export class ConfigGralEmpresasComponent implements OnInit {
             this.empresa_detail_folio = emp.company_name;
           });
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -145,7 +145,7 @@ export class ConfigGralEmpresasComponent implements OnInit {
                 timer: 3000
               })
             }
-          }, error => { //console.log(error); }
+          }, error => { console.log(error); }
         );
       }
     });

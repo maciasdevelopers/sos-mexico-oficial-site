@@ -99,7 +99,7 @@ export class ValidacionProvEgresosComponent implements OnInit {
           }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -140,7 +140,7 @@ export class ValidacionProvEgresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {

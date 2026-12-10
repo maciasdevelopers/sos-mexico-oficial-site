@@ -129,7 +129,7 @@ export class PromocionInfo {
 
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -342,7 +342,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -387,7 +387,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -431,7 +431,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -475,7 +475,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -519,7 +519,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -563,7 +563,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -607,7 +607,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

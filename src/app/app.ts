@@ -100,7 +100,7 @@ export class App implements OnInit {
         if ((lastActividad + 600) >= currentTimestamp) {
           //console.log('💓 Enviando heartbeat automático de sesión contable para recargar tokens...');
           this.sessionContext.recargarSesionHeartbeat().subscribe({
-            next: () => //console.log('💓 Heartbeat de sesión completado de forma transparente.'),
+            next: () => console.log('💓 Heartbeat de sesión completado de forma transparente.'),
             error: (err) => console.error('Error en heartbeat de sesión:', err)
           });
         }

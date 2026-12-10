@@ -19,7 +19,9 @@ export class FooterComponent implements OnInit {
           this.cd.detectChanges();
           //console.log(response.total_visitas+" "+this.visitasTotal);
         }
-      }, error => {//console.log(error);}
+      }, error => {
+        console.log(error);
+      }
     );
   }
 

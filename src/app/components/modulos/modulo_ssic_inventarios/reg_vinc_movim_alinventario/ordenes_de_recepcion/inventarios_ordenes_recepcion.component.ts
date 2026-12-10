@@ -139,7 +139,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -169,7 +169,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -261,7 +261,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -374,7 +374,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

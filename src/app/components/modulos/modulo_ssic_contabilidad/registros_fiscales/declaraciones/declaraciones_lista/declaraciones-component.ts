@@ -146,7 +146,7 @@ export class DeclaracionesListaComponent implements OnInit{
         }
       }, 
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -309,7 +309,7 @@ export class DeclaracionesListaComponent implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -905,7 +905,7 @@ export class DeclaracionesListaComponent implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -926,7 +926,7 @@ export class DeclaracionesListaComponent implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -968,7 +968,7 @@ export class DeclaracionesListaComponent implements OnInit{
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -988,7 +988,7 @@ export class DeclaracionesListaComponent implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -1030,7 +1030,7 @@ export class DeclaracionesListaComponent implements OnInit{
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1074,7 +1074,7 @@ export class DeclaracionesListaComponent implements OnInit{
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

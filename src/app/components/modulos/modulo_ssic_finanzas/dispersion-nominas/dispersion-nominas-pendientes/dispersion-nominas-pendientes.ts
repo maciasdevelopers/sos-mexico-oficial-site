@@ -245,7 +245,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         } else {

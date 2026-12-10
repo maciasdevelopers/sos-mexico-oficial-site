@@ -300,7 +300,9 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
               timer: 3000
             })
           }
-        }, error => {//console.log(error);}
+        }, error => {
+        console.log(error);
+      }
       );
     }
 
@@ -344,7 +346,9 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
                   timer: 3000
                 })
               }
-            }, error => {//console.log(error);}
+            }, error => {
+        console.log(error);
+      }
           );
         }
       })

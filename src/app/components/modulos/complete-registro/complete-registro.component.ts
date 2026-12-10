@@ -24,7 +24,9 @@ export class CompleteRegistroComponent implements OnInit {
           this.arrayEmpresa = response.arrayEmpVig;
           //console.log(response.arrayEmpVig);
         }
-      }, error => {//console.log(error);}
+      }, error => {
+        console.log(error);
+      }
     );
   }
 

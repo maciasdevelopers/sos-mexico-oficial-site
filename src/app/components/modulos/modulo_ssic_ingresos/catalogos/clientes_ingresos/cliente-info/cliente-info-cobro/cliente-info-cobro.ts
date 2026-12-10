@@ -149,7 +149,9 @@ export class ClienteInfoCobro implements OnInit{
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorEstadoCuenta(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorEstadoCuenta(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   decideTipoReferenciaPago(event: any, referenciaPago: any,clientInfo:any) {
     $("#txtClabeInt").prop("checked", false);
@@ -308,7 +310,7 @@ export class ClienteInfoCobro implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

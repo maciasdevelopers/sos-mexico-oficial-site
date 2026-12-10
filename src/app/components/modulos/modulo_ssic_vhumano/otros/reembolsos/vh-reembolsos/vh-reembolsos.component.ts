@@ -99,7 +99,7 @@ export class VHumReembolsosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -123,7 +123,7 @@ export class VHumReembolsosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -142,7 +142,7 @@ export class VHumReembolsosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -159,7 +159,7 @@ export class VHumReembolsosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -215,7 +215,7 @@ export class VHumReembolsosComponent implements OnInit {
                 timer: 3000
               })
             }
-          }, error => { //console.log(error); }
+          }, error => { console.log(error); }
         );
       }
     })

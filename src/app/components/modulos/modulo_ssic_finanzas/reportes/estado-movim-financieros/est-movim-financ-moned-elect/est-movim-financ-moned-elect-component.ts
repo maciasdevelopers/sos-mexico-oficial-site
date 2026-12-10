@@ -87,7 +87,7 @@ export class EstadoMovimientosFinancierosMonedElectComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -154,7 +154,7 @@ export class EstadoMovimientosFinancierosMonedElectComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }

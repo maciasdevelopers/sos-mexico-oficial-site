@@ -147,7 +147,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
     this.listaCalendarProyectos();
@@ -181,7 +181,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -240,7 +240,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -267,7 +267,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -292,7 +292,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -317,7 +317,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -356,7 +356,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -380,7 +380,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -404,7 +404,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }

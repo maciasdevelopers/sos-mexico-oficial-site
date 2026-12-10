@@ -82,7 +82,9 @@ export class ConfigGralUsuariosComponent implements OnInit{
 
           //console.log(this.usuarios_catalogo)
         }
-      }, error => { //console.log(error); }
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -116,7 +118,9 @@ export class ConfigGralUsuariosComponent implements OnInit{
           };
           //console.log('Información formateada:', this.user_desglose_info);
         }
-      }, error => { //console.log(error); }
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -211,7 +215,9 @@ export class ConfigGralUsuariosComponent implements OnInit{
                   })
                 });
               }
-            }, error => { //console.log(error); }
+            }, error => {
+        console.log(error);
+      }
           );
         }
       }
@@ -256,7 +262,7 @@ export class ConfigGralUsuariosComponent implements OnInit{
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }

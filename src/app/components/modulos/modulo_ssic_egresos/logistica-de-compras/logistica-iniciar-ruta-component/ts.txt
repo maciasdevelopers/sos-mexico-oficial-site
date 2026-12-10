@@ -444,7 +444,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
 
           }
         );*/

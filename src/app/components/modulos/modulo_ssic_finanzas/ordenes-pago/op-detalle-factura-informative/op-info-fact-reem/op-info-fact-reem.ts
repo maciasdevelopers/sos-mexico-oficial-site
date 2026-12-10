@@ -178,7 +178,7 @@ export class OpDetalleFactReembolso implements OnChanges{
                 timer: 3000
               })
             }
-          }, error => { //console.log(error); }
+          }, error => { console.log(error); }
         );
       }
     })

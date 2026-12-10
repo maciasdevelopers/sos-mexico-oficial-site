@@ -136,7 +136,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -149,7 +149,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -163,7 +163,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -201,7 +201,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -539,7 +539,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -547,7 +547,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -558,7 +558,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
       return;
@@ -808,7 +808,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
       }

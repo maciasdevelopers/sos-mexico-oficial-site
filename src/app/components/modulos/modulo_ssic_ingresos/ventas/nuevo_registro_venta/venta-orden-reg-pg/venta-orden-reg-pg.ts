@@ -199,7 +199,7 @@ export class VentaOrdenRegPg implements OnInit {
           this.modelPventa.dispositivos = response.dispositivos;
         }
       },
-      error => //console.log(error)
+      error => console.log(error)
     );
   } 
 
@@ -217,7 +217,7 @@ export class VentaOrdenRegPg implements OnInit {
           }
         }
       },
-      error => //console.log(error)
+      error => console.log(error)
     );
   }
 
@@ -261,7 +261,7 @@ export class VentaOrdenRegPg implements OnInit {
           }));
         }
       },
-      error => //console.log(error)
+      error => console.log(error)
     );
   }
 
@@ -453,7 +453,7 @@ export class VentaOrdenRegPg implements OnInit {
                 this.sumaImporteFunct();
               }
             },
-            error => //console.log(error)
+            error => console.log(error)
           );
         } else {
           Swal.fire({ position: 'top-end', icon: 'warning', title: 'Existencia insuficiente en serie/lote/pedimento seleccionado', showConfirmButton: false, timer: 2500 });
@@ -467,7 +467,7 @@ export class VentaOrdenRegPg implements OnInit {
                 this.sumaImporteFunct();
               }
             },
-            error => //console.log(error)
+            error => console.log(error)
           );
         } else {
           Swal.fire({ position: 'top-end', icon: 'warning', title: 'Existencia insuficiente en almacén', showConfirmButton: false, timer: 2500 });
@@ -485,7 +485,7 @@ export class VentaOrdenRegPg implements OnInit {
             this.sumaImporteFunct();
           }
         },
-        error => //console.log(error)
+        error => console.log(error)
       );
     }
 

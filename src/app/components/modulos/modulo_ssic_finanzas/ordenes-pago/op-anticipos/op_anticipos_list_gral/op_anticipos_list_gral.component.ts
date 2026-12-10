@@ -263,7 +263,7 @@ export class OpAnticiposListGralComponent implements OnInit{
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     });

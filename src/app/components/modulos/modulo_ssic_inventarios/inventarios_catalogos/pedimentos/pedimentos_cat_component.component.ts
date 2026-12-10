@@ -87,7 +87,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -117,7 +117,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -159,7 +159,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -176,7 +176,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -218,7 +218,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -263,7 +263,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -357,7 +357,9 @@ export class ListaPedimentoEgresosComponent implements OnInit {
     })
   }
 
-  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {
+    console.log(`Code scan error = ${errorMessage}`);
+  }
 
   get verificaData(): boolean{
     return (this.modelPedim.fechaPedim != '' && this.modelPedim.numeroPedim != '' && this.modelPedim.aduana != '' && this.modelPedim.comentarios != '');
@@ -410,7 +412,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

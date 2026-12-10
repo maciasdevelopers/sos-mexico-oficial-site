@@ -248,7 +248,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         } else {
@@ -313,7 +313,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

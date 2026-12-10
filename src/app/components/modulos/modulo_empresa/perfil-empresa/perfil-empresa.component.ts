@@ -61,7 +61,9 @@ export class PerfilEmpresaComponent implements OnInit {
         if (response.status == 'success') {
           this.empresa_detail_info = response.empresaInfo;
         }
-      }, error => { //console.log(error); }
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -94,7 +96,7 @@ export class PerfilEmpresaComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     } else {
@@ -124,7 +126,7 @@ export class PerfilEmpresaComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }

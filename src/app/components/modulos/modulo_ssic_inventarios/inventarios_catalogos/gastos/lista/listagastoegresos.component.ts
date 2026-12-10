@@ -79,7 +79,7 @@ export class ListaGastoEgresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -92,7 +92,7 @@ export class ListaGastoEgresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -106,7 +106,7 @@ export class ListaGastoEgresosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
 
@@ -117,7 +117,7 @@ export class ListaGastoEgresosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -139,7 +139,7 @@ export class ListaGastoEgresosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -180,7 +180,7 @@ export class ListaGastoEgresosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -224,7 +224,7 @@ export class ListaGastoEgresosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -268,7 +268,7 @@ export class ListaGastoEgresosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -386,7 +386,10 @@ export class ListaGastoEgresosComponent implements OnInit {
       })
     }
 
-    onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+    onScanError(errorMessage:any) {
+      console.log(`Code scan error = ${errorMessage}`);
+    }
+      
 
     /*actualizaLote(form:{reset:() => void;}):void{
       Swal.fire({
@@ -431,7 +434,7 @@ export class ListaGastoEgresosComponent implements OnInit {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           } else {

@@ -219,7 +219,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -286,7 +286,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -332,7 +332,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

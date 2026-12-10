@@ -93,7 +93,7 @@ export class SoliCancelacionMovAcree implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -153,7 +153,7 @@ export class SoliCancelacionMovAcree implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

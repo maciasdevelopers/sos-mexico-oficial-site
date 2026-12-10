@@ -203,7 +203,7 @@ export class PuntoDeVentaInfo implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -218,7 +218,7 @@ export class PuntoDeVentaInfo implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -256,7 +256,7 @@ export class PuntoDeVentaInfo implements OnInit {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -268,7 +268,7 @@ export class PuntoDeVentaInfo implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -498,7 +498,7 @@ export class PuntoDeVentaInfo implements OnInit {
                     }
                   },
                   error =>{
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -506,7 +506,7 @@ export class PuntoDeVentaInfo implements OnInit {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -517,7 +517,7 @@ export class PuntoDeVentaInfo implements OnInit {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       );
       return;
@@ -908,7 +908,7 @@ export class PuntoDeVentaInfo implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

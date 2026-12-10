@@ -85,7 +85,7 @@ export class ContabPoliticComiComponent implements OnInit {
         } else {this.bool_list_comi = true;}
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
     
@@ -165,8 +165,12 @@ export class ContabPoliticComiComponent implements OnInit {
     //console.log(this.new_politica_comi_anexos.length);
   }
 
-  public fileOverPolitComi(event:any){//console.log(event);}
-  public fileLeavePolitComi(event:any){//console.log(event);}
+  public fileOverPolitComi(event:any){
+    //console.log(event);
+  }
+  public fileLeavePolitComi(event:any){
+    //console.log(event);
+  }
 
   deleteAnexosPolitComi(posicion:any){
     Swal.fire({
@@ -228,7 +232,7 @@ export class ContabPoliticComiComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         } else {

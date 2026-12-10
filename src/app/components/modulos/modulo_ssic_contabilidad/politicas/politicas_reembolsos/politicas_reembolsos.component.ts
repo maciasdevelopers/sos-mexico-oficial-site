@@ -75,7 +75,7 @@ export class ContabPoliticReemComponent implements OnInit {
         } else {this.bool_list_reem = true;}
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -143,8 +143,12 @@ export class ContabPoliticReemComponent implements OnInit {
     //console.log(this.new_politica_reem_anexos.length);
   }
 
-  public fileOverPolitReem(event:any){//console.log(event);}
-  public fileLeavePolitReem(event:any){//console.log(event);}
+  public fileOverPolitReem(event:any){
+    //console.log(event);
+  }
+  public fileLeavePolitReem(event:any){
+    //console.log(event);
+  }
 
   deleteAnexosPolitReem(posicion:any){
     Swal.fire({
@@ -206,7 +210,7 @@ export class ContabPoliticReemComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         } else {

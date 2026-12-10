@@ -121,7 +121,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -135,7 +135,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -149,7 +149,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -170,7 +170,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
         this.arrayCatProv = response.status == 'success' ? response.proveedores : [];
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -208,7 +208,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -597,7 +597,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

@@ -172,7 +172,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -275,7 +275,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -309,7 +309,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -387,7 +387,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -402,7 +402,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -418,7 +418,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -435,7 +435,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -451,7 +451,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -468,7 +468,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -484,7 +484,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -501,7 +501,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -517,7 +517,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -534,7 +534,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -551,7 +551,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -568,7 +568,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -583,7 +583,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -599,7 +599,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -627,7 +627,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -684,7 +684,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -705,7 +705,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -732,7 +732,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -794,7 +794,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       } else {
@@ -850,7 +850,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -896,7 +896,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
 
@@ -1202,7 +1202,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -1286,7 +1286,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                       }
                     },
                     error => {
-                      //console.log(error);
+                      console.log(error);
                     }
                   );
 
@@ -1359,7 +1359,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -1407,7 +1407,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -1474,7 +1474,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -1526,7 +1526,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -1576,7 +1576,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -1637,7 +1637,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           } else {
@@ -1683,7 +1683,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1854,7 +1854,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   }
                 },
                 error => {
-                  //console.log(error);
+                  console.log(error);
                 }
               );
 
@@ -1973,7 +1973,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   }
                 },
                 error => {
-                  //console.log(error);
+                  console.log(error);
                 }
               );
             } else {
@@ -2076,7 +2076,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -2123,7 +2123,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -2258,7 +2258,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                         }
                       },
                       error => {
-                        //console.log(error);
+                        console.log(error);
                       }
                     );
                   } else {
@@ -2339,7 +2339,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                         }
                       },
                       error => {
-                        //console.log(error);
+                        console.log(error);
                       }
                     );
                   } else {
@@ -2437,7 +2437,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
 
@@ -2495,7 +2495,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -2549,7 +2549,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           }
@@ -2607,7 +2607,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                         }
                       },
                       error => {
-                        //console.log(error);
+                        console.log(error);
                       }
                     );
                   } else {
@@ -2661,7 +2661,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -2708,7 +2708,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -2758,7 +2758,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -2806,7 +2806,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -2854,7 +2854,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -2890,7 +2890,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -2916,7 +2916,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -2975,7 +2975,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -3039,7 +3039,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -3085,7 +3085,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -3308,7 +3308,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           }
@@ -3365,7 +3365,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   }
                 },
                 error => {
-                  //console.log(error);
+                  console.log(error);
                 }
               );
             } else {
@@ -3417,7 +3417,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           }
@@ -3462,7 +3462,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -3484,7 +3484,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -3513,7 +3513,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -3585,7 +3585,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                                   }
                                 },
                                 error => {
-                                  //console.log(error);
+                                  console.log(error);
                                 }
                               );
                             }
@@ -3643,7 +3643,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -3691,7 +3691,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -3739,7 +3739,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -3825,7 +3825,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           } else {
@@ -3917,7 +3917,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                             }
                           },
                           error => {
-                            //console.log(error);
+                            console.log(error);
                           }
                         );
                       } else {
@@ -4017,7 +4017,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                             }
                           },
                           error => {
-                            //console.log(error);
+                            console.log(error);
                           }
                         );
                       } else {
@@ -4117,7 +4117,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                             }
                           },
                           error => {
-                            //console.log(error);
+                            console.log(error);
                           }
                         );
                       } else {
@@ -4183,7 +4183,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   }
                 },
                 error => {
-                  //console.log(error);
+                  console.log(error);
                 }
               );
           } else {
@@ -4238,7 +4238,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -4285,7 +4285,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -4332,7 +4332,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }

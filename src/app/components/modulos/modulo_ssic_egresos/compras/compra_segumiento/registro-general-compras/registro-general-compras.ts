@@ -254,7 +254,7 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -297,7 +297,7 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -347,7 +347,7 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -390,7 +390,7 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -443,7 +443,7 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -520,7 +520,7 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     });

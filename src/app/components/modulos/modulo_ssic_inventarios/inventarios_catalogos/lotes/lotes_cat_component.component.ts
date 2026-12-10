@@ -89,7 +89,7 @@ export class CatalogoLoteInventComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -122,7 +122,7 @@ export class CatalogoLoteInventComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -164,7 +164,7 @@ export class CatalogoLoteInventComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -183,7 +183,7 @@ export class CatalogoLoteInventComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -225,7 +225,7 @@ export class CatalogoLoteInventComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -270,7 +270,7 @@ export class CatalogoLoteInventComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -359,7 +359,9 @@ export class CatalogoLoteInventComponent implements OnInit {
     })
   }
 
-  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {
+    console.log(`Code scan error = ${errorMessage}`);
+  }
 
   get verificaData(): boolean{
     //console.log("validarty "+this.modelLote.fechaLote+" "+this.modelLote.numeroLote)
@@ -413,7 +415,7 @@ export class CatalogoLoteInventComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

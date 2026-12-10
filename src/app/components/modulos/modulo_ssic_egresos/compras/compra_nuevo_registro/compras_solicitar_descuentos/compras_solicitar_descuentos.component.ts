@@ -414,7 +414,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
           this.resultXml = 'validoXml';
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } catch (error: any) {
@@ -936,7 +936,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

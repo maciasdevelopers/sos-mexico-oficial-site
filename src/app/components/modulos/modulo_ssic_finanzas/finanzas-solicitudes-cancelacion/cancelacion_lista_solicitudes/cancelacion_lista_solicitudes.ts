@@ -217,7 +217,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }

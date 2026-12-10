@@ -275,7 +275,7 @@ export class VisorDeCfdi implements OnInit {
           this.resultXml = 'validoXml';
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } catch (error: any) {

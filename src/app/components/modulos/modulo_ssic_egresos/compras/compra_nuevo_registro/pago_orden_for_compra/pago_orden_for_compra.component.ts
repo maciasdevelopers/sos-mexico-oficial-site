@@ -158,7 +158,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -205,7 +205,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -218,7 +218,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -232,7 +232,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -346,7 +346,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -354,7 +354,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -365,7 +365,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
       return;
@@ -743,7 +743,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
       }

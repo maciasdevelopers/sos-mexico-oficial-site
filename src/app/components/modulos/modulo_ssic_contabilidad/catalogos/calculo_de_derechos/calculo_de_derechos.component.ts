@@ -89,7 +89,7 @@ export class CalculoDeDerechosComponent implements OnInit {
     //    }
     //  },
     //  error => {
-    //    //console.log(error);
+    //    console.log(error);
     //  }
     //);
     //this._catImp.impuestosVigentes().subscribe(
@@ -99,7 +99,7 @@ export class CalculoDeDerechosComponent implements OnInit {
     //    }
     //  },
     //  error => {
-    //    //console.log(error);
+    //    console.log(error);
     //  }
     //);
     //this._catImp.impuestosDeleted().subscribe(
@@ -109,7 +109,7 @@ export class CalculoDeDerechosComponent implements OnInit {
     //    }
     //  },
     //  error => {
-    //    //console.log(error);
+    //    console.log(error);
     //  }
     //);
 
@@ -124,7 +124,7 @@ export class CalculoDeDerechosComponent implements OnInit {
     //    }
     //  },
     //  error => {
-    //    //console.log(error);
+    //    console.log(error);
     //  }
     //)
   }

@@ -97,7 +97,7 @@ export class CuentasBankInfo implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -111,7 +111,7 @@ export class CuentasBankInfo implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -174,7 +174,7 @@ export class CuentasBankInfo implements OnInit{
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -456,7 +456,7 @@ export class CuentasBankInfo implements OnInit{
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

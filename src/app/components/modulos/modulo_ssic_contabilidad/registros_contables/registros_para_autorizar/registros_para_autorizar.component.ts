@@ -79,7 +79,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -120,7 +120,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {
@@ -141,7 +141,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -182,7 +182,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {
@@ -203,7 +203,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
           }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -244,7 +244,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {
@@ -265,7 +265,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
           }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -306,7 +306,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {

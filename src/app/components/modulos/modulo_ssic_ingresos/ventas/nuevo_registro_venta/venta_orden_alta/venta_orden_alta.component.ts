@@ -215,7 +215,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       }, 
       (error: any) => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -226,7 +226,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -238,7 +238,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -251,7 +251,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -262,7 +262,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       }, 
       (error: any) => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -842,7 +842,7 @@ export class AltaVentasIngresosComponent implements OnInit {
           }
         },
         (error: any) => {
-          //console.log(error);
+          console.log(error);
         }
       );
   }
@@ -869,7 +869,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -913,7 +913,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

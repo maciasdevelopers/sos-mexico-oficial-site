@@ -253,7 +253,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -267,7 +267,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -281,7 +281,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -302,7 +302,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         this.arrayCatProv = response.status == 'success'? response.proveedores : [];
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -457,7 +457,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -471,7 +471,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -508,7 +508,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
       this.validator.correctoSelectBrowser(event);
@@ -1013,7 +1013,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1034,7 +1034,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1055,7 +1055,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1076,7 +1076,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1097,7 +1097,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1118,7 +1118,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1139,7 +1139,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1160,7 +1160,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1181,7 +1181,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1202,7 +1202,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1223,7 +1223,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1292,7 +1292,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -1333,7 +1333,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1370,7 +1370,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -1452,7 +1452,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1473,7 +1473,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1494,7 +1494,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -1557,7 +1557,9 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 timer: 3000
               })
             }
-          }, error => {//console.log(error);}
+          }, error => {
+        console.log(error);
+      }
         );
       }
     });
@@ -1601,7 +1603,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -1617,7 +1619,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -1660,7 +1662,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -1705,7 +1707,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

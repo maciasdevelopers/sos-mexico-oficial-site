@@ -115,7 +115,7 @@ export class ClientesInfo implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -214,7 +214,7 @@ export class ClientesInfo implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -324,7 +324,7 @@ export class ClientesInfo implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -364,7 +364,7 @@ export class ClientesInfo implements OnInit{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     } else {
@@ -397,7 +397,7 @@ export class ClientesInfo implements OnInit{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -436,7 +436,7 @@ export class ClientesInfo implements OnInit{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     } else {
@@ -469,7 +469,7 @@ export class ClientesInfo implements OnInit{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }

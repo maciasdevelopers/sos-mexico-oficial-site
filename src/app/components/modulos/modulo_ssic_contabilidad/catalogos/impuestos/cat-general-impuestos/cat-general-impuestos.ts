@@ -340,7 +340,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -437,7 +437,7 @@ export class CatGeneralImpuestos implements OnInit{
         }
       }, 
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -452,7 +452,7 @@ export class CatGeneralImpuestos implements OnInit{
         }
       }, 
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -697,7 +697,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -743,7 +743,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -789,7 +789,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -835,7 +835,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -881,7 +881,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -927,7 +927,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

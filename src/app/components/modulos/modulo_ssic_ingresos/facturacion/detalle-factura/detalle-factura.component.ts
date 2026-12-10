@@ -203,7 +203,7 @@ export class DetalleFacturaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -217,7 +217,7 @@ export class DetalleFacturaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );*/
   }
@@ -231,7 +231,7 @@ export class DetalleFacturaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -246,7 +246,7 @@ export class DetalleFacturaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -328,7 +328,7 @@ export class DetalleFacturaComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -417,7 +417,7 @@ export class DetalleFacturaComponent implements OnInit {
                   }
                 },
                 error => {
-                  //console.log(error);
+                  console.log(error);
                 }
               );
             }
@@ -522,7 +522,7 @@ export class DetalleFacturaComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         } else {
@@ -580,7 +580,7 @@ export class DetalleFacturaComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
 

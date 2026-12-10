@@ -118,7 +118,7 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -293,7 +293,7 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

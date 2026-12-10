@@ -152,7 +152,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -168,7 +168,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -184,7 +184,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -200,7 +200,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -261,7 +261,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -309,7 +309,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -353,7 +353,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -522,7 +522,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -603,7 +603,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
           this.arrayEmpleados = response.empleados;
           //console.log(this.arrayEmpleados)
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -788,7 +788,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -938,7 +938,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

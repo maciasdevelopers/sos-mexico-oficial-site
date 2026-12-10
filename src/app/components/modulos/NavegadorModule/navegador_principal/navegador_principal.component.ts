@@ -857,7 +857,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -882,7 +882,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
             }
           }
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -959,7 +959,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
             this.routerr.navigate(['./plataformas/ssic/contabilidad/catalogos/activos_fijos']);
           }
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -971,7 +971,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
           this.listenNotificaciones();
           this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: response.message, key: 'toastIgnorarNotif' })
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -1010,7 +1010,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

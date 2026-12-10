@@ -108,7 +108,7 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
           this.tiie = response.tiie;
           this.cd.detectChanges();
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -129,7 +129,7 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
     //      this.cd.detectChanges();
     //      //console.log(this.arrayConversacionChat);
     //    }
-    //  }, error => { //console.log(error); }
+    //  }, error => { console.log(error); }
     //);
   }
 

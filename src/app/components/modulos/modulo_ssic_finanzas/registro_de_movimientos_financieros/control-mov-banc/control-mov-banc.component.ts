@@ -156,7 +156,7 @@ export class ControlMovBancComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
     
@@ -172,7 +172,7 @@ export class ControlMovBancComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -215,7 +215,7 @@ export class ControlMovBancComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -228,7 +228,7 @@ export class ControlMovBancComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -260,7 +260,7 @@ export class ControlMovBancComponent implements OnInit {
               }
             },
             error =>{
-              //console.log(error);
+              console.log(error);
             }
           )*/
         }
@@ -291,7 +291,7 @@ export class ControlMovBancComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )*/
   }
@@ -992,7 +992,7 @@ export class ControlMovBancComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         } 
@@ -1034,7 +1034,7 @@ export class ControlMovBancComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }

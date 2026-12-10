@@ -395,7 +395,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -413,7 +413,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -427,7 +427,9 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           //console.log(this.seriesCatalogoTrue);
         }
       })
-    ).subscribe({ error: error => //console.log(error) });
+    ).subscribe({ 
+      error: error => console.log(error) 
+    });
   }
 
   //lotes
@@ -440,7 +442,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -455,7 +457,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -595,7 +597,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -611,7 +613,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -789,7 +791,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -843,7 +845,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -872,7 +874,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -945,7 +947,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -972,7 +974,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -1049,7 +1051,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1105,7 +1107,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -1138,7 +1140,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -1454,7 +1456,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -1569,7 +1571,9 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     })
   }
 
-  onScanErrorPed(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorPed(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   get verificaDataPed(): boolean {
     //console.log("validarty "+this.modelLote.fechaLote+" "+this.modelLote.numeroLote)
@@ -1622,7 +1626,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -1743,7 +1747,9 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     })
   }
 
-  onScanError(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanError(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   get verificaData(): boolean {
     return (this.modelPedim.fechaPedim != '' && this.modelPedim.numeroPedim != '' && this.modelPedim.aduana != '' && this.modelPedim.comentarios != '');
@@ -1795,7 +1801,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -2505,7 +2511,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -2560,7 +2566,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -2614,7 +2620,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

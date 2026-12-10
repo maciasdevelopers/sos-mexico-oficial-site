@@ -248,7 +248,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -294,7 +294,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -340,7 +340,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

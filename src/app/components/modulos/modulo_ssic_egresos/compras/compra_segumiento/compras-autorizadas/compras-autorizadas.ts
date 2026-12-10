@@ -183,7 +183,7 @@ export class ComprasAutorizadas implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -226,7 +226,7 @@ export class ComprasAutorizadas implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -276,7 +276,7 @@ export class ComprasAutorizadas implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -319,7 +319,7 @@ export class ComprasAutorizadas implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -369,7 +369,7 @@ export class ComprasAutorizadas implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -447,7 +447,9 @@ export class ComprasAutorizadas implements OnInit, OnDestroy {
               })
             }
           },
-          error => { //console.log(error); }
+          error => {
+            console.log(error);
+          }
         );
       }
     });

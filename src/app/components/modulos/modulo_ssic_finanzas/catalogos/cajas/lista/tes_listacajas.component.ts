@@ -144,7 +144,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -161,7 +161,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       ); 
     } else {
@@ -173,7 +173,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -188,7 +188,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -300,7 +300,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -442,7 +442,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
 
           }
         )
@@ -489,7 +489,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
             Swal.fire({
               position: 'top-end',
               icon: 'error',
@@ -513,7 +513,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -561,7 +561,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -608,7 +608,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }

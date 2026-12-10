@@ -254,7 +254,9 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
         if (response.status == 'success') {
           this.arrayComisionados = response.comisionados_lista;
         }
-      }, error => { //console.log(error); }
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -308,7 +310,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -325,7 +327,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -370,7 +372,9 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
                 timer: 3000
               })
             }
-          }, error => { //console.log(error); }
+          }, error => {
+        console.log(error);
+      }
         );
       }
     })
@@ -418,7 +422,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -467,7 +471,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -515,7 +519,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -645,7 +649,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -824,7 +828,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

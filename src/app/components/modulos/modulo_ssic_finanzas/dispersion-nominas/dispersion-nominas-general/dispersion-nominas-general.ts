@@ -266,7 +266,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         } else {
@@ -324,7 +324,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -445,7 +445,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     });
@@ -525,7 +525,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     });

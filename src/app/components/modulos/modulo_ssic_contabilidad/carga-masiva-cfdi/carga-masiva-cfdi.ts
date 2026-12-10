@@ -496,7 +496,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

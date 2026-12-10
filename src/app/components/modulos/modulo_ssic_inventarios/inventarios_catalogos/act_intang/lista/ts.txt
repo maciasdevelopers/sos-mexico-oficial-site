@@ -154,7 +154,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
 
@@ -165,7 +165,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
       this._intanServ.activosIntangClassif().subscribe(
@@ -175,7 +175,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
   }
@@ -195,7 +195,7 @@ checkSatInput(event:any){
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -218,7 +218,7 @@ keyupSat(event:any){
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -231,7 +231,7 @@ keyupSat(event:any){
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -256,7 +256,7 @@ catSatProdServLimit(){
       }
     },
     error => {
-      //console.log(error);
+      console.log(error);
     }
   )
 }
@@ -270,7 +270,7 @@ catSatProdServLimit(){
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
 
@@ -281,7 +281,7 @@ catSatProdServLimit(){
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -353,7 +353,7 @@ catSatProdServLimit(){
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -402,7 +402,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -449,7 +449,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -495,7 +495,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -541,7 +541,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -586,7 +586,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -631,7 +631,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -676,7 +676,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }
@@ -806,7 +806,7 @@ catSatProdServLimit(){
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 )
               }
@@ -821,7 +821,7 @@ catSatProdServLimit(){
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         } else {
@@ -1008,7 +1008,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }

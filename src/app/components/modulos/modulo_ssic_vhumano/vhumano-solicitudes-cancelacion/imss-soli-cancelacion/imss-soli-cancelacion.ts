@@ -87,7 +87,7 @@ export class ImssSoliCancelacion implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -147,7 +147,7 @@ export class ImssSoliCancelacion implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

@@ -158,7 +158,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -169,7 +169,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
         this.paisesLista = response.status == 'success' ? response.paises : [];
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -288,7 +288,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -300,7 +300,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -422,7 +422,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     } else {
@@ -518,7 +518,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -562,7 +562,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -579,7 +579,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -621,7 +621,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -665,7 +665,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

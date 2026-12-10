@@ -174,7 +174,9 @@ export class AltaGastoEgresosComponent implements OnInit {
     })
   }
 
-  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {
+    console.log(`Code scan error = ${errorMessage}`);
+  }
 
   registraLote(form:{reset:() => void;}):void{
     Swal.fire({
@@ -219,7 +221,7 @@ export class AltaGastoEgresosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         } else {

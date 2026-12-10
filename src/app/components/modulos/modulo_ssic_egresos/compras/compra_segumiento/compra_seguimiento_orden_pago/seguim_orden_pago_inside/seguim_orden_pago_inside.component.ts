@@ -93,7 +93,7 @@ export class SeguimientoInsideOrdenPagoCompraComponent implements OnInit, OnChan
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

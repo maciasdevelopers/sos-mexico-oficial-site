@@ -253,7 +253,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -266,7 +266,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -280,7 +280,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -651,7 +651,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -659,7 +659,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -670,7 +670,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
       return;
@@ -944,7 +944,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
       }

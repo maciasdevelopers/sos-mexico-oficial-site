@@ -237,7 +237,9 @@ export class InventKardexComponent implements OnInit {
           this.arrayKardex = response.arrayProductosVig[0]['arrayKardex'];
         }
       }, 
-      error => {//console.log(error);}
+      error => {
+        console.log(error);
+      }
     );
   }
 

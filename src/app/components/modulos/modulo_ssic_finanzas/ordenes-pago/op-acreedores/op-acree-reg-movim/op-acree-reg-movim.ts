@@ -159,7 +159,7 @@ export class OpAcreeRegMovim implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -174,7 +174,7 @@ export class OpAcreeRegMovim implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -187,7 +187,7 @@ export class OpAcreeRegMovim implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -201,7 +201,7 @@ export class OpAcreeRegMovim implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -297,7 +297,7 @@ export class OpAcreeRegMovim implements OnInit{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -361,7 +361,7 @@ export class OpAcreeRegMovim implements OnInit{
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -369,7 +369,7 @@ export class OpAcreeRegMovim implements OnInit{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -380,7 +380,7 @@ export class OpAcreeRegMovim implements OnInit{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
       return;
@@ -713,7 +713,7 @@ export class OpAcreeRegMovim implements OnInit{
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
       }

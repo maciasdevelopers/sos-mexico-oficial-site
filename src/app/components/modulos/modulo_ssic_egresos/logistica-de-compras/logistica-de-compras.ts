@@ -205,7 +205,7 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

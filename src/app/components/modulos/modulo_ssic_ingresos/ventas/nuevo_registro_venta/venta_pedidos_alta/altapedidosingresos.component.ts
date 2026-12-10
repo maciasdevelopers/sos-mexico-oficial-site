@@ -179,7 +179,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -190,7 +190,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -202,7 +202,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -215,7 +215,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -226,7 +226,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -256,7 +256,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
       //    }
       //  },
       //  error => {
-      //    //console.log(error);
+      //    console.log(error);
       //  }
       //)
     }
@@ -570,7 +570,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 )
               } else {
@@ -597,7 +597,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
                   }
                 },
                 error => {
-                  //console.log(error);
+                  console.log(error);
                 }
               )
             } else {
@@ -619,7 +619,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -1131,7 +1131,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
 
         }
       )

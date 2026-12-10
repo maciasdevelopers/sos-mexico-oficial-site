@@ -266,7 +266,9 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     this.tokenInfoCliente = decodedText;
   }
 
-  onScanErrorRfcCliente(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+  onScanErrorRfcCliente(errorMessage:any) {
+    console.log(`Code scan error = ${errorMessage}`);
+  }
 
   functViewClienteData(clienteData:any){
     this.windowInfoCliente = true;
@@ -310,7 +312,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -355,7 +357,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
             }
           },
           (error: any) => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -374,7 +376,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -418,7 +420,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -464,7 +466,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

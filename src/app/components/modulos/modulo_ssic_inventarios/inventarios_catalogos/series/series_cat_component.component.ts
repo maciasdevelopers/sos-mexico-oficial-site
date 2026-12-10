@@ -70,7 +70,9 @@ export class SeriesCatalogoComponent implements OnInit{
             //console.log(this.seriesCatalogoTrue);
           }
         })
-      ).subscribe({error: error => //console.log(error)});
+      ).subscribe({
+        error: error => console.log(error)
+      });
     }
 
     verSerie(row:any,serie_token:any){
@@ -89,7 +91,7 @@ export class SeriesCatalogoComponent implements OnInit{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -131,7 +133,7 @@ export class SeriesCatalogoComponent implements OnInit{
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -146,7 +148,9 @@ export class SeriesCatalogoComponent implements OnInit{
             this.seriesCatalogoPapalera = response.series;
           }
         })
-      ).subscribe({error: error => //console.log(error)});
+      ).subscribe({
+        error: error => console.log(error)
+      });
     }
 
     serieRestaurar(serie_token:any){
@@ -186,7 +190,7 @@ export class SeriesCatalogoComponent implements OnInit{
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -230,7 +234,7 @@ export class SeriesCatalogoComponent implements OnInit{
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -297,7 +301,7 @@ export class SeriesCatalogoComponent implements OnInit{
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }

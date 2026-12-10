@@ -109,7 +109,7 @@ export class DeclaracionesRegistroComponent {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -575,7 +575,7 @@ export class DeclaracionesRegistroComponent {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

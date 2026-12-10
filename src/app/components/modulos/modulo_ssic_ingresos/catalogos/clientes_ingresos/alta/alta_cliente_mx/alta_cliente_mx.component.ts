@@ -188,7 +188,7 @@ export class AltaClienteMxComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -201,7 +201,7 @@ export class AltaClienteMxComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -263,7 +263,7 @@ export class AltaClienteMxComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     } else {
@@ -415,7 +415,7 @@ export class AltaClienteMxComponent implements OnInit {
           Swal.fire({ position: "top-end", icon: "warning", title: translate_response, showConfirmButton: false, timer: 3000 });
         }
       },
-      error => //console.log(error)
+      error => console.log(error)
     );
   }
 
@@ -469,7 +469,7 @@ export class AltaClienteMxComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -944,7 +944,9 @@ export class AltaClienteMxComponent implements OnInit {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanError(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanError(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   cargaDocscumplimiento(e: any) {
     for (let i = 0; i < e.target.files.length; i++) {
@@ -1012,7 +1014,9 @@ export class AltaClienteMxComponent implements OnInit {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorCumplim(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorCumplim(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   cargaDocsContratos(e: any) {
     var local = this;
@@ -1081,7 +1085,9 @@ export class AltaClienteMxComponent implements OnInit {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorContratos(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorContratos(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   public dropped(files: NgxFileDropEntry[]) {
     this.files = files;
@@ -1254,7 +1260,9 @@ export class AltaClienteMxComponent implements OnInit {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorEstadoCuenta(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorEstadoCuenta(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   decideTipoReferenciaPago(event: any, referenciaPago: any) {
     $("#txtClabeInt").prop("checked", false);
@@ -1578,7 +1586,7 @@ export class AltaClienteMxComponent implements OnInit {
                 this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
               }
             },
-            error => //console.log(error)
+            error => console.log(error)
           );
         }
       });

@@ -194,7 +194,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

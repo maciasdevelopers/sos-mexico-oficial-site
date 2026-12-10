@@ -86,7 +86,9 @@ export class RegistroUsuarios implements OnInit{
           this.catalogo_general_empresas = response.companies;
           //console.log(this.catalogo_general_empresas);
         }
-      }, error => { //console.log(error); }
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -236,7 +238,9 @@ export class RegistroUsuarios implements OnInit{
               //  response => {
               //    if (response.status == 'success') {
               //    }
-              //  }, error => { //console.log(error); }
+              //  }, error => {
+              //  console.log(error);
+              //}
               //);
               //window.location.reload();
             }
@@ -249,7 +253,9 @@ export class RegistroUsuarios implements OnInit{
                 timer: 3000
               })
             }
-          }, error => { //console.log(error); }
+          }, error => {
+        console.log(error);
+      }
         );
       }
     });

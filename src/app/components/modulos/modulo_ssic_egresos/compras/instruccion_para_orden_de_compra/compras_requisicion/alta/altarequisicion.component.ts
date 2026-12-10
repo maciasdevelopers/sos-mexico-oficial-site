@@ -119,7 +119,7 @@ export class AltaRequisicionComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -128,7 +128,7 @@ export class AltaRequisicionComponent implements OnInit {
         if (response.status == 'success') {
           this.arrayListaCaract = response.requisiciones;
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     )
 
     this._medidasCat.getApiUniMedCatalogo().subscribe(
@@ -140,7 +140,7 @@ export class AltaRequisicionComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -584,7 +584,7 @@ export class AltaRequisicionComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -612,7 +612,7 @@ export class AltaRequisicionComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -744,7 +744,7 @@ export class AltaRequisicionComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }

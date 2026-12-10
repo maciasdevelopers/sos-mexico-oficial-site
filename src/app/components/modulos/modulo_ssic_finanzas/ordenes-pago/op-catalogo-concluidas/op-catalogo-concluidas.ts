@@ -205,7 +205,9 @@ export class OpCatalogoConcluidas implements OnInit, OnDestroy {
           })
         }
       },
-      error => {//console.log(error);}
+      error => {
+        console.log(error);
+      }
     );
   }
 

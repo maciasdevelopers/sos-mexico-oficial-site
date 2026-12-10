@@ -98,7 +98,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
         }
       }, 
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -173,7 +173,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -190,7 +190,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
         }
       }, 
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -205,7 +205,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
         }
       }, 
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -249,7 +249,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -295,7 +295,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -348,7 +348,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -397,7 +397,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         } else {
@@ -443,7 +443,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         } else {
@@ -492,7 +492,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -512,7 +512,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
         }
       }, 
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -556,7 +556,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -602,7 +602,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

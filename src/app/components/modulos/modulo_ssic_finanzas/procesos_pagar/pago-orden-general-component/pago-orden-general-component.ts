@@ -174,7 +174,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -187,7 +187,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -201,7 +201,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -557,7 +557,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -565,7 +565,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -576,7 +576,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
       return;
@@ -885,7 +885,7 @@ get pagoEnExcesoSuperaLimite(): boolean {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
       }

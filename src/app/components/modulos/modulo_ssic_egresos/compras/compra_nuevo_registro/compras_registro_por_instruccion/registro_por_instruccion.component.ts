@@ -164,7 +164,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -178,7 +178,9 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
             //console.log(this.seriesCatalogoTrue);
           }
         })
-      ).subscribe({error: error => //console.log(error)});
+      ).subscribe({error: error =>
+        console.log(error)
+      });
     }
 
   //lotes
@@ -191,7 +193,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -206,7 +208,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -345,7 +347,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -364,7 +366,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -390,7 +392,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -497,7 +499,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
 
@@ -549,7 +551,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -621,7 +623,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
           }
         },
         error=> {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -656,7 +658,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
           }
         },
         error=> {
-          //console.log(error);
+          console.log(error);
         }
       );
     }

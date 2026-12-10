@@ -156,7 +156,7 @@ export class ListaRequisicionComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -188,7 +188,7 @@ export class ListaRequisicionComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       } else {
@@ -266,7 +266,7 @@ export class ListaRequisicionComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -491,7 +491,7 @@ export class ListaRequisicionComponent implements OnInit {
                         }
                       },
                       error => {
-                        //console.log(error);
+                        console.log(error);
                       }
                     );
                   }
@@ -525,7 +525,7 @@ export class ListaRequisicionComponent implements OnInit {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           } 
@@ -576,7 +576,7 @@ export class ListaRequisicionComponent implements OnInit {
                   }
                 },
                 error => {
-                  //console.log(error);
+                  console.log(error);
                 }
               );
             }

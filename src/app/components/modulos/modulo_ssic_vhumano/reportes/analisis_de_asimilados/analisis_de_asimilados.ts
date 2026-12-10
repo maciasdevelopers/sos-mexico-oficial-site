@@ -309,7 +309,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -419,7 +419,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -438,7 +438,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -646,7 +646,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
           this.resultXml = 'validoXml';
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } catch (error: any) {
@@ -675,7 +675,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -691,7 +691,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -705,7 +705,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -1101,7 +1101,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -1172,7 +1172,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1219,7 +1219,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -1520,7 +1520,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1594,7 +1594,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     });
@@ -1637,7 +1637,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1659,7 +1659,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -1702,7 +1702,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1746,7 +1746,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

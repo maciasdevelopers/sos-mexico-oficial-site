@@ -133,7 +133,7 @@ export class PortalAsociadosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -150,7 +150,7 @@ export class PortalAsociadosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -164,7 +164,7 @@ export class PortalAsociadosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -178,7 +178,7 @@ export class PortalAsociadosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -192,7 +192,7 @@ export class PortalAsociadosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -206,7 +206,7 @@ export class PortalAsociadosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -220,7 +220,7 @@ export class PortalAsociadosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -497,7 +497,9 @@ export class PortalAsociadosComponent implements OnInit {
             }
           }
         },
-        error => {//console.log(error);}
+        error => {
+        console.log(error);
+      }
       )
     } else {
       this.validator.errorInputRow(event)
@@ -634,7 +636,7 @@ export class PortalAsociadosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }

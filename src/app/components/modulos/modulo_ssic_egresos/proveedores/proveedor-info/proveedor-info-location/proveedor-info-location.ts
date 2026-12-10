@@ -103,7 +103,7 @@ export class ProveedorInfoLocation {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     } else {
@@ -162,7 +162,7 @@ export class ProveedorInfoLocation {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -259,7 +259,7 @@ export class ProveedorInfoLocation {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

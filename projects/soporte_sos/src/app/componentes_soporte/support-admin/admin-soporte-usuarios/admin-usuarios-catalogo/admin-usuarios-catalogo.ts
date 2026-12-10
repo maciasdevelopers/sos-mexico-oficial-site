@@ -74,7 +74,7 @@ export class AdminSoporteUsuarios implements OnInit{
           //console.log(this.usuarios_cat_general);
           this.cd.detectChanges();
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -87,7 +87,7 @@ export class AdminSoporteUsuarios implements OnInit{
           //console.log(this.usuarios_cat_activos);
           this.cd.detectChanges();
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -100,7 +100,7 @@ export class AdminSoporteUsuarios implements OnInit{
           //console.log(this.usuarios_cat_eliminados);
           this.cd.detectChanges();
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -116,7 +116,7 @@ export class AdminSoporteUsuarios implements OnInit{
           this.user_desglose_info = response.usuario;
           this.cd.detectChanges();
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -195,7 +195,7 @@ export class AdminSoporteUsuarios implements OnInit{
                     timer: 3000
                   });
               }
-            }, error => { //console.log(error); }
+            }, error => { console.log(error); }
           );
         }
       }
@@ -278,7 +278,7 @@ export class AdminSoporteUsuarios implements OnInit{
                   })
                 });
               }
-            }, error => { //console.log(error); }
+            }, error => { console.log(error); }
           );
         }
       }
@@ -323,7 +323,7 @@ export class AdminSoporteUsuarios implements OnInit{
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -369,7 +369,7 @@ export class AdminSoporteUsuarios implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -414,7 +414,7 @@ export class AdminSoporteUsuarios implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {

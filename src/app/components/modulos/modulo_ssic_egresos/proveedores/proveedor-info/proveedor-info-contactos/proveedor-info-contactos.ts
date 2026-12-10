@@ -211,7 +211,7 @@ export class ProveedorInfoContactos {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -267,7 +267,7 @@ export class ProveedorInfoContactos {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -319,7 +319,7 @@ export class ProveedorInfoContactos {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -362,7 +362,7 @@ export class ProveedorInfoContactos {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -464,7 +464,7 @@ export class ProveedorInfoContactos {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
 
@@ -566,7 +566,7 @@ export class ProveedorInfoContactos {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -609,7 +609,7 @@ export class ProveedorInfoContactos {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -833,7 +833,7 @@ export class ProveedorInfoContactos {
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     })

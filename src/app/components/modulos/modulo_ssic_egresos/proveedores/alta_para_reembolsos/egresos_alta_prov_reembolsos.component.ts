@@ -254,7 +254,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -294,7 +294,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {
@@ -1006,7 +1006,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -1107,7 +1107,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
 
@@ -1825,7 +1825,9 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       })
     }
 
-    onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+    onScanError(errorMessage:any) {
+      console.log(`Code scan error = ${errorMessage}`);
+    }
 
     cargaDocsContratos(e:any){
       var local = this;
@@ -1901,8 +1903,9 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       })
     }
 
-    onScanErrorContratos(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
-
+    onScanErrorContratos(errorMessage:any) {
+      console.log(`Code scan error = ${errorMessage}`);
+    }
 
     public dropped(files: NgxFileDropEntry[]) {
       this.files = files;
@@ -2057,7 +2060,9 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       })
     }
 
-    onScanErrorCumplim(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+    onScanErrorCumplim(errorMessage:any) {
+      console.log(`Code scan error = ${errorMessage}`);
+    }
 
   //credito
     aceptaCreditoProv(event:any){
@@ -2248,7 +2253,9 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       })
     }
 
-    onScanErrorEstadoCuenta(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+    onScanErrorEstadoCuenta(errorMessage:any) {
+      console.log(`Code scan error = ${errorMessage}`);
+    }
 
 
     decideTipoReferenciaPago(event:any,referenciaPago:any){
@@ -2645,7 +2652,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             )
           }

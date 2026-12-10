@@ -130,7 +130,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -316,7 +316,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -385,7 +385,9 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
     this.token_proveedor_info = decodedText;
   }
 
-  onScanErrorRfcProv(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorRfcProv(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   solicita_auth_prov(token_proveedor: any) {
     //console.log(token_proveedor);
@@ -423,7 +425,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
                 timer: 3000
               })
             }
-          }, error => { //console.log(error); }
+          }, error => { console.log(error); }
         );
       }
     })
@@ -472,7 +474,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {
@@ -519,7 +521,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {
@@ -566,7 +568,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {

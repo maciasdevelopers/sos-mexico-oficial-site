@@ -302,7 +302,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } 
@@ -319,7 +319,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -364,7 +364,9 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
                   timer: 3000
                 })
               }
-            }, error => {//console.log(error);}
+            }, error => {
+        console.log(error);
+      }
           );
         }
       })
@@ -412,7 +414,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -461,7 +463,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -509,7 +511,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -639,7 +641,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -818,7 +820,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -833,7 +835,9 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
           if (response.status == 'success') {
             this.arrayComisionados = response.comisionados_lista;
           }
-        }, error => {//console.log(error);}
+        }, error => {
+        console.log(error);
+      }
       );
     }
 

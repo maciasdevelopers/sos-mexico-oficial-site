@@ -99,7 +99,7 @@ export class CuentasContablesRegistroComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -221,7 +221,7 @@ export class CuentasContablesRegistroComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

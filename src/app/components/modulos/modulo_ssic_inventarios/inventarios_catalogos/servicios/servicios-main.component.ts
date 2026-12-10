@@ -184,7 +184,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -198,7 +198,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -212,7 +212,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -238,7 +238,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -280,7 +280,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -306,7 +306,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -334,7 +334,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -398,7 +398,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -528,7 +528,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -618,7 +618,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       } else {
@@ -636,7 +636,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -679,7 +679,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -724,7 +724,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -769,7 +769,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

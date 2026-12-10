@@ -257,7 +257,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -316,7 +316,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             this.modelNominaImp.observaciones = isn.observaciones;
           });
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -782,7 +782,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
       }
@@ -953,7 +953,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           } else {
@@ -1044,7 +1044,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1122,7 +1122,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     });
@@ -1165,7 +1165,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1184,7 +1184,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
           this.catalogo_deleted_declaraciones_isn = response.isn_lista;
           //console.log(this.catalogo_deleted_declaraciones_isn);
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -1225,7 +1225,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1269,7 +1269,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

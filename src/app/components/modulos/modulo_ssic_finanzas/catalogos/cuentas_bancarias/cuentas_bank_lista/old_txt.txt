@@ -795,7 +795,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
     this.recargaListaCuentaBancaria();
@@ -818,7 +818,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -837,7 +837,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -920,7 +920,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -1305,7 +1305,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
         Swal.fire(
@@ -1355,7 +1355,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1401,7 +1401,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1448,7 +1448,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }

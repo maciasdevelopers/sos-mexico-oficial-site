@@ -160,7 +160,7 @@ export class AltaCotizacionComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -199,7 +199,7 @@ export class AltaCotizacionComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -215,7 +215,7 @@ export class AltaCotizacionComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -276,7 +276,7 @@ export class AltaCotizacionComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -1289,7 +1289,7 @@ export class AltaCotizacionComponent implements OnInit {
                 timer: 3000
               })
             }
-          }, error => { //console.log(error); }
+          }, error => { console.log(error); }
         );
       }
     })

@@ -89,7 +89,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -100,7 +100,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -113,7 +113,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
 
@@ -146,7 +146,10 @@ export class ContListaDigitalPlataformComponent implements OnInit {
       timer: 3000
     })
   }
-  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
+  
+  onScanError(errorMessage:any) {
+    console.log(`Code scan error = ${errorMessage}`);
+  }
 
   recargaListaMonedero(){
     this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
@@ -156,7 +159,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
 
@@ -167,7 +170,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -182,7 +185,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -407,7 +410,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
               }
             },
             error=> {
-              //console.log(error);
+              console.log(error);
             }
           );
         }
@@ -465,7 +468,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );*/
         Swal.fire(
@@ -514,7 +517,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -558,7 +561,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -602,7 +605,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
               }
             },
             error =>{
-              //console.log(error);
+              console.log(error);
             }
           );
         }

@@ -222,7 +222,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -431,7 +431,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -461,7 +461,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -482,7 +482,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -510,7 +510,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -540,7 +540,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

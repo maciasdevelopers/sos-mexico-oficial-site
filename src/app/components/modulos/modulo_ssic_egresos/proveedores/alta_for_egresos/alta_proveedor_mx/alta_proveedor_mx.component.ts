@@ -253,7 +253,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -316,7 +316,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     } else {
@@ -574,7 +574,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -634,7 +634,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
 
@@ -1192,7 +1192,9 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     })
   }
 
-  onScanError(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanError(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   cargaDocscumplimiento(e: any) {
     for (let i = 0; i < e.target.files.length; i++) {
@@ -1279,7 +1281,9 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     })
   }
 
-  onScanErrorCumplim(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorCumplim(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   cargaDocsContratos(e: any) {
     for (let i = 0; i < e.target.files.length; i++) {
@@ -1366,7 +1370,9 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     })
   }
 
-  onScanErrorContratos(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorContratos(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   public dropped(files: NgxFileDropEntry[]) {
     this.files = files;
@@ -1603,7 +1609,9 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     })
   }
 
-  onScanErrorEstadoCuenta(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorEstadoCuenta(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   decideTipoReferenciaPago(event: any, referenciaPago: any) {
     $("#txtClabeInt").prop("checked", false);
@@ -1931,7 +1939,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         }

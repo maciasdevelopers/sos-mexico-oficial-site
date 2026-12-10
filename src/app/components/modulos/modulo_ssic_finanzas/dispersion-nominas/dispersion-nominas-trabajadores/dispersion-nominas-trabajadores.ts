@@ -163,7 +163,7 @@ export class DispersionNominasTrabajadores {
             this.trabajador_detail = response.empleado_info;
             //console.log(this.trabajador_detail);
           }
-        }, error => { //console.log(error); }
+        }, error => { console.log(error); }
       );
     }
   }

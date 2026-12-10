@@ -73,7 +73,9 @@ export class PerfilUsuarioPermisos implements OnInit{
             this.perm_tec_info = perm.conf_tec_info;
           });
         }
-      }, error => {//console.log(error)}
+      }, error => {
+        console.log(error)
+      }
     );
   }
 

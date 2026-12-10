@@ -134,7 +134,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -172,7 +172,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       ); 
     } else {
@@ -184,7 +184,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -390,7 +390,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
                     }
                   },
                   error =>{
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -398,7 +398,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -409,7 +409,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       );
       return;
@@ -707,7 +707,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

@@ -268,7 +268,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -318,7 +318,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -333,7 +333,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -388,7 +388,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -433,7 +433,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -838,7 +838,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           } else {
@@ -1139,7 +1139,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

@@ -297,7 +297,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -314,7 +314,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -359,7 +359,9 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
                 timer: 3000
               })
             }
-          }, error => { //console.log(error); }
+          }, error => {
+        console.log(error);
+      }
         );
       }
     })
@@ -407,7 +409,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -456,7 +458,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -504,7 +506,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -634,7 +636,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -813,7 +815,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -828,7 +830,9 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
         if (response.status == 'success') {
           this.arrayComisionados = response.comisionados_lista;
         }
-      }, error => { //console.log(error); }
+      }, error => {
+        console.log(error);
+      }
     );
   }
 

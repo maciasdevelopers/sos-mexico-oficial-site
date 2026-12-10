@@ -86,7 +86,7 @@ export class SeguimientoWebOrdenPagoCompraComponent implements OnInit, OnChanges
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     });
@@ -115,7 +115,7 @@ export class SeguimientoWebOrdenPagoCompraComponent implements OnInit, OnChanges
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

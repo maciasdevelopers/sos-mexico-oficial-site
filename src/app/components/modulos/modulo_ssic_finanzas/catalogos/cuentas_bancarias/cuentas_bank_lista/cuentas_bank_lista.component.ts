@@ -199,7 +199,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
                     }
                   },
                   error =>{
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -207,7 +207,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -218,7 +218,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          //console.log(error);
+          console.log(error);
         }
       );
       return;
@@ -263,7 +263,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
             Swal.fire({
               position: 'top-end',
               icon: 'error',
@@ -297,7 +297,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -340,7 +340,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -386,7 +386,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            //console.log(error);
+            console.log(error);
           }
         );
       }

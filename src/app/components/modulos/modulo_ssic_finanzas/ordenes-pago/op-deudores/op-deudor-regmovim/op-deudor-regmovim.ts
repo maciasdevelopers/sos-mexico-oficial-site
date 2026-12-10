@@ -146,7 +146,7 @@ export class OpDeudorRegmovim {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -161,7 +161,7 @@ export class OpDeudorRegmovim {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -174,7 +174,7 @@ export class OpDeudorRegmovim {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -188,7 +188,7 @@ export class OpDeudorRegmovim {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -242,7 +242,7 @@ export class OpDeudorRegmovim {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -305,7 +305,7 @@ export class OpDeudorRegmovim {
                     }
                   },
                   error => {
-                    //console.log(error);
+                    console.log(error);
                   }
                 );
               }
@@ -313,7 +313,7 @@ export class OpDeudorRegmovim {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -324,7 +324,7 @@ export class OpDeudorRegmovim {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
       return;
@@ -667,7 +667,7 @@ export class OpDeudorRegmovim {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
       }

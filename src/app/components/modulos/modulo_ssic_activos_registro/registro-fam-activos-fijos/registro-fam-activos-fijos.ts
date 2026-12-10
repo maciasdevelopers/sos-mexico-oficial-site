@@ -262,7 +262,7 @@ export class RegistroFamActivosFijosComponent implements OnInit{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

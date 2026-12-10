@@ -197,7 +197,9 @@ export class RaizComponent implements OnInit{
           //console.log(this.publicaciones_lista);
           this.cd.detectChanges();
         }
-      }, error => {//console.log(error);}
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -211,7 +213,9 @@ export class RaizComponent implements OnInit{
           this.view_publicacion_window = true;
           this.cd.detectChanges();
         }
-      }, error => {//console.log(error);}
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -223,7 +227,9 @@ export class RaizComponent implements OnInit{
           //console.log(response.total_visitas+" "+this.visitasTotal);
           this.cd.detectChanges();
         }
-      }, error => {//console.log(error);}
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -259,7 +265,9 @@ export class RaizComponent implements OnInit{
           var elems = document.querySelectorAll('.parallax');
           //M.Parallax.init(elems, global.options);
         }
-      }, error => {//console.log(error);}
+      }, error => {
+        console.log(error);
+      }
     );
   }
 

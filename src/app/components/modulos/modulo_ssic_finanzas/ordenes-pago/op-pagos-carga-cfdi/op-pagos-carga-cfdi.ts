@@ -315,7 +315,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
           this.resultXml = 'validoXml';
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } catch (error: any) {
@@ -337,7 +337,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -352,7 +352,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -1034,7 +1034,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

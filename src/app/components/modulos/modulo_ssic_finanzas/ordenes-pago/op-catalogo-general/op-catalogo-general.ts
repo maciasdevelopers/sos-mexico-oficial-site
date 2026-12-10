@@ -313,7 +313,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
         } else {
@@ -366,7 +366,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -484,7 +484,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     });

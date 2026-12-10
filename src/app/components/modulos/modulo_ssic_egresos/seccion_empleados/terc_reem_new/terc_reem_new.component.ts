@@ -194,7 +194,7 @@ export class TercReemRegistrarComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -236,7 +236,7 @@ export class TercReemRegistrarComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -281,7 +281,7 @@ export class TercReemRegistrarComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -352,7 +352,7 @@ export class TercReemRegistrarComponent implements OnInit {
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         )
       }
     })
@@ -875,7 +875,7 @@ export class TercReemRegistrarComponent implements OnInit {
                   }
                 },
                 error => {
-                  //console.log(error);
+                  console.log(error);
                 }
               );
             } else {
@@ -1082,7 +1082,7 @@ export class TercReemRegistrarComponent implements OnInit {
                 this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response });
               }
             },
-            error => { //console.log(error); }
+            error => { console.log(error); }
           );
       }
     })
@@ -1134,7 +1134,7 @@ export class TercReemRegistrarComponent implements OnInit {
                 this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response });
               }
             },
-            error => { //console.log(error); }
+            error => { console.log(error); }
           );
         }
       }
@@ -1190,7 +1190,7 @@ export class TercReemRegistrarComponent implements OnInit {
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     })

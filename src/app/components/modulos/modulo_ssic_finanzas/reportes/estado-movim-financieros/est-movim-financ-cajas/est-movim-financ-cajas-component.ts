@@ -88,7 +88,7 @@ export class EstadoMovimientosFinancierosCajasComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -156,7 +156,7 @@ export class EstadoMovimientosFinancierosCajasComponent implements OnInit {
         }
       },
       error =>{
-        //console.log(error);
+        console.log(error);
       }
     )
   }

@@ -227,7 +227,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -302,7 +302,9 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             this.recalcularTodo();
           });
         }
-      }, error => {//console.log(error);}
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -316,7 +318,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -785,7 +787,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -945,7 +947,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           } else {
@@ -1032,7 +1034,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1192,7 +1194,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                 }
               },
               error => {
-                //console.log(error);
+                console.log(error);
               }
             );
           } else {
@@ -1278,7 +1280,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1356,7 +1358,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
               })
             }
           },
-          error => { //console.log(error); }
+          error => { console.log(error); }
         );
       }
     });
@@ -1399,7 +1401,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1418,7 +1420,9 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
           this.catalogo_deleted_aportaciones_de_imss = response.aportaciones;
           //console.log(this.catalogo_deleted_aportaciones_de_imss);
         }
-      }, error => {//console.log(error);}
+      }, error => {
+        console.log(error);
+      }
     );
   }
 
@@ -1459,7 +1463,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1503,7 +1507,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

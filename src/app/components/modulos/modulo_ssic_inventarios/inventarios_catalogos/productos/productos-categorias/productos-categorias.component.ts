@@ -79,7 +79,7 @@ export class ProductosCategoriasComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }
@@ -95,7 +95,7 @@ export class ProductosCategoriasComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

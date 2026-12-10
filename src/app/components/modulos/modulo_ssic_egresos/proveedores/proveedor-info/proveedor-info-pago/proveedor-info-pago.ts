@@ -171,7 +171,9 @@ export class ProveedorInfoPago {
     })
   }
 
-  onScanErrorEstadoCuenta(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorEstadoCuenta(errorMessage: any) { 
+    console.log(`Code scan error = ${errorMessage}`); 
+  }
 
   decideTipoReferenciaPago(event: any, referenciaPago: any,provInfo:any) {
     $("#txtClabeInt").prop("checked", false);
@@ -307,7 +309,7 @@ export class ProveedorInfoPago {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

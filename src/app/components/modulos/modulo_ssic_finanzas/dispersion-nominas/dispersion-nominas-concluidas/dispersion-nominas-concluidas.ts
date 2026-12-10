@@ -208,7 +208,9 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
           })
         }
       },
-      error => {//console.log(error);}
+      error => {
+        console.log(error);
+      }
     );
   }
 
@@ -229,7 +231,9 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
           })
         }
       },
-      error => {//console.log(error);}
+      error => {
+        console.log(error);
+      }
     );
   }
 

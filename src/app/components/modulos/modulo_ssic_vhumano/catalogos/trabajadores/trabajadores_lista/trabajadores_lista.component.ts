@@ -343,7 +343,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
         if (response.status == 'success') {
           this.catalogo_trabajadores_list = response.empleados;
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -354,7 +354,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
         if (response.status == 'success') {
           this.catalogo_trabajadores_activos_list = response.empleados;
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -407,7 +407,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -475,7 +475,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -489,7 +489,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
         if (response.status == 'success') {
           this.catalogo_trabajadores_inactivos_list = response.empleados;
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -575,7 +575,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
                       }
                     },
                     error => {
-                      //console.log(error);
+                      console.log(error);
                     }
                   )
                 });
@@ -632,7 +632,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             });
             //console.log(this.trabajador_detail);
           }
-        }, error => { //console.log(error); }
+        }, error => { console.log(error); }
       );
     }
   }
@@ -647,7 +647,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -668,7 +668,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -775,7 +775,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       )
     }
@@ -1678,7 +1678,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           );
       }
@@ -1751,7 +1751,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1765,7 +1765,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
         if (response.status == 'success') {
           this.catalogo_trabajadores_eliminados_list = response.empleados;
         }
-      }, error => { //console.log(error); }
+      }, error => { console.log(error); }
     );
   }
 
@@ -1809,7 +1809,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1855,7 +1855,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

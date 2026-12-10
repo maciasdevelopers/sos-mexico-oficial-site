@@ -218,7 +218,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -285,7 +285,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -371,7 +371,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -423,7 +423,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -469,7 +469,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -526,7 +526,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }

@@ -75,7 +75,7 @@ export class ContabPoliticProvComponent implements OnInit {
         } else {this.bool_list_prov = true;}
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -143,8 +143,12 @@ export class ContabPoliticProvComponent implements OnInit {
     //console.log(this.new_politica_prov_anexos.length);
   }
 
-  public fileOverPolitProv(event:any){//console.log(event);}
-  public fileLeavePolitProv(event:any){//console.log(event);}
+  public fileOverPolitProv(event:any){
+    //console.log(event);
+  }
+  public fileLeavePolitProv(event:any){
+    //console.log(event);
+  }
 
   deleteAnexosPolitProv(posicion:any){
     Swal.fire({
@@ -206,7 +210,7 @@ export class ContabPoliticProvComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         } else {

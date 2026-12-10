@@ -73,7 +73,9 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
             this.router.navigate(['/plataformas/ssic/tecnologias_de_la_informacion/empresas']);
           }
         }
-      }, error => { //console.log(error); }
+      }, error => {
+        console.log(error);
+      }
     );
   }
 

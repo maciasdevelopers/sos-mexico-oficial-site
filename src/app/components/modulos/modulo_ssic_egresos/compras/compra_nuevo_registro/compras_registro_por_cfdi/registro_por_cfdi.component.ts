@@ -295,7 +295,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -531,7 +531,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -548,7 +548,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -697,7 +697,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           this.resultXml = 'validoXml';
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } catch (error: any) {
@@ -735,7 +735,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -751,7 +751,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -789,7 +789,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -1682,7 +1682,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -1707,7 +1707,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -1779,7 +1779,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         );
       }
@@ -1835,7 +1835,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     } else {
@@ -1868,7 +1868,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          //console.log(error);
+          console.log(error);
         }
       );
     }
@@ -2650,7 +2650,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -2725,7 +2725,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
@@ -2788,7 +2788,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }

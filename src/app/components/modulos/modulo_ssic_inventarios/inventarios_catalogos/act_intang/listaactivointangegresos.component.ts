@@ -216,7 +216,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -352,7 +352,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -395,7 +395,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -469,7 +469,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }
@@ -515,7 +515,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
       }

@@ -64,7 +64,7 @@ export class ListaPlantillasComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     );
   }
