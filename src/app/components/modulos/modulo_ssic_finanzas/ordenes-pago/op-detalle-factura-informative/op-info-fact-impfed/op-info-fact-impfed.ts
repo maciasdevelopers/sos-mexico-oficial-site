@@ -74,7 +74,7 @@ export class OpDetalleFactImpFed implements OnChanges{
         this.decfed_detalle_folio = "";
         this.decla_serv.detalleDeclaracionImpFed(this.factura_token).subscribe({
           next: (resp) => {
-            console.log(resp);
+            //console.log(resp);
             if (resp.status == 'success') {    
               this.data_declaraciones_impuestos_federales_detalle = resp.declaracion;
               this.data_declaraciones_impuestos_federales_detalle.forEach((dec_row:any) => {
@@ -161,7 +161,7 @@ export class OpDetalleFactImpFed implements OnChanges{
   }
 
   roundToCents(n: number): number {
-    console.log(n);
+    //console.log(n);
     return Math.round((n + Number.EPSILON) * 100) / 100;
   }
 }

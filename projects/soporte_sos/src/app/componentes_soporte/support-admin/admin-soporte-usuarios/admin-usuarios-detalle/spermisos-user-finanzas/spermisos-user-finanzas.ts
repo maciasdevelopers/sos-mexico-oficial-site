@@ -76,7 +76,7 @@ export class SpermisosUserFinanzas {
   userFinanzasPermAll(fnzs_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(fnzs_perm);
+    //console.log(fnzs_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -121,7 +121,7 @@ export class SpermisosUserFinanzas {
   userFinanzasPermAcceso(fnzs_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(fnzs_perm);
+    //console.log(fnzs_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,

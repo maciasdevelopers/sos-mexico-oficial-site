@@ -106,7 +106,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
     }
 
     //this._descServ.getListaDescuentos().subscribe((data: any) => {
-    //  console.log(data);
+    //  //console.log(data);
     //  if (data.status == 'success') {        
     //    this.listaDescuentos = Object.values(data.descuentos);
     //  }
@@ -182,7 +182,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
 
   listasDescuentosEliminados(){
     //this._descServ.getListadescuentosdelete().subscribe((data: any) => {
-    //  console.log(data);
+    //  //console.log(data);
     //  if (data.status == 'success') {
     //    this.listaDescuentosEliminados = Object.values(data.descuentos);
     //  }
@@ -248,7 +248,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -294,7 +294,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -340,7 +340,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

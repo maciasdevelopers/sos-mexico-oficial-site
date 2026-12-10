@@ -75,7 +75,7 @@ export class SpermisosUserInventarios {
   userInventariosPermAll(invent_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(invent_module);
+    //console.log(invent_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -120,7 +120,7 @@ export class SpermisosUserInventarios {
   userInventariosPermAcceso(invent_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(invent_module);
+    //console.log(invent_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -159,7 +159,7 @@ export class SpermisosUserInventarios {
   userInventariosPermCrear(invent_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(invent_module);
+    //console.log(invent_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -198,7 +198,7 @@ export class SpermisosUserInventarios {
   userInventariosPermEditar(invent_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(invent_module);
+    //console.log(invent_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -237,7 +237,7 @@ export class SpermisosUserInventarios {
   userInventariosPermConsultar(invent_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(invent_module);
+    //console.log(invent_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -276,7 +276,7 @@ export class SpermisosUserInventarios {
   userInventariosPermCancelar(invent_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(invent_module);
+    //console.log(invent_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -315,7 +315,7 @@ export class SpermisosUserInventarios {
   userInventariosPermEliminar(invent_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(invent_module);
+    //console.log(invent_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -354,7 +354,7 @@ export class SpermisosUserInventarios {
   userInventariosPermVerDocs(invent_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(invent_module);
+    //console.log(invent_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,

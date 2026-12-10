@@ -83,7 +83,7 @@ export class ReporteAportacionesSeguridadSocial implements OnInit {
 
   private procesarRespuestaAcree(response: any) {
     if (response.status === 'success') {
-      console.log(response);
+      //console.log(response);
       this.reporteContabilidadIMSSCFDI = response.reporte_general;
       this.cd.detectChanges();
     } else {

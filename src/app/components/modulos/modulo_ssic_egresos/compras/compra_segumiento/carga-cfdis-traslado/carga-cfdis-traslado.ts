@@ -164,7 +164,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -287,7 +287,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
 
       this.cfdiServ.validaEstadoCFDICompras(this.modeloTrasladoCFDI.dataCFDI_complemento_UUID, this.modeloTrasladoCFDI.dataCFDI_emisor_Rfc, this.modeloTrasladoCFDI.dataCFDI_receptor_Rfc, total).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           const valida_resp_estado = response.status == 'success' && response.estado == 'Cancelado'/*Vigente*/ && this.modeloTrasladoCFDI.dataCFDI_comprobante_TipoComprobante == "T";
           if (!valida_resp_estado) {
             this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.');
@@ -310,7 +310,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
           this.resultXml = 'validoXml';
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } catch (error: any) {
@@ -347,16 +347,16 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
 
   descarga_info_proveedor(token_cat_proveedores: any) {
     this.modeloTrasladoCFDI.dataEmisor = [];
-    console.log("token_cat_proveedores " + token_cat_proveedores);
+    //console.log("token_cat_proveedores " + token_cat_proveedores);
     this._provServ.verDetalleProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.modeloTrasladoCFDI.dataEmisor = response.proveedor;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -378,7 +378,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
       (mensaje: any) => {
         $('#windowProveedorRegistro').modal('hide');
         $('.modal-backdrop').remove();
-        console.log("services reg.");
+        //console.log("services reg.");
         mensaje == "servicio registrado" ? this.listar_articulos_proveedor(this.modeloTrasladoCFDI.dataCFDI_emisor_token) : null;
         //mensaje == "servicio registrado" ? this.listar_catalogo_general_prod_serv() : null;
       }
@@ -394,7 +394,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -403,7 +403,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     this._provServ.listarAnticiposDisponiblesProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
+          //console.log(response);
           //this.aplica_anticipo_a_proveedor = "";
           //this.proveedorAnticipoTotal = response.anticipo_total;
           //this.proveedorAnticipoTotalFormat = response.anticipo_total_format;
@@ -447,8 +447,8 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     this.modeloTrasladoCFDI.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
     const moneda_CFDI = this.catalogo_monedas_api.find((row: any) => row.code === this.modeloTrasladoCFDI.dataCFDI_comprobante_Moneda);
     this.modeloTrasladoCFDI.dataCFDI_comprobante_MoneDecimales = moneda_CFDI.decimales;
-    console.log("dataCFDI_comprobante_MoneDecimales " + this.modeloTrasladoCFDI.dataCFDI_comprobante_MoneDecimales);
-    console.log(this.modeloTrasladoCFDI.dataCFDI_comprobante_obj);
+    //console.log("dataCFDI_comprobante_MoneDecimales " + this.modeloTrasladoCFDI.dataCFDI_comprobante_MoneDecimales);
+    //console.log(this.modeloTrasladoCFDI.dataCFDI_comprobante_obj);
 
     const nodo_cfdi_relacionados = childNodes.getNodesByName("cfdi:CfdiRelacionados");
     this.llenaCfdiRelacionados(nodo_cfdi_relacionados);
@@ -476,7 +476,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
         impuestos.children().forEach((tipo: any) => {
           let iNodo_name = tipo.name();
           const nodes_impuestos = tipo.children();
-          console.log(iNodo_name);
+          //console.log(iNodo_name);
           nodes_impuestos.forEach((impItem: any) => {
             const row_imp = {
               id: (iNodo_name === "cfdi:Retenciones" ? list_retenciones : list_traslados).length + 1,
@@ -597,7 +597,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
         activa_desglose: false,
       }
     });
-    console.log(this.modeloTrasladoCFDI.dataCFDI_conceptos);
+    //console.log(this.modeloTrasladoCFDI.dataCFDI_conceptos);
 
     this.calcularTotalesGenerales();
 
@@ -606,7 +606,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
       this.modeloTrasladoCFDI.dataCFDI_impuestos_retenidos_total = parseFloat(child.getAttribute('TotalImpuestosRetenidos') || 0);
       this.modeloTrasladoCFDI.dataCFDI_impuestos_trasladados_total = parseFloat(child.getAttribute('TotalImpuestosTrasladados') || 0);
       const raiz_impuestos: any = child.children();
-      console.log(raiz_impuestos);
+      //console.log(raiz_impuestos);
 
       this.modeloTrasladoCFDI.dataCFDI_impuestos_retenidos_lista = [];
       raiz_impuestos.forEach((rChild: any) => {
@@ -626,7 +626,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
           } else if (iNodo_name == "cfdi:Traslados") {
             this.modeloTrasladoCFDI.dataCFDI_impuestos_trasladados_lista.push(row_impuesto);
           }
-          console.log(rtChild.getAttribute("Base"));
+          //console.log(rtChild.getAttribute("Base"));
         });
       });
     });
@@ -689,7 +689,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
   obtenUUID(nodo_complemento:any) {
     nodo_complemento.forEach((child: any) => {
       const raiz_complemento: any = child.children();
-      console.log(raiz_complemento)
+      //console.log(raiz_complemento)
       const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
       nodo_timbre_fiscal.forEach((rChild: any) => {
         this.modeloTrasladoCFDI.dataCFDIComplemento_obj = {
@@ -768,7 +768,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
             list_ubicaciones.push(row_ubicacion);
           });
         });
-        console.log(list_ubicaciones);
+        //console.log(list_ubicaciones);
 
         const nodo_mercancias = raiz_cporte.getNodesByName("cartaporte31:Mercancias");
         nodo_mercancias.forEach((mercr:any) => {
@@ -892,7 +892,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
           };
           list_mercancias.push(row_merc_raiz);
         });
-        console.log(list_mercancias);
+        //console.log(list_mercancias);
 
         let autotransporte: any = [];
         const nodo_autotransp = raiz_cporte.getNodesByName("cartaporte31:Autotransporte").length > 0 
@@ -1316,7 +1316,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        console.log(this.comprasSeleccionadas);
+        //console.log(this.comprasSeleccionadas);
         this.view_form_traslado_cfdi = false;
         this.compraServ.registraCargaCFDITraslado(
           this.carga_traslado_fecha_contabilizacion,

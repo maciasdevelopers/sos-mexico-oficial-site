@@ -82,13 +82,13 @@ export class EstadoMovimientosFinancierosDeudorComponent implements OnInit {
     this.deudorServ.catalogoDeudoresGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           //response.deudores.sort((a:any,b:any) => a.deu_titular.localeCompare(b.deu_titular));
           this.list_deudores_general = response.deudores;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -140,7 +140,7 @@ export class EstadoMovimientosFinancierosDeudorComponent implements OnInit {
   verMovimientosDeudor(){
     this.mov_finan.listMovimFinanDeudor(this.token_deudor,this.mov_deudor_periodo_inicio,this.mov_deudor_periodo_fin).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           const cDeudor = this.list_deudores_general.find((row: any) => row.token_cat_deudores === this.token_deudor);
           this.name_deudor = cDeudor.nombre_comercial;
@@ -155,7 +155,7 @@ export class EstadoMovimientosFinancierosDeudorComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }

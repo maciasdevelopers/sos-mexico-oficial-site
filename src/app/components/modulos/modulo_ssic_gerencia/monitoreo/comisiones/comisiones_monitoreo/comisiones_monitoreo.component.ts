@@ -185,11 +185,11 @@ export class GerenciaComisionesMonitoreoComponent implements OnInit {
               }
             }
           }
-          console.log(this.list_comisiones_monitor);
+          //console.log(this.list_comisiones_monitor);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

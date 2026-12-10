@@ -208,12 +208,12 @@ export class CuentasContablesRegistroComponent implements OnInit {
     this.cuentaBan.catCuentasBancariasMain('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.cuentas_bancarias_lista = response.cuentas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -310,12 +310,12 @@ export class CuentasContablesRegistroComponent implements OnInit {
     this.c_contable_serv.catalogoCuentaNivelUno().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.cuentaContableClasificacionNivelUno = response.nivel_uno;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -334,13 +334,13 @@ export class CuentasContablesRegistroComponent implements OnInit {
     this.c_contable_serv.catalogoCuentaNivelDos(uuid_nivel_uno).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.cuenta_contable_niveldos_clasificacion = null;
           this.cuentaContableClasificacionNivelDos = response.nivel_dos;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }  
@@ -709,7 +709,7 @@ export class CuentaPadreComponent implements OnInit {
   }
 
   registrarCuentaPadre(): void {
-    console.log('Objeto a persistir en MySQL:', this.modelPadre);
+    //console.log('Objeto a persistir en MySQL:', this.modelPadre);
     // Invocación a tu backend REST:
     // this.cuentaService.guardarCuentaPadre(this.modelPadre).subscribe(...);
   }

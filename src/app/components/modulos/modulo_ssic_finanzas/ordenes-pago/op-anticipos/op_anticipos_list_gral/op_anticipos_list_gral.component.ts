@@ -91,7 +91,7 @@ export class OpAnticiposListGralComponent implements OnInit{
     this.relInterna.mensajeOrdPagoSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_anticipos") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.anticipos_cat_autorizados.length === 0) this.ver_anticipos_catalogo_autorizados('hoy');
         }
       }
@@ -161,7 +161,7 @@ export class OpAnticiposListGralComponent implements OnInit{
     this.provSer.desgloseAnticipo(ant.anticipo_uuid).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
+          //console.log(response);
           //const folio_ant = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
           this.desglose_anticipo_folio = typeof ant !== 'undefined' ? ant.anticipo_folio : '';
           this.info_anticipo_desglose = response.anticipos_registrados;
@@ -204,7 +204,7 @@ export class OpAnticiposListGralComponent implements OnInit{
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    //console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
@@ -263,7 +263,7 @@ export class OpAnticiposListGralComponent implements OnInit{
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });

@@ -44,14 +44,14 @@ export class EgresosCancelacionesService {
 
   solicitud_cancelacion_compra(token_cancel_compra:any,token_compras:any):Observable<any>{
     let data = {"token_cancel_compra":token_cancel_compra,"token_compras":token_compras};
-    console.log(data);
+    //console.log(data);
     return this.httpClient.post(this.url+'egresos_cancelaciones_solicitud_cancelacion_compra',data)
     .pipe(catchError(this.handlerError));
   }
 
   confirma_cancelacion_compra(token_cancel_compra:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
     let json = JSON.stringify({"token_cancel_compra":token_cancel_compra,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
-    console.log(json);
+    //console.log(json);
     let data = {"token_cancel_compra":token_cancel_compra,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
     return this.httpClient.post(this.url+'egresos_cancelaciones_confirmar_cancelacion_compra',data).pipe(
       catchError(this.handlerError)

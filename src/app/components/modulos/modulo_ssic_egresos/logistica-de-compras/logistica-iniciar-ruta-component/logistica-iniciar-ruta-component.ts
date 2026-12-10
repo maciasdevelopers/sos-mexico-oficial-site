@@ -170,7 +170,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     this.subs.add(
       this.logisticaService.logisticaComprasLista('all_partidas','','').pipe(takeUntil(this.destruir$)).subscribe({
         next: (response) => {
-          console.log(response);
+          //console.log(response);
           this.loading = false;
           if (response.status === 'success') {
             this.arrayComprasGeneral = response.compras;
@@ -193,7 +193,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
       response => {
         if (response.status == 'success') {
           this.listaCFDICartaPorteUUID = response.cartas_porte;
-          console.log(this.listaCFDICartaPorteUUID);
+          //console.log(this.listaCFDICartaPorteUUID);
         }
       }
     )
@@ -206,8 +206,8 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     //  token_compras: compra.token_compras // 📍 Extraemos solo el string encriptado
     //}));
 
-    console.log(this.compras_seleccionadas);
-    console.log(this.compras_tokens);
+    //console.log(this.compras_seleccionadas);
+    //console.log(this.compras_tokens);
     if (this.compras_tokens.length > 0) {
       this.subs.add(
         this.logisticaService.logisticaCompraDesglosePartidas(this.compras_tokens).subscribe(response => {//tokensFormateados
@@ -216,7 +216,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
             this.listado_original_articulos = [];
             this.listado_articulos_procesos = [];
             response.compra.forEach((buy: any) => {
-              console.log(buy.compra_partidas);
+              //console.log(buy.compra_partidas);
               this.listado_original_articulos = buy.compra_partidas;
               this.listado_articulos_procesos = buy.compra_partidas;
   
@@ -320,17 +320,17 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
     cBuy.new_sku = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.listado_articulos_seleccionados);
+    //console.log(this.listado_articulos_seleccionados);
   }
 
   articulo_gs1_declara_tipo(clave:any,cBuy:any,selectIndex:any) {
-    console.log('articuloGs1tipos_'+selectIndex);
+    //console.log('articuloGs1tipos_'+selectIndex);
     var articuloGs1tipos = document.getElementById('articuloGs1tipos_'+selectIndex);
     let dcperiod = this.code_gs1_llaves_tipos.find((row:any) => clave != '' && row.clave === clave);
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     cBuy.new_tipo_llave_gs1 = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(articuloGs1tipos) : this.validator.errorSelectBrowser(articuloGs1tipos);
-    console.log(this.listado_articulos_seleccionados);
+    //console.log(this.listado_articulos_seleccionados);
   }
   
   obtenerPlaceholder(tipoLlave: string): string {
@@ -603,15 +603,15 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
 
   probarTextPhone(idx:any){
     if (this.phoneForm[idx].valid) {
-      console.log(this.phoneForm);
+      //console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
       //console.log(this.phoneForm[idx].value.telefono);
       const phone = this.phoneForm[idx].value.telefono;
       //if (phone) {
-      //  console.log('Número internacional:', phone.internationalNumber);
-      //  console.log('Número nacional:', phone.nationalNumber);
-      //  console.log('Código de país:', phone.countryCode);
-      //  console.log('Dial code:', phone.dialCode);
+      //  //console.log('Número internacional:', phone.internationalNumber);
+      //  //console.log('Número nacional:', phone.nationalNumber);
+      //  //console.log('Código de país:', phone.countryCode);
+      //  //console.log('Dial code:', phone.dialCode);
       //}
     }
   }
@@ -679,7 +679,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
           if (response.status == 'success') {
             transporte.carta_porte_relacionada = validacion ? cPorte.cfdi_comprobante_registrado_carta_porte_id_ccp : '';
             transporte.dataCFDIComplemento_carta_porte_obj = response.carta_porte;
-            console.log(transporte.dataCFDIComplemento_carta_porte_obj);
+            //console.log(transporte.dataCFDIComplemento_carta_porte_obj);
           }
         }
       );
@@ -818,7 +818,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     });
 
     transporte.articulos_por_unidad = Array.from(mapaArticulos.values());
-    console.log(transporte.articulos_por_unidad);
+    //console.log(transporte.articulos_por_unidad);
   }
 
   especificaciones_transporte(event:any): void {
@@ -855,7 +855,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
             this.anexosTransitoNames.push({ "typoElement": typoElement, "nameFile": nameFile });
             this.anexosTransitoDocs.push(file);
 
-            console.log(`Archivo aceptado: ${nameFile}`);
+            //console.log(`Archivo aceptado: ${nameFile}`);
           } else {
             // 4. Manejo de errores específico
             let mensajeError = '';
@@ -883,11 +883,11 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
   }
 
   public fileOverTransito(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveTransito(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosTransito(posicion: number) {

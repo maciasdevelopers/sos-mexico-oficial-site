@@ -150,7 +150,7 @@ export class RaizComponent implements OnInit{
       serv_tiie_banxico: this.indicadores_serv.indicadores_tiie_banxico()
     }).subscribe({
       next: (res:any) => {
-        console.log(res.indicadores_list)
+        //console.log(res.indicadores_list)
         if (
           res.serv_inpc_banxico.status === 'success' &&
           res.indicadores_list.status === 'success' && 
@@ -194,24 +194,24 @@ export class RaizComponent implements OnInit{
         if (response.status == 'success') {
           this.boolPublicaciones = true;
           this.publicaciones_lista = response.arrayPublicaciones;
-          console.log(this.publicaciones_lista);
+          //console.log(this.publicaciones_lista);
           this.cd.detectChanges();
         }
-      }, error => {console.log(error);}
+      }, error => {//console.log(error);}
     );
   }
 
   ver_desglose_pub_completa(pub:any){
     this.publicacionServ.publicacionCompleta(pub.token_publicacion).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.publicacion_completa_desglose = response.publicacion;
           this.publicacion_encabezado = pub.encabezado;
           this.view_publicacion_window = true;
           this.cd.detectChanges();
         }
-      }, error => {console.log(error);}
+      }, error => {//console.log(error);}
     );
   }
 
@@ -223,7 +223,7 @@ export class RaizComponent implements OnInit{
           //console.log(response.total_visitas+" "+this.visitasTotal);
           this.cd.detectChanges();
         }
-      }, error => {console.log(error);}
+      }, error => {//console.log(error);}
     );
   }
 
@@ -232,7 +232,7 @@ export class RaizComponent implements OnInit{
     let botones = $(menu_idioma).find("a.btnIdioma");
     $(botones).removeClass("active_lang");
     $(event).addClass("active_lang");
-    console.log(lenguaje);
+    //console.log(lenguaje);
     this.sessionContext.setLenguaje(lenguaje);
   }
 
@@ -259,7 +259,7 @@ export class RaizComponent implements OnInit{
           var elems = document.querySelectorAll('.parallax');
           //M.Parallax.init(elems, global.options);
         }
-      }, error => {console.log(error);}
+      }, error => {//console.log(error);}
     );
   }
 

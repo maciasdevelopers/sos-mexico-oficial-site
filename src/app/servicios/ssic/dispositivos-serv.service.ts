@@ -64,7 +64,7 @@ export class DispositivosServService {
       "token_cuentaBanc":token_cuentaBanc,
       "token_monElect":token_monElect
     });
-    console.log(disp);
+    //console.log(disp);
     let parametros = 'json='+disp;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'actualizadispositivo',parametros, {headers: headers}).pipe(
@@ -74,7 +74,7 @@ export class DispositivosServService {
 
   actualizacajaDispositivo(token_dispositivo:any,token_caja:any):Observable<any>{
     let disp = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_dispositivo":token_dispositivo,"token_caja":token_caja});
-    console.log(disp);
+    //console.log(disp);
     let parametros = 'json='+disp;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'actualizacajadispositivo',parametros, {headers: headers}).pipe(
@@ -84,7 +84,7 @@ export class DispositivosServService {
 
   unvinccajaDispositivo(token_dispositivo:any,token_caja:any):Observable<any>{
     let disp = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_dispositivo":token_dispositivo,"token_caja":token_caja});
-    console.log(disp);
+    //console.log(disp);
     let parametros = 'json='+disp;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'unvinccajadispositivo',parametros, {headers: headers}).pipe(
@@ -94,7 +94,7 @@ export class DispositivosServService {
 
   actualizacuentaBankDispositivo(token_dispositivo:any,token_cuentaBanc:any):Observable<any>{
     let disp = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_dispositivo":token_dispositivo,"token_cuentaBanc":token_cuentaBanc});
-    console.log(disp);
+    //console.log(disp);
     let parametros = 'json='+disp;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'actualizacuentabankdispositivo',parametros, {headers: headers}).pipe(
@@ -104,7 +104,7 @@ export class DispositivosServService {
 
   unvincCuentaBankDispositivo(token_dispositivo:any,token_cuentaBanc:any):Observable<any>{
     let disp = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_dispositivo":token_dispositivo,"token_cuentaBanc":token_cuentaBanc});
-    console.log(disp);
+    //console.log(disp);
     let parametros = 'json='+disp;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'unvinccuentabankdispositivo',parametros, {headers: headers}).pipe(
@@ -114,7 +114,7 @@ export class DispositivosServService {
 
   actualizacuentaMonDispositivo(token_dispositivo:any,token_monElect:any):Observable<any>{
     let disp = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_dispositivo":token_dispositivo,"token_monElect":token_monElect});
-    console.log(disp);
+    //console.log(disp);
     let parametros = 'json='+disp;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'actualizacuentamoneddispositivo',parametros, {headers: headers}).pipe(
@@ -124,7 +124,7 @@ export class DispositivosServService {
 
   unvinccuentaMonDispositivo(token_dispositivo:any,token_monElect:any):Observable<any>{
     let disp = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_dispositivo":token_dispositivo,"token_monElect":token_monElect});
-    console.log(disp);
+    //console.log(disp);
     let parametros = 'json='+disp;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'unvinccuentamoneddispositivo',parametros, {headers: headers}).pipe(
@@ -134,7 +134,7 @@ export class DispositivosServService {
 
   registraDispositivo(dispositivo:dispositivosAngularModelo):Observable<any>{
     let disp = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"dispositivo":dispositivo});
-    console.log(disp);
+    //console.log(disp);
     let parametros = 'json='+disp;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'registradispositivo',parametros, {headers: headers}).pipe(
@@ -144,7 +144,7 @@ export class DispositivosServService {
 
   detalleDispositivo(token_dispositivos:any):Observable<any>{
     let disp = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_dispositivo":token_dispositivos});
-    console.log(disp);
+    //console.log(disp);
     let parametros = 'json='+disp;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'detalledispositivo',parametros, {headers: headers}).pipe(

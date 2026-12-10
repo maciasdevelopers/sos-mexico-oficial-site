@@ -287,7 +287,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
       this.proveedorServ.verDetalleProveedor(token_proveedor).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response);
+            //console.log(response);
             this.proveedor_detalle = response.proveedor;
           }
           if (response.status == "error") {
@@ -300,7 +300,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
               timer: 3000
             })
           }
-        }, error => {console.log(error);}
+        }, error => {//console.log(error);}
       );
     }
 
@@ -309,7 +309,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     }
 
     solicita_auth_prov(token_proveedor:any){
-      console.log(token_proveedor);
+      //console.log(token_proveedor);
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
         text: this.translate.instant("swal_update"),
@@ -344,7 +344,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
                   timer: 3000
                 })
               }
-            }, error => {console.log(error);}
+            }, error => {//console.log(error);}
           );
         }
       })

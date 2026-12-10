@@ -26,13 +26,13 @@ export class XmlServiceService {
     for (var i = 0; i < xmlArreglo.length; i++) { 
       formData.append("imgEvidencias[]", xmlArreglo[i]);
     }
-    console.log(this.user);
+    //console.log(this.user);
     if (this.user == "" || this.user == null) {
       formData.append('json',JSON.stringify({"user_token":"xxxx"}));
     } else {
       formData.append('json',JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')}));
     }
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'guardarfacturasxml',formData).pipe(
       catchError(this.handlerError)
     );
@@ -46,7 +46,7 @@ export class XmlServiceService {
 
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":token_usuario,"param":param,"busqueda":busqueda});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'consultafacturasxml',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));

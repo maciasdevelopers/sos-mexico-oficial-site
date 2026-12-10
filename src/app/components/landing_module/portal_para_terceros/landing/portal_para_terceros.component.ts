@@ -253,19 +253,19 @@ export class PortalParaTercerosComponent implements OnInit {
     //const messaging = getMessaging();
     //getToken(messaging, { vapidKey:environment.vapidKey}).then((currentToken) => {
     //  if (currentToken) {
-    //    console.log("Hurraaa!!! we got the token.....")
-    //    console.log(currentToken);
+    //    //console.log("Hurraaa!!! we got the token.....")
+    //    //console.log(currentToken);
     //    this.token_firebase_web = currentToken;
     //    this.usuario.firebase_token_web = currentToken;
     //    // Send the token to your server and update the UI if necessary
     //    // ...
     //  } else {
     //    // Show permission request UI
-    //    console.log('No registration token available. Request permission to generate one.');
+    //    //console.log('No registration token available. Request permission to generate one.');
     //    // ...
     //  }
     //}).catch((err) => {
-    //  console.log('An error occurred while retrieving token. ', err);
+    //  //console.log('An error occurred while retrieving token. ', err);
     //  // ...
     //});
   }

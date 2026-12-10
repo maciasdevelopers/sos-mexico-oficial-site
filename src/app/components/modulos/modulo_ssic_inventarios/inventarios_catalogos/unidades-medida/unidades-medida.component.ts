@@ -82,11 +82,11 @@ export class UnidadesMedidaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogoUnidadesMedINVENT = response.listaUMedida;
-          console.log(this.catalogoUnidadesMedINVENT);
+          //console.log(this.catalogoUnidadesMedINVENT);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -95,7 +95,7 @@ export class UnidadesMedidaComponent implements OnInit {
     const desglose = this.catalogoUnidadesMedINVENT.find((row:any) => row.token_unidad_medida === token_unidad_medida);
     this.info_unidad_medida_desglose = [];
     this.info_unidad_medida_desglose.push(desglose);
-    console.log(this.info_unidad_medida_desglose);
+    //console.log(this.info_unidad_medida_desglose);
     this.desglose_unidad_medida_folio = desglose.folio_unidad_medida;
     this.edit_u_medida_nombre = desglose.nombre;
     this.edit_u_medida_simbolo = desglose.simbolo;
@@ -182,7 +182,7 @@ export class UnidadesMedidaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -228,7 +228,7 @@ export class UnidadesMedidaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -274,7 +274,7 @@ export class UnidadesMedidaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -320,7 +320,7 @@ export class UnidadesMedidaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -332,11 +332,11 @@ export class UnidadesMedidaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogoDeletedUnidadesMedINVENT = response.listaUMedida;
-          console.log(this.catalogoDeletedUnidadesMedINVENT);
+          //console.log(this.catalogoDeletedUnidadesMedINVENT);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -380,7 +380,7 @@ export class UnidadesMedidaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -426,7 +426,7 @@ export class UnidadesMedidaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -440,11 +440,11 @@ export class UnidadesMedidaComponent implements OnInit {
         if (response.status == 'success') {
           //console.log(response.listMedidas);
           this.sat_unidades_de_medida = response.unidades_medida_sat;
-          console.log(this.sat_unidades_de_medida);
+          //console.log(this.sat_unidades_de_medida);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -531,7 +531,7 @@ export class UnidadesMedidaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

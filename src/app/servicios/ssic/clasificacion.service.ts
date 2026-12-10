@@ -33,7 +33,7 @@ export class ClasificacionService {
       "clasificacion":clasificacion,
       "subclasificacion":subclasificacion
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'newClasificacionProductosComplete',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -61,7 +61,7 @@ export class ClasificacionService {
   getGeneroProd(clasificacion:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"clasificacion":clasificacion});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'getGeneroProductos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -71,7 +71,7 @@ export class ClasificacionService {
   getGeneroValidadoProd(clasificacion:any,token_genero:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"clasificacion":clasificacion,"token_genero":token_genero});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'getGeneroValidadoProductos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -81,7 +81,7 @@ export class ClasificacionService {
   getClasificacionCompleta(clasificacion:string, genero:string): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"clasificacion":clasificacion,"genero":genero});
-    console.log("getClasificacionCompleta "+json)
+    //console.log("getClasificacionCompleta "+json)
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'getClasificacionFull',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -91,7 +91,7 @@ export class ClasificacionService {
   getClasificacionCompletaServ(clasificacion:string, genero:string): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"clasificacion":clasificacion,"genero":genero});
-    console.log(json)
+    //console.log(json)
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'clasificacompletserv',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)

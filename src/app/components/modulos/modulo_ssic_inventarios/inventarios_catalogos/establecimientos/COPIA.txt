@@ -201,27 +201,27 @@ export class EstablecimientosInventariosComponent implements OnInit {
   recargaEstablecimientos() {
     this.dirServ.listaEstablecimientos().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecimientosVigentes = response.dirAlm;
-          console.log(this.arrayEstablecimientosVigentes);
+          //console.log(this.arrayEstablecimientosVigentes);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
     this.dirServ.listaEstablecimientosDeleted().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecimientosDeleted = response.dirAlm;
-          console.log(this.arrayEstablecimientosDeleted);
+          //console.log(this.arrayEstablecimientosDeleted);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }

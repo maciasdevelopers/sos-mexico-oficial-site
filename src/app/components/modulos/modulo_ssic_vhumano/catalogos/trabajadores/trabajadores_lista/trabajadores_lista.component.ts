@@ -315,7 +315,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -339,22 +339,22 @@ export class VHTrabajadoresListaComponent implements OnInit {
   listando_catalogo_trabajadores() {
     this.trab_serv.catalogoGeneralTrabajadores().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.catalogo_trabajadores_list = response.empleados;
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
   listando_catalogo_trab_activos() {
     this.trab_serv.catalogoTrabajadoresActivos().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.catalogo_trabajadores_activos_list = response.empleados;
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -407,7 +407,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -475,7 +475,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -485,11 +485,11 @@ export class VHTrabajadoresListaComponent implements OnInit {
   listando_catalogo_trab_inactivos() {
     this.trab_serv.catalogoTrabajadoresInactivos().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.catalogo_trabajadores_inactivos_list = response.empleados;
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -532,7 +532,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
     if (typeof trabajador_find !== 'undefined') {
       this.trab_serv.valorHumanoTrabajadoresDetalle(token_empleado_vhum).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           if (response.status == 'success') {
             this.trabajador_detail_ver = true;
             this.trabajador_detail = response.empleado_info;
@@ -568,7 +568,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
                   this.dirServ.postCodPostalDipomex(dir.c_postal_edit).subscribe(
                     response => {
                       if (response.status == "success") {
-                        console.log(response.cod_postal);
+                        //console.log(response.cod_postal);
                         this.modeloTrab.domicilio_colonias_por_cp = response.cod_postal["colonias"];
                       } else {
                         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: this.translate.instant(response.message) });
@@ -630,9 +630,9 @@ export class VHTrabajadoresListaComponent implements OnInit {
                 this.modeloTrab.nomina_salario_integrado = pers.nomina_salario_integrado;
               });
             });
-            console.log(this.trabajador_detail);
+            //console.log(this.trabajador_detail);
           }
-        }, error => { console.log(error); }
+        }, error => { //console.log(error); }
       );
     }
   }
@@ -640,14 +640,14 @@ export class VHTrabajadoresListaComponent implements OnInit {
   descarga_centros_de_trabajo() {
     this.ctraserv.catalogoGeneralCentrosTrabajo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.catalogo_centros_trabajo = response.cent_trab;
-          console.log(this.catalogo_centros_trabajo);
+          //console.log(this.catalogo_centros_trabajo);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -655,7 +655,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
   listandoPaises() {
     this._pais.getListaPais().subscribe((data: InterfPais[]) => {
       this.paises_lista = data;
-      console.log(this.paises_lista);
+      //console.log(this.paises_lista);
     });
   }
 
@@ -663,12 +663,12 @@ export class VHTrabajadoresListaComponent implements OnInit {
     this.bancos.getListaBancos().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.lista_bancos = response.banco;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -702,13 +702,13 @@ export class VHTrabajadoresListaComponent implements OnInit {
   }
 
   keyupTrabSexo(sexo: any, token_empleado_vhum: any) {
-    console.log(sexo);
+    //console.log(sexo);
     const trab_pers = this.trab_informacion_personal.find((trab: any) => trab.token_empleado_vhum === token_empleado_vhum);
     var trabSexo = document.getElementById("trabEditSexo");
     let pgda = this.trab_sexo.find((row: any) => sexo != '' && row.opcion === sexo);
-    console.log(pgda);
+    //console.log(pgda);
     this.modeloTrab.sexo = pgda.opcion;
-    console.log(this.modeloTrab.sexo);
+    //console.log(this.modeloTrab.sexo);
     const validacion = sexo != "" && this.validator.strFilter(sexo) && typeof pgda !== 'undefined' && this.modeloTrab.sexo != trab_pers.sexo;
     validacion ? this.validator.correctoSelectBrowser(trabSexo) : this.validator.errorSelectBrowser(trabSexo);
   }
@@ -753,7 +753,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.modeloTrab.domicilio_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
             this.validator.correctoInputRow(trabDomicilioEstado);
             this.modeloTrab.domicilio_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
@@ -806,7 +806,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
   }
 
   changeTrabOrigenPais(pais: any, token_empleado_vhum: any) {
-    console.log(pais);
+    //console.log(pais);
     const trab_pers = this.trab_informacion_personal.find((trab: any) => trab.token_empleado_vhum === token_empleado_vhum);
     //trab_informacion_personal pers.nacionalidad;
     var trabOrigenNacionalidad = document.getElementById("trabEditOrigenNacionalidad");
@@ -830,15 +830,15 @@ export class VHTrabajadoresListaComponent implements OnInit {
     const trab_pers = this.trab_informacion_personal.find((trab: any) => trab.token_empleado_vhum === token_empleado_vhum);
     //trab_informacion_personal telefonos tel.telefono;
     if (this.phoneForm.valid) {
-      console.log(this.phoneForm);
+      //console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
-      console.log(this.phoneForm.value.telefono);
+      //console.log(this.phoneForm.value.telefono);
       const phone = this.phoneForm.value.telefono;
       if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
+        //console.log('Número internacional:', phone.internationalNumber);
+        //console.log('Número nacional:', phone.nationalNumber);
+        //console.log('Código de país:', phone.countryCode);
+        //console.log('Dial code:', phone.dialCode);
       }
     }
   }
@@ -1314,7 +1314,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
   }
 
   changeTrabCBancariaBanco(bancos_nombre: any, token_empleado_vhum: any) {
-    console.log(bancos_nombre)
+    //console.log(bancos_nombre)
     var trabEditCBancariaBanco = document.getElementById("trabEditCBancariaBanco");
     const trab_pers = this.trab_informacion_personal.find((trab: any) => trab.token_empleado_vhum === token_empleado_vhum);
     const bank = this.lista_bancos.find((row: any) => row.nombre_comercial === bancos_nombre);
@@ -1398,7 +1398,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
     const trab_pers = this.trab_informacion_personal.find((trab: any) => trab.token_empleado_vhum === token_empleado_vhum);
     var trabEditTipoSalario = document.getElementById("trabEditTipoSalario");
     const sal_tipo = this.trab_lista_tipos_salario.find((sal: any) => sal.nombre === salario_tipo);
-    console.log(sal_tipo.clave);
+    //console.log(sal_tipo.clave);
     this.modeloTrab.salario_tipo = salario_tipo;
     const valid_main = salario_tipo != "" && this.validator.filtroAlfaNumerico(salario_tipo) && sal_tipo.clave != "" && this.validator.filtroAlfaNumerico(sal_tipo.clave);
     const validacion = valid_main && this.modeloTrab.salario_tipo != trab_pers.salario_tipo;
@@ -1439,7 +1439,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
   }
 
   changeMonedaNomina(moneda_code: any, token_empleado_vhum: any) {
-    console.log(moneda_code)
+    //console.log(moneda_code)
     const trab_pers = this.trab_informacion_personal.find((trab: any) => trab.token_empleado_vhum === token_empleado_vhum);
     var trabEditNominaMoneda = document.getElementById("trabEditNominaMoneda");
     const mnd = this.catalogo_monedas_api.find((row: any) => row.code === moneda_code);
@@ -1678,7 +1678,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
       }
@@ -1703,7 +1703,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
     this.trab_sueldo_entra_en_vigor = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.trab_sueldo_entra_en_vigor);
+    //console.log(this.trab_sueldo_entra_en_vigor);
   }
 
   keyupNominaSalarioObservacion(event: any) {
@@ -1751,7 +1751,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1761,11 +1761,11 @@ export class VHTrabajadoresListaComponent implements OnInit {
   listando_catalogo_trab_eliminados() {
     this.trab_serv.catalogoTrabajadoresEliminados().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.catalogo_trabajadores_eliminados_list = response.empleados;
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -1809,7 +1809,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1855,7 +1855,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -24,7 +24,7 @@ export class OpenaiService {
   }
 
   /*async respuestaChatGPT(prompt:string):Promise<string>{
-    console.log(prompt);
+    //console.log(prompt);
     try {
       const response = await axios.post(this.apiUrl, {
         model: 'gpt-3.5-turbo-16k',
@@ -46,7 +46,7 @@ export class OpenaiService {
   }*/
 
   respuestaChatGPT(prompt:string): Observable<any>{
-    console.log(prompt);
+    //console.log(prompt);
     return this._httpClient.post<string>(this.apiUrl, { prompt });
   } 
 

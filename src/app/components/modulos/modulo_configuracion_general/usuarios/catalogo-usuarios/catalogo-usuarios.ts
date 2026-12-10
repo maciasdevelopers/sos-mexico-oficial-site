@@ -76,13 +76,13 @@ export class ConfigGralUsuariosComponent implements OnInit{
   listando_catalogo_de_usuarios() {
     this.users.usuarios_catalogo_general().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.usuarios_catalogo = response.usuarios;
 
-          console.log(this.usuarios_catalogo)
+          //console.log(this.usuarios_catalogo)
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -93,7 +93,7 @@ export class ConfigGralUsuariosComponent implements OnInit{
 
     this.users.usuarios_catalogo_desglose(usuario.usuario_token).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           const rawUser = response.usuario[0];
           const menusMap: Record<string, any> = {
@@ -114,9 +114,9 @@ export class ConfigGralUsuariosComponent implements OnInit{
             ...rawUser,
             menus: menusMap
           };
-          console.log('Información formateada:', this.user_desglose_info);
+          //console.log('Información formateada:', this.user_desglose_info);
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -132,7 +132,7 @@ export class ConfigGralUsuariosComponent implements OnInit{
 
   handleSinglePermissionUpdate(payload: any) {
     // Procesa actualizaciones individuales emitidas desde cualquiera de los 10 componentes
-    console.log('Permiso cambiado:', payload);
+    //console.log('Permiso cambiado:', payload);
   }
 
   generaCodigosAccessAndPass(user: any) {
@@ -166,8 +166,8 @@ export class ConfigGralUsuariosComponent implements OnInit{
             primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataPass;
           }
           var segundaDataPass = this.encryptor.santoEncryptPass(primerDataPass);
-          console.log(primerDataCode);
-          console.log(primerDataPass);
+          //console.log(primerDataCode);
+          //console.log(primerDataPass);
           this.users.generaPassCodeUser(segundaDataCode, segundaDataPass, user.usuario_token).subscribe(
             response => {
               if (response.status == 'success') {
@@ -192,7 +192,7 @@ export class ConfigGralUsuariosComponent implements OnInit{
                 //emailjs.send(user['email'],contenidoHtml,parametros,'')
                 emailjs.send('service_dejznyj', 'template_v1nh0fl', parametros, 'H1Nl6vkZbsBm1MtNF')
                 .then((response) => {
-                  console.log("success", response.status, response.text);
+                  //console.log("success", response.status, response.text);
                   Swal.fire({
                     position: 'center',
                     icon: 'success',
@@ -201,7 +201,7 @@ export class ConfigGralUsuariosComponent implements OnInit{
                     timer: 3000
                   });
                 }, (err) => {
-                  console.log("falla", err);
+                  //console.log("falla", err);
                   Swal.fire({
                     position: 'top-end',
                     icon: 'warning',
@@ -211,7 +211,7 @@ export class ConfigGralUsuariosComponent implements OnInit{
                   })
                 });
               }
-            }, error => { console.log(error); }
+            }, error => { //console.log(error); }
           );
         }
       }
@@ -256,7 +256,7 @@ export class ConfigGralUsuariosComponent implements OnInit{
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

@@ -69,7 +69,7 @@ export class EEGRComisionesAvisosComponent implements OnInit {
         this.peticion_mensaje = this.translate.instant(response.message);
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

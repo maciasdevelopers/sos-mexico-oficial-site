@@ -166,7 +166,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -296,7 +296,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
 
       this.cfdiServ.validaEstadoCFDIPagos(this.dataCFDI_complemento_UUID, this.dataCFDI_emisor_rfc, this.dataCFDI_receptor_Rfc, total).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           const valida_resp_estado = response.status == 'success' && response.estado == 'Vigente' && this.dataCFDI_comprobante_TipoComprobante == "P";
           if (!valida_resp_estado) {
             this.disparaErrorLocal(objeto,xml_input, 'Faltan datos para validar el CFDI en el SAT.');
@@ -315,7 +315,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
           this.resultXml = 'validoXml';
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } catch (error: any) {
@@ -337,7 +337,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -347,12 +347,12 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     this._provServ.verDetalleProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.dataEmisor = response.proveedor;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -384,8 +384,8 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     this.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
     const moneda_CFDI = this.catalogo_monedas_api.find((row: any) => row.code === this.dataCFDI_comprobante_Moneda);
     this.dataCFDI_comprobante_MoneDecimales = moneda_CFDI.decimales;
-    console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
-    console.log(this.dataCFDI_comprobante_obj);
+    //console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
+    //console.log(this.dataCFDI_comprobante_obj);
 
     const nodo_cfdi_relacionados = childNodes.getNodesByName("cfdi:CfdiRelacionados");
     this.llenaCfdiRelacionados(nodo_cfdi_relacionados);
@@ -412,7 +412,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         impuestos.children().forEach((tipo: any) => {
           let iNodo_name = tipo.name();
           const nodes_impuestos = tipo.children();
-          console.log(iNodo_name);
+          //console.log(iNodo_name);
           nodes_impuestos.forEach((impItem: any) => {
             const row_imp = {
               id: (iNodo_name === "cfdi:Retenciones" ? list_retenciones : list_traslados).length + 1,
@@ -425,7 +425,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
               impuesto_relacion_nombre: "",
             };
             if (tipo.name() === "cfdi:Retenciones") {
-              console.log("retenciones item");
+              //console.log("retenciones item");
               list_retenciones.push(row_imp);
               total_retenciones += parseFloat(row_imp.Importe);
             } else {
@@ -437,7 +437,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         });
       }
 
-      console.log("total_retenciones: "+total_retenciones )
+      //console.log("total_retenciones: "+total_retenciones )
       if (total_retenciones == 0) {
         list_retenciones.forEach((calc_reten:any) => {
           total_retenciones += calc_reten.Importe;
@@ -472,7 +472,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         expandedRowsTraslados: expandRowsTraslados,
       }
     });
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
 
     this.calcularTotalesGenerales();
 
@@ -481,7 +481,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
       this.dataCFDI_impuestos_retenidos_total = parseFloat(child.getAttribute('TotalImpuestosRetenidos') || 0);
       this.dataCFDI_impuestos_trasladados_total = parseFloat(child.getAttribute('TotalImpuestosTrasladados') || 0);
       const raiz_impuestos: any = child.children();
-      console.log(raiz_impuestos);
+      //console.log(raiz_impuestos);
 
       this.dataCFDI_impuestos_retenidos_lista = [];
       raiz_impuestos.forEach((rChild: any) => {
@@ -501,7 +501,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
           } else if (iNodo_name == "cfdi:Traslados") {
             this.dataCFDI_impuestos_trasladados_lista.push(row_impuesto);
           }
-          console.log(rtChild.getAttribute("Base"));
+          //console.log(rtChild.getAttribute("Base"));
         });
       });
     });
@@ -564,7 +564,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   obtenComplementos(nodo_complemento:any) {
     nodo_complemento.forEach((child: any) => {
       const raiz_complemento: any = child.children();
-      console.log(raiz_complemento)
+      //console.log(raiz_complemento)
       const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
       nodo_timbre_fiscal.forEach((rChild: any) => {
         this.dataCFDIComplemento_obj = {
@@ -812,7 +812,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     // Enviar a Laravel
     //const res: any = await this.ordenPago.buscarYConciliarDoctos(payload).toPromise();
     const res: any = await this.ordenPago.buscarYConciliarDoctos(rfcEmisor,rfcReceptor,doctosParaConciliar).toPromise();
-    console.log(res);
+    //console.log(res);
 
     if (res && res.coincidencias) {
       // Asignar los resultados de la BD a la estructura que consume la tabla PrimeNG
@@ -1023,7 +1023,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         }
         if (response.status == 'error') {
           this.cargandoCFDIPagos = 'fail';
-          console.log(translate_response);
+          //console.log(translate_response);
           Swal.fire({
             position: 'top-end',
             icon: 'warning',
@@ -1034,7 +1034,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

@@ -168,11 +168,11 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.arrayEmpleados = response.empleados;
-          console.log(this.arrayEmpleados);
+          //console.log(this.arrayEmpleados);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -247,7 +247,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
       //inicio_tarea
       //tarea_descripcion
       //tarea_nombre
-    console.log(filteredItems.length);
+    //console.log(filteredItems.length);
     pryIndex['tarTotalRecords'] = filteredItems.length;
     pryIndex['tarea_list_pag'] = filteredItems.slice(pryIndex['tarFirstFilter'],pryIndex['tarFirstFilter'] + pryIndex['tarRows']);
   }
@@ -275,7 +275,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -298,18 +298,18 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
   permisos_settings() {
     this._proyServ.permisos_proyectos().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.boolean_permiso_proyectos = response.permisos_proyectos;
           this.boolean_permiso_tareas = response.permisos_tareas;
-          console.log(this.boolean_permiso_tareas);
+          //console.log(this.boolean_permiso_tareas);
           this.boolean_permiso_informes = response.permisos_informes;
           this.boolean_permiso_eliminar = response.permisos_eliminar;
           this.boolean_permiso_ver_docs = response.permisos_ver_docs;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -380,14 +380,14 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     this._proyServ.proyectosList().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayProyectos = response.proyectos;
           this.proyectoPag();
           this.proyResponse = true;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -402,7 +402,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -418,7 +418,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -435,7 +435,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -451,7 +451,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -468,7 +468,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -484,7 +484,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -501,7 +501,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -517,7 +517,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -534,7 +534,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -551,7 +551,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -568,7 +568,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -583,7 +583,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -599,7 +599,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -627,7 +627,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -684,7 +684,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -705,7 +705,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -718,7 +718,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
           proy_row["detalle_proyecto"] = response.proyecto;
           proy_row["detalle_proyecto"][0]["equipoTrabajoDetallePag"] = proy_row["detalle_proyecto"][0]["equipoTrabajoDetalle"].slice(0,10);
           proy_row["detalle_proyecto"][0]['tarea_list_pag'] = proy_row["detalle_proyecto"][0]['tarea_list'].slice(0,10);
-          console.log(response.proyecto);
+          //console.log(response.proyecto);
         }
         if (response.status == 'error') {
           let translate_response = this.translate.instant(response.message);
@@ -732,7 +732,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -752,7 +752,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         this._proyServ.detalleProyecto(token_proyecto).subscribe(
           response => {
             if (response.status == 'success') {
-              console.log(response.proyecto);
+              //console.log(response.proyecto);
               proy["detalle_proyecto"] = response.proyecto;
               this.detalleProyecto = response.proyecto;
               this.tareasModelo.responsable_tarea = proy["detalle_proyecto"][0]['token_lider'];
@@ -794,7 +794,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       } else {
@@ -812,7 +812,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         this._proyServ.detalleProyecto(token_proyecto).subscribe(
           response => {
             if (response.status == 'success') {
-              console.log(response.proyecto);
+              //console.log(response.proyecto);
               proy["detalle_proyecto"] = response.proyecto;
               this.detalleProyecto = response.proyecto;
               this.tareasModelo.responsable_tarea = proy["detalle_proyecto"][0]['token_lider'];
@@ -850,7 +850,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -862,7 +862,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
       const tar = tarea_list[i];
       const tabla = document.getElementById('table_out_tar_listCRLI' + tar["folio_tar"] + folio_proy);
       if (tar["folio_tar"] != "TAR-000000001") {
-        console.log('table_out_tar_listCRLI' + tar["folio_tar"] + folio_proy)
+        //console.log('table_out_tar_listCRLI' + tar["folio_tar"] + folio_proy)
       }
     }
   }
@@ -871,7 +871,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     for (let b = 0; b < this.arrayProyectos.length; b++) {
       const proy = this.arrayProyectos[b];
       if (proy["token_proyecto"] == token_proyecto) {
-        console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
+        //console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
 
         this.edit_EquipoTrabajo = [];
         this._proyServ.detalleProyecto(token_proyecto).subscribe(
@@ -896,7 +896,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
 
@@ -1202,7 +1202,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -1286,7 +1286,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                       }
                     },
                     error => {
-                      console.log(error);
+                      //console.log(error);
                     }
                   );
 
@@ -1359,7 +1359,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -1407,7 +1407,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -1416,7 +1416,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
   }
 
   abreRecalendarProyecto(token_proyecto: any, proyecto: any, date_end_proy_epoc: any, date_end_proy_html: any,recalendarizacion: any,isProyDetalleCollapsed:any) {
-    console.log(isProyDetalleCollapsed);
+    //console.log(isProyDetalleCollapsed);
     this.edit_proyecto.token_proyecto = token_proyecto;
     this.edit_proyecto.name_proyecto = proyecto;
     this.edit_proyecto.fecha_fin_proyecto_epoc = date_end_proy_epoc;
@@ -1474,7 +1474,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -1526,7 +1526,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -1576,7 +1576,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -1637,7 +1637,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           } else {
@@ -1659,7 +1659,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     for (let b = 0; b < this.arrayProyectos.length; b++) {
       const proy = this.arrayProyectos[b];
       if (proy["token_proyecto"] == token_proyecto) {
-        console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
+        //console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
 
         this._proyServ.ultimaTareaRegistrada(token_proyecto, creat_lider).subscribe(
           response => {
@@ -1683,7 +1683,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1724,7 +1724,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
   }
 
   addResponsableTarea(token_proyecto: any, token_pers_equipo: any) {
-    console.log(token_proyecto + " " + token_pers_equipo);
+    //console.log(token_proyecto + " " + token_pers_equipo);
     for (let i = 0; i < this.arrayProyectos.length; i++) {
       const proy = this.arrayProyectos[i];
       if (proy["token_proyecto"] == token_proyecto) {
@@ -1761,7 +1761,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
   }
 
   addDependeTarea(event: any) {
-    console.log("event.checked " + event.checked);
+    //console.log("event.checked " + event.checked);
     if (event.checked == true) {
       this.tareasModelo.array_depende_tarea.push(event.value);
     } else {
@@ -1771,7 +1771,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       }
     }
-    console.log("array_depende_tarea " + this.tareasModelo.array_depende_tarea.length);
+    //console.log("array_depende_tarea " + this.tareasModelo.array_depende_tarea.length);
   }
 
   cancelaTareaRegistro(token_proyecto: any) {
@@ -1854,7 +1854,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               );
 
@@ -1885,7 +1885,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     for (let a = 0; a < this.arrayProyectos.length; a++) {
       const proy = this.arrayProyectos[a];
       if (proy["token_proyecto"] == token_proyecto) {
-        console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
+        //console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
         proy["detalle_proyecto"][0]["tarea_list"] = proy["detalle_proyecto"][0]["tarea_back"];
       }
     }
@@ -1895,7 +1895,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     for (let a = 0; a < this.arrayProyectos.length; a++) {
       const proy = this.arrayProyectos[a];
       if (proy["token_proyecto"] == token_proyecto) {
-        console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
+        //console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
         proy["detalle_proyecto"][0]["tarea_list"] = proy["detalle_proyecto"][0]["tar_green"];
       }
     }
@@ -1905,7 +1905,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     for (let a = 0; a < this.arrayProyectos.length; a++) {
       const proy = this.arrayProyectos[a];
       if (proy["token_proyecto"] == token_proyecto) {
-        console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
+        //console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
         proy["detalle_proyecto"][0]["tarea_list"] = proy["detalle_proyecto"][0]["tar_yellow"];
       }
     }
@@ -1915,7 +1915,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     for (let a = 0; a < this.arrayProyectos.length; a++) {
       const proy = this.arrayProyectos[a];
       if (proy["token_proyecto"] == token_proyecto) {
-        console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
+        //console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
         proy["detalle_proyecto"][0]["tarea_list"] = proy["detalle_proyecto"][0]["tar_red"];
       }
     }
@@ -1930,7 +1930,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
       if (proy["token_proyecto"] == token_proyecto) {
         for (let b = 0; b < proy["detalle_proyecto"][0]['tarea_list'].length; b++) {
           const tar = proy["detalle_proyecto"][0]['tarea_list'][b];
-          console.log(proy["detalle_proyecto"][0]['tarea_list'][b]);
+          //console.log(proy["detalle_proyecto"][0]['tarea_list'][b]);
           if (tar["token_tarea"] == token_tarea) {
             tar["tareaRecalendarPag"] = tar["tareaRecalendar"].slice(0,10);
             tar["equipoResponsableMaxPag"] = tar["equipoResponsableMax"].slice(0,10);
@@ -1940,7 +1940,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   if (response.status == 'success') {
                     if (response.aceptado_en_tarea == true) {
                       tar["open_inside_tarea"] = true;
-                      console.log(proy["folio_proy"] + tar["folio_tar"]);
+                      //console.log(proy["folio_proy"] + tar["folio_tar"]);
                       var segundos = 0;
                       var intervalo = setInterval(() => {
                         segundos = segundos + 1;
@@ -1973,12 +1973,12 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               );
             } else {
               tar["open_inside_tarea"] = true;
-              console.log(proy["folio_proy"] + tar["folio_tar"]);
+              //console.log(proy["folio_proy"] + tar["folio_tar"]);
               var segundos = 0;
               var intervalo = setInterval(() => {
                 segundos = segundos + 1;
@@ -1990,7 +1990,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           }
         }
-        console.log(this.arrayProyectos);
+        //console.log(this.arrayProyectos);
       }
     }
   }
@@ -2076,7 +2076,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -2123,7 +2123,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -2135,12 +2135,12 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     for (let a = 0; a < this.arrayProyectos.length; a++) {
       const proy = this.arrayProyectos[a];
       if (proy["token_proyecto"] == token_proyecto) {
-        console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
+        //console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
 
         for (let b = 0; b < proy["detalle_proyecto"][0]['tarea_list'].length; b++) {
           const tar = proy["detalle_proyecto"][0]['tarea_list'][b];
           if (tar["token_tarea"] == token_tarea) {
-            console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
+            //console.log("detalle_proyecto.length " + proy["detalle_proyecto"].length);
             tar["open_inside_tarea"] = false;
           }
         }
@@ -2164,7 +2164,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
 
         for (let b = 0; b < proy["detalle_proyecto"][0]['tarea_list'].length; b++) {
           const tar = proy["detalle_proyecto"][0]['tarea_list'][b];
-          console.log(proy["detalle_proyecto"][0]['tarea_list'][b]);
+          //console.log(proy["detalle_proyecto"][0]['tarea_list'][b]);
           if (tar["token_tarea"] == token_tarea) {
             this.tareasUpdateModelo.token_proyecto = token_proyecto;
             this.tareasUpdateModelo.tkn_tarea = token_tarea;
@@ -2187,7 +2187,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           }
         }
-        console.log(this.arrayProyectos);
+        //console.log(this.arrayProyectos);
       }
     }
   }
@@ -2258,7 +2258,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                         }
                       },
                       error => {
-                        console.log(error);
+                        //console.log(error);
                       }
                     );
                   } else {
@@ -2339,7 +2339,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                         }
                       },
                       error => {
-                        console.log(error);
+                        //console.log(error);
                       }
                     );
                   } else {
@@ -2437,7 +2437,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
 
@@ -2495,7 +2495,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -2533,7 +2533,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   tar["informeArray"] = [];
                   tar["informeArray"] = response.tarea_list[0]["informeArray"];
                   
-                  console.log(tar["informeArray"].length+" "+response.tarea_list[0]["informeArray"].length);
+                  //console.log(tar["informeArray"].length+" "+response.tarea_list[0]["informeArray"].length);
                   tar["informeDelArray"] = response.tarea_list[0]["informeDelArray"];
                   //this.matIzeServ.cargaSelectSpecific("selectTeam" + proy["folio_proy"] + tar["folio_tar"]);
                 }
@@ -2549,7 +2549,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           }
@@ -2607,7 +2607,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                         }
                       },
                       error => {
-                        console.log(error);
+                        //console.log(error);
                       }
                     );
                   } else {
@@ -2661,7 +2661,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -2708,7 +2708,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -2758,7 +2758,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -2806,7 +2806,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -2854,7 +2854,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -2890,7 +2890,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -2916,7 +2916,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -2960,7 +2960,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                         this.lastTareaDeleted(token_proyecto, token_tarea);
                       }
                     }
-                    console.log(this.arrayProyectos);
+                    //console.log(this.arrayProyectos);
                   }
                 }
               }
@@ -2975,7 +2975,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -3021,7 +3021,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                         //this.proyecto_detail_data(token_proyecto);
                       }
                     }
-                    console.log(this.arrayProyectos);
+                    //console.log(this.arrayProyectos);
                   }
                 }
 
@@ -3039,7 +3039,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -3085,7 +3085,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -3133,13 +3133,13 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
           if (file.size <= 2000000 && this.validator.filtroTipoArchivo(typoElement) == true) {
             this.informesModelo.informe_evidencias_files.push(file);
-            console.log(this.validator.devuelveTipoArchivo(typoElement));
+            //console.log(this.validator.devuelveTipoArchivo(typoElement));
             this.informesModelo.informe_evidencias_nombres.push({ "tipo": this.validator.devuelveTipoArchivo(typoElement), "nameFile": nameFile });
           } else {
             let mensajeError = '';
@@ -3165,7 +3165,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
   }
@@ -3180,11 +3180,11 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsReemAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement+" "+nameFile)
+          //console.log(typoElement+" "+nameFile)
  
           if (file.size <= 2000000 && this.validator.filtroTipoArchivo(typoElement) == true) {
             var typo_documento = "";
@@ -3224,18 +3224,18 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log("docsReemAnexos.length "+this.docsReemAnexos.length);
+    //console.log("docsReemAnexos.length "+this.docsReemAnexos.length);
   }*/
 
   public fileOver(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeave(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteEvidencias(posicion: any) {
@@ -3253,7 +3253,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         if (result.isConfirmed) {
           this.informesModelo.informe_evidencias_files.splice(posicion, 1);
           this.files.splice(posicion, 1);
-          console.log(this.informesModelo.informe_evidencias_files.length);
+          //console.log(this.informesModelo.informe_evidencias_files.length);
         }
       }
     );
@@ -3281,7 +3281,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
   }
 
   recover_tarea_by_importes(proyecto:any,tarea:any,tabla:any) {
-    console.log(tabla);
+    //console.log(tabla);
     for (let i = 0; i < this.arrayProyectos.length; i++) {
       const proy = this.arrayProyectos[i];
       if (proy["token_proyecto"] == proyecto) {
@@ -3294,7 +3294,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   tar["informeArray"] = [];
                   tar["informeArray"] = response.tarea_list[0]["informeArray"];
                   //this.matIzeServ.cargaSelectSpecific("selectTeam" + proy["folio_proy"] + tar["folio_tar"]);
-                  console.log(tar["informeArray"].length+" "+response.tarea_list[0]["informeArray"].length);
+                  //console.log(tar["informeArray"].length+" "+response.tarea_list[0]["informeArray"].length);
                 }
                 if (response.status == 'error') {
                   let translate_response = this.translate.instant(response.message);
@@ -3308,7 +3308,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           }
@@ -3350,7 +3350,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                     this.files = [];
                     this.informesModelo.informe_titulo = "";
                     this.informesModelo.informe_observaciones = "";
-                    console.log(tabla);
+                    //console.log(tabla);
                     this.cancelaRegistroInforme(folio_tar);
                     this.cerrarModal('#modalNeWwInforme');
                   }
@@ -3365,7 +3365,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               );
             } else {
@@ -3417,7 +3417,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           }
@@ -3462,7 +3462,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -3477,14 +3477,14 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     this._proyServ.revisarInforme(token_proyecto, token_tarea, token_informe).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.status);
+          //console.log(response.status);
         }
         if (response.status == 'error') {
-          console.log(response.status);
+          //console.log(response.status);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -3497,7 +3497,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     this._proyServ.informeListaEvidencias(token_proyecto,token_tarea,token_informe).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.evidencias);
+          //console.log(response.evidencias);
           //this.listaArchivosInforme = [];
           this.listaArchivosInforme = response.evidencias;
         }
@@ -3513,7 +3513,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -3559,7 +3559,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                           (result) => {
                             if (result.isConfirmed) {
                               //this.pdfEvidencia = this.sanitizer.bypassSecurityTrustHtml(convert);
-                              console.log("token_evidencia" + doc["token_documento"]);
+                              //console.log("token_evidencia" + doc["token_documento"]);
                               this._proyServ.deleteEvidencia(proyecto,tarea,informe,doc["token_documento"]).subscribe(
                                 response => {
                                   let translate_response = this.translate.instant(response.message);
@@ -3585,7 +3585,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                                   }
                                 },
                                 error => {
-                                  console.log(error);
+                                  //console.log(error);
                                 }
                               );
                             }
@@ -3643,7 +3643,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -3691,7 +3691,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -3739,7 +3739,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -3774,7 +3774,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
   }
 
   aprobarInforme(token_proyecto:any,token_tarea:any,token_informe:any,revision_boolean:any,observaciones_revision:any,textarea:any) {
-    console.log(observaciones_revision);
+    //console.log(observaciones_revision);
     var text_alerta = "";
     var text_confirm = "";
     if (revision_boolean == "true") {
@@ -3825,7 +3825,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           } else {
@@ -3917,7 +3917,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                             }
                           },
                           error => {
-                            console.log(error);
+                            //console.log(error);
                           }
                         );
                       } else {
@@ -4017,7 +4017,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                             }
                           },
                           error => {
-                            console.log(error);
+                            //console.log(error);
                           }
                         );
                       } else {
@@ -4117,7 +4117,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                             }
                           },
                           error => {
-                            console.log(error);
+                            //console.log(error);
                           }
                         );
                       } else {
@@ -4183,7 +4183,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               );
           } else {
@@ -4238,7 +4238,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -4285,7 +4285,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -4332,7 +4332,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -4341,7 +4341,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    console.log("destruyendo");
+    //console.log("destruyendo");
     this.arrayProyectos = [];
     this.arrayProyectos = [];
     this.proyResponse = false;

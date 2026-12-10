@@ -70,7 +70,7 @@ export class SoliCancelacionPago implements OnInit{
     this.desglose_solicitud_cancelacion = [];
     this.fnzsSoliCanServ.solicitud_cancelacion_pago(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.desglose_solicitud_cancelacion.push(canc_soli);
           
@@ -89,7 +89,7 @@ export class SoliCancelacionPago implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -106,12 +106,12 @@ export class SoliCancelacionPago implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelPago(cancel_soli_token:string, afectar_ordenes_pago:boolean, f_contabilizacion:string, comentarios_confirma_cancelacion:string) {
-    console.log(this.desglose_solicitud_cancel_pago);
+    //console.log(this.desglose_solicitud_cancel_pago);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -151,7 +151,7 @@ export class SoliCancelacionPago implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

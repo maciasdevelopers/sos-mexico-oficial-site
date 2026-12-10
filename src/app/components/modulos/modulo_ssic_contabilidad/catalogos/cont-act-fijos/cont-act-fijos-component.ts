@@ -160,7 +160,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
           this.deprec_registradas_activo = res.depreciaciones.depreciaciones;
           this.mejoras_registradas_activo = res.mejoras.mejoras;
           this.modal_activo_deprec_detalle = true;
-          console.log("Datos cargados correctamente para el activo:", token_activof_unidad);
+          //console.log("Datos cargados correctamente para el activo:", token_activof_unidad);
         }
       },
       error: (err) => {
@@ -218,7 +218,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -285,7 +285,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -371,7 +371,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -423,7 +423,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -469,7 +469,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -526,7 +526,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -1,6 +1,6 @@
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { APP_INITIALIZER, NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
@@ -8,6 +8,11 @@ import { App } from './app';
 import { AsistenciaDashboardComponent } from './asistencia-dashboard/asistencia-dashboard.component';
 import { RelojLoginComponent } from './login/reloj-login.component';
 import { RelojAuthInterceptor } from './reloj-auth.interceptor';
+import { RelojApiConfigService } from './reloj-api-config.service';
+
+export function initializeRelojApiConfig(config: RelojApiConfigService): () => Promise<void> {
+  return () => config.initialize();
+}
 
 @NgModule({
   declarations: [
@@ -23,6 +28,12 @@ import { RelojAuthInterceptor } from './reloj-auth.interceptor';
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
+    {
+      provide: APP_INITIALIZER,
+      useFactory: initializeRelojApiConfig,
+      deps: [RelojApiConfigService],
+      multi: true
+    },
     { provide: HTTP_INTERCEPTORS, useClass: RelojAuthInterceptor, multi: true }
   ],
   bootstrap: [App]

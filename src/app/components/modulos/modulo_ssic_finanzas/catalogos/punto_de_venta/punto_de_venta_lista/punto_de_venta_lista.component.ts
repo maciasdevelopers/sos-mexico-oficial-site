@@ -191,7 +191,7 @@ export class PuntoVentaListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -237,7 +237,7 @@ export class PuntoVentaListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -247,7 +247,7 @@ export class PuntoVentaListaComponent implements OnInit {
   catalogo_puntos_de_venta_false(){
     this.pvserv.catalogoPuntoVentaEliminados().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.puntoVentaListaEliminados = response.catalogo;
         } else {
@@ -255,7 +255,7 @@ export class PuntoVentaListaComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -300,7 +300,7 @@ export class PuntoVentaListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -346,7 +346,7 @@ export class PuntoVentaListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

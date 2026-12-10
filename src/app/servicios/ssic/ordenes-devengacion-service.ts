@@ -28,7 +28,7 @@ export class OrdenesDevengacionService {
   }
 
   detalleDevengacion(orden_devengacion: any): Observable<any> {
-    console.log(orden_devengacion)
+    //console.log(orden_devengacion)
     let data = {"orden_devengacion": orden_devengacion};
     return this._httpClient.post(this.url + 'contabilidad_orden_devengacion_detalle', data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
@@ -47,7 +47,7 @@ export class OrdenesDevengacionService {
   establecePeriodoEspera(token_compras: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_trueperiodoespera24hrs', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -55,16 +55,16 @@ export class OrdenesDevengacionService {
   }
 
   guardarDevengacionServicio(token_compras: any, arrayProductos: any, docsDevengacionAnexos: any, docsDevengacionNames: any): Observable<any> {
-    console.log(docsDevengacionAnexos);
+    //console.log(docsDevengacionAnexos);
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras, "productList": arrayProductos, "docsDevengacionNames": docsDevengacionNames });
-    console.log(json);
+    //console.log(json);
 
     const formData = new FormData();
     for (var i = 0; i < docsDevengacionAnexos.length; i++) {
       formData.append("docsDevengacionAnexos[]", docsDevengacionAnexos[i]);
     }
     formData.append('json', json);
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url + 'egresos_compras_devengaserviciocompras', formData).pipe(
       catchError(this.handlerError)
     );
@@ -94,7 +94,7 @@ export class OrdenesDevengacionService {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras, "arrayServicios": arrayServicios });
 
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_recibeserviciosbuy', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)

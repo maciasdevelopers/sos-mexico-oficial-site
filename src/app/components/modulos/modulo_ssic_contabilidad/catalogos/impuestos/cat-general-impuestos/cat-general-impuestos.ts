@@ -113,7 +113,7 @@ export class CatGeneralImpuestos implements OnInit{
   monedas_lista(){
     this._monedasServ.getMonedasDos().subscribe((data) => {
       this.catalogo_monedas = data;
-      console.log(data);
+      //console.log(data);
     });
   }
 
@@ -183,7 +183,7 @@ export class CatGeneralImpuestos implements OnInit{
   keyupImpuestoMoneda(event:any){
     var decim_inicial = "";
     for (let i = 0; i < parseInt(this.identidad.moneda_decimales); i++) {decim_inicial = decim_inicial+"0";}
-    console.log(event.value);
+    //console.log(event.value);
     for (let i = 0; i < this.catalogo_monedas.length; i++) {
       const money = this.catalogo_monedas[i];
       if (money['moneda'] == event.value) {
@@ -340,7 +340,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -390,7 +390,7 @@ export class CatGeneralImpuestos implements OnInit{
   private procesarRespuestaImpuestos(response: any) {
     if (response.status === 'success') {
       this.impuestosListaTrue = response.impuestos;
-      console.log(this.impuestosListaTrue);
+      //console.log(this.impuestosListaTrue);
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
     } else {
       this.impuestosListaTrue = []; // O manejar mensaje de "sin datos"
@@ -403,7 +403,7 @@ export class CatGeneralImpuestos implements OnInit{
   }
 
   descarga_excel_impuestos(){
-    console.log(this.impuestosListaTrue);
+    //console.log(this.impuestosListaTrue);
     const columnas:ExcelColumnas[] = [
 			{label: "Abreviación", field: "abreviacion_impuesto", rowspan: 2, align: "center"},
 			{label: "Concepto", field: "concepto_impuesto", rowspan: 2, align: "left"},
@@ -437,7 +437,7 @@ export class CatGeneralImpuestos implements OnInit{
         }
       }, 
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -446,13 +446,13 @@ export class CatGeneralImpuestos implements OnInit{
     this._catImp.seleccionarImpuestoInfo(token_impuesto).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosImpuesto);
+          //console.log(response.datosImpuesto);
           this.window_impuestos_detalle = true;
           this.detalleImpuestosArray = response.datosImpuesto; 
         }
       }, 
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -460,7 +460,7 @@ export class CatGeneralImpuestos implements OnInit{
   keyupImpuestoUpdateModulo(event:any){
     var det = this.detalleImpuestosArray[0];
     det["modulo_respaldo"] = event.value;
-    console.log(det["modulo_respaldo"]);
+    //console.log(det["modulo_respaldo"]);
     if (det["modulo_respaldo"] != "" && this.validator.filtroAlfaNumerico(det["modulo_respaldo"]) == true && det["modulo_respaldo"] != det["modulo"]) {
       this.validator.correctoInputRow(event);
     } else  {
@@ -535,7 +535,7 @@ export class CatGeneralImpuestos implements OnInit{
   keyupImpuestoUpdateTipoCambio(event:any){
     var det = this.detalleImpuestosArray[0];
     det["tipo_cambio_respaldo"] = event.value;
-    console.log(det["tipo_cambio_respaldo"]+" "+det["tipo_cambio"]);
+    //console.log(det["tipo_cambio_respaldo"]+" "+det["tipo_cambio"]);
     if (det["tipo_cambio_respaldo"] != "" && det["calculo_respaldo"] == "cuota" && this.validator.filtroCosto(det["tipo_cambio_respaldo"]) == true && det["tipo_cambio_respaldo"] != det["tipo_cambio"]) {
       this.validator.correctoInputRow(event);
     } else {
@@ -549,7 +549,7 @@ export class CatGeneralImpuestos implements OnInit{
     det["monedas_moneda_respaldo"] = event.value;
     var decim_inicial = "";
     for (let i = 0; i < parseInt(this.identidad.moneda_decimales); i++) {decim_inicial = decim_inicial+"0";}
-    console.log(event.value);
+    //console.log(event.value);
     for (let i = 0; i < this.catalogo_monedas.length; i++) {
       const money = this.catalogo_monedas[i];
       if (money['moneda'] == det["monedas_moneda_respaldo"]) {
@@ -697,7 +697,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -743,7 +743,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -789,7 +789,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -835,7 +835,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -881,7 +881,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -927,7 +927,7 @@ export class CatGeneralImpuestos implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

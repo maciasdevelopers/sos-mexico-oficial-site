@@ -70,12 +70,12 @@ export class CompraDevolucionSolicitarComponent implements OnInit{
     this._comprServ.listaGeneralCompras('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayComprasGeneral = response.compras;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -83,14 +83,14 @@ export class CompraDevolucionSolicitarComponent implements OnInit{
   recargaEstablecimientos(){
     this.estabServ.listaEstablecimientoscomplete().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecCompras = response.listaEstablecimientos;
-          console.log(this.arrayEstablecCompras);
+          //console.log(this.arrayEstablecCompras);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -100,11 +100,11 @@ export class CompraDevolucionSolicitarComponent implements OnInit{
       response => {
         if (response.status == 'success') {
           this.listaDevoluciones = response.compras;
-          console.log(this.listaDevoluciones);
+          //console.log(this.listaDevoluciones);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -148,7 +148,7 @@ export class CompraDevolucionSolicitarComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -190,7 +190,7 @@ export class CompraDevolucionSolicitarComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -216,17 +216,17 @@ export class CompraDevolucionSolicitarComponent implements OnInit{
     this._comprServ.detalleComprasAutorizadas(token_compras).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.compras);
+          //console.log(response.compras);
           this.arrayDetalleCompra = response.compras;
           response.compras.forEach((row:any) => {
             this.proveedor_selected = row.proveedor_token;
             this.arrayArticulos = row.articulos;
-            console.log(this.arrayArticulos);
+            //console.log(this.arrayArticulos);
           });
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -283,7 +283,7 @@ export class CompraDevolucionSolicitarComponent implements OnInit{
   seleccionaCompraArticulo(event:any,token_articulo:any,token_detcompra:any) {
     const art = this.arrayArticulos.find((row:any) => row.token_articulo === token_articulo && row.token_detcompra === token_detcompra);
     art.seleccionado = event.checked ? true : false;
-    console.log(art);
+    //console.log(art);
   }
 
   validaEstablecimientoDevolucion(event:any){
@@ -347,7 +347,7 @@ export class CompraDevolucionSolicitarComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

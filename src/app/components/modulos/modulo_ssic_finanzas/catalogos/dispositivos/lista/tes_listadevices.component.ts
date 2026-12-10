@@ -151,13 +151,13 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
   getTiposDispositivo(){
     this.deviceService.listaTipoDispositivo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayTipoDips = response.dispositivo;
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -165,13 +165,13 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
   getCajasRegistradasActivas(){
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.arrayCajaMonedero = response.caja;
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -184,7 +184,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -212,7 +212,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
                     }
                   },
                   error =>{
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -220,7 +220,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -231,7 +231,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -243,16 +243,16 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
       response =>{
         if (response.status == 'success') {
           this.arrayMonederoElectro = response.monedero;
-          console.log(response);
+          //console.log(response);
           this.arrayMonederoElectro.forEach((row:any) => {
             var cuuentaCifrado = this.encryptor.esclavo_strong(row.cuenta);
-            console.log(cuuentaCifrado);
+            //console.log(cuuentaCifrado);
             //this.arrayCuentBanc[i]['cuenta_frontend'] = cuuentaCifrado.replace(cuuentaCifrado.substring(cuuentaCifrado.length-4,0),'**** **** **** ');
           });
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -261,12 +261,12 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     this.responsable.catalogoGeneralTrabajadores().subscribe(
       response =>{
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayPersonal = response.empleados;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -274,14 +274,14 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
   listarDispositivosEliminados(){
     this.deviceService.verListaDeleteDispositivo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayListaDelDispositivo = response.dispositivo;
           //console.log(this.arrayListaDelDispositivo);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -289,11 +289,11 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
   functViewDispositivo(token_dispositivos:any){
     this.deviceService.detalleDispositivo(token_dispositivos).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayDetListDispositivo = response.dispositivo;
           this.dispositivo_seleccionado = token_dispositivos;
-          console.log(response.dispositivo);
+          //console.log(response.dispositivo);
           this.arrayDetListDispositivo.forEach((row:any) => {            
             this.dispositiv.tipo_dispositivo = row.tipo_dispositivo;
             this.dispositiv.alias_dispositivo = row.alias;
@@ -307,7 +307,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -318,7 +318,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     this.dispositiv.tipo_dispositivo = type_disp.token_tipo_disp;
     const validacion = event.value != "" && typeof disp !== 'undefined' && typeof type_disp !== 'undefined' && this.dispositiv.tipo_dispositivo != disp.tipo_dispositivo;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   validaAliasDisp(event:any){
@@ -326,7 +326,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     this.dispositiv.alias_dispositivo = event.value;
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && typeof disp !== 'undefined' && this.dispositiv.alias_dispositivo != disp.alias;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   validaSerie(event:any){
@@ -334,7 +334,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     this.dispositiv.serie = event.value;
     const validacion = event.value != '' && this.validator.filtroCuenta(event.value) == true && typeof disp !== 'undefined' && this.dispositiv.serie != disp.serie;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   validaVigencia(event:any){
@@ -342,7 +342,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     this.dispositiv.vigencia = event.value;
     const validacion = event.value != '' && this.validator.filtroFechaMesAño(event.value) == true && typeof disp !== 'undefined' && this.dispositiv.vigencia != disp.vigencia;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectCajaDisp(token_caja:any){
@@ -350,7 +350,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     const caja = this.arrayCajaMonedero.find((row:any) => row.token_caja === token_caja);
     this.dispositiv.token_caja = caja.token_caja;
     const validacion = token_caja != "" && typeof caja !== 'undefined' && typeof disp !== 'undefined' && this.dispositiv.token_caja != disp.caja_token;
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectCuentaDisp(token_cuenta:any){
@@ -358,7 +358,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     const cuent = this.listaCuentasBancarias.find((row:any) => row.token_cuenta === token_cuenta);
     this.dispositiv.token_cuentaBanc = cuent.token_cuenta;
     const validacion = token_cuenta != "" && typeof cuent !== 'undefined' && typeof disp !== 'undefined' && this.dispositiv.token_cuentaBanc != disp.cuenta_bank_token;
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectMonederoDisp(token_cuentaMon:any){
@@ -366,7 +366,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     const mon = this.arrayMonederoElectro.find((row:any) => row.token_cuentaMon === token_cuentaMon);
     this.dispositiv.token_monElect = mon.token_cuentaMon;
     const validacion = token_cuentaMon != "" && typeof mon !== 'undefined' && typeof disp !== 'undefined' && this.dispositiv.token_monElect != disp.monedero_token;
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectResponsDisp(token_empleado_vhum:any){
@@ -374,7 +374,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     const pers = this.arrayPersonal.find((row:any) => row.token_empleado_vhum === token_empleado_vhum);
     this.dispositiv.token_responsable = pers.token_empleado_vhum;
     const validacion = token_empleado_vhum != "" && typeof pers !== 'undefined' && typeof disp !== 'undefined' && this.dispositiv.token_responsable != disp.tokenResponsDispositivo;
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   get validaDispRegistro():boolean{
@@ -448,7 +448,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         )
@@ -472,7 +472,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
 
         /*this.dispositivo.deleteDispositivo(token_dispositivos).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaDispositivo();
@@ -495,7 +495,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );*/
       }
@@ -517,7 +517,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
 
         this.deviceService.restaurarDispositivo(token_dispositivos).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.listaDispositivosTRUE();
@@ -542,7 +542,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -565,7 +565,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
 
         this.deviceService.deletePermDispositivo(token_dispositivos).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.listaDispositivosTRUE();
@@ -590,7 +590,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }

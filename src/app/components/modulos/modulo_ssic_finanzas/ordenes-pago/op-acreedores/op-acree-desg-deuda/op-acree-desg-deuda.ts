@@ -90,12 +90,12 @@ export class OpAcreeDesgDeuda {
     this.acreedServ.verDetalleAcreedorPagos(this.tokenAcreedorDeuda).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.acreeEstadoCuentaDetalle = response.acreedor;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -134,7 +134,7 @@ export class OpAcreeDesgDeuda {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    //console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
@@ -194,7 +194,7 @@ export class OpAcreeDesgDeuda {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });

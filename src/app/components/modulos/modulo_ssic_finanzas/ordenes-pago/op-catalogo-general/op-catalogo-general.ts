@@ -189,7 +189,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
 
   private procesarRespuestaGeneral(response: any) {
     if (response.status === 'success') {
-      console.log(response);
+      //console.log(response);
       this.ordenes_pago_general_list = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
     } else {
@@ -313,7 +313,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         } else {
@@ -366,7 +366,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -377,7 +377,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
     this.ordenPago.actualizar_orden_pago(pago_ord_item.token_ordenPago).subscribe({
       next: (response) => {
         if (response.status === 'success') {
-          console.log(response);
+          //console.log(response);
 
           pago_ord_item.autorizacion_pay = response.autorizacion_pay;
           pago_ord_item.autorizacion_pay_translate = response.autorizacion_pay_translate;
@@ -425,7 +425,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    //console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
@@ -484,7 +484,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });

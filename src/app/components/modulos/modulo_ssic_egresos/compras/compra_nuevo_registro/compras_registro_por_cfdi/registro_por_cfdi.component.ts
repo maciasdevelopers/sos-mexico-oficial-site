@@ -276,7 +276,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -287,7 +287,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.prodservCatGeneral = response.listaArticulos;
-          console.log(this.prodservCatGeneral);
+          //console.log(this.prodservCatGeneral);
           const expandRowsProductos: { [s: string]: boolean } = {};
           this.prodservCatGeneral.forEach((row: any) => {
             row.expandedRowsProductos = expandRowsProductos;
@@ -295,7 +295,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -343,7 +343,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   private procesarRespuestaRetImp(response: any) {
     if (response.status === 'success') {
       this.impRetencionesCatalogo = response.impuestos;
-      console.log(this.impRetencionesCatalogo);
+      //console.log(this.impRetencionesCatalogo);
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
     } else {
       this.impRetencionesCatalogo = []; // O manejar mensaje de "sin datos"
@@ -399,7 +399,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     if (response.status === 'success') {
       this.impTrasladosCatalogo = response.impuestos;
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-      console.log(this.impTrasladosCatalogo);
+      //console.log(this.impTrasladosCatalogo);
     } else {
       this.impTrasladosCatalogo = []; // O manejar mensaje de "sin datos"
     }
@@ -524,14 +524,14 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   recargaEstablecimientos() {
     this.estabServ.listaEstablecimientoscomplete().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecCompras = response.listaEstablecimientos;
-          console.log(this.arrayEstablecCompras);
+          //console.log(this.arrayEstablecCompras);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -548,7 +548,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -674,7 +674,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
       this.cfdiServ.validaEstadoCFDICompras(this.dataCFDI_complemento_UUID, this.dataCFDI_emisor_Rfc, this.dataCFDI_receptor_Rfc, total).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           const valida_resp_estado = response.status == 'success' && response.estado == 'Vigente' && (this.dataCFDI_comprobante_TipoComprobante == "I" || this.dataCFDI_comprobante_TipoComprobante == "E");
           if (!valida_resp_estado) {
             this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.');
@@ -697,7 +697,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           this.resultXml = 'validoXml';
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } catch (error: any) {
@@ -742,16 +742,16 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
   descarga_info_proveedor(token_cat_proveedores: any) {
     this.dataEmisor = [];
-    console.log("token_cat_proveedores " + token_cat_proveedores);
+    //console.log("token_cat_proveedores " + token_cat_proveedores);
     this._provServ.verDetalleProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.dataEmisor = response.proveedor;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -773,7 +773,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       (mensaje: any) => {
         $('#windowProveedorRegistro').modal('hide');
         $('.modal-backdrop').remove();
-        console.log("services reg.");
+        //console.log("services reg.");
         mensaje == "servicio registrado" ? this.listar_articulos_proveedor(this.dataCFDI_emisor_token) : null;
         mensaje == "servicio registrado" ? this.listar_catalogo_general_prod_serv() : null;
       }
@@ -785,11 +785,11 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.productosVincLista = response.listaArticulos;
-          console.log(this.productosVincLista);
+          //console.log(this.productosVincLista);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -798,7 +798,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     this._provServ.listarAnticiposDisponiblesProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
+          //console.log(response);
           this.aplica_anticipo_a_proveedor = "";
           this.proveedorAnticipoTotal = response.anticipo_total;
           this.proveedorAnticipoTotalFormat = response.anticipo_total_format;
@@ -843,8 +843,8 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     this.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
     const moneda_CFDI = this.catalogo_monedas_api.find((row: any) => row.code === this.dataCFDI_comprobante_Moneda);
     this.dataCFDI_comprobante_MoneDecimales = moneda_CFDI.decimales;
-    console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
-    console.log(this.dataCFDI_comprobante_obj);
+    //console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
+    //console.log(this.dataCFDI_comprobante_obj);
 
     const nodo_cfdi_relacionados = childNodes.getNodesByName("cfdi:CfdiRelacionados");
     this.llenaCfdiRelacionados(nodo_cfdi_relacionados);
@@ -871,7 +871,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         impuestos.children().forEach((tipo: any) => {
           let iNodo_name = tipo.name();
           const nodes_impuestos = tipo.children();
-          console.log(iNodo_name);
+          //console.log(iNodo_name);
           nodes_impuestos.forEach((impItem: any) => {
             const row_imp = {
               id: (iNodo_name === "cfdi:Retenciones" ? list_retenciones : list_traslados).length + 1,
@@ -884,7 +884,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
               impuesto_relacion_nombre: "",
             };
             if (tipo.name() === "cfdi:Retenciones") {
-              console.log("retenciones item");
+              //console.log("retenciones item");
               list_retenciones.push(row_imp);
               total_retenciones += parseFloat(row_imp.Importe);
             } else {
@@ -896,9 +896,9 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         });
       }
 
-      console.log("total_retenciones: "+total_retenciones )
+      //console.log("total_retenciones: "+total_retenciones )
       if (total_retenciones == 0) {
-        console.log("retenciones data importes");
+        //console.log("retenciones data importes");
         list_retenciones.forEach((calc_reten:any) => {
           total_retenciones += calc_reten.Importe;
         });
@@ -1001,7 +1001,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         activa_desglose: false,
       }
     });
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
 
     this.calcularTotalesGenerales();
 
@@ -1010,7 +1010,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       this.dataCFDI_impuestos_retenidos_total = parseFloat(child.getAttribute('TotalImpuestosRetenidos') || 0);
       this.dataCFDI_impuestos_trasladados_total = parseFloat(child.getAttribute('TotalImpuestosTrasladados') || 0);
       const raiz_impuestos: any = child.children();
-      console.log(raiz_impuestos);
+      //console.log(raiz_impuestos);
 
       this.dataCFDI_impuestos_retenidos_lista = [];
       raiz_impuestos.forEach((rChild: any) => {
@@ -1030,7 +1030,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           } else if (iNodo_name == "cfdi:Traslados") {
             this.dataCFDI_impuestos_trasladados_lista.push(row_impuesto);
           }
-          console.log(rtChild.getAttribute("Base"));
+          //console.log(rtChild.getAttribute("Base"));
         });
       });
     });
@@ -1093,7 +1093,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   obtenUUID(nodo_complemento:any) {
     nodo_complemento.forEach((child: any) => {
       const raiz_complemento: any = child.children();
-      console.log(raiz_complemento)
+      //console.log(raiz_complemento)
       const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
       nodo_timbre_fiscal.forEach((rChild: any) => {
         this.dataCFDIComplemento_obj = {
@@ -1173,7 +1173,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
             list_ubicaciones.push(row_ubicacion);
           });
         });
-        console.log(list_ubicaciones);
+        //console.log(list_ubicaciones);
 
         const nodo_mercancias = raiz_cporte.getNodesByName("cartaporte31:Mercancias");
         nodo_mercancias.forEach((mercr:any) => {
@@ -1297,7 +1297,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           };
           list_mercancias.push(row_merc_raiz);
         });
-        console.log(list_mercancias);
+        //console.log(list_mercancias);
 
         let autotransporte: any = [];
         const nodo_autotransp = raiz_cporte.getNodesByName("cartaporte31:Autotransporte").length > 0 
@@ -1682,7 +1682,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -1707,7 +1707,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -1725,7 +1725,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     const validar = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
     lgProd.prov_relacionado_clave = validar ? event.value : '';
     validar ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(lgProd);
+    //console.log(lgProd);
   }
 
   validaRegClaveProdPRV(lgProd: any) {
@@ -1779,7 +1779,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1797,18 +1797,18 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     row_cfdi_concept.articulo_guardar_tkn = '';
     row_cfdi_concept.articulo_guardar_identificador = '';
     row_cfdi_concept.articulo_homologado_view = false;
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
   }
 
   guardaArticuloCompraXML(row_cfdi_concept: any, token_articulo: any, identificador: any, noIdentificacionXML: any) {
     let gen_art_cat = this.prodservCatGeneral.find((row: any) => row.token_articulo === token_articulo);
 
-    console.log(identificador + " " + noIdentificacionXML);
+    //console.log(identificador + " " + noIdentificacionXML);
     if (identificador == 'Producto') {
       this._comprServ.verificaArticuloProd(this.dataCFDI_emisor_token, token_articulo, identificador).subscribe(
         response => {
           if (response.status == 'success') {
-            console.log(row_cfdi_concept);
+            //console.log(row_cfdi_concept);
             row_cfdi_concept.clasificacion = "";
 
             row_cfdi_concept.articulo_homologado_serie_bool = response.bool_serie;
@@ -1835,22 +1835,22 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
       this._comprServ.verificaArticuloServ(this.dataCFDI_emisor_token, token_articulo, identificador).subscribe(
         response => {
           if (response.status == 'success') {
-            console.log("gen_art_cat.listado " + gen_art_cat.listado)
-            console.log(row_cfdi_concept);
+            //console.log("gen_art_cat.listado " + gen_art_cat.listado)
+            //console.log(row_cfdi_concept);
             row_cfdi_concept.clasificacion = "";
             row_cfdi_concept.articulo_homologado_token = token_articulo;
             row_cfdi_concept.articulo_homologado_identificador = response.identificador;
             row_cfdi_concept.articulo_homologado_logotipo = gen_art_cat.imagen;
             row_cfdi_concept.articulo_homologado_clasificacion = gen_art_cat.clasificacion;
             row_cfdi_concept.articulo_homologado_view = false;
-            console.log(row_cfdi_concept);
+            //console.log(row_cfdi_concept);
             this.functionValidaXmlContentArticulos(row_cfdi_concept);
           }
 
@@ -1868,11 +1868,11 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
   }
 
   activaBotonRetencionesClass(row_cfdi_concept: any) {
@@ -1916,7 +1916,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   toggleRetencion(row: any, row_cfdi_concept: any) {
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
 
     const isExpanded = !!row_cfdi_concept.expandedRowsRetenciones[row.id];
     row_cfdi_concept.expandedRowsRetenciones = {};
@@ -1946,7 +1946,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     row_cfdi_concept.retenciones[posicion]["impuesto_relacionado"] = validacion ? imp.token_catalogo_impuesto : '';
     row_cfdi_concept.retenciones[posicion]["impuesto_relacion_nombre"] = validacion ? imp.folio_impuesto + " " + imp.abreviacion_impuesto : '';
     //validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
   }
 
   habilita_guarda_imp_retencion(row_cfdi_concept: any): Boolean {
@@ -2008,7 +2008,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   toggleTraslado(row: any, row_cfdi_concept: any) {
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
     const isExpanded = !!row_cfdi_concept.expandedRowsTraslados[row.id];
     row_cfdi_concept.expandedRowsTraslados = {};
     if (!isExpanded) {
@@ -2026,7 +2026,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     row_cfdi_concept.traslados[posicion]["impuesto_relacionado"] = validacion ? event.value : '';
     row_cfdi_concept.traslados[posicion]["impuesto_relacion_nombre"] = validacion ? imp.folio_impuesto + " " + imp.abreviacion_impuesto : '';
     //validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
   }
 
   habilita_guarda_imp_traslado(row_cfdi_concept: any): Boolean {
@@ -2054,7 +2054,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   selectUsoArticuloXml(event: any, row_cfdi_concept: any) {
-    console.log(event.value);
+    //console.log(event.value);
     row_cfdi_concept.temp_articulo_uso = event.value != '' ? event.value : '';
 
     if (event.value === 'activo_fijo' && this.listActivosFijos.length === 0) {
@@ -2088,7 +2088,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   verConceptoXMLActivosLista(row_cfdi_concept: any) {
-    console.log(row_cfdi_concept.articulo_homologado_identificador);
+    //console.log(row_cfdi_concept.articulo_homologado_identificador);
     row_cfdi_concept.articulo_homologado_view_activos = !row_cfdi_concept.articulo_homologado_view_activos ? true : false;
   }
 
@@ -2102,7 +2102,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     row_cfdi_concept.temp_activo_fijo = token_activo;
 
     this.expandRowsActivoFijo = { [token_activo]: true };
-    console.log(row_cfdi_concept);
+    //console.log(row_cfdi_concept);
     if (!row_cfdi_concept) return;
   }
 
@@ -2135,7 +2135,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
     this.expandRowsActivoDiferido = { [token_activo]: true };
 
-    console.log(row_cfdi_concept);
+    //console.log(row_cfdi_concept);
 
     if (!row_cfdi_concept) return;
     
@@ -2156,7 +2156,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         amort_fiscal_observaciones: '',
       });
     }
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    //console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
   isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
@@ -2170,28 +2170,28 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     afoli.amort_contable_periodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(amort_cont_periodo) : this.validator.errorSelectBrowser(amort_cont_periodo);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    //console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortContableTiempo(event: any, afoli: any, row_cfdi_concept: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
     afoli.amort_contable_tiempo = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    //console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortContableFechaAPartir(event: any, afoli: any, row_cfdi_concept: any) {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
     afoli.amort_contable_fecha_apartir = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    //console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortContableObservaciones(event: any, afoli: any, row_cfdi_concept: any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
     afoli.amort_contable_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    //console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortFiscalPeriodo(clave:any, afoli: any, row_cfdi_concept: any) {
@@ -2200,28 +2200,28 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     afoli.amort_fiscal_periodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(amort_fisc_periodo) : this.validator.errorSelectBrowser(amort_fisc_periodo);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    //console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortFiscalTiempo(event: any, afoli: any, row_cfdi_concept: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
     afoli.amort_fiscal_tiempo = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    //console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortFiscalFechaAPartir(event: any, afoli: any, row_cfdi_concept: any) {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
     afoli.amort_fiscal_fecha_apartir = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    //console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortFiscalObservaciones(event: any, afoli: any, row_cfdi_concept: any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
     afoli.amort_fiscal_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    //console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
   artActivoDiferidoValidar(row_cfdi_concept: any): Boolean {
@@ -2308,7 +2308,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   functionValidaXmlContentArticulos(row_cfdi_concept: any) {
     try {
       var result_validacion: any = this.validarGeneralArticulo(row_cfdi_concept);
-      console.log(result_validacion);
+      //console.log(result_validacion);
       this.selectvalidatexmlArticulos = result_validacion;
       row_cfdi_concept.activa_desglose = result_validacion;
     } catch (error: any) {
@@ -2452,7 +2452,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
             this.anexosCompraNames.push({ "typoElement": typoElement, "nameFile": nameFile });
             this.anexosCompraDocs.push(file);
 
-            console.log(`Archivo aceptado: ${nameFile}`);
+            //console.log(`Archivo aceptado: ${nameFile}`);
           } else {
             // 4. Manejo de errores específico
             let mensajeError = '';
@@ -2480,11 +2480,11 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   public fileOverCompra(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveCompra(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosCompra(posicion: number) {
@@ -2650,7 +2650,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -2725,7 +2725,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -2788,7 +2788,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

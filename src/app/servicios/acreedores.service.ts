@@ -51,7 +51,7 @@ export class AcreedoresService {
   catalogoAcreedoresGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
     const link = this.url + 'finanzas_catalogos_acreedores_lista_general';
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    console.log(data);
+    //console.log(data);
     const cacheKlave = link+'|'+data;
     this.cache.delete(link + '|' + data);
 
@@ -131,7 +131,7 @@ export class AcreedoresService {
       "solicitud_fecha_contabilizacion":contabilizacion,
       "solicitud_observaciones":observaciones
     };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_solicitar_cancelacion_movim',data)
     .pipe(catchError(this.handlerError));
   }

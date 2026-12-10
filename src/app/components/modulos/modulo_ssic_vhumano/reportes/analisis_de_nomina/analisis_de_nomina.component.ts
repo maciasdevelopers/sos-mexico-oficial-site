@@ -127,7 +127,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -199,7 +199,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
         this.loading = false;
         if (response.status === 'success') {
           this.list_nomina_reportes = response.nominas;
-          console.log(this.list_nomina_reportes);
+          //console.log(this.list_nomina_reportes);
           this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
         } else {
           this.list_nomina_reportes = []; // O manejar mensaje de "sin datos"
@@ -280,7 +280,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -306,7 +306,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    //console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
@@ -361,7 +361,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });
@@ -404,7 +404,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -420,14 +420,14 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
   listando_reportes_deleted_de_nomina() {
     this.nominaServ.catalogo_reportes_eliminados_nomina().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.list_nomina_reportes_eliminados = response.nominas;
-          console.log(this.list_nomina_reportes_eliminados);
+          //console.log(this.list_nomina_reportes_eliminados);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -469,7 +469,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -513,7 +513,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

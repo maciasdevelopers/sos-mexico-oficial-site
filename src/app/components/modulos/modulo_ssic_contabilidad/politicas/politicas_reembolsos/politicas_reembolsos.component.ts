@@ -70,7 +70,7 @@ export class ContabPoliticReemComponent implements OnInit {
       response => {
         if (response.status == "success") {
           this.list_politicas_cont_reem = response.politicas_reem;
-          console.log(this.list_politicas_cont_reem);
+          //console.log(this.list_politicas_cont_reem);
           this.bool_list_reem = true;
         } else {this.bool_list_reem = true;}
       },
@@ -98,11 +98,11 @@ export class ContabPoliticReemComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.new_politica_reem_anexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement+" "+nameFile)
+          //console.log(typoElement+" "+nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             if (this.new_politica_reem_anexos.length > 0) {
@@ -137,14 +137,14 @@ export class ContabPoliticReemComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.new_politica_reem_anexos.length);
+    //console.log(this.new_politica_reem_anexos.length);
   }
 
-  public fileOverPolitReem(event:any){console.log(event);}
-  public fileLeavePolitReem(event:any){console.log(event);}
+  public fileOverPolitReem(event:any){//console.log(event);}
+  public fileLeavePolitReem(event:any){//console.log(event);}
 
   deleteAnexosPolitReem(posicion:any){
     Swal.fire({
@@ -161,7 +161,7 @@ export class ContabPoliticReemComponent implements OnInit {
         if (result.isConfirmed) {
           //this.new_politica_reem_anexos.splice(posicion,1);
           this.new_politica_reem_files.splice(posicion,1);
-          console.log(this.new_politica_reem_anexos.length);
+          //console.log(this.new_politica_reem_anexos.length);
         }
       }
     );

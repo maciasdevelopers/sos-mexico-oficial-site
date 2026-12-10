@@ -143,7 +143,7 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
             this.anexosTransitoNames.push({ "typoElement": typoElement, "nameFile": nameFile });
             this.anexosTransitoDocs.push(file);
 
-            console.log(`Archivo aceptado: ${nameFile}`);
+            //console.log(`Archivo aceptado: ${nameFile}`);
           } else {
             // 4. Manejo de errores específico
             let mensajeError = '';
@@ -171,11 +171,11 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
   }
 
   public fileOverTransito(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveTransito(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosTransito(posicion: number) {

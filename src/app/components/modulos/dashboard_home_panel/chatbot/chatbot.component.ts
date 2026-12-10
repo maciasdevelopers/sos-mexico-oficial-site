@@ -36,7 +36,7 @@ export class ChatbotComponent implements OnInit {
 
   enviarMensaje() {
     if (this.chatForm.valid) {
-      console.log('Mensaje enviado:', this.chatForm.value);
+      //console.log('Mensaje enviado:', this.chatForm.value);
       // Aquí iría la lógica para enviar el mensaje
       this.chatForm.reset();
       this.chatVisible = false;

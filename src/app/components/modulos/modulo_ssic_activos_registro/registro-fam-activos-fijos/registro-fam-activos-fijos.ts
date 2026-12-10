@@ -90,7 +90,7 @@ export class RegistroFamActivosFijosComponent implements OnInit{
       }
     }
     this.categorias_list = filtered;
-    console.log(this.categorias_list);
+    //console.log(this.categorias_list);
   }
 
   keypressProvServClave(event:any){
@@ -105,28 +105,28 @@ export class RegistroFamActivosFijosComponent implements OnInit{
   }
 
   activoCategoriaInput(event:any){
-    console.log(event.value)
+    //console.log(event.value)
     let validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
     this.modeloActFijo.categoria = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modeloActFijo.categoria);
+    //console.log(this.modeloActFijo.categoria);
   }
 
   activoCategoriaSelect(event:any){
-    console.log(event.valor)
+    //console.log(event.valor)
     let categoria = event.valor;
     var new_actf_categoria = document.getElementById("new_actf_categoria");
     let validacion = categoria != '' && this.validator.filtroAlfaNumerico(categoria);
     this.modeloActFijo.categoria = validacion ? categoria : '';
     validacion ? this.validator.correctoInputRow(new_actf_categoria) : this.validator.errorInputRow(new_actf_categoria);
-    console.log(this.modeloActFijo.categoria);
+    //console.log(this.modeloActFijo.categoria);
   }
 
   catCuentaContable(event:any){
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
     this.modeloActFijo.categoriaCuentaContable = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modeloActFijo);
+    //console.log(this.modeloActFijo);
   }
 
   depreciacionContableTipo(clave:any){
@@ -135,7 +135,7 @@ export class RegistroFamActivosFijosComponent implements OnInit{
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dctipo !== 'undefined';
     this.modeloActFijo.depreciacionContableTipo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(new_actf_depcont_tipo) : this.validator.errorSelectBrowser(new_actf_depcont_tipo);
-    console.log(this.modeloActFijo);
+    //console.log(this.modeloActFijo);
   }
 
   depreciacionContablePeriodo(clave:any){
@@ -144,7 +144,7 @@ export class RegistroFamActivosFijosComponent implements OnInit{
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     this.modeloActFijo.depreciacionContablePeriodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(new_actf_depcont_periodo) : this.validator.errorSelectBrowser(new_actf_depcont_periodo);
-    console.log(this.modeloActFijo);
+    //console.log(this.modeloActFijo);
   }
 
   depreciacionContableImporte(event:any){
@@ -182,7 +182,7 @@ export class RegistroFamActivosFijosComponent implements OnInit{
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     this.modeloActFijo.depreciacionFiscalPeriodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(new_actf_depfiscal_periodo) : this.validator.errorSelectBrowser(new_actf_depfiscal_periodo);
-    console.log(this.modeloActFijo);
+    //console.log(this.modeloActFijo);
   }
 
   depreciacionFiscalImporte(event:any){
@@ -262,7 +262,7 @@ export class RegistroFamActivosFijosComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

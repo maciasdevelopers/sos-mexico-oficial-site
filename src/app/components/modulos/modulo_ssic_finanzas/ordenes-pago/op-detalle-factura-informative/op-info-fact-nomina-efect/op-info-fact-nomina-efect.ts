@@ -104,15 +104,15 @@ export class OpDetalleFactNomiEF implements OnChanges{
     const cambioFactura = changes['factura_token'];
     if (cambioFactura) {      
       if (this.factura_token) {
-        console.log(this.factura_token);
+        //console.log(this.factura_token);
         this.nominas_info_view = false;
         this.nominaServ.nominaDesgloseCompleto(this.factura_token).subscribe({
           next: (resp) => {
-            console.log(resp);
+            //console.log(resp);
             if (resp.status === 'success') {
               this.nominas_info_view = true;
               this.data_nominas = resp.reporte_nomina;
-              console.log(this.data_nominas);
+              //console.log(this.data_nominas);
               this.data_nominas.forEach((row:any) => {
                 this.data_nominas_desglose = row.desglose_completo;
               });

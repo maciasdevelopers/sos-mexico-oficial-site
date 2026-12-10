@@ -57,12 +57,12 @@ export class ProvVinculacionUsuarios implements OnInit{
     this._provServ.provNotVincUser().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.list_proveedores_vincular = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -89,7 +89,7 @@ export class ProvVinculacionUsuarios implements OnInit{
         if (vinc_soli.soli_usersVinculadosTotal > 0) {
           this._provServ.proveedorVincularExistenteUser(soli_vinculo_token,proveedor_token).subscribe(
             response => {
-              console.log(response.message);
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 setTimeout(function(){
@@ -135,10 +135,10 @@ export class ProvVinculacionUsuarios implements OnInit{
 
           const password_generada = this.encryptor.generarPassWD(proveedor_token,vinc_soli.soli_vinculo_email);
           var password_db = this.encryptor.santoEncryptPass(password_generada);
-          console.log(password_generada+" "+password_db);
+          //console.log(password_generada+" "+password_db);
           this._provServ.proveedorVincularNuevoUser(soli_vinculo_token,proveedor_token,segundaDataCode,password_db).subscribe(
             response => {
-              console.log(response.message);
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 setTimeout(function(){
@@ -175,7 +175,7 @@ export class ProvVinculacionUsuarios implements OnInit{
                 //emailjs.send(user['email'],contenidoHtml,parametros,'')
                 emailjs.send('service_dejznyj', 'template_v1nh0fl', parametros, 'H1Nl6vkZbsBm1MtNF')
                 .then((response) => {
-                  console.log("success", response.status, response.text);
+                  //console.log("success", response.status, response.text);
                   Swal.fire({
                     position: 'center',
                     icon: 'success',
@@ -184,7 +184,7 @@ export class ProvVinculacionUsuarios implements OnInit{
                     timer: 3000
                   });
                 }, (err) => {
-                  console.log("falla", err);
+                  //console.log("falla", err);
                   Swal.fire({
                     position: 'top-end',
                     icon: 'warning',

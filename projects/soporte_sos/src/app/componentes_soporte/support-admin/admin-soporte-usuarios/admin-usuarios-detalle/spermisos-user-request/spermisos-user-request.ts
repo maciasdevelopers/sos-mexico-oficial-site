@@ -65,7 +65,7 @@ export class SpermisosUserRequest {
   apruebaPermiso(soliPerm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(soliPerm);
+    //console.log(soliPerm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,

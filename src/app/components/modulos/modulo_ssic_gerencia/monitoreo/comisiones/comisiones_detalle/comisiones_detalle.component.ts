@@ -66,7 +66,7 @@ export class GerenciaComisionesDetalleComponent implements OnInit {
     }, 30);
 
     this.comision_detalle();
-    console.log(this.identidad.emp_token);
+    //console.log(this.identidad.emp_token);
     this.listen();
   }
 
@@ -85,7 +85,7 @@ export class GerenciaComisionesDetalleComponent implements OnInit {
     this.comi_serv.comision_detalle_get_data(this.tokenComision).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayComisionDetalle = response.comi_contenido;
           this.folio_comision = this.arrayComisionDetalle[0]["folio_comision"];
 
@@ -93,7 +93,7 @@ export class GerenciaComisionesDetalleComponent implements OnInit {
             const row = this.arrayComisionDetalle[a];
           }
 
-          console.log(this.arrayComisionDetalle);
+          //console.log(this.arrayComisionDetalle);
           //this.comi_proyecto = row["comision_proyecto"];
           //this.comi_empleado_token = row["usuario_comision_tkn"];
           //this.comi_empleado_nombre = row["usuario_comision_name"];
@@ -113,7 +113,7 @@ export class GerenciaComisionesDetalleComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

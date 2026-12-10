@@ -113,7 +113,7 @@ export class ActFijosService {
     const formData = new FormData();
     formData.append('imgActClassCaarga', imgActClassCaarga, imgActClassCaarga.name);
     formData.append('datosclass',JSON.stringify({"cActConcepto":cActConcepto,"cActContable":cActContable,"cActFiscal":cActFiscal}));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_agregaclassactivo',formData)
     .pipe(catchError(this.handlerError));
   }
@@ -162,7 +162,7 @@ export class ActFijosService {
     } else {
       formdataCompra.append('imagenEvidenciaPdf','');
     }
-    console.log(arrayActFijos);
+    //console.log(arrayActFijos);
     formdataCompra.append('dataCompra',JSON.stringify({"token_compra":token_compras,"arrayActFijos":arrayActFijos}));
 
     return this._httpClient.post(this.url+'egresos_compras_buyrecibeactfijos',formdataCompra).pipe(
@@ -172,7 +172,7 @@ export class ActFijosService {
 
   guardarRecepcionActivos(token_compras:any,activos_fijos:any):Observable<any>{
     let json = JSON.stringify({"token_compra":token_compras,"activos_fijos":activos_fijos});
-    console.log(json);
+    //console.log(json);
     let data = {"token_compra":token_compras,"activos_fijos":activos_fijos};
     return this._httpClient.post(this.url+'inventarios_movimientos_recibe_activo',data).pipe(
       catchError(this.handlerError)
@@ -187,7 +187,7 @@ export class ActFijosService {
 
   activoFijoDetalleToDeprec(token_activof_unidad:string):Observable<any>{
     let json = JSON.stringify({"token_activof_unidad":token_activof_unidad});
-    console.log(json);
+    //console.log(json);
     let data = {"token_activof_unidad":token_activof_unidad};
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_detalle_to_deprec',data)
     .pipe(catchError(this.handlerError));
@@ -201,7 +201,7 @@ export class ActFijosService {
       "gasto_contable_manual":gasto_contable_manual,
       "deduccion_de_inversion_manual":deduccion_de_inversion_manual
     });
-    console.log(json);
+    //console.log(json);
     let data = {
       "token_activof_unidad":token_activof_unidad,
       "fecha_contabilizacion":fecha_contabilizacion,
@@ -215,7 +215,7 @@ export class ActFijosService {
   
   activoFijoDeprecionesRegistradas(token_activof_unidad:string):Observable<any>{
     let json = JSON.stringify({"token_activof_unidad":token_activof_unidad});
-    console.log(json);
+    //console.log(json);
     let data = {"token_activof_unidad":token_activof_unidad};
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_depreciaciones_registradas',data)
     .pipe(catchError(this.handlerError));
@@ -223,7 +223,7 @@ export class ActFijosService {
 
   activoFijoMejorasRegistradas(token_activof_unidad:string):Observable<any>{
     let json = JSON.stringify({"token_activof_unidad":token_activof_unidad});
-    console.log(json);
+    //console.log(json);
     let data = {"token_activof_unidad":token_activof_unidad};
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_mejoras_registradas',data)
     .pipe(catchError(this.handlerError));
@@ -231,7 +231,7 @@ export class ActFijosService {
 
   guardarFechaDepreciacionActivos(token_activof_unidad:string,fecha_iniciar_depreciacion:string):Observable<any>{
     let json = JSON.stringify({"token_activof_unidad":token_activof_unidad,"fecha_iniciar_depreciacion":fecha_iniciar_depreciacion});
-    console.log(json);
+    //console.log(json);
     let data = {"token_activof_unidad":token_activof_unidad,"fecha_iniciar_depreciacion":fecha_iniciar_depreciacion};
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_inicia_depreciacion',data).pipe(
       catchError(this.handlerError)
@@ -240,7 +240,7 @@ export class ActFijosService {
 
   bloqueaDepreciacionActivos(token_activof_unidad:string,fecha_bloqueo_deprec:string):Observable<any>{
     let json = JSON.stringify({"token_activof_unidad":token_activof_unidad,"fecha_bloqueo_deprec":fecha_bloqueo_deprec});
-    console.log(json);
+    //console.log(json);
     let data = {"token_activof_unidad":token_activof_unidad,"fecha_bloqueo_deprec":fecha_bloqueo_deprec};
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_bloquea_depreciacion',data).pipe(
       catchError(this.handlerError)
@@ -249,7 +249,7 @@ export class ActFijosService {
 
   desbloqueaDepreciacionActivos(token_activof_unidad:string,fecha_de_desbloqueo:string,fecha_proximo_corte:string):Observable<any>{
     let json = JSON.stringify({"token_activof_unidad":token_activof_unidad,"fecha_de_desbloqueo":fecha_de_desbloqueo,"fecha_reinicio_deprec":fecha_proximo_corte});
-    console.log(json);
+    //console.log(json);
     let data = {"token_activof_unidad":token_activof_unidad,"fecha_de_desbloqueo":fecha_de_desbloqueo,"fecha_reinicio_deprec":fecha_proximo_corte};
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_desbloquea_depreciacion',data).pipe(
       catchError(this.handlerError)

@@ -63,7 +63,7 @@ export class OpDetalleFactAnticipo implements OnChanges{
         this.anticipo_info_view = false;
         this.prov_serv.desgloseAnticipoOrdenPago(this.factura_token).subscribe({
           next: (resp) => {
-            console.log(resp);
+            //console.log(resp);
             if (resp.status === 'success') {
               this.data_anticipo_detalle = resp.anticipos_registrados;
               this.anticipo_info_view = true;

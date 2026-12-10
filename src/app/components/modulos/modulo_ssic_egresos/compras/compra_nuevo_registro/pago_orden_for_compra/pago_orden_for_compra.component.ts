@@ -129,14 +129,14 @@ export class PagoOrdenForCompraComponent implements OnInit {
     this.relInterna.mensajeCompraPagar$.subscribe(
       (mensaje: any) => {
         if (mensaje == "nuevo_registro") {
-          console.log(mensaje)
+          //console.log(mensaje)
           this.relInterna.token_compras$.subscribe(
             (json_content: any) => {
               this.monedas_lista();
               this.showCajasRegistradas();
               this.getCuentasBancarias();
               this.getMonederosElectronicos();
-              console.log(json_content);
+              //console.log(json_content);
               const data = JSON.parse(json_content);
               this.orden_de_pago_para_compra(data.token_compras, data.token_ordenPago);
               this.ordenes_pago_for_compra_prv_token = data.token_proveedor;
@@ -152,13 +152,13 @@ export class PagoOrdenForCompraComponent implements OnInit {
   orden_de_pago_para_compra(token_compras: any, token_ordenPago: any) {
     this.ordenPago.listaordenespagoparacompras(token_compras, token_ordenPago).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.ordenes_pago_for_compra = response.orden_generada;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -189,7 +189,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -198,14 +198,14 @@ export class PagoOrdenForCompraComponent implements OnInit {
   showCajasRegistradas() {
     this._cajServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           //this.listaCajasRegistradas = response.caja.filter((caj:any) => caj.saldofloat > 0);
           this.listaCajasRegistradas = response.caja;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -218,7 +218,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -226,13 +226,13 @@ export class PagoOrdenForCompraComponent implements OnInit {
   getMonederosElectronicos() {
     this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.listaCuentasMonederoElectronico = response.monedero;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -241,8 +241,8 @@ export class PagoOrdenForCompraComponent implements OnInit {
     this.provSer.listarAnticiposDisponiblesProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
-          console.log(response.anticipos_registrados);
+          //console.log(response);
+          //console.log(response.anticipos_registrados);
           this.aplica_anticipo_a_proveedor = "";
           this.proveedorAnticipoTotal = response.anticipo_total;
           this.proveedorAnticipoTotalFormat = response.anticipo_total_format;
@@ -257,7 +257,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     this.provSer.listarSaldosDisponiblesProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response.saldos_registrados);
+          //console.log(response.saldos_registrados);
           this.ordenes_pago_listaProceso_prv_saldos_a_favor = response.saldos_registrados;
         }
       }
@@ -275,7 +275,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
   }
 
   changeMonedaPagoSave(opcion: any) {
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     this.pay_order_moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
@@ -301,7 +301,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     const validacion = token_caja != "" && typeof caja !== 'undefined';
     caja.select_for_pagos = validacion ? event.checked : false;
     caja.monto_aplicar = validacion && caja.saldofloat < this.ordenes_pago_adeudo() ? caja.saldofloat : 0;
-    console.log(caja);
+    //console.log(caja);
     this.aumentaImporteAll();
   }
 
@@ -311,7 +311,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     caja_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumentaImporteAll() : null;
-    console.log(caja_list);
+    //console.log(caja_list);
   }
 
   selectCuentaDisp(event: any, token_cuenta: any) {
@@ -319,7 +319,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     const validacion = token_cuenta != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
     cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumentaImporteAll();
   }
 
@@ -346,7 +346,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -354,7 +354,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -365,7 +365,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -378,7 +378,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     cuent_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumentaImporteAll() : null;
-    console.log(cuent_list);
+    //console.log(cuent_list);
   }
 
   selectMonederoElectronicoDisp(event: any, token_cuentaMon: any) {
@@ -386,7 +386,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     const validacion = token_cuentaMon != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
     cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumentaImporteAll();
   }
 
@@ -395,7 +395,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     const validacion = token_cuentaMon != "" && typeof moned !== 'undefined';
     moned.select_for_pagos = validacion ? event.checked : false;
     moned.monto_aplicar = validacion && moned.saldofloat < this.ordenes_pago_adeudo() ? moned.saldofloat : 0;
-    console.log(moned);
+    //console.log(moned);
     this.aumentaImporteAll();
   }
 
@@ -426,7 +426,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
       sald.monto_aplicar = sald.monto_real < this.ordenes_pago_adeudo() ? sald.monto_real : 0;
     }
 
-    console.log(sald);
+    //console.log(sald);
     this.aumentaImporteAll();
   }
 
@@ -436,7 +436,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     sald.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumentaImporteAll() : null;
-    console.log(sald);
+    //console.log(sald);
   }
 
   keyupOrdenPImportePorPagar(event: any, token_ordenPago: any) {
@@ -457,7 +457,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     });
 
     const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
-    console.log(cuent_list.length);
+    //console.log(cuent_list.length);
     cuent_list.forEach((account: any) => {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
       suma_order_importe += aplicar;
@@ -478,7 +478,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     });
 
     this.pay_order_importe = suma_order_importe + parseFloat(this.pay_importe.toString());
-    console.log(this.pay_order_importe);
+    //console.log(this.pay_order_importe);
     if (this.ordenes_pago_for_compra.length == 1) {
       let ord = this.ordenes_pago_for_compra[0];
       ord.importe_por_pagar = this.pay_order_importe > ord.importe_restante ? ord.importe_restante : this.pay_order_importe;
@@ -539,11 +539,11 @@ export class PagoOrdenForCompraComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsOrdPayAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.ordPayAnexosNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -579,18 +579,18 @@ export class PagoOrdenForCompraComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsOrdPayAnexos.length);
+    //console.log(this.docsOrdPayAnexos.length);
   }
 
   public fileOverPagoOrden(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeavePagoOrden(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosPagoOrden(posicion: any) {
@@ -609,7 +609,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
           this.filespayOrder.splice(posicion, 1);
           this.docsOrdPayAnexos.splice(posicion, 1);
           this.ordPayAnexosNames.splice(posicion, 1);
-          console.log(this.docsOrdPayAnexos.length);
+          //console.log(this.docsOrdPayAnexos.length);
         }
       }
     );
@@ -660,7 +660,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     this.pay_order_moneda_code = "";
     this.pay_order_moneda_decimales = 0;
     //this.validator.limpiaInputRow(document.getElementById("pagos_moneda"));
-    console.log("pagos_moneda");
+    //console.log("pagos_moneda");
     this.pay_order_tipo_cambio = 1.00;
     //this.validator.limpiaInputRow(document.getElementById("pagos_tipo_cambio"));
     //$("#pagos_tipo_cambio").val(this.pay_order_tipo_cambio);

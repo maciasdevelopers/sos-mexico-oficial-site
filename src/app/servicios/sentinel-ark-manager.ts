@@ -34,7 +34,7 @@ export class SentinelArkManager {
 
   //logins
   inicia_session_usuario_main(usuarioArray: sessionModelo) :Observable<any>{
-    console.log(JSON.stringify(usuarioArray));
+    //console.log(JSON.stringify(usuarioArray));
     const url_completa = `${this.url}usuario_login_main`;
     let headers = new HttpHeaders().set('Content-Type','application/json');
     return this.http.post(url_completa,usuarioArray, {headers: headers,withCredentials: true})
@@ -44,7 +44,7 @@ export class SentinelArkManager {
   //actualizacion de constraseñas
   sendCodePassUpdate(usuarioArray: sessionModelo, gettoken: boolean | null) :Observable<any>{
     let json = JSON.stringify(usuarioArray);
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     return this.http.post(this.url+'save_codigopass_ssic',parametros, {headers: headers}).pipe(catchError(this.handlerError)); // enviar las peticiones ajax
@@ -52,7 +52,7 @@ export class SentinelArkManager {
 
   verifCodePassUpdate(user_token_text:any,code_verif_txt:any) :Observable<any>{
     let json = JSON.stringify({"user_token":user_token_text,"code_verif":code_verif_txt});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     return this.http.post(this.url+'verif_codigopass_ssic',parametros, {headers: headers}); // enviar las peticiones ajax
@@ -64,7 +64,7 @@ export class SentinelArkManager {
       "newPassword":this.encryptor.santoEncryptPass(newPassword),
       "confirmPassword":this.encryptor.santoEncryptPass(confirmPassword)
     };
-    console.log(data)
+    //console.log(data)
     return this.http.post(this.url+'keter_davidic_update_escudos',data)
     .pipe(catchError(this.handlerError))
   }
@@ -76,7 +76,7 @@ export class SentinelArkManager {
       "passPrimera":this.encryptor.santoEncryptPass(passPrimera),
       "passSegunda":this.encryptor.santoEncryptPass(passSegunda)
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.http.post(this.url+'reset_passwpord_ssic',parametros,{headers: headers}).pipe(catchError(this.handlerError));
   }
@@ -84,7 +84,7 @@ export class SentinelArkManager {
   //sesiones inciadas
   tiempo_inactivo_contador():void{
     this.detener_actividad_vigilancia();
-    console.log('inactivo');
+    //console.log('inactivo');
     this.activo = new NotIdle()
       .whenInteractive()
       .within(5, 1000)
@@ -113,7 +113,7 @@ export class SentinelArkManager {
   }
 
   inactividad_alerta():void{
-    console.log('inactivo');
+    //console.log('inactivo');
     if (localStorage.getItem('user_code')) {
       this.detener_actividad_vigilancia();
       let segundosRestantes = 60;

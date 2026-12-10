@@ -34,14 +34,14 @@ export class UsuariosService {
 
   usuarios_catalogo_desglose(usuario_token:any): Observable<any>{
     let data = {"usuario_token":usuario_token};
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(`${this.apiUrl}usuarios_desglose_completo`,data)
     .pipe(catchError(this.handlerError));
   }
 
   recrea_user_email_access(usuario_token:string,email_encriptado:string): Observable<any>{
     let data = {"usuario_token":usuario_token,"email_encriptado":email_encriptado};
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(`${this.apiUrl}usuario_recrea_access_email`,data)
     .pipe(catchError(this.handlerError));
   }
@@ -88,7 +88,7 @@ export class UsuariosService {
       "user_permiso_ver_documentos":user_permiso_ver_documentos,
       "user_empresas":user_empresas
     };
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(`${this.apiUrl}registrar_usuario_nuevo`,data)
     .pipe(catchError(this.handlerError));
   }

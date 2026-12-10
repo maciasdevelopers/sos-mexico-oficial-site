@@ -24,11 +24,11 @@ export class PermissionDeniedComponent implements OnInit {
       this.url_denegado_link = global.url_denegado_link;
       this.home_link = global.home_link;
     }
-    console.log("url_denegado_name "+global.url_denegado_name+" url_denegado_link "+global.url_denegado_link);
+    //console.log("url_denegado_name "+global.url_denegado_name+" url_denegado_link "+global.url_denegado_link);
   }
 
   reintentoIngreso(){
-    console.log(this.url_denegado_link);
+    //console.log(this.url_denegado_link);
     this.routerr.navigate(['./'+this.url_denegado_link]);
   }
 

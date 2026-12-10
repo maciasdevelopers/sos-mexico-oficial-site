@@ -83,7 +83,7 @@ export class VHumanoSolicitudesCancelacion implements OnInit, OnDestroy {
     this.relInterna.mensajeSoliCancelVHUM$.subscribe(
       (mensaje: any) => {
         if (mensaje == "vhum_cancelacion_realizada") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.list_cancel_soli.length === 0) this.ver_solicitudes_cancelacion('hoy');
         }
       }
@@ -170,12 +170,12 @@ export class VHumanoSolicitudesCancelacion implements OnInit, OnDestroy {
 
     this.vhumCancelServ.solicitud_cancelacion_nomina_especie(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.windowSoliCancelacionNominaESPInfo = true;
           this.desglose_soli_cancel_nomina_especie = response.canceled_nomina_especie; 
           this.desglose_solicitud_cancel_nomina_especie = response.data_nomina_especie;
-          console.log(this.desglose_solicitud_cancel_nomina_especie);
+          //console.log(this.desglose_solicitud_cancel_nomina_especie);
         } else {
           let translate_response = this.translate.instant(response.message);
           Swal.fire({
@@ -188,7 +188,7 @@ export class VHumanoSolicitudesCancelacion implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -205,8 +205,8 @@ export class VHumanoSolicitudesCancelacion implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelNominaEspecie(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -249,7 +249,7 @@ export class VHumanoSolicitudesCancelacion implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

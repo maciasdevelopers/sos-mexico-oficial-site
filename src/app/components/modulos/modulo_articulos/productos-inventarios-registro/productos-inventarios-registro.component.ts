@@ -117,11 +117,11 @@ export class ProductosInventariosRegistroComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayClasifProductos = response.categorias;
-          console.log(this.arrayClasifProductos);
+          //console.log(this.arrayClasifProductos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -130,12 +130,12 @@ export class ProductosInventariosRegistroComponent implements OnInit {
     this._medidasCat.inventUnidadesMedidaEnabledCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listaUMedida);
+          //console.log(response.listaUMedida);
           this.unidadMedidaCatalogoApi = response.listaUMedida;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -144,12 +144,12 @@ export class ProductosInventariosRegistroComponent implements OnInit {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -170,7 +170,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
         this.arrayCatProv = response.status == 'success' ? response.proveedores : [];
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -190,7 +190,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
   }
 
   selectClassProd(opcion: any) {
-    console.log(opcion.token_genero);
+    //console.log(opcion.token_genero);
     var selectedCatProd = document.getElementById("selectedCatProd");
     let prd = this.arrayClasifProductos.find((row: any) => opcion.token_genero != '' && row.token_genero == opcion.token_genero);
     this.classProdAlta = typeof prd !== 'undefined' ? prd.clasificacion_token : '';
@@ -208,7 +208,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -236,7 +236,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
   validaStockProd() {
     var textStockmin = document.getElementById("textStockmin");
     var textStockmax = document.getElementById("textStockmax");
-    console.log(this.modelProd.stock_min + " < " + this.modelProd.stock_max);
+    //console.log(this.modelProd.stock_min + " < " + this.modelProd.stock_max);
     const validacion = parseInt("" + this.modelProd.stock_min) > 0 && parseInt("" + this.modelProd.stock_max) > 0 && parseInt("" + this.modelProd.stock_max) > parseInt("" + this.modelProd.stock_min);
     this.boolValidacionStock = validacion ? true : false;
     validacion ? this.validator.correctoInputRow(textStockmin) : this.validator.errorInputRow(textStockmin);
@@ -287,7 +287,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
     this.modelProd.cuenta_contable = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelProd.moneda_codigo);
+    //console.log(this.modelProd.moneda_codigo);
   }
 
   checkUsoDestinoProducto(tipo_uso: any) {
@@ -436,7 +436,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
     const prov_row = this.arrayCatProv.find((row: any) => row.token_cat_proveedores === token_cat_proveedores);
     prov_row.asigned_clave = validar ? event.value : '';
     validar ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(prov_row);
+    //console.log(prov_row);
   }
 
   keypressProvProdClave(event: any) {
@@ -456,7 +456,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsReemAnexos.push(file,droppedFile.relativePath);
           var nameFile = file.name;
           if (file.size <= 2000000 && this.validator.filtroTipoArchivo(file.type) == true) {
@@ -484,18 +484,18 @@ export class ProductosInventariosRegistroComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log("docsReemAnexos.length " + this.docsProdAnexos.length);
+    //console.log("docsReemAnexos.length " + this.docsProdAnexos.length);
   }
 
   public fileOverProd(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveProd(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosProd(posicion: any) {
@@ -513,7 +513,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
         if (result.isConfirmed) {
           this.docsProdAnexos.splice(posicion, 1);
           this.productosFiles.splice(posicion, 1);
-          console.log(this.docsProdAnexos.length);
+          //console.log(this.docsProdAnexos.length);
         }
       }
     );
@@ -552,7 +552,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
         this.btnVerFormulario = false;
         this.progressBarRegistro = true;
         const filterPrv = this.arrayCatProv.filter((row: any) => row.encendido === true);
-        console.log(filterPrv);
+        //console.log(filterPrv);
         for (let i = 0; i < filterPrv.length; i++) {
           const proveedor = filterPrv[i];
           this.arrayClaveProvProd.push({
@@ -597,7 +597,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

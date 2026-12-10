@@ -166,7 +166,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
   }
 
   procesar_respuesta_activo(response: any){
-    console.log(response)
+    //console.log(response)
     this.loading = false;
     if (response.status === 'success') {
       this.listActivosTrue = response.datosActivo;
@@ -177,7 +177,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
   }
 
   error_alerta_activo(error: any){
-    console.log(error)
+    //console.log(error)
     this.loading = false;
     console.error('Error al cargar compras:', error);
     this.listActivosTrue = [];
@@ -193,7 +193,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
     this._actFijo.viewActivoFijo(token_act_fijo).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosActivo);
+          //console.log(response.datosActivo);
           this.modal_activo_familia_detalle = true;
           this.detalleActivoFijo = response.datosActivo;
           this.detalleActivoFijo.forEach((act: any) => {
@@ -222,7 +222,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -237,7 +237,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
       }
     }
     this.categorias_list = filtered;
-    console.log(this.categorias_list);
+    //console.log(this.categorias_list);
   }
 
   keypressProvServClave(event: any) {
@@ -253,22 +253,22 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
 
   activoCategoriaInput(event: any, token_act_fijos: string) {
     const actdata = this.detalleActivoFijo.find((act: any) => act.token_act_fijos === token_act_fijos);
-    console.log(event.value)
+    //console.log(event.value)
     this.modeloActFijo.categoria = event.value;
     let validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && typeof actdata !== 'undefined' && this.modeloActFijo.categoria != actdata.categoria;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modeloActFijo.categoria);
+    //console.log(this.modeloActFijo.categoria);
   }
 
   activoCategoriaSelect(event: any, token_act_fijos: string) {
     const actdata = this.detalleActivoFijo.find((act: any) => act.token_act_fijos === token_act_fijos);
-    console.log(event.valor)
+    //console.log(event.valor)
     let categoria = event.valor;
     var new_actf_categoria = document.getElementById("new_actf_categoria");
     this.modeloActFijo.categoria = categoria;
     let validacion = categoria != '' && this.validator.filtroAlfaNumerico(categoria) && typeof actdata !== 'undefined' && this.modeloActFijo.categoria != actdata.categoria;
     validacion ? this.validator.correctoInputRow(new_actf_categoria) : this.validator.errorInputRow(new_actf_categoria);
-    console.log(this.modeloActFijo.categoria);
+    //console.log(this.modeloActFijo.categoria);
   }
 
   catCuentaContable(event:any,token_act_fijos: string) {
@@ -276,7 +276,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
     this.modeloActFijo.categoriaCuentaContable = event.value;
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && typeof actdata !== 'undefined' && this.modeloActFijo.categoriaCuentaContable != actdata.categoria_cuenta_contable;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modeloActFijo);
+    //console.log(this.modeloActFijo);
   }
 
   depreciacionContableTipo(clave: any, token_act_fijos: string) {
@@ -286,7 +286,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
     this.modeloActFijo.depreciacionContableTipo = clave;
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dctipo !== 'undefined' && typeof actdata !== 'undefined' && this.modeloActFijo.depreciacionContableTipo != actdata.deprec_contable_tipo;
     validacion ? this.validator.correctoSelectBrowser(new_actf_depcont_tipo) : this.validator.errorSelectBrowser(new_actf_depcont_tipo);
-    console.log(this.modeloActFijo);
+    //console.log(this.modeloActFijo);
   }
 
   depreciacionContablePeriodo(clave: any, token_act_fijos: string) {
@@ -296,7 +296,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
     this.modeloActFijo.depreciacionContablePeriodo = clave;
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined' && typeof actdata !== 'undefined' && this.modeloActFijo.depreciacionContablePeriodo != actdata.deprec_contable_periodo;
     validacion ? this.validator.correctoSelectBrowser(new_actf_depcont_periodo) : this.validator.errorSelectBrowser(new_actf_depcont_periodo);
-    console.log(this.modeloActFijo);
+    //console.log(this.modeloActFijo);
   }
 
   depreciacionContableImporte(event: any, token_act_fijos: string) {
@@ -339,7 +339,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
     this.modeloActFijo.depreciacionFiscalPeriodo = clave;
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined' && typeof actdata !== 'undefined' && this.modeloActFijo.depreciacionFiscalPeriodo != actdata.deprec_fiscal_periodo;
     validacion ? this.validator.correctoSelectBrowser(new_actf_depfiscal_periodo) : this.validator.errorSelectBrowser(new_actf_depfiscal_periodo);
-    console.log(this.modeloActFijo);
+    //console.log(this.modeloActFijo);
   }
 
   depreciacionFiscalImporte(event: any, token_act_fijos: string) {
@@ -431,7 +431,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -461,7 +461,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -482,7 +482,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -510,7 +510,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -540,7 +540,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

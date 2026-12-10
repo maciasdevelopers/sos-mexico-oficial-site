@@ -228,15 +228,15 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
 
   probarTextPhone(){
     if (this.phoneForm.valid) {
-      console.log(this.phoneForm);
+      //console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
-      console.log(this.phoneForm.value.telefono);
+      //console.log(this.phoneForm.value.telefono);
       const phone = this.phoneForm.value.telefono;
       if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
+        //console.log('Número internacional:', phone.internationalNumber);
+        //console.log('Número nacional:', phone.nationalNumber);
+        //console.log('Código de país:', phone.countryCode);
+        //console.log('Dial code:', phone.dialCode);
       }
     }
   }
@@ -308,7 +308,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
             this.anexosLogisticaNames.push({ "typoElement": typoElement, "nameFile": nameFile });
             this.anexosLogisticaDocs.push(file);
 
-            console.log(`Archivo aceptado: ${nameFile}`);
+            //console.log(`Archivo aceptado: ${nameFile}`);
             this.cd.detectChanges();
           } else {
             // 4. Manejo de errores específico
@@ -333,11 +333,11 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
   }
 
   public fileOverLogistica(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveLogistica(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosLogistica(posicion: number) {
@@ -444,7 +444,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         );*/

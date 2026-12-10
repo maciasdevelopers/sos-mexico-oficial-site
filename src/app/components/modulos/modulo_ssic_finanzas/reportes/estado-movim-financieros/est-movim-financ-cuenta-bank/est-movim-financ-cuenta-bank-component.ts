@@ -83,13 +83,13 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
   recargaListaCuentaBancaria(){
     this.cuentaBan.catCuentasBancariasCompras('all_partidas','','').subscribe(
       response =>{
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.arrayCuentBanc = response.cuentas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -141,7 +141,7 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
   verMovimientosCuenta(){
     this.mov_finan.listMovimFinanCuentaBancaria(this.token_cuenta_banc,this.mov_cuenta_periodo_inicio,this.mov_cuenta_periodo_fin).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           const cuenta_banc = this.arrayCuentBanc.find((row: any) => row.token_cuenta === this.token_cuenta_banc);
           this.name_cuenta_banc = cuenta_banc.cuenta_bancaria;
@@ -157,7 +157,7 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }

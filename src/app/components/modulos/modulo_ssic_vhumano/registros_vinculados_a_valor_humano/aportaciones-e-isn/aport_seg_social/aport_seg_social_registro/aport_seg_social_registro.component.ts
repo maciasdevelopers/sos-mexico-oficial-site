@@ -130,14 +130,14 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
   descarga_centros_de_trabajo() {
     this.ctraserv.catalogoGeneralCentrosTrabajo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.catalogo_registros_patronales = response.cent_trab;
-          console.log(this.catalogo_registros_patronales);
+          //console.log(this.catalogo_registros_patronales);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -164,7 +164,7 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
 
   selectPeriodoPagoSegurosIMSS(){
     var periodo_imss = document.getElementById("periodo_imss");
-    console.log(this.periodo_pago_seguros_imss);
+    //console.log(this.periodo_pago_seguros_imss);
     const anio = this.periodo_pago_seguros_imss.getFullYear();
     const mes = this.periodo_pago_seguros_imss.getMonth() + 1;
     const validacion = anio != '' && this.validator.filtroNum(anio) && mes != '' && this.validator.filtroNum(mes);
@@ -303,7 +303,7 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
         this.desglose_total_cuotas[rowIndex].total = this.roundToCents(p + o);
       }
     }
-    console.log(this.desglose_total_cuotas);
+    //console.log(this.desglose_total_cuotas);
     this.recalcularTodo();
   }
 
@@ -427,7 +427,7 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
       this.docsAporSSOCIALAnexos.push(file);
     }
 
-    console.log(this.docsAporSSOCIALAnexos.length);
+    //console.log(this.docsAporSSOCIALAnexos.length);
   }
   
   private obtenerArchivo(entry: FileSystemFileEntry): Promise<File> {
@@ -435,11 +435,11 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
   }
 
   public fileOverApSegSocial(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveApSegSocial(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosApSegSocial(posicion:any){
@@ -458,7 +458,7 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
           this.filesAporSSOCIAL.splice(posicion,1);
           this.docsAporSSOCIALAnexos.splice(posicion,1);
           this.AporSSOCIALAnexosNames.splice(posicion,1);
-          console.log(this.docsAporSSOCIALAnexos.length);
+          //console.log(this.docsAporSSOCIALAnexos.length);
         }
       }
     );

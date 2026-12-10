@@ -132,14 +132,14 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   recargaEstablecimientos(){
     this.estabServ.listaEstablecimientoscomplete().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.establecimientos_registrados = response.listaEstablecimientos;
-          console.log(this.establecimientos_registrados);
+          //console.log(this.establecimientos_registrados);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -159,7 +159,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
           this.arrayDetalleCompra = response.compras;
           //this.rfcProveedor = response.compras[0]['rfc'];
           //console.log(response.compras[0]['validaTimerFact']);
-          console.log(this.arrayDetalleCompra);
+          //console.log(this.arrayDetalleCompra);
           this.arrayDetalleCompra.forEach((row:any) => {
             this.productos_lista = row.productos;
             this.activos_fijos_lista = row.activos_fijos;
@@ -169,7 +169,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -218,7 +218,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
     const validacion = opcion.estab_folio != '' && this.validator.filtroAlfaNumerico(opcion.estab_folio) && typeof estab !== 'undefined'; 
     prodList.establecimiento = validacion ? estab.token_establecimiento : '';
     validacion ? this.validator.correctoSelectBrowser(recept_estab) : this.validator.errorSelectBrowser(recept_estab);
-    console.log(prodList)
+    //console.log(prodList)
   }
 
   productoValidaRegistroRecep(prodList:any): boolean {
@@ -261,7 +261,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -292,19 +292,19 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   }
     
   activoFijoFoliadoSerie(event:any,actfList:any) {
-    console.log(event.value);
+    //console.log(event.value);
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && actfList;
     actfList.unidad_serie = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(actfList);
+    //console.log(actfList);
   }
 
   activoFijoFoliadoOtros(event:any,actfList:any) {
-    console.log(event.value);
+    //console.log(event.value);
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && actfList;
     actfList.unidad_otros = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(actfList);
+    //console.log(actfList);
   }
 
   activoFijoObservacionesFinales(event:any,actfList:any){
@@ -323,13 +323,13 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   }
 
   activoFijoEstablecimiento(opcion:any,actfList:any){
-    console.log(opcion);
+    //console.log(opcion);
     var recept_estab = document.getElementById('new_ord_recept_estab_'+actfList.token_activof_unidad);
     const estab = this.establecimientos_registrados.find((row:any) => row.estab_folio === opcion.estab_folio);
     const validacion = opcion.estab_folio != '' && this.validator.filtroAlfaNumerico(opcion.estab_folio) && typeof estab !== 'undefined'; 
     actfList.establecimiento = validacion ? estab.token_establecimiento : '';
     validacion ? this.validator.correctoSelectBrowser(recept_estab) : this.validator.errorSelectBrowser(recept_estab);
-    console.log(actfList.establecimiento)
+    //console.log(actfList.establecimiento)
   }
 
   activoFijoValidaRegistroRecep(actfList:any): boolean {
@@ -348,7 +348,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        console.log(actfList.token_activof_unidad);
+        //console.log(actfList.token_activof_unidad);
         const art_activo = this.activos_fijos_lista.filter((row:any) => row.token_activof_unidad === actfList.token_activof_unidad);//token_activof_unidad
         this.actFijo.guardarRecepcionActivos(token_compras,art_activo).subscribe(
           response => {
@@ -374,7 +374,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -62,12 +62,12 @@ export class ClienteInfoCreditos implements OnInit{
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogo_monedas_api = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -145,7 +145,7 @@ export class ClienteInfoCreditos implements OnInit{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        console.log(clientInfo.creditos_dias_edit);
+        //console.log(clientInfo.creditos_dias_edit);
         this._clientServ.actualizaCreditosCliente(
           clientInfo.token_cliente,
           clientInfo.creditos_token_creditos,
@@ -156,7 +156,7 @@ export class ClienteInfoCreditos implements OnInit{
           clientInfo.creditos_comienza_edit,
         ).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function(){
@@ -197,7 +197,7 @@ export class ClienteInfoCreditos implements OnInit{
             index["creditos_comienza_edit"],
           ).subscribe(
             response => {
-              console.log(response.message);
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 setTimeout(function(){
@@ -245,7 +245,7 @@ export class ClienteInfoCreditos implements OnInit{
       if (result.isConfirmed) {
         this._clientServ.eliminaCreditosCliente(token_cliente,creditos_token_creditos).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function(){

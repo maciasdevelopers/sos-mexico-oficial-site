@@ -85,7 +85,7 @@ export class AltaPromocionesIngresosComponent implements OnInit {
   }
 
   cuotaPorcServPromo(forma_aplicar:string){
-    console.log(forma_aplicar);
+    //console.log(forma_aplicar);
     var promoFormaAplicacion = document.getElementById("promoFormaAplicacion");
     const validacion = forma_aplicar != '' && this.validator.filtroAlfaNumerico(forma_aplicar);
     this.promocionesModelo.aplicacion = validacion ? forma_aplicar : '';
@@ -107,7 +107,7 @@ export class AltaPromocionesIngresosComponent implements OnInit {
   }
 
   tipoDescuentoServPromo(tipo_promocion:string){
-    console.log(tipo_promocion);
+    //console.log(tipo_promocion);
     var selectedTipoPromo = document.getElementById("selectedTipoPromo");
     const validacion = tipo_promocion != '' && this.validator.filtroAlfaNumerico(tipo_promocion);
     this.promocionesModelo.tipo = validacion ? tipo_promocion : '';
@@ -200,7 +200,7 @@ export class AltaPromocionesIngresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

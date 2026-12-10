@@ -63,14 +63,14 @@ export class OpDetalleFactISN implements OnChanges{
     const cambioFactura = changes['factura_token'];
     if (cambioFactura) {      
       if (this.factura_token) {
-        console.log(this.factura_token);
+        //console.log(this.factura_token);
         this.impuestos_sobre_nomina_info_view = false;
         this.nominaServ.desglose_impuesto_sobre_nomina(this.factura_token).subscribe({
           next: (resp) => {
-            console.log(resp);
+            //console.log(resp);
             if (resp.status === 'success') {
               this.data_impuestos_sobre_nomina_detalle = resp.isn_desglose;
-              console.log(this.data_impuestos_sobre_nomina_detalle);
+              //console.log(this.data_impuestos_sobre_nomina_detalle);
               this.impuestos_sobre_nomina_info_view = true;
               /*this.data_impuestos_sobre_nomina_detalle.forEach((isn: any) => {
                 //this.modelNominaImp.fecha_contabilizacion = isn.nomi_imp_fecha_contabilizacion_edit;
@@ -91,10 +91,10 @@ export class OpDetalleFactISN implements OnChanges{
     
                 const [y, m, d] = isn.nomi_imp_periodo_inicio_edit.split('-').map(Number);
                 const mes_periodo_inicio = new Date(y, m - 1, d);
-                console.log(isn.nomi_imp_periodo_inicio_edit + " " + mes_periodo_inicio);
+                //console.log(isn.nomi_imp_periodo_inicio_edit + " " + mes_periodo_inicio);
                 const mes_periodo_fin = new Date(isn.nomi_imp_periodo_fin_edit);
                 mes_periodo_fin.setDate(new Date(mes_periodo_fin.getFullYear(), mes_periodo_fin.getMonth() + 1, 0).getDate());
-                console.log(mes_periodo_fin);
+                //console.log(mes_periodo_fin);
                 this.isnForm.patchValue({ periodo: [mes_periodo_inicio, mes_periodo_fin] });
     
                 this.modelNominaImp.tipo_declaracion = isn.nomi_imp_tipo_declaracion;

@@ -54,7 +54,7 @@ export class IniciarSesionComponent {
       this.credenciales.support_token_device = data;
     });
     (window as any).receiveFCMToken = (token: string) => {
-      console.log('Token recibido desde Android:', token);
+      //console.log('Token recibido desde Android:', token);
       this.credenciales.support_token_device = token;
     }
   }
@@ -102,7 +102,7 @@ export class IniciarSesionComponent {
       },
       error:(err) => {
         $("#progress_login").addClass("noneView");
-        console.log('Error login:', err);
+        //console.log('Error login:', err);
         this.manejarErrorLogin(err || 'Error al iniciar sesión');
       }
     });

@@ -60,11 +60,11 @@ export class ListaPlantillasComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaPlantillas = response.templates;
-          console.log(this.listaPlantillas);
+          //console.log(this.listaPlantillas);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

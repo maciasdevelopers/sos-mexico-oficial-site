@@ -70,11 +70,11 @@ export class IsnSoliCancelacion {
 
     this.vhumCancelServ.solicitud_cancelacion_isn(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.soli_cancel_isn_puede_realizar = response.cancelacion_habilitada; 
           this.desglose_solicitud_cancel_isn = response.isn_vinculado;
-          console.log(this.desglose_solicitud_cancel_isn);
+          //console.log(this.desglose_solicitud_cancel_isn);
         } else {
           let translate_response = this.translate.instant(response.message);
           Swal.fire({
@@ -87,7 +87,7 @@ export class IsnSoliCancelacion {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -104,8 +104,8 @@ export class IsnSoliCancelacion {
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelISN(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -148,7 +148,7 @@ export class IsnSoliCancelacion {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -434,7 +434,7 @@ export class ComunicacionInternaService {
   }
 
   mensajeComprasReembolsosDesglose(mensaje: any, token_reem: any) {
-    console.log(mensaje + " " + token_reem);
+    //console.log(mensaje + " " + token_reem);
     this.respuestaComprasDesgloseReembolso.next(mensaje);
     this.respuestaComprasTokenReembolso.next(token_reem);
   }

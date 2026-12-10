@@ -791,14 +791,14 @@ export class ListaCajasTesoreriaComponent implements OnInit {
 
     this.cajaServ.verListaDeleteCaja().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayListaDelCaja = response.caja;
           //console.log(this.arrayListaDelCaja);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -807,7 +807,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
     this.view_lista_cajas = false;
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         this.view_lista_cajas = true;
         if (response.status == 'success') {
           this.arrayListaCaja = response.caja;
@@ -815,7 +815,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -825,7 +825,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
     Html5Qrcode.getCameras().then(devices => {
       if (devices && devices.length) {
         cameraId = devices[0].id;
-        console.log(cameraId);
+        //console.log(cameraId);
       }
     }).catch(err => {
       // handle err
@@ -836,7 +836,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
   }
 
   scanYesDevice(decodedText:any, decodedResult:any) {
-    console.log(`Scan result: ${decodedText}`, decodedResult);
+    //console.log(`Scan result: ${decodedText}`, decodedResult);
     global.imagenUrlQrDispositivoTes = decodedText;
     this.validateQRcodeCaja = true;
     Swal.fire({
@@ -847,32 +847,32 @@ export class ListaCajasTesoreriaComponent implements OnInit {
       timer: 3000
     })
   }
-  onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
   recargaListaCaja(){
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayListaCaja = response.caja;
           //console.log(this.arrayListaCaja);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
 
     this.cajaServ.verListaDeleteCaja().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayListaDelCaja = response.caja;
           //console.log(this.arrayListaDelCaja);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -882,7 +882,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
       response => {
         //console.log(response.status);
         if (response.status == 'success') {
-          console.log(response.caja);
+          //console.log(response.caja);
           this.arrayDetListCaja = response.caja;
 
           //console.log(this.arrayDetListCaja[0]['token_caja']);
@@ -905,13 +905,13 @@ export class ListaCajasTesoreriaComponent implements OnInit {
               }
             },
             error =>{
-              console.log(error);
+              //console.log(error);
             }
           )
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -985,7 +985,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
           let tknResponsable = event.value;
           this.cajaServ.desvinculaResponsable(this.arrayDetListCaja[0]['tknAlmacen'],tknResponsable,this.arrayDetListCaja[0]['token_caja']).subscribe(
             response => {
-              console.log(response.status);
+              //console.log(response.status);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 Swal.fire({
@@ -1007,7 +1007,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
               }
             },
             error =>{
-              console.log(error);
+              //console.log(error);
             }
           )
         } else {
@@ -1035,7 +1035,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
           this.arrayDetListCaja[0]['tknAlmacen'];
           this.cajaServ.vinculaResponsable(this.arrayDetListCaja[0]['tknAlmacen'],tknResponsable,this.arrayDetListCaja[0]['token_caja']).subscribe(
             response => {
-              console.log(response.status);
+              //console.log(response.status);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 Swal.fire({
@@ -1057,7 +1057,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
               }
             },
             error =>{
-              console.log(error);
+              //console.log(error);
             }
           )
         } else {
@@ -1073,12 +1073,12 @@ export class ListaCajasTesoreriaComponent implements OnInit {
       this.tokenEstablecimiento = event.value;
       this.responsable.listaResponsables(this.tokenEstablecimiento).subscribe(
         response => {
-          console.log(response.status);
+          //console.log(response.status);
           if (response.status == 'success') {
             this.arrayListRespons = response.personal;
             //this.cajaServ.updatePersonalCj(this.arrayListPersNew,this.arrayDetListCaja[0]['token_caja'],this.tokenEstablecimiento).subscribe(
             //  response => {
-            //    console.log(response.status);
+            //    //console.log(response.status);
             //    if (response.status == 'success') {
             //
             //    }
@@ -1087,13 +1087,13 @@ export class ListaCajasTesoreriaComponent implements OnInit {
             //    }
             //  },
             //  error =>{
-            //    console.log(error);
+            //    //console.log(error);
             //  }
             //)
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -1109,7 +1109,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
       this.cajaServ.updatePersonalCj(this.arrayDetListCaja[0]['token_caja'],this.arrayDetListCaja[0]['tknAlmacen'],
         this.tokenEstablecimiento,this.arrayListPersNew).subscribe(
         response => {
-          console.log(response.status);
+          //console.log(response.status);
           if (response.status == 'success') {
 
           }
@@ -1118,7 +1118,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -1182,7 +1182,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         )
@@ -1200,7 +1200,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
 
   selectMonedaCaja(event:any){
     this.txtMonedaCaja = event.value;
-    console.log(this.txtMonedaCaja);
+    //console.log(this.txtMonedaCaja);
   }
 
   validaTimeTurno(event:any){
@@ -1218,7 +1218,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
       //alert("contenido");
       this.cajaServ.guardarNewCorteCaja(this.arrayDetListCaja[0]['token_caja'],horaCorte).subscribe(
         response => {
-          console.log(response.status);
+          //console.log(response.status);
           if (response.status == 'success') {
           }
           if (response.status == 'error') {
@@ -1226,7 +1226,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -1250,14 +1250,14 @@ export class ListaCajasTesoreriaComponent implements OnInit {
       if (result.isConfirmed) {
         this.cajaServ.editaCorteCaja(this.arrayDetListCaja[0]['token_caja'],token_cortecaja,horario_cortecaja).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             if (response.status == 'success') {
             }
             if (response.status == 'error') {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {
@@ -1283,7 +1283,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
       if (result.isConfirmed) {
         this.cajaServ.eliminaCorteCaja(this.arrayDetListCaja[0]['token_caja'],token_cortecaja).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             if (response.status == 'success') {
             }
             if (response.status == 'error') {
@@ -1291,7 +1291,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {
@@ -1319,7 +1319,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
         let tokenCaja:any = $(event).parent("td").parent("tr").find("td").eq(0).html();
         this.cajaServ.deleteCaja(tokenCaja).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaCaja();
@@ -1343,7 +1343,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1365,7 +1365,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
         let tokenCaja:any = $(event).parent("td").parent("tr").find("td").eq(0).html();
         this.cajaServ.restaurarCaja(tokenCaja).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaCaja();
@@ -1389,7 +1389,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1413,7 +1413,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
         //alert(tokenCaja);
         this.cajaServ.deletePermCaja(tokenCaja).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaCaja();
@@ -1437,7 +1437,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -158,7 +158,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
     this.relInterna.mensajeComiReemSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_comi_no_concluidas") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.array_comisiones_no_concluidas.length === 0) this.lista_comisiones_no_concluidas('hoy');
         }
       }
@@ -188,7 +188,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -239,7 +239,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
     private procesarRespuestaComi(response: any) {
       if (response.status === 'success') {
         this.array_comisiones_no_concluidas = response.comi_listado;
-        console.log(this.array_comisiones_no_concluidas);
+        //console.log(this.array_comisiones_no_concluidas);
         this.cd.detectChanges();
       } else {
         this.array_comisiones_no_concluidas = [];
@@ -255,7 +255,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
     this.comi_serv.comision_detalle_get_data(token_comision_main).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.comi_viewModal = true;
           this.arrayComisionDetalle = response.comi_contenido;
           this.monedasCatalogoApi();
@@ -293,11 +293,11 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
             }
           });
 
-          console.log(this.arrayComisionDetalle);
+          //console.log(this.arrayComisionDetalle);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -307,20 +307,20 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
     this.dirServ.postCodPostalDipomex(c_postal).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response.cod_postal);
+          //console.log(response.cod_postal);
           this.dipomex_cod_postal_colonias = response.cod_postal["colonias"];
         } else {
           Swal.fire({ position: "top-end", icon: "warning", title: this.translate.instant(response.message), showConfirmButton: false, timer: 3000, customClass: { popup: 'my-swal-zindex' } })
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
 
   solicita_apertura_comi(token_comision: any) {
-    console.log(token_comision);
+    //console.log(token_comision);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -359,14 +359,14 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
                 timer: 3000
               })
             }
-          }, error => { console.log(error); }
+          }, error => { //console.log(error); }
         );
       }
     })
   }
 
   terminarComission(token_comision: any) {
-    console.log(token_comision);
+    //console.log(token_comision);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -415,7 +415,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
   }
 
   deshabilitarComission(token_comision: any) {
-    console.log(token_comision);
+    //console.log(token_comision);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -615,7 +615,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.dipomex_cod_postal_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
             this.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -634,7 +634,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -824,11 +824,11 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
   listaPersonal() {
     this.comi_serv.comisionados_lista().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.arrayComisionados = response.comisionados_lista;
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -844,7 +844,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
     }
     let ultimo_dia = new Date(f_actual.getFullYear(), f_actual.getMonth() + 1, 0).getDate();
     this.max_date = año + "-" + mes + "-" + ultimo_dia;
-    console.log(this.min_date + " " + this.max_date);
+    //console.log(this.min_date + " " + this.max_date);
   }
 
   cleanFormRegistro() {

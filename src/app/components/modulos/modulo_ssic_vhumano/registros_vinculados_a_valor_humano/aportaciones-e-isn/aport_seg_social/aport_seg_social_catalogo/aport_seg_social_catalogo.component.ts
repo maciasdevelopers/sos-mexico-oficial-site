@@ -200,7 +200,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   private procesarRespuestaListImssAport(response: any) {
     if (response.status === 'success') {
       this.catalogo_aportaciones_de_imss = response.aportaciones;
-      console.log(this.catalogo_aportaciones_de_imss);
+      //console.log(this.catalogo_aportaciones_de_imss);
       this.cd.detectChanges();
     } else {
       this.catalogo_aportaciones_de_imss = [];
@@ -217,17 +217,17 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
     this.ver_aport_imss_seguimiento_pagos = true;
     this.imssServ.aportSSocialSeguimientoOrdenPago(aport_ssocial_token,aport_ssocial_ord_pago_token).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           const rep = this.catalogo_aportaciones_de_imss.find((row:any) => row.aport_ssocial_token === aport_ssocial_token);
           this.isn_detalle_folio = typeof rep !== 'undefined' ? rep.nomi_imp_folio : '';          
           this.aport_imss_seguimiento_pagos = response.seguimiento_orden_pago.map((lPay:any) => ({...lPay,autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth')}));
           this.aport_imss_pagos_historial = response.pagos_realizados;
-          console.log(this.aport_imss_seguimiento_pagos);
+          //console.log(this.aport_imss_seguimiento_pagos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -235,10 +235,10 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   verDetalleIMSS(aport_ssocial_token:string){
     this.imssServ.desglose_aportacion_seg_social(aport_ssocial_token).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.desglose_aportacion_de_imss = response.aportaciones;
-          console.log(this.desglose_aportacion_de_imss);
+          //console.log(this.desglose_aportacion_de_imss);
           this.modal_desglose_aportacion_seguridad_social = true;
           this.aportacion_seguridad_social_form = true;
           this.desglose_aportacion_de_imss.forEach((imss:any) => {
@@ -263,10 +263,10 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             if (imss.pago_rcv_infonavit_inicio && imss.pago_rcv_infonavit_fin) {
               const [y,m,d] = imss.pago_rcv_infonavit_inicio.split('-').map(Number);
               const mes_periodo_inicio = new Date(y, m - 1, d);
-              console.log(imss.pago_rcv_infonavit_inicio+" "+mes_periodo_inicio);
+              //console.log(imss.pago_rcv_infonavit_inicio+" "+mes_periodo_inicio);
               const mes_periodo_fin = new Date(imss.pago_rcv_infonavit_fin);
               mes_periodo_fin.setDate(new Date(mes_periodo_fin.getFullYear(), mes_periodo_fin.getMonth() + 1, 0).getDate());
-              console.log(mes_periodo_fin);
+              //console.log(mes_periodo_fin);
               this.aportacionImssForm.patchValue({pago_rcv_infonavit: [mes_periodo_inicio, mes_periodo_fin]});
               this.bimestre_pago_rcv_infonavit = [mes_periodo_inicio, mes_periodo_fin];
             }
@@ -302,21 +302,21 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             this.recalcularTodo();
           });
         }
-      }, error => {console.log(error);}
+      }, error => {//console.log(error);}
     );
   }
 
   descarga_centros_de_trabajo() {
     this.ctraserv.catalogoGeneralCentrosTrabajo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.catalogo_registros_patronales = response.cent_trab;
-          console.log(this.catalogo_registros_patronales);
+          //console.log(this.catalogo_registros_patronales);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -348,7 +348,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
     const imss = this.desglose_aportacion_de_imss.find((row:any) => row.aport_ssocial_token === aport_ssocial_token);
     var periodo_imss = document.getElementById("periodo_imss");
     const periodo_pago_seguros = this.aportacionImssForm.get('periodo_pago_seguros')?.value;
-    console.log(periodo_pago_seguros);
+    //console.log(periodo_pago_seguros);
     const anio = periodo_pago_seguros.getFullYear();
     const mes = periodo_pago_seguros.getMonth() + 1;
     this.modelIMSSAport.periodo_pago_seguros_imss_anio = anio;
@@ -374,7 +374,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
       this.modelIMSSAport.pago_rcv_infonavit_fin = fin;
 
       const validacionInicio = fechaInicio && this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]) && typeof imss !== 'undefined' && this.modelIMSSAport.pago_rcv_infonavit_inicio != imss.pago_rcv_infonavit_inicio;
-      console.log(validacionInicio);
+      //console.log(validacionInicio);
       const validacionFin = fechaFin && this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]) && typeof imss !== 'undefined' && this.modelIMSSAport.pago_rcv_infonavit_fin != imss.pago_rcv_infonavit_fin;
 
       if (!validacionInicio && !validacionFin) {
@@ -490,7 +490,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
         this.desglose_total_cuotas[rowIndex].total = this.roundToCents(p + o);
       }
     }
-    console.log(this.desglose_total_cuotas);
+    //console.log(this.desglose_total_cuotas);
     this.recalcularTodo();
   }
 
@@ -634,7 +634,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
       this.docsAporSSOCIALAnexos.push(file);
     }
 
-    console.log(this.docsAporSSOCIALAnexos.length);
+    //console.log(this.docsAporSSOCIALAnexos.length);
   }
   
   private obtenerArchivo(entry: FileSystemFileEntry): Promise<File> {
@@ -642,11 +642,11 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   }
 
   public fileOverApSegSocial(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveApSegSocial(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosApSegSocial(posicion:any){
@@ -665,7 +665,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
           this.filesAporSSOCIAL.splice(posicion,1);
           this.docsAporSSOCIALAnexos.splice(posicion,1);
           this.AporSSOCIALAnexosNames.splice(posicion,1);
-          console.log(this.docsAporSSOCIALAnexos.length);
+          //console.log(this.docsAporSSOCIALAnexos.length);
         }
       }
     );
@@ -794,7 +794,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
 
   cargaAportSegSocialIMSSXml(aport_ssocial_token:string,e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
-    console.log(doc_xml.type);
+    //console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml'; 
     this.ImssAportEvidenciaXml = validacion_xml ? doc_xml : null;
     validacion_xml ? this.lecturaXMLIMSS(aport_ssocial_token,objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
@@ -812,7 +812,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   lecturaXMLIMSS(aport_ssocial_token:string,objeto: any) {
     const isn_data = this.catalogo_aportaciones_de_imss.find((row:any) => row.aport_ssocial_token === aport_ssocial_token);
     isn_data.aport_ssocial_cfdi_comprobante = [];
-    console.log("lectura comienza");
+    //console.log("lectura comienza");
     this.limpiaXMLDataIMSS(aport_ssocial_token);
     if (this.ImssAportEvidenciaXml) {
       const reader = new FileReader();
@@ -843,7 +843,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
 
           const valida_cion_receptor_Rfc = receptor_Rfc.toLowerCase() === rfc_empresa_receptor.toLowerCase();
 
-          console.log("valida_cion_receptor_Rfc " + receptor_Rfc);
+          //console.log("valida_cion_receptor_Rfc " + receptor_Rfc);
 
           const valida_cion_UUID = complemento_UUID && emisor_Rfc && receptor_Rfc && xmlNode.getAttribute('Total');
 
@@ -879,7 +879,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                       "MetodoDePago":xmlNode.getAttribute('MetodoPago') ? xmlNode.getAttribute('MetodoPago') : '---',
                       "LugarDeExpedición":xmlNode.getAttribute('LugarExpedicion') ? xmlNode.getAttribute('LugarExpedicion') : '---',
                     });
-                    console.log(isn_data.aport_ssocial_cfdi_comprobante);
+                    //console.log(isn_data.aport_ssocial_cfdi_comprobante);
 
                     nodo_emisor.forEach((child:any) => {
                       isn_data.aport_ssocial_cfdi_emisor.push({
@@ -913,7 +913,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                         });
                       });
                       isn_data.aport_ssocial_cfdi_conceptos = list_conceptos;
-                    console.log(isn_data.aport_ssocial_cfdi_conceptos);
+                    //console.log(isn_data.aport_ssocial_cfdi_conceptos);
                     });
                     
                     nodo_complemento.forEach((child:any) => {
@@ -932,9 +932,9 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                       });
                     });
                     
-                    console.log(isn_data.aport_ssocial_cfdi_complemento);
+                    //console.log(isn_data.aport_ssocial_cfdi_complemento);
                     isn_data.aport_ssocial_fact_new_xml = this.ImssAportEvidenciaXml;
-                    console.log(isn_data);
+                    //console.log(isn_data);
                   } else {
                     this.validator.errorInputRow(objeto);
                     this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El documento CFDI ya se encuentra vinculado a otros procesos de compras'});
@@ -945,7 +945,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           } else {
@@ -968,7 +968,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   }
 
   cargaAportSegSocialIMSSPdf(aport_ssocial_token:string,e: any, objeto: any): void {
-    console.log('application/pdf');
+    //console.log('application/pdf');
     const doc_pdf = objeto.files[0];
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.ImssAportEvidenciaPdf = validacion_pdf ? doc_pdf : null;
@@ -1007,7 +1007,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
         this.imssServ.carga_cfdi_aportacion_seg_social(aport_ssocial_token,aportaciones).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
-            console.log(response);
+            //console.log(response);
             if (response.status == 'success') {
               Swal.fire({
                 position:'center',
@@ -1032,7 +1032,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1042,7 +1042,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   /*infonavit*/
   cargaAportSegSocialInfonavitXml(aport_ssocial_token:string,e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
-    console.log(doc_xml.type);
+    //console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml'; 
     this.InfonavitAportEvidenciaXml = validacion_xml ? doc_xml : null;
     validacion_xml ? this.lecturaXMLInfonavit(aport_ssocial_token,objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
@@ -1060,7 +1060,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   lecturaXMLInfonavit(aport_ssocial_token:string,objeto: any) {
     const infonavit_data = this.catalogo_aportaciones_de_imss.find((row:any) => row.aport_ssocial_token === aport_ssocial_token);
     infonavit_data.aport_infonavit_cfdi_comprobante = [];
-    console.log("lectura comienza");
+    //console.log("lectura comienza");
     this.limpiaXMLDataInfonavit(aport_ssocial_token);
     if (this.InfonavitAportEvidenciaXml) {
       const reader = new FileReader();
@@ -1091,7 +1091,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
 
           const valida_cion_receptor_Rfc = receptor_Rfc.toLowerCase() === rfc_empresa_receptor.toLowerCase();
 
-          console.log("valida_cion_receptor_Rfc " + receptor_Rfc);
+          //console.log("valida_cion_receptor_Rfc " + receptor_Rfc);
 
           const valida_cion_UUID = complemento_UUID && emisor_Rfc && receptor_Rfc && xmlNode.getAttribute('Total');
 
@@ -1126,7 +1126,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                       "MetodoDePago":xmlNode.getAttribute('MetodoPago') ? xmlNode.getAttribute('MetodoPago') : '---',
                       "LugarDeExpedición":xmlNode.getAttribute('LugarExpedicion') ? xmlNode.getAttribute('LugarExpedicion') : '---',
                     });
-                    console.log(infonavit_data.aport_infonavit_cfdi_comprobante);
+                    //console.log(infonavit_data.aport_infonavit_cfdi_comprobante);
 
                     nodo_emisor.forEach((child:any) => {
                       infonavit_data.aport_infonavit_cfdi_emisor.push({
@@ -1160,7 +1160,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                         });
                       });
                       infonavit_data.aport_infonavit_cfdi_conceptos = list_conceptos;
-                    console.log(infonavit_data.aport_infonavit_cfdi_conceptos);
+                    //console.log(infonavit_data.aport_infonavit_cfdi_conceptos);
                     });
                     
                     nodo_complemento.forEach((child:any) => {
@@ -1179,9 +1179,9 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                       });
                     });
                     
-                    console.log(infonavit_data.aport_infonavit_cfdi_complemento);
+                    //console.log(infonavit_data.aport_infonavit_cfdi_complemento);
                     infonavit_data.aport_infonavit_fact_new_xml = this.InfonavitAportEvidenciaXml;
-                    console.log(infonavit_data);
+                    //console.log(infonavit_data);
                   } else {
                     this.validator.errorInputRow(objeto);
                     this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El documento CFDI ya se encuentra vinculado a otros procesos de compras'});
@@ -1192,7 +1192,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           } else {
@@ -1215,7 +1215,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   }
 
   cargaAportSegSocialInfonavitPdf(aport_ssocial_token:string,e: any, objeto: any): void {
-    console.log('application/pdf');
+    //console.log('application/pdf');
     const doc_pdf = objeto.files[0];
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.InfonavitAportEvidenciaPdf = validacion_pdf ? doc_pdf : null;
@@ -1253,7 +1253,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
         this.imssServ.carga_cfdi_aportacion_infonavit(aport_ssocial_token,aportaciones).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
-            console.log(response);
+            //console.log(response);
             if (response.status == 'success') {
               Swal.fire({
                 position:'center',
@@ -1278,7 +1278,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1297,7 +1297,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    //console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
@@ -1356,7 +1356,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });
@@ -1399,7 +1399,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1413,12 +1413,12 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   listando_imss_deleted_declaraciones() {
     this.imssServ.catalogo_deleted_aportaciones_seg_social().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.catalogo_deleted_aportaciones_de_imss = response.aportaciones;
-          console.log(this.catalogo_deleted_aportaciones_de_imss);
+          //console.log(this.catalogo_deleted_aportaciones_de_imss);
         }
-      }, error => {console.log(error);}
+      }, error => {//console.log(error);}
     );
   }
 
@@ -1459,7 +1459,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1503,7 +1503,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

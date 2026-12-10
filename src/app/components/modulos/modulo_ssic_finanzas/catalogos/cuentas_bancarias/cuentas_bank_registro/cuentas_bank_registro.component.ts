@@ -123,12 +123,12 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     this.monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -137,18 +137,18 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     this.bancos.getApiListaBancos().subscribe(
       response => {
          if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.catalogoBancos = response.catalogo;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
 
   selectListaBanco(opcion:any){
-    console.log(opcion.nombre_comercial);
+    //console.log(opcion.nombre_comercial);
     var selectedBancoCuenta = document.getElementById("selectedBancoCuenta");
     const bank = this.catalogoBancos.find((row:any) => row.nombre_comercial === opcion.nombre_comercial);
     const validacion = opcion.nombre_comercial != '' && this.validator.filtroAlfaNumerico(opcion.nombre_comercial) && typeof bank !== 'undefined';
@@ -163,7 +163,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     //this.cuentaBanc.contrato = validacion ? this.encryptor.encryptBankAccount(event.value) : '';
     this.cuentaBanc.contrato = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cuentaBanc.contrato);
+    //console.log(this.cuentaBanc.contrato);
   }
 
   verContrato(){
@@ -207,7 +207,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   }
 
   keyupValidateMonedaApi(opcion:any){
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogoMonedasApi.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     const validacion = opcion._filtro_busqueda != '' && this.validator.filtroAlfaNumerico(opcion._filtro_busqueda) && typeof mnd !== 'undefined';
@@ -235,7 +235,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   }
 
   selectManejoCuenta(manejo:any){
-    console.log(manejo)
+    //console.log(manejo)
     var selectManejo = document.getElementById("selectManejo");
     const validacion = manejo != "" && this.validator.filtroAlfaNumerico(manejo);
     this.manejoCuentaTipo = validacion ? manejo : '';
@@ -249,7 +249,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   }
 
   vigenciaManejoCuenta(event:any){
-    console.log(event.value);
+    //console.log(event.value);
     const validacion = event.value != '' && this.validator.filtroFechaMesAño(event.value);
     this.manejoCuentaVigencia = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -365,7 +365,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

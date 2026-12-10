@@ -185,7 +185,7 @@ export class VentaOrdenRegPg implements OnInit {
   getPuntoVentaVinculado(){
     this.pvserv.getMiPuntoDeVenta().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.modelPventa.tokenPuntoVenta = response.tokenPuntoVenta;
           this.modelPventa.folioPuntoVenta = response.folioPuntoVenta;
@@ -199,7 +199,7 @@ export class VentaOrdenRegPg implements OnInit {
           this.modelPventa.dispositivos = response.dispositivos;
         }
       },
-      error => console.log(error)
+      error => //console.log(error)
     );
   } 
 
@@ -217,7 +217,7 @@ export class VentaOrdenRegPg implements OnInit {
           }
         }
       },
-      error => console.log(error)
+      error => //console.log(error)
     );
   }
 
@@ -261,7 +261,7 @@ export class VentaOrdenRegPg implements OnInit {
           }));
         }
       },
-      error => console.log(error)
+      error => //console.log(error)
     );
   }
 
@@ -453,7 +453,7 @@ export class VentaOrdenRegPg implements OnInit {
                 this.sumaImporteFunct();
               }
             },
-            error => console.log(error)
+            error => //console.log(error)
           );
         } else {
           Swal.fire({ position: 'top-end', icon: 'warning', title: 'Existencia insuficiente en serie/lote/pedimento seleccionado', showConfirmButton: false, timer: 2500 });
@@ -467,7 +467,7 @@ export class VentaOrdenRegPg implements OnInit {
                 this.sumaImporteFunct();
               }
             },
-            error => console.log(error)
+            error => //console.log(error)
           );
         } else {
           Swal.fire({ position: 'top-end', icon: 'warning', title: 'Existencia insuficiente en almacén', showConfirmButton: false, timer: 2500 });
@@ -476,16 +476,16 @@ export class VentaOrdenRegPg implements OnInit {
     } else {
       this._ventServ.getArticuloServDet(articulo.token_articulo, cantidad, articulo.importeTdescuento, descuentos_seleccionados, valpromocion, articulo.importePartida).subscribe(
         response => {
-          console.log("respuesta correcta");
-          console.log(response);
+          //console.log("respuesta correcta");
+          //console.log(response);
           if (response.status == 'success') {
 
             this.modelVenta.desgloseVenta.push(response.listaArticulos);
-            console.log("respuesta correcta");
+            //console.log("respuesta correcta");
             this.sumaImporteFunct();
           }
         },
-        error => console.log(error)
+        error => //console.log(error)
       );
     }
 

@@ -53,7 +53,7 @@ export class VentasServService {
       "promocion":valpromocion,
       "importePartida":importePartida
     };
-    console.log(JSON.stringify(data));
+    //console.log(JSON.stringify(data));
     return this._httpClient.post(this.url+'ingresos_ventas_descargar_servicio_to_sell',data)
     .pipe(catchError(this.handlerError))
   }
@@ -62,7 +62,7 @@ export class VentasServService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"lotSerAdu":arrayselectLotSerAdu,"tkn_articulo":tokenArticulo,
       "cantidad":cantidad,"descuento":valdescuento,"arrayDescuentos":arrayTokenDescuento,"promocion":valpromocion,"importePartida":importePartida});
-      console.log(json);
+      //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_ventas_descargarttosellpr',params,{headers: headers})
     .pipe(catchError(this.handlerError))
@@ -89,7 +89,7 @@ export class VentasServService {
       "datosCajaAlmacenDir":datosCajaAlmacenDir,
       "responsableEntrega":responsableEntrega,
       "arrayFormaPago":arrayFormaPago});
-      console.log(json);
+      //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_ventas_registraventa',params,{headers: headers}).pipe(catchError(this.handlerError))
   }
@@ -97,7 +97,7 @@ export class VentasServService {
   moduloMostradorBusquedaArticulos(busqueda:string):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"busqueda":busqueda});
-    console.log(json);
+    //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_buscaArticulosVenta',params,{headers: headers})
     .pipe(catchError(this.handlerError))
@@ -114,7 +114,7 @@ export class VentasServService {
   moduloMostradorArticulosBusquedaByCode(scanner_codigo:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"scanner_codigo":scanner_codigo});
-    console.log(json);
+    //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_articulosVentaByCode',params,{headers: headers})
     .pipe(catchError(this.handlerError))
@@ -150,7 +150,7 @@ export class VentasServService {
       "venta_cobro_fecha":venta_cobro_fecha,"venta_cobro_banco":venta_cobro_banco,"venta_cobro_cuenta_card_clabe":venta_cobro_cuenta_card_clabe,
       "venta_cobro_clave_referencia":venta_cobro_clave_referencia,"venta_cobro_moneda_code":venta_cobro_moneda,"venta_cobro_moneda_decimales":cobro_moneda_decimales,
       "venta_cobro_importe":venta_cobro_importe,"venta_cobro_tipo_cambio":venta_tipo_cambio_simple,"venta_cobro_concepto":venta_cobro_concepto});
-      console.log(json);
+      //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_registraventa',params,{headers: headers}).pipe(catchError(this.handlerError))
   }
@@ -164,7 +164,7 @@ export class VentasServService {
       "venta_cobro_fecha":venta_cobro_fecha,"venta_cobro_banco":venta_cobro_banco,"venta_cobro_cuenta_card_clabe":venta_cobro_cuenta_card_clabe,
       "venta_cobro_clave_referencia":venta_cobro_clave_referencia,"venta_cobro_moneda_code":venta_cobro_moneda,"venta_cobro_moneda_decimales":cobro_moneda_decimales,
       "venta_cobro_importe":venta_cobro_importe,"venta_cobro_tipo_cambio":venta_tipo_cambio_simple,"venta_cobro_concepto":venta_cobro_concepto});
-      console.log(json);
+      //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_registracobroventa',params,{headers: headers}).pipe(catchError(this.handlerError))
   }
@@ -172,7 +172,7 @@ export class VentasServService {
   ventaMostradorAcceso(codigo_acceso_venta_cifrado:any,password_acceso_venta_cifrado:any,imperial_folio_venta:any):Observable<any>{ //no existe
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"imperial_code":codigo_acceso_venta_cifrado,"imperial_pass":password_acceso_venta_cifrado,"folio_venta":imperial_folio_venta});
-    console.log(json);
+    //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_venta_acceso',params,{headers: headers}).pipe(catchError(this.handlerError))
   }
@@ -180,7 +180,7 @@ export class VentasServService {
   ventaMostradorCatalogo():Observable<any>{ //no existe
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_ventascatalogogeneral',params,{headers: headers}).pipe(catchError(this.handlerError))
   }
@@ -188,7 +188,7 @@ export class VentasServService {
   ventaMostradorCanceladasCatalogo():Observable<any>{ //no existe
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_ventascatalogocanceladas',params,{headers: headers}).pipe(catchError(this.handlerError))
   }
@@ -197,7 +197,7 @@ export class VentasServService {
   ventaMostradorDetalleInside(token_ventas:any):Observable<any>{ //no existe
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_ventas":token_ventas});
-    console.log(json);
+    //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_venta_inside_detalle',params,{headers: headers}).pipe(catchError(this.handlerError))
   }
@@ -205,7 +205,7 @@ export class VentasServService {
   ventaMostradorCancelar(token_ventas:any,razones_cancelacion:any):Observable<any>{ //no existe
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_ventas":token_ventas,"razones_cancelacion":razones_cancelacion});
-    console.log(json);
+    //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_venta_cancelar',params,{headers: headers}).pipe(catchError(this.handlerError))
   }
@@ -214,7 +214,7 @@ export class VentasServService {
   ventaMostradorDetalle():Observable<any>{ //no existe
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let params = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_mostrador_venta_detalle',params,{headers: headers}).pipe(catchError(this.handlerError))
   }

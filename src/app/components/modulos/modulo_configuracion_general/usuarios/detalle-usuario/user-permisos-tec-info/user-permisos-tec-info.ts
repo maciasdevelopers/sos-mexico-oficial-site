@@ -75,7 +75,7 @@ export class UserPermisosTecInfo {
   userTecInfoPermAcceso(tec_info_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(tec_info_module);
+    //console.log(tec_info_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -114,7 +114,7 @@ export class UserPermisosTecInfo {
   userTecInfoPermCrear(tec_info_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(tec_info_module);
+    //console.log(tec_info_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -153,7 +153,7 @@ export class UserPermisosTecInfo {
   userTecInfoPermEditar(tec_info_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(tec_info_module);
+    //console.log(tec_info_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -192,7 +192,7 @@ export class UserPermisosTecInfo {
   userTecInfoPermConsultar(tec_info_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(tec_info_module);
+    //console.log(tec_info_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -231,7 +231,7 @@ export class UserPermisosTecInfo {
   userTecInfoPermCancelar(tec_info_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(tec_info_module);
+    //console.log(tec_info_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -270,7 +270,7 @@ export class UserPermisosTecInfo {
   userTecInfoPermEliminar(tec_info_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(tec_info_module);
+    //console.log(tec_info_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -309,7 +309,7 @@ export class UserPermisosTecInfo {
   userTecInfoPermVerDocs(tec_info_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(tec_info_module);
+    //console.log(tec_info_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,

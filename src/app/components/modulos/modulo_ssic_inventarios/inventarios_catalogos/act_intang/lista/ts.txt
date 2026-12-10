@@ -154,7 +154,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
 
@@ -165,7 +165,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
       this._intanServ.activosIntangClassif().subscribe(
@@ -175,7 +175,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
   }
@@ -195,7 +195,7 @@ checkSatInput(event:any){
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -218,7 +218,7 @@ keyupSat(event:any){
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -231,7 +231,7 @@ keyupSat(event:any){
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -256,7 +256,7 @@ catSatProdServLimit(){
       }
     },
     error => {
-      console.log(error);
+      //console.log(error);
     }
   )
 }
@@ -270,7 +270,7 @@ catSatProdServLimit(){
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
 
@@ -281,7 +281,7 @@ catSatProdServLimit(){
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -305,7 +305,7 @@ catSatProdServLimit(){
         this._intanServ.viewActivoIntan(token_act_intang).subscribe(
           response => {
             if (response.status == 'success') {
-              console.log(response.datosActivo);
+              //console.log(response.datosActivo);
               this.datosDetalleActivoIntangible = response.datosActivo;
               //datosDetalleActivoIntangible:any = []; public modeloPerfilActIntangible: activoIntangibleAngularModelo;
               //$(".h6SatDescripcionDetServ").html('Descripción de código de SAT: '+response.datosActivo[0]['descripcion']);
@@ -347,13 +347,13 @@ catSatProdServLimit(){
                 }
               }
               this.modeloPerfilActIntangible.proveedor = this.arrayClaveProvActF;
-              console.log(this.arrayClaveProvActF);
+              //console.log(this.arrayClaveProvActF);
               //console.log(desgloseAlm.desgloImportTkn)
               //this.tknSatDetalle
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -402,7 +402,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -449,7 +449,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -495,7 +495,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -541,7 +541,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -586,7 +586,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -631,7 +631,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -676,7 +676,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -806,7 +806,7 @@ catSatProdServLimit(){
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 )
               }
@@ -821,7 +821,7 @@ catSatProdServLimit(){
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         } else {
@@ -874,7 +874,7 @@ catSatProdServLimit(){
       checaPorPorcentajeIntanAct(){
         this.porccoutact = 'porcentaje';
         this.modeloActIntangible.amortizacionMetodo = '00001111';
-        console.log( this.porccoutact+" "+this.modeloActIntangible.amortizacionMetodo);
+        //console.log( this.porccoutact+" "+this.modeloActIntangible.amortizacionMetodo);
         $("#deprecContable").removeAttr("disabled");
         $("#deprecFiscal").removeAttr("disabled");
       }
@@ -882,7 +882,7 @@ catSatProdServLimit(){
       checaPorCuotaIntanAct(){
         this.porccoutact = 'cuota';
         this.modeloActIntangible.amortizacionMetodo = '11110000';
-        console.log( this.porccoutact+" "+this.modeloActIntangible.amortizacionMetodo);
+        //console.log( this.porccoutact+" "+this.modeloActIntangible.amortizacionMetodo);
         $("#deprecContable").removeAttr("disabled");
         $("#deprecFiscal").removeAttr("disabled");
       }
@@ -966,9 +966,9 @@ catSatProdServLimit(){
         arrayPrv[0] = tdTknProv;
         arrayPrv[1] = event.value;
         this.arrayClaveProvActIntan[indexTr.index()] = arrayPrv;
-        console.log(this.arrayClaveProvActIntan);
+        //console.log(this.arrayClaveProvActIntan);
         this.modeloActIntangible.proveedor = this.arrayClaveProvActIntan;
-        console.log(this.modeloActIntangible);
+        //console.log(this.modeloActIntangible);
       }
 
       registroActivoIntangible(form:{reset:() => void;}):void{
@@ -1008,7 +1008,7 @@ catSatProdServLimit(){
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }

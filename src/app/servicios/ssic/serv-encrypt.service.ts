@@ -197,7 +197,7 @@ export class ServEncryptService {
     proceso_imperial = CryptoJS.SHA512(proceso_imperial).toString();
     proceso_imperial = CryptoJS.SHA256(proceso_imperial).toString();
     proceso_imperial = CryptoJS.MD5(proceso_imperial).toString();
-    console.log(proceso_imperial);
+    //console.log(proceso_imperial);
     proceso_imperial = CryptoJS.SHA3(proceso_imperial, { outputLength: 224 }).toString();
     return proceso_imperial;
   }

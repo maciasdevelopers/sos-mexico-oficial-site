@@ -74,26 +74,26 @@ export class CodigosDeBarrasComponent implements OnInit {
           const img = new Image();
           img.src = URL.createObjectURL(doc);
           img.onload = () => {
-            console.log(`Nombre: ${doc.name}`);
-            console.log(`Tamaño: ${doc.size} bytes`);
-            console.log(`Dimensiones: ${img.width}x${img.height}`);
+            //console.log(`Nombre: ${doc.name}`);
+            //console.log(`Tamaño: ${doc.size} bytes`);
+            //console.log(`Dimensiones: ${img.width}x${img.height}`);
           }
 
           Tesseract.recognize(img).then(({data: {text}}) => {
-            console.log('texto extraido: ',text);
+            //console.log('texto extraido: ',text);
           });
         } else if (doc.type === 'application/pdf') {
           const typedArray = new Uint8Array(arrayBuffer)
           const pdf = await getDocument(typedArray).promise;
           let texto = '';
-          console.log(pdf.numPages);
+          //console.log(pdf.numPages);
           for (let i = 1; i <= pdf.numPages; i++) {
             const pagina = await pdf.getPage(i);
             const text_contenido = await pagina.getTextContent();
             const paginaTexto = await text_contenido.items.map((item:any) => item.str).join(' ');
             texto += paginaTexto + '\n';
           }
-          console.log('Texto extraído:', texto);
+          //console.log('Texto extraído:', texto);
         }
       };
       lector.readAsArrayBuffer(doc); 

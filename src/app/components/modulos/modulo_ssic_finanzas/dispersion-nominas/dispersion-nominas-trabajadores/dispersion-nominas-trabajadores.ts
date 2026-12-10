@@ -79,7 +79,7 @@ export class DispersionNominasTrabajadores {
     this.relInterna.mensajeOrdDisperSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_trabajadores") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.catalogo_trabajadores_list.length === 0) this.lista_catalogo_trabajadores('hoy');
         }
       }
@@ -157,13 +157,13 @@ export class DispersionNominasTrabajadores {
     if (typeof trabajador_find !== 'undefined') {
       this.ordenDisper.dispersion_pagos_trabajador(token_empleado_vhum).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           if (response.status == 'success') {
             this.trabajador_detail_ver = true;
             this.trabajador_detail = response.empleado_info;
-            console.log(this.trabajador_detail);
+            //console.log(this.trabajador_detail);
           }
-        }, error => { console.log(error); }
+        }, error => { //console.log(error); }
       );
     }
   }

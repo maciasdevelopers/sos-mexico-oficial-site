@@ -7,7 +7,7 @@ import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 import { ProductionProcessGuard } from "../../../servicios/ssic_guards/production-process-guard";
 
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
   //Planeación
 		{path:'lista_de_recursos_para_produccion',component: ComingSoonComponent,canActivate:[AuthGuardService,ProductionProcessGuard]},

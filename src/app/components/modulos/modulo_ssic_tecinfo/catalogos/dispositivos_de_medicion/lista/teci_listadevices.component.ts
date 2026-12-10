@@ -60,27 +60,27 @@ export class TECIListaDeviceComponent implements OnInit {
 
     this.deviceService.verListaDispositivos('all_partidas','','').subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayListaDispositivo = response.dispositivo;
           //console.log(this.arrayListaDispositivo);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
 
     this.deviceService.verListaDeleteDispositivo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayListaDelDispositivo = response.dispositivo;
           //console.log(this.arrayListaDelDispositivo);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -89,27 +89,27 @@ export class TECIListaDeviceComponent implements OnInit {
   recargaListaDispositivo(){
     this.deviceService.verListaDispositivos('all_partidas','','').subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayListaDispositivo = response.dispositivo;
           //console.log(this.arrayListaDispositivo);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
 
     this.deviceService.verListaDeleteDispositivo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayListaDelDispositivo = response.dispositivo;
           //console.log(this.arrayListaDelDispositivo);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -120,7 +120,7 @@ export class TECIListaDeviceComponent implements OnInit {
     Html5Qrcode.getCameras().then(devices => {
       if (devices && devices.length) {
         cameraId = devices[0].id;
-        console.log(cameraId);
+        //console.log(cameraId);
       }
     }).catch(err => {
       // handle err
@@ -131,7 +131,7 @@ export class TECIListaDeviceComponent implements OnInit {
   }
 
   scanYesDevice(decodedText:any, decodedResult:any) {
-    console.log(`Scan result: ${decodedText}`, decodedResult);
+    //console.log(`Scan result: ${decodedText}`, decodedResult);
     global.imagenUrlQrDispositivoTes = decodedText;
     Swal.fire({
       position:'center',
@@ -141,7 +141,7 @@ export class TECIListaDeviceComponent implements OnInit {
       timer: 3000
     })
   }
-  onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
 
   getDispositivoQr(){
@@ -156,7 +156,7 @@ export class TECIListaDeviceComponent implements OnInit {
   functViewDispositivo(token_dispositivos:any){
     this.deviceService.detalleDispositivo(token_dispositivos).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           //$("#modalViewDisp").modal();
           $(document).ready(function() {
@@ -164,7 +164,7 @@ export class TECIListaDeviceComponent implements OnInit {
           });
           
           this.arrayDetListDispositivo = response.dispositivo;
-          console.log(response.dispositivo);
+          //console.log(response.dispositivo);
           this.perfDispositiv.tipo_dispositivo = response.dispositivo[0]['tipo_dispositivo'];
           this.perfDispositiv.alias_dispositivo = response.dispositivo[0]['alias'];
           this.perfDispositiv.serie = response.dispositivo[0]['serie'];
@@ -198,7 +198,7 @@ export class TECIListaDeviceComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -206,7 +206,7 @@ export class TECIListaDeviceComponent implements OnInit {
   validaTipoDisp(event:any,modelDtCuenta:any){
     if (event.value != '') {
       modelDtCuenta.tipo_dispositivo = event.value;
-      console.log(this.dispositiv);
+      //console.log(this.dispositiv);
     }
   }
 
@@ -216,7 +216,7 @@ export class TECIListaDeviceComponent implements OnInit {
     } else {
       this.validator.correctoInput(event,"Alias");
       modelDtCuenta.alias_dispositivo = event.value;
-      console.log(this.dispositiv);
+      //console.log(this.dispositiv);
     }
   }
 
@@ -226,14 +226,14 @@ export class TECIListaDeviceComponent implements OnInit {
     } else {
       this.validator.correctoInput(event,"No. serie");
       modelDtCuenta.serie = event.value;
-      console.log(this.dispositiv);
+      //console.log(this.dispositiv);
     }
   }
 
   validaVigencia(event:any,modelDtCuenta:any){
     if (event.value != '') {
       modelDtCuenta.vigencia = event.value;
-      console.log(modelDtCuenta);
+      //console.log(modelDtCuenta);
     }
   }
 
@@ -241,7 +241,7 @@ export class TECIListaDeviceComponent implements OnInit {
     if(event.value !=''){
       modelo.token_responsable = event.value;
     }
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   actualizaDispositivo():void{
@@ -281,7 +281,7 @@ export class TECIListaDeviceComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         )*/
@@ -326,7 +326,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         } else {
@@ -381,7 +381,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
 
             }
           )
@@ -437,7 +437,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
 
             }
           )
@@ -493,7 +493,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
 
             }
           )
@@ -549,7 +549,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
 
             }
           )
@@ -605,7 +605,7 @@ export class TECIListaDeviceComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
 
             }
           )
@@ -638,7 +638,7 @@ export class TECIListaDeviceComponent implements OnInit {
       if (result.isConfirmed) {
         this.deviceService.deleteDispositivo(token_dispositivo).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaDispositivo();
@@ -661,7 +661,7 @@ export class TECIListaDeviceComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -683,7 +683,7 @@ export class TECIListaDeviceComponent implements OnInit {
 
         /*this.dispositivo.restaurarDispositivo().subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaDispositivo();
@@ -707,7 +707,7 @@ export class TECIListaDeviceComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );*/
       }
@@ -729,7 +729,7 @@ export class TECIListaDeviceComponent implements OnInit {
 
         /*this.dispositivo.deletePermDispositivo().subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaDispositivo();
@@ -753,7 +753,7 @@ export class TECIListaDeviceComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );*/
       }

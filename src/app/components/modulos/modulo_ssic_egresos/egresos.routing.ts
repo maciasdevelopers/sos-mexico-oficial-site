@@ -48,7 +48,7 @@ import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-m
 import { SeguimientoWebOrdenPagoCompraComponent } from "./compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_web/seguim_orden_pago_web.component";
 
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
   //compras
   //Requisición

@@ -80,7 +80,7 @@ export class ContabPoliticComiComponent implements OnInit {
       response => {
         if (response.status == "success") {
           this.list_politicas_cont_comi = response.politicas_list;
-          console.log(this.list_politicas_cont_comi);
+          //console.log(this.list_politicas_cont_comi);
           this.bool_list_comi = true;
         } else {this.bool_list_comi = true;}
       },
@@ -92,7 +92,7 @@ export class ContabPoliticComiComponent implements OnInit {
   }
 
   viewDocumento(name_documento:any,extension:any,html_doc:any){
-    console.log(extension);
+    //console.log(extension);
     this.name_view_documento = name_documento;
     this.html_type_documento = extension;
     if (extension == "pdf") {
@@ -120,11 +120,11 @@ export class ContabPoliticComiComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.new_politica_comi_anexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement+" "+nameFile)
+          //console.log(typoElement+" "+nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             if (this.new_politica_comi_anexos.length > 0) {
@@ -159,14 +159,14 @@ export class ContabPoliticComiComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.new_politica_comi_anexos.length);
+    //console.log(this.new_politica_comi_anexos.length);
   }
 
-  public fileOverPolitComi(event:any){console.log(event);}
-  public fileLeavePolitComi(event:any){console.log(event);}
+  public fileOverPolitComi(event:any){//console.log(event);}
+  public fileLeavePolitComi(event:any){//console.log(event);}
 
   deleteAnexosPolitComi(posicion:any){
     Swal.fire({
@@ -183,7 +183,7 @@ export class ContabPoliticComiComponent implements OnInit {
         if (result.isConfirmed) {
           //this.new_politica_comi_anexos.splice(posicion,1);
           this.new_politica_comi_files.splice(posicion,1);
-          console.log(this.new_politica_comi_anexos.length);
+          //console.log(this.new_politica_comi_anexos.length);
         }
       }
     );

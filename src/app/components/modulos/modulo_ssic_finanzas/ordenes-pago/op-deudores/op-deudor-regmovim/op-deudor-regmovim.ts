@@ -138,7 +138,7 @@ export class OpDeudorRegmovim {
     this.deudorServ.verDetalleDeudorPagos(this.tokenDeudor).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.deudorDetalleData = response.deudor;
           this.deudorDetalleData.forEach((acr: any) => {
             this.deu_pagos_lista_for_movimientos = acr.pagos_deudor_list.filter((mov: any) => mov.debe_simple != "0.00");
@@ -146,7 +146,7 @@ export class OpDeudorRegmovim {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -154,14 +154,14 @@ export class OpDeudorRegmovim {
   showCajasRegistradas() {
     this._cajServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           //this.listaCajasRegistradas = response.caja.filter((caj:any) => caj.saldofloat > 0);
           this.listaCajasRegistradas = response.caja;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -174,7 +174,7 @@ export class OpDeudorRegmovim {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -182,13 +182,13 @@ export class OpDeudorRegmovim {
   getMonederosElectronicos() {
     this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.listaCuentasMonederoElectronico = response.monedero;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -198,7 +198,7 @@ export class OpDeudorRegmovim {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -237,12 +237,12 @@ export class OpDeudorRegmovim {
     this.acreedServ.verDetalleAcreedorPagos(token_cat_acreedores).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.acreedorDetalleForCompensacion = response.acreedor;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -259,7 +259,7 @@ export class OpDeudorRegmovim {
     caja.select_for_pagos = validacion ? event.checked : false;
     //caja.monto_aplicar = validacion && caja.saldofloat < this.ordenes_pago_adeudo() ? caja.saldofloat : 0;
     caja.monto_aplicar = validacion ? caja.saldofloat : 0;
-    console.log(caja);
+    //console.log(caja);
     this.aumenta_importe_deudor();
   }
 
@@ -269,7 +269,7 @@ export class OpDeudorRegmovim {
     caja_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumenta_importe_deudor() : null;
-    console.log(caja_list);
+    //console.log(caja_list);
   }
 
   select_deu_cuenta(event: any, token_cuenta: any) {
@@ -278,7 +278,7 @@ export class OpDeudorRegmovim {
     cuent.select_for_pagos = validacion ? event.checked : false;
     //cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
     cuent.monto_aplicar = validacion ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumenta_importe_deudor();
   }
 
@@ -305,7 +305,7 @@ export class OpDeudorRegmovim {
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -313,7 +313,7 @@ export class OpDeudorRegmovim {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -324,7 +324,7 @@ export class OpDeudorRegmovim {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -337,7 +337,7 @@ export class OpDeudorRegmovim {
     cuent_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumenta_importe_deudor() : null;
-    console.log(cuent_list);
+    //console.log(cuent_list);
   }
 
   select_deu_monedero_electronico(event: any, token_cuentaMon: any) {
@@ -346,7 +346,7 @@ export class OpDeudorRegmovim {
     cuent.select_for_pagos = validacion ? event.checked : false;
     //cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
     cuent.monto_aplicar = validacion ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumenta_importe_deudor();
   }
 
@@ -379,7 +379,7 @@ export class OpDeudorRegmovim {
     });
 
     const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
-    console.log(cuent_list.length);
+    //console.log(cuent_list.length);
     cuent_list.forEach((account: any) => {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
       suma_order_importe += aplicar;
@@ -399,7 +399,7 @@ export class OpDeudorRegmovim {
     }
 
     this.pay_deu_importe = suma_order_importe + parseFloat(this.pay_importe.toString());
-    console.log(this.pay_deu_importe);
+    //console.log(this.pay_deu_importe);
     if (this.deu_pagos_lista_for_movimientos.length == 1) {
       let ord = this.deu_pagos_lista_for_movimientos[0];
       ord.importe_por_pagar = this.pay_deu_importe > ord.importe_restante ? ord.importe_restante : this.pay_deu_importe;
@@ -446,11 +446,11 @@ export class OpDeudorRegmovim {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsDeuPayAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.deuPayAnexosNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -486,18 +486,18 @@ export class OpDeudorRegmovim {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsDeuPayAnexos.length);
+    //console.log(this.docsDeuPayAnexos.length);
   }
 
   public fileOverDeu(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveDeu(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosDeu(posicion: any) {
@@ -516,7 +516,7 @@ export class OpDeudorRegmovim {
           this.filespayDeu.splice(posicion, 1);
           this.docsDeuPayAnexos.splice(posicion, 1);
           this.deuPayAnexosNames.splice(posicion, 1);
-          console.log(this.docsDeuPayAnexos.length);
+          //console.log(this.docsDeuPayAnexos.length);
         }
       }
     );
@@ -546,7 +546,7 @@ export class OpDeudorRegmovim {
     this.deu_pago_moneda_decimales = 0;
     this.validator.limpiaInputRow(document.getElementById("deudorMonedaCode"));
     this.monedas_deu_pago = null;
-    console.log("selectedMonedaCode");
+    //console.log("selectedMonedaCode");
     this.deu_pago_tipo_cambio = 1.00;
     this.validator.limpiaInputRow(document.getElementById("pagos_deu_tipo_cambio"));
     $("#pagos_deu_tipo_cambio").val(this.deu_pago_tipo_cambio);

@@ -179,7 +179,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -190,7 +190,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -202,7 +202,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -215,7 +215,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -226,7 +226,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -247,22 +247,22 @@ export class ListaPedidosIngresosComponent implements OnInit {
     const success = (position:any) => {
       //this.latude = position.coords.latitude;
       //this.longude = position.coords.longitude;
-      console.log("lat "+this.latude+" long "+this.longude);
+      //console.log("lat "+this.latude+" long "+this.longude);
       //this._cajServ.getresponsableCajaVentas(position.coords.latitude,position.coords.longitude).subscribe(
       //  response => {
       //    if (response.status == 'success') {
       //      this.datosCaja = response.caja;
-      //      console.log(this.datosCaja);
+      //      //console.log(this.datosCaja);
       //    }
       //  },
       //  error => {
-      //    console.log(error);
+      //    //console.log(error);
       //  }
       //)
     }
 
     const error = (err:any) => {
-      console.log("Error "+err.code+":"+err.message);
+      //console.log("Error "+err.code+":"+err.message);
     }
 
     n.geolocation.getCurrentPosition(success,error,options);
@@ -378,7 +378,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
         $(event).removeAttr("checked");
       }
     });
-    console.log("seleccion descuento1 "+this.arrayTokenDescuento.length);
+    //console.log("seleccion descuento1 "+this.arrayTokenDescuento.length);
   }
 
   operacionVentaPartida(valor:any){
@@ -446,7 +446,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
                 let importeDescuento = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdImporteDescuento");
                 //alert(monto);
                 this.arrayTokenDescuento[i] = tdInputAdd;
-                console.log(this.arrayTokenDescuento);
+                //console.log(this.arrayTokenDescuento);
 
                 if (i == 0) {
                   if ( $(tdInput).is(":checked") || $(tdInput).is(":disabled") ) {
@@ -562,7 +562,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
                       btnselectArtuloSell.addClass("btnDisabled");
                       this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
                       this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
-                      console.log(this.arrayDesgloseVenta);
+                      //console.log(this.arrayDesgloseVenta);
                       //$('.tooltipped').tooltip();
                       this.sumaImporteFunct();
                       this.renderer.removeClass(this.divFormPagoGnral.nativeElement,"noneView");
@@ -570,7 +570,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 )
               } else {
@@ -589,7 +589,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
                     btnselectArtuloSell.addClass("btnDisabled");
                     this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
                     this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
-                    console.log(this.arrayDesgloseVenta);
+                    //console.log(this.arrayDesgloseVenta);
                     //$('.tooltipped').tooltip();
                     this.sumaImporteFunct();
                     this.renderer.removeClass(this.divFormPagoGnral.nativeElement,"noneView");
@@ -597,7 +597,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               )
             } else {
@@ -612,14 +612,14 @@ export class ListaPedidosIngresosComponent implements OnInit {
                 btnselectArtuloSell.addClass("btnDisabled");
                 this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
                 this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
-                console.log(this.arrayDesgloseVenta);
+                //console.log(this.arrayDesgloseVenta);
                 //$('.tooltipped').tooltip();
                 this.sumaImporteFunct();
                 this.renderer.removeClass(this.divFormPagoGnral.nativeElement,"noneView");
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         }
@@ -806,7 +806,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         this.listFpagoCheque.push(this.listFpagoCheque.length+1);
-        console.log("this.listFpagoCheque "+this.listFpagoCheque);
+        //console.log("this.listFpagoCheque "+this.listFpagoCheque);
       }
     });
   }
@@ -879,7 +879,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
       this.arrayEfectVent[0] = numeral(this.arrayEfectVent[0]);
       this.arrayEfectVent[0] = (this.arrayEfectVent[0].format('$0,0.00'));
 
-      console.log(this.arrayEfectVent);
+      //console.log(this.arrayEfectVent);
       this.validator.correctoInput(event,"Monto a pagar "+this.arrayEfectVent[0]);
       this.sumaFormasPago();
     } else {
@@ -1131,7 +1131,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
 
         }
       )

@@ -166,8 +166,8 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
     this.provSer.listarAnticiposProvCatalogoGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == "success") {
-          console.log("data");
-          console.log(response);
+          //console.log("data");
+          //console.log(response);
           this.anticipos_autorizados_list = response.anticipos_registrados;
         }
       }
@@ -178,7 +178,7 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
     this.provSer.desgloseAnticipo(anticipo_uuid).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
+          //console.log(response);
           const folio_ant = this.solicitudes_anticipos_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
           this.desglose_anticipo_folio = typeof folio_ant !== 'undefined' ? folio_ant.anticipo_folio : '';
           this.info_anticipo_desglose = response.anticipos_registrados;
@@ -205,7 +205,7 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -215,7 +215,7 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
       response => {
         if(response.status == 'success'){
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -226,7 +226,7 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
       response => {
         if(response.status == 'success') {
           this.listaForma_pago = response.forma_pago;
-          console.log(this.listaForma_pago);
+          //console.log(this.listaForma_pago);
         }
       }
     )
@@ -254,11 +254,11 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
   }
 
   valMoned(opcion:any){
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     const validar = opcion._filtro_busqueda != '' && this.validator.filtroAlfaNumerico(opcion._filtro_busqueda) && typeof mnd !== 'undefined';
-    console.log(mnd.code);
+    //console.log(mnd.code);
     this.moneda_selected_codigo = validar ? mnd.code : '';
     this.moneda_selected_decimales = validar ? mnd.decimales : '';
     this.tipo_cambio_numerico = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1 : 0;
@@ -364,7 +364,7 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

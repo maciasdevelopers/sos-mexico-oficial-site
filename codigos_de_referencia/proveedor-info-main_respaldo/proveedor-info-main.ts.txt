@@ -177,7 +177,7 @@ export class ProveedorInfo implements OnInit{
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
-      console.log(this.AllRegFisArray);
+      //console.log(this.AllRegFisArray);
     });
   }
 
@@ -186,7 +186,7 @@ export class ProveedorInfo implements OnInit{
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PfAllRegFisArray);
+      //console.log(this.PfAllRegFisArray);
     });
   }
 
@@ -195,7 +195,7 @@ export class ProveedorInfo implements OnInit{
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PmAllRegFisArray);
+      //console.log(this.PmAllRegFisArray);
       //
     });
   }
@@ -203,7 +203,7 @@ export class ProveedorInfo implements OnInit{
   listFormaPago() {
     this.formaPagoServ.getformapago().subscribe((data: InterfPagoForma[]) => {
       this.listaFormasPagoIn = data;
-      console.log(this.listaFormasPagoIn);
+      //console.log(this.listaFormasPagoIn);
     })
   }
 
@@ -211,7 +211,7 @@ export class ProveedorInfo implements OnInit{
     this.proveedorServ.verDetalleProveedor(this.tokenInfoProveedor).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.provDetalleData = response.proveedor;
           this.provDetalleData.forEach((prv: any) => {
             this.decision_para_reembolsos = prv.habilitado_para_reembolsos;
@@ -224,7 +224,7 @@ export class ProveedorInfo implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -233,7 +233,7 @@ export class ProveedorInfo implements OnInit{
     this.proveedorServ.listarSaldosProveedor(this.tokenInfoProveedor).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
+          //console.log(response);
           this.provDetalleSaldoTotalAFavor = response.saldo_total;
           this.provDetalleSaldoAFavor = response.saldos_registrados;
         }
@@ -245,7 +245,7 @@ export class ProveedorInfo implements OnInit{
     this.proveedorServ.listarAnticiposProveedor(this.tokenInfoProveedor).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
+          //console.log(response);
           this.provDetalleAnticipoTotal = response.anticipo_total;
           this.provDetalleAnticipo = response.anticipos_registrados;
         }
@@ -295,7 +295,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -328,7 +328,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -342,7 +342,7 @@ export class ProveedorInfo implements OnInit{
   }
 
   validaNewRfcProv(event: any) {
-    console.log(event.value.length);
+    //console.log(event.value.length);
     let prvIndex = this.provDetalleData[0];
     prvIndex["rfc_prov_edit"] = event.value;
     if (prvIndex["subClasificacionSimple"] == "PF") {
@@ -395,7 +395,7 @@ export class ProveedorInfo implements OnInit{
     var selRegimenFiscal = document.getElementById("selRegimenFiscal");
     const regfis = this.AllRegFisArray.find((row:any) => row.token_regimen_fiscal === token_regimen_fiscal);
     prvDet.regimen_fiscal_token_edit = regfis.token_regimen_fiscal;
-    console.log(prvDet)
+    //console.log(prvDet)
 
     const validacion = token_regimen_fiscal != "" && this.validator.filtroAlfaNumerico(regfis?.regimen) && typeof regfis !== 'undefined' && prvDet.regimen_fiscal_token_edit != prvDet.regimen_fiscal_token;
     validacion ? this.validator.correctoSelectBrowser(selRegimenFiscal) : this.validator.errorSelectBrowser(selRegimenFiscal);
@@ -540,7 +540,7 @@ export class ProveedorInfo implements OnInit{
     var contPersEmail: any = document.getElementById("contPersClientNewEmail");
     if (this.personal_contacto_email != '' && this.validator.filtroCorreo(this.personal_contacto_email) == true) {
       this.personal_contacto_email_lista.push(this.personal_contacto_email);
-      console.log(this.personal_contacto_email_lista);
+      //console.log(this.personal_contacto_email_lista);
       this.personal_contacto_email = '';
       this.validator.limpiaInputRow(contPersEmail);
       this.validaMailTelContacto();
@@ -577,7 +577,7 @@ export class ProveedorInfo implements OnInit{
   probarNewTextPhone() {
     if (this.formInsideData.valid) {
       const phoneNumber = this.formInsideData.get('phone')?.value;
-      console.log('Número de teléfono registrado:', phoneNumber);
+      //console.log('Número de teléfono registrado:', phoneNumber);
     }
   }
 
@@ -586,7 +586,7 @@ export class ProveedorInfo implements OnInit{
       const phoneNumber = this.formInsideData.get('phone')?.value;
       this.validator.correctoInputRow(event);
       this.personal_contacto_phone_numero = phoneNumber;
-      console.log(this.personal_contacto_phone_numero);
+      //console.log(this.personal_contacto_phone_numero);
     } else {
       this.personal_contacto_phone_numero = "";
       this.validator.errorInputRow(event);
@@ -624,7 +624,7 @@ export class ProveedorInfo implements OnInit{
       } else {
         this.validator.errorInputRow(txtExtension_reg);
       }
-      console.log(this.personal_contacto_telefono_lista);
+      //console.log(this.personal_contacto_telefono_lista);
     } else {
       this.validaMailTelContacto();
       //M.toast({html: "Complete los campos vacios", classes: 'rounded'});
@@ -737,7 +737,7 @@ export class ProveedorInfo implements OnInit{
                   })
                 }
               },
-              error => { console.log(error); }
+              error => { //console.log(error); }
             );
 
         } else {
@@ -889,7 +889,7 @@ export class ProveedorInfo implements OnInit{
   probarTextNewPhone() {
     if (this.formInsideData.valid) {
       const phoneNumber = this.formInsideData.get('phone')?.value;
-      console.log('Número de teléfono registrado:', phoneNumber);
+      //console.log('Número de teléfono registrado:', phoneNumber);
     }
   }
 
@@ -898,7 +898,7 @@ export class ProveedorInfo implements OnInit{
       const phoneNumber = this.formInsideData.get('phone')?.value;
       this.validator.correctoInputRow(event);
       this.txtPhonePersonalAll = phoneNumber;
-      console.log(this.txtPhonePersonalAll);
+      //console.log(this.txtPhonePersonalAll);
     } else {
       this.txtPhonePersonalAll = "";
       this.validator.errorInputRow(event);
@@ -1005,7 +1005,7 @@ export class ProveedorInfo implements OnInit{
 
     if (tel["phoneForm"].valid) {
       const phoneNumber = tel["phoneForm"].get('phone')?.value;
-      console.log('Número de teléfono registrado:', phoneNumber);
+      //console.log('Número de teléfono registrado:', phoneNumber);
     }
   }
 
@@ -1322,12 +1322,12 @@ export class ProveedorInfo implements OnInit{
     this.monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.listaMonedas = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -1352,7 +1352,7 @@ export class ProveedorInfo implements OnInit{
     cred.moneda_code = money.code;
     cred.moneda_decimales = money.decimales;
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && typeof money !== 'undefined' && cred.moneda_code != cred.moneda_code_resp;
-    console.log(cred.moneda_code);
+    //console.log(cred.moneda_code);
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -1389,7 +1389,7 @@ export class ProveedorInfo implements OnInit{
 
   seccionCreditosProv(token_cat_proveedores: any, creditos: any) {
     const index = this.provDetalleData[0];
-    console.log(creditos.token_creditos);
+    //console.log(creditos.token_creditos);
     //return;
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
@@ -1404,7 +1404,7 @@ export class ProveedorInfo implements OnInit{
       if (result.isConfirmed) {
 
         if (creditos.token_creditos != "") {
-          console.log(creditos.dias);
+          //console.log(creditos.dias);
           this.proveedorServ.actualizaCreditosProv(
             token_cat_proveedores,
             creditos.token_creditos,
@@ -1416,7 +1416,7 @@ export class ProveedorInfo implements OnInit{
             creditos.comienza,
           ).subscribe(
             response => {
-              console.log(response.message);
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 setTimeout(function () {
@@ -1459,7 +1459,7 @@ export class ProveedorInfo implements OnInit{
             creditos.comienza,
           ).subscribe(
             response => {
-              console.log(response.message);
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 setTimeout(function () {
@@ -1510,7 +1510,7 @@ export class ProveedorInfo implements OnInit{
       if (result.isConfirmed) {
         this.proveedorServ.eliminaCreditosProv(token_cat_proveedores, creditos_token_creditos).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function () {
@@ -1620,7 +1620,7 @@ export class ProveedorInfo implements OnInit{
           //M.toast({html: "Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png", classes: 'rounded'});
         }
       }
-      console.log(this.htmlEstadoCuenta);
+      //console.log(this.htmlEstadoCuenta);
     }
   }
 
@@ -1668,7 +1668,7 @@ export class ProveedorInfo implements OnInit{
     })
   }
 
-  onScanErrorEstadoCuenta(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorEstadoCuenta(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   decideTipoReferenciaPago(event: any, referenciaPago: any) {
     const prv = this.provDetalleData[0];
@@ -1777,7 +1777,7 @@ export class ProveedorInfo implements OnInit{
       if (result.isConfirmed) {
         this.proveedorServ.actualizaFormaPagoProv(token_cat_proveedores, this.provDetalleData[0]["forma_pago_tiene_edit"], this.provDetalleData[0]["forma_pago_token_edit"]).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function () {
@@ -1814,7 +1814,7 @@ export class ProveedorInfo implements OnInit{
 
   //facturacion
   recibeFactAntesDespues(token_cat_proveedores: any, event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     if (event.checked == true) {
       this.proveedorServ.habilitaEmitirFacturaAntesPago(token_cat_proveedores).subscribe(
         response => {
@@ -1845,7 +1845,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -1878,7 +1878,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -1886,7 +1886,7 @@ export class ProveedorInfo implements OnInit{
   }
 
   recibeProdAntesDespues(token_cat_proveedores: any, event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     if (event.checked == true) {
       this.proveedorServ.habilitaEntregaDeProdAntesPago(token_cat_proveedores).subscribe(
         response => {
@@ -1917,7 +1917,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -1950,7 +1950,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -1972,7 +1972,7 @@ export class ProveedorInfo implements OnInit{
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.dipomex_cod_postal_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
             this.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -2056,7 +2056,7 @@ export class ProveedorInfo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -2161,7 +2161,7 @@ export class ProveedorInfo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

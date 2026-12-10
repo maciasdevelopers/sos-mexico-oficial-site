@@ -199,7 +199,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
                     }
                   },
                   error =>{
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -207,7 +207,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -218,7 +218,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -239,7 +239,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       if (result.isConfirmed) {
         this.cuentaBan.deleteCuentaBancaria(token_cuenta).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.listaCuentasBancariaTRUE();
@@ -263,7 +263,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
             Swal.fire({
               position: 'top-end',
               icon: 'error',
@@ -286,18 +286,18 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       response =>{
         if (response.status == 'success') {
           this.arrayCuentBankDelet = response.cuentas
-          console.log(response.cuentas);
+          //console.log(response.cuentas);
           for (let i = 0; i < response.cuentas.length; i++) {
-            console.log(response.cuentas[i]['cuenta']);
+            //console.log(response.cuentas[i]['cuenta']);
             var cuuentaCifrado = this.encryptor.decryptBankAccount(response.cuentas[i]['cuenta']);
-            console.log(cuuentaCifrado);
+            //console.log(cuuentaCifrado);
             this.arrayCuentBankDelet[i]['cuenta'] = cuuentaCifrado.replace(cuuentaCifrado.substring(cuuentaCifrado.length-4,0),'**** **** **** ');
             //console.log(this.arrayCuentBankDelet[i]['cuenta']);
           }
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -316,7 +316,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       if (result.isConfirmed) {
         this.cuentaBan.restauraCuentaBancaria(token_cuenta).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.listaCuentasBancariaTRUE();
@@ -340,7 +340,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -361,7 +361,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       if (result.isConfirmed) {
         this.cuentaBan.eliminaPermCuentaBancaria(token_cuenta).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.listaCuentasBancariaTRUE();
@@ -386,7 +386,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }

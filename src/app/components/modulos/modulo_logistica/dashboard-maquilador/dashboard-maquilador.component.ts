@@ -78,11 +78,11 @@ export class DashboardMaquiladorComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.number_notificaciones = response.total;
-          console.log(this.number_notificaciones);
+          //console.log(this.number_notificaciones);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -116,7 +116,7 @@ export class DashboardMaquiladorComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -127,7 +127,7 @@ export class DashboardMaquiladorComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -136,12 +136,12 @@ export class DashboardMaquiladorComponent implements OnInit {
     this.prodservice.notificacionesMin().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.notificaciones);
+          //console.log(response.notificaciones);
           this.arrayNotificaciones = response.notificaciones;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -150,12 +150,12 @@ export class DashboardMaquiladorComponent implements OnInit {
     this.prodservice.notificacionesAll().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.notificaciones);
+          //console.log(response.notificaciones);
           this.arrayNotificaciones = response.notificaciones;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -164,7 +164,7 @@ export class DashboardMaquiladorComponent implements OnInit {
     var dropdownNotificaciones = document.getElementById("listNotificaciones");
     if (dropdownNotificaciones?.classList.contains("active-listNotificaciones")) {
       this.arrayNotificaciones.length = 0;
-      console.log(this.arrayNotificaciones);
+      //console.log(this.arrayNotificaciones);
       dropdownNotificaciones?.classList.remove("active-listNotificaciones");
     } else {
       this.notificacionesMin();
@@ -176,7 +176,7 @@ export class DashboardMaquiladorComponent implements OnInit {
     this.prodservice.verNotificacion(token_notificacion).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.respuesta);
+          //console.log(response.respuesta);
           if (this.arrayNotificaciones.length <= 5) {
             this.notificacionesMin();
           } else {
@@ -185,7 +185,7 @@ export class DashboardMaquiladorComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -219,7 +219,7 @@ export class DashboardMaquiladorComponent implements OnInit {
     this.prodservice.listaOrdenesProduccMaquilador().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.maquiladorarrayOrdenes = response.ordenes;
           //this.cantidad_entrega = response.ordenes[0]['qantidad_descarga'];
           //this.cantidad_entrega_back = response.ordenes[0]['qantidad_descarga'];
@@ -228,7 +228,7 @@ export class DashboardMaquiladorComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -252,7 +252,7 @@ export class DashboardMaquiladorComponent implements OnInit {
     if (this.cantidad_entrega != "" && this.cantidad_entrega <= cantidad && this.validator.filtroNum(this.cantidad_entrega) == true) {
       this.prodservice.solicitaEntregaMaquilador(token_produccion,this.cantidad_entrega).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
             setTimeout(function(){
@@ -277,7 +277,7 @@ export class DashboardMaquiladorComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -396,7 +396,7 @@ export class DashboardMaquiladorComponent implements OnInit {
     if (this.cantidad_descarga != "" && this.validator.filtroNum(this.cantidad_descarga) == true) {
       this.prodservice.confirmarDescargaLogistica(token_produccion,"JJHJHJHJHJH",this.cantidad_descarga,this.imagenEvidenciasDescarga).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
             setTimeout(function(){
@@ -421,7 +421,7 @@ export class DashboardMaquiladorComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -469,7 +469,7 @@ export class DashboardMaquiladorComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {

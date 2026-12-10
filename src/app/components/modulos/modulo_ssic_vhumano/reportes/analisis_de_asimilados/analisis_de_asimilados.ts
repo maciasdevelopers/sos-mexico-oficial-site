@@ -215,7 +215,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -283,7 +283,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   private procesarRespuestaDecIsnList(response: any) {
     if (response.status === 'success') {
       this.list_asimilados_reportes = response.reportes;
-      console.log(this.list_asimilados_reportes);
+      //console.log(this.list_asimilados_reportes);
       this.cd.detectChanges();
     } else {
       this.list_asimilados_reportes = [];
@@ -299,17 +299,17 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     this.ver_asimilados_seguimiento_pagos = true;
     this.asimService.asimiladosSeguimientoOrdenPago(token_reporte_asim, asim_ord_pago_token).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           const rep = this.list_asimilados_reportes.find((row: any) => row.token_reporte_asim === token_reporte_asim);
           this.asimilados_detalle_folio = typeof rep !== 'undefined' ? rep.folio_interior : '';
           this.asimilados_seguimiento_pagos = response.seguimiento_orden_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
           this.asimilados_pagos_historial = response.pagos_realizados;
-          console.log(this.asimilados_seguimiento_pagos);
+          //console.log(this.asimilados_seguimiento_pagos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -323,7 +323,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
 
     this.asimService.asimiladosDesglose(token_reporte_asim).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           const rep = this.list_asimilados_reportes.find((row: any) => row.token_reporte_asim === token_reporte_asim);
           this.asimilados_detalle_folio = typeof rep !== 'undefined' ? rep.folio_interior : '';
@@ -390,16 +390,16 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             });
 
             asim_data.asim_cfdi_complementonomina.forEach((cnomi:any) => {           
-              console.log(cnomi.FechaInicialPago);   
+              //console.log(cnomi.FechaInicialPago);   
               this.modelAsimilados.periodo_inicio = cnomi.FechaInicialPago || '';
               this.modelAsimilados.periodo_fin = cnomi.FechaFinalPago || '';
               
               const [y, m, d] = cnomi.FechaInicialPago.split('-').map(Number);
               const mes_periodo_inicio = new Date(y, m - 1, d);
-              console.log(cnomi.FechaInicialPago + " " + mes_periodo_inicio);
+              //console.log(cnomi.FechaInicialPago + " " + mes_periodo_inicio);
               const mes_periodo_fin = new Date(cnomi.FechaFinalPago);
               mes_periodo_fin.setDate(new Date(mes_periodo_fin.getFullYear(), mes_periodo_fin.getMonth() + 1, 0).getDate());
-              console.log(mes_periodo_fin);
+              //console.log(mes_periodo_fin);
               this.asimiladoForm.patchValue({ periodo_de_pago: [mes_periodo_inicio, mes_periodo_fin] });
       
               this.modelAsimilados.fecha_pago = cnomi.FechaPago || '';
@@ -415,11 +415,11 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
               this.asimiladoForm.patchValue({ total_deducciones: cnomi.TotalDeducciones });
             });
           });
-          console.log(this.asimilados_desglose_info);
+          //console.log(this.asimilados_desglose_info);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -430,7 +430,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.servCatGeneral = response.listaArticulos;
-          console.log(this.servCatGeneral);
+          //console.log(this.servCatGeneral);
           const expandRowsProductos: { [s: string]: boolean } = {};
           this.servCatGeneral.forEach((row: any) => {
             row.expandedRowsProductos = expandRowsProductos;
@@ -438,7 +438,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -485,7 +485,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   private procesarRespuestaRetImp(response: any) {
     if (response.status === 'success') {
       this.impRetencionesCatalogo = response.impuestos;
-      console.log(this.impRetencionesCatalogo);
+      //console.log(this.impRetencionesCatalogo);
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
     } else {
       this.impRetencionesCatalogo = []; // O manejar mensaje de "sin datos"
@@ -501,7 +501,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.asimilado_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.asimilado_fecha_contabilizacion);
+    //console.log(this.asimilado_fecha_contabilizacion);
   }
 
   keepOrder = (a: any, b: any): number => {
@@ -646,7 +646,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
           this.resultXml = 'validoXml';
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } catch (error: any) {
@@ -682,16 +682,16 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
 
   descarga_info_proveedor(token_cat_proveedores: any) {
     this.dataReceptor = [];
-    console.log("token_cat_proveedores " + token_cat_proveedores);
+    //console.log("token_cat_proveedores " + token_cat_proveedores);
     this.provServ.verDetalleProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.dataReceptor = response.proveedor;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -701,11 +701,11 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.serviciosVincLista = response.listaArticulos;
-          console.log(this.serviciosVincLista);
+          //console.log(this.serviciosVincLista);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -714,7 +714,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   //  this._provServ.listarAnticiposDisponiblesProveedor(token_cat_proveedores).subscribe(
   //    response => {
   //      if (response.status == "success") {
-  //        console.log(response);
+  //        //console.log(response);
   //        this.aplica_anticipo_a_proveedor = "";
   //        this.proveedorAnticipoTotal = response.anticipo_total;
   //        this.proveedorAnticipoTotalFormat = response.anticipo_total_format;
@@ -734,7 +734,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     const mnd = this.catalogo_monedas_api.find((row: any) => row.code === xmlNode.getAttribute('Moneda'));
     this.modelAsimilados.moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
     this.modelAsimilados.moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    console.log(this.modelAsimilados);
+    //console.log(this.modelAsimilados);
 
 
 
@@ -744,8 +744,8 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     this.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
     const moneda_CFDI = this.catalogo_monedas_api.find((row: any) => row.code === this.dataCFDI_comprobante_Moneda);
     this.dataCFDI_comprobante_MoneDecimales = moneda_CFDI.decimales;
-    console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
-    console.log(this.dataCFDI_comprobante_obj);
+    //console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
+    //console.log(this.dataCFDI_comprobante_obj);
 
     const nodo_cfdi_relacionados = childNodes.getNodesByName("cfdi:CfdiRelacionados");
     this.llenaCfdiRelacionados(nodo_cfdi_relacionados);
@@ -773,7 +773,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         impuestos.children().forEach((tipo: any) => {
           let iNodo_name = tipo.name();
           const nodes_impuestos = tipo.children();
-          console.log(iNodo_name);
+          //console.log(iNodo_name);
           nodes_impuestos.forEach((impItem: any) => {
             const row_imp = {
               id: (iNodo_name === "cfdi:Retenciones" ? list_retenciones : list_traslados).length + 1,
@@ -816,7 +816,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         //TotalTraslados: numeral(total_traslados).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)),
       }
     });
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
 
     const nodo_complemento = childNodes.getNodesByName("cfdi:Complemento");
     this.obtenComplemento_Nomina(nodo_complemento);
@@ -879,7 +879,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   obtenComplemento_Nomina(nodo_complemento: any) {
     nodo_complemento.forEach((child: any) => {
       const raiz_complemento: any = child.children();
-      console.log(raiz_complemento);
+      //console.log(raiz_complemento);
       const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
       nodo_timbre_fiscal.forEach((rChild: any) => {
         this.dataCFDIComplemento_obj = {
@@ -894,17 +894,17 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       });
 
       const nodo_nomina12_Nomina = raiz_complemento.getNodesByName("nomina12:Nomina");
-      console.log(nodo_nomina12_Nomina);
+      //console.log(nodo_nomina12_Nomina);
       nodo_nomina12_Nomina.forEach((mino: any) => {
         this.modelAsimilados.periodo_inicio = mino.getAttribute("FechaInicialPago") || '';
         this.modelAsimilados.periodo_fin = mino.getAttribute("FechaFinalPago") || '';
         
         const [y, m, d] = mino.getAttribute("FechaInicialPago").split('-').map(Number);
         const mes_periodo_inicio = new Date(y, m - 1, d);
-        console.log(mino.getAttribute("FechaInicialPago") + " " + mes_periodo_inicio);
+        //console.log(mino.getAttribute("FechaInicialPago") + " " + mes_periodo_inicio);
         const mes_periodo_fin = new Date(mino.getAttribute("FechaFinalPago"));
         mes_periodo_fin.setDate(new Date(mes_periodo_fin.getFullYear(), mes_periodo_fin.getMonth() + 1, 0).getDate());
-        console.log(mes_periodo_fin);
+        //console.log(mes_periodo_fin);
         this.asimiladoForm.patchValue({ periodo_de_pago: [mes_periodo_inicio, mes_periodo_fin] });
 
         this.modelAsimilados.fecha_pago = mino.getAttribute("FechaPago") || '';
@@ -979,7 +979,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
           });
         });
 
-        console.log(this.modelAsimilados);
+        //console.log(this.modelAsimilados);
         this.dataCFDIComplementoNomina_obj = {
           FechaFinalPago: mino.getAttribute("FechaFinalPago") || '---',
           FechaInicialPago: mino.getAttribute("FechaInicialPago") || '---',
@@ -1101,7 +1101,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -1118,7 +1118,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     const validar = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
     lgProd.prov_relacionado_clave = validar ? event.value : '';
     validar ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(lgProd);
+    //console.log(lgProd);
   }
 
   validaRegClaveProdPRV(lgProd: any) {
@@ -1172,7 +1172,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1189,7 +1189,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   cancelarArticuloAsim() {
     this.percepciones_servicio_save = '';
     this.modelAsimilados.percepciones_window = false;
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
   }
 
   guardaArticuloCompraXML() {
@@ -1198,10 +1198,10 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     this._comprServ.verificaArticuloServ(this.asimilado_token, this.percepciones_servicio_save, gen_art_cat.identificador).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log("gen_art_cat.listado " + gen_art_cat.listado)
+          //console.log("gen_art_cat.listado " + gen_art_cat.listado)
           this.modelAsimilados.percepciones_servicio_token = this.percepciones_servicio_save;
           this.modelAsimilados.percepciones_window = false;
-          console.log(this.modelAsimilados);
+          //console.log(this.modelAsimilados);
           this.functionValidaXmlContentArticulos();
         }
 
@@ -1219,11 +1219,11 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
   }
 
   keyupAsimiladoTotalDeducciones(event:any){
@@ -1277,7 +1277,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     const validacion = event.value != "" && typeof imp !== 'undefined';
     this.deducciones_impuesto_save = validacion ? imp.token_catalogo_impuesto : '';
     //this.modelAsimilados.deducciones_impuesto_token = validacion ? imp.token_catalogo_impuesto : '';
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
   }
 
   imp_retencion_cancelar() {
@@ -1347,7 +1347,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   functionValidaXmlContentArticulos() {
     try {
       var result_validacion: any = this.validarGeneralArticulo();
-      console.log(result_validacion);
+      //console.log(result_validacion);
       this.selectvalidatexmlArticulos = result_validacion;
     } catch (error: any) {
       this.selectvalidatexmlArticulos = false;
@@ -1383,11 +1383,11 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsAsimiladosAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.AsimiladosAnexosNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -1423,18 +1423,18 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsAsimiladosAnexos.length);
+    //console.log(this.docsAsimiladosAnexos.length);
   }
 
   public fileOverImpAsimilados(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveImpAsimilados(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosAsimilados(posicion: any) {
@@ -1453,7 +1453,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
           this.filesAsimilados.splice(posicion, 1);
           this.docsAsimiladosAnexos.splice(posicion, 1);
           this.AsimiladosAnexosNames.splice(posicion, 1);
-          console.log(this.docsAsimiladosAnexos.length);
+          //console.log(this.docsAsimiladosAnexos.length);
         }
       }
     );
@@ -1520,7 +1520,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1539,7 +1539,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    //console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
@@ -1594,7 +1594,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });
@@ -1637,7 +1637,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1650,16 +1650,16 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   listando_reportes_deleted_de_asimilados() {
     this.asimService.catalogo_reportes_deleted_asimilados().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.list_asimilados_reportes_eliminados = response.reportes;
-          console.log(this.list_asimilados_reportes_eliminados);
+          //console.log(this.list_asimilados_reportes_eliminados);
         } else {
           this.list_asimilados_reportes_eliminados = [];
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -1702,7 +1702,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1746,7 +1746,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

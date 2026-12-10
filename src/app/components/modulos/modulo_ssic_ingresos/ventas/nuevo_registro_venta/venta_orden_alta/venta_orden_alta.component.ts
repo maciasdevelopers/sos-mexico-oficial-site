@@ -203,7 +203,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
           this.catalogo_monedas_filtro_busqueda = response.monedas.map((item: any) => ({ searchField: `${item.code} ${item.langEN}` }));
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -215,7 +215,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       }, 
       (error: any) => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -226,7 +226,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -238,7 +238,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -251,7 +251,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -262,7 +262,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       }, 
       (error: any) => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -277,11 +277,11 @@ export class AltaVentasIngresosComponent implements OnInit {
     }; 
 
     const success = (position:any) => {
-      console.log("lat "+this.latude+" long "+this.longude);
+      //console.log("lat "+this.latude+" long "+this.longude);
     };
 
     const error = (err:any) => {
-      console.log("Error "+err.code+":"+err.message);
+      //console.log("Error "+err.code+":"+err.message);
     };
 
     n.geolocation.getCurrentPosition(success,error,options);
@@ -842,7 +842,7 @@ export class AltaVentasIngresosComponent implements OnInit {
           }
         },
         (error: any) => {
-          console.log(error);
+          //console.log(error);
         }
       );
   }
@@ -869,7 +869,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -913,7 +913,7 @@ export class AltaVentasIngresosComponent implements OnInit {
         }
       },
       (error: any) => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

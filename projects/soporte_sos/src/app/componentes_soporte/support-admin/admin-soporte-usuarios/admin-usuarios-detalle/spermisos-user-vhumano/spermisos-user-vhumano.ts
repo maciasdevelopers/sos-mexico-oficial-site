@@ -76,7 +76,7 @@ export class SpermisosUserVhumano {
   userValorHumanoPermAll(vhum_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(vhum_module);
+    //console.log(vhum_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -121,7 +121,7 @@ export class SpermisosUserVhumano {
   userValorHumanoPermAcceso(vhum_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(vhum_module);
+    //console.log(vhum_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -160,7 +160,7 @@ export class SpermisosUserVhumano {
   userValorHumanoPermCrear(vhum_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(vhum_module);
+    //console.log(vhum_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -199,7 +199,7 @@ export class SpermisosUserVhumano {
   userValorHumanoPermEditar(vhum_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(vhum_module);
+    //console.log(vhum_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -238,7 +238,7 @@ export class SpermisosUserVhumano {
   userValorHumanoPermConsultar(vhum_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(vhum_module);
+    //console.log(vhum_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -277,7 +277,7 @@ export class SpermisosUserVhumano {
   userValorHumanoPermCancelar(vhum_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(vhum_module);
+    //console.log(vhum_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -316,7 +316,7 @@ export class SpermisosUserVhumano {
   userValorHumanoPermEliminar(vhum_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(vhum_module);
+    //console.log(vhum_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -355,7 +355,7 @@ export class SpermisosUserVhumano {
   userValorHumanoPermVerDocs(vhum_module: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(vhum_module);
+    //console.log(vhum_module);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,

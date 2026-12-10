@@ -53,7 +53,7 @@ export class ProyectosService {
       "plantilla_team":equipo_trabajo,
       "plantilla_lista_tareas":lista_tareas,
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'registrar_plantilla',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -63,7 +63,7 @@ export class ProyectosService {
   catalogoPlantillas():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'catalogo_plantillas',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -83,7 +83,7 @@ export class ProyectosService {
   proyectosList():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'lista_proyectos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -253,7 +253,7 @@ export class ProyectosService {
   gantt_proyectos():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'gantt_proyectos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -283,7 +283,7 @@ export class ProyectosService {
   calendarAllPorProyPers(pers_token:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"pers_token":pers_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'calendar_all_por_proy_pers',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -360,7 +360,7 @@ export class ProyectosService {
       "token_empleado_inside":new_responsable_proyecto,
       "personalEquipo":new_equipo_trabajo,
       "depende_proyecto":depende_proyecto});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'registrar_proyecto',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -403,7 +403,7 @@ export class ProyectosService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"nameProyecto":name_proyecto,
       "descripProyecto":descrip_proyecto,"clienteProyecto":txt_cliente_proyecto,"abrev_cliente":txt_abrev_cliente_proyecto,"prioridad":prioridad,
       "token_empleado_inside":txt_responsable_proyecto,"upload_evidencias":bool_upload_evid,"delete_evidencias":bool_edit_delete_evid_uploaded});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'actualizar_proyecto',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -413,7 +413,7 @@ export class ProyectosService {
   agregaProyEqTrabajo(token_proyecto:any,token_empleado_inside:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_empleado_inside":token_empleado_inside});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'agregar_proyecto_eqtrabajo',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -423,7 +423,7 @@ export class ProyectosService {
   eliminaProyEqTrabajo(token_proyecto:any,token_empleado_inside:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_empleado_inside":token_empleado_inside});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'eliminar_proyecto_eqtrabajo',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -443,7 +443,7 @@ export class ProyectosService {
   restaurarProyecto(token_proyecto:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'restaurar_proyecto',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -453,7 +453,7 @@ export class ProyectosService {
   recoverProyecto(token_proyecto:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'recover_proyecto',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -463,7 +463,7 @@ export class ProyectosService {
   removerProyecto(token_proyecto:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'remover_proyecto',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -473,7 +473,7 @@ export class ProyectosService {
   recalendarizaProyecto(token_proyecto:any,txt_fecha_recal_proyecto:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"fecha_recalendariza":txt_fecha_recal_proyecto});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'proyecto_recalendarizar',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -483,7 +483,7 @@ export class ProyectosService {
   nuevoNombreProyecto(token_proyecto:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'nuevo_nombre_proyecto',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -493,7 +493,7 @@ export class ProyectosService {
   detalleProyecto(token_proyecto:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'detalle_proyecto',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -518,7 +518,7 @@ export class ProyectosService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"nameTarea":name_tarea,
       "descripTarea":descrip_tarea,"fecha_fin_tareaNew":txt_fecha_fin_tarea,"token_empleado_inside":txt_responsable_tarea,
       "array_responsables_tarea":array_responsables_tarea,"array_depende_tarea":array_depende_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'registrar_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -528,7 +528,7 @@ export class ProyectosService {
   revisionTareaAcceso(token_proyecto:any,token_tarea:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'revision_tarea_acceso',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -538,7 +538,7 @@ export class ProyectosService {
   tareaDependienteAgregar(token_proyecto:any,token_tarea_pendiente:any,token_tarea_anterior:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea_pendiente":token_tarea_pendiente,"token_tarea_anterior":token_tarea_anterior});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'proyecto_dependiente_tar_agregar',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -548,7 +548,7 @@ export class ProyectosService {
   tareaDependienteRemover(token_proyecto:any,token_tarea_pendiente:any,token_tarea_anterior:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea_pendiente":token_tarea_pendiente,"token_tarea_anterior":token_tarea_anterior});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'proyecto_dependiente_tar_remover',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -558,7 +558,7 @@ export class ProyectosService {
   ultimaTareaRegistrada(token_proyecto:any,creat_lider:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"creat_lider":creat_lider});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'last_tarea_created',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -568,7 +568,7 @@ export class ProyectosService {
   recoverTarea(token_proyecto:any,token_tarea:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'recover_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -578,7 +578,7 @@ export class ProyectosService {
   detalleTarea(token_proyecto:any,token_tarea:any):Observable<any>{ //no existe
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'detalle_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -601,7 +601,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,
       "token_tarea":token_tarea,"nameTarea":name_tarea,"descripTarea":descrip_tarea,"fecha_fin_tareaNew":edit_fecha_fin_tarea,"equipoResponsable":equipoResponsable});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'duplica_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -669,7 +669,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,
       "token_tarea":token_tarea,"token_empleado_inside":token_empleado_inside});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'agrega_responsable_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -680,7 +680,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,
       "token_tarea":token_tarea,"fecha_recalendariza":edit_fecha_fin_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'recalendarizar_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -691,7 +691,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,
       "token_tarea":token_tarea,"token_empleado_inside":token_empleado_inside});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'elimina_responsable_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -711,7 +711,7 @@ export class ProyectosService {
   terminarParticipacionTarea(token_proyecto:any,token_tarea:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'terminar_perticipacion_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -731,7 +731,7 @@ export class ProyectosService {
   lastTareaDeleted(token_proyecto:any,token_tarea:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'last_tarea_deleted',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -741,7 +741,7 @@ export class ProyectosService {
   restaurarTarea(token_proyecto:any,token_tarea:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'restaurar_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -751,7 +751,7 @@ export class ProyectosService {
   removerTarea(token_proyecto:any,token_tarea:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'remove_perm_tarea',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -784,7 +784,7 @@ export class ProyectosService {
       "horas_activas":horas_activas,
       "informe_evidencias_nombres":informe_evidencias_nombres,
     }));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'registra_informe',formData).pipe(
       catchError(this.handlerError)
     );
@@ -793,7 +793,7 @@ export class ProyectosService {
   lastInformeCreated(token_proyecto:any,token_tarea:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'last_informe_created',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -804,7 +804,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,
       "token_tarea":token_tarea,"token_informe":token_informe});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'recover_informe',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -815,7 +815,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,
       "token_tarea":token_tarea,"token_informe":token_informe});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'detalle_informe',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -826,7 +826,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,
       "token_tarea":token_tarea,"token_informe":token_informe});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'informe_evidencias_lista',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -837,7 +837,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,
       "token_tarea":token_tarea,"token_informe":token_informe});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'revisar_informe',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -853,7 +853,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea,
       "token_informe":token_informe,"decision":boolean_revision,"txt_observaciones":informe_list});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'aprobar_informe',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -940,7 +940,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,"token_tarea":token_tarea,
       "token_informe":token_informe,"token_documento":token_documento});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'proy_eliminar_evidencia',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -984,7 +984,7 @@ export class ProyectosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proyecto":token_proyecto,
       "token_tarea":token_tarea,"token_informe":token_informe});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'elimina_perm_informe',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)

@@ -84,7 +84,7 @@ export class PublicacionesRegistroComponent implements OnInit {
     } else {
       this.validator.errorInputRow(event);
     }
-    console.log(this.newsModel);
+    //console.log(this.newsModel);
   }
 
   ////////////////////////////////////////////////////////////////////////////////////
@@ -133,7 +133,7 @@ export class PublicacionesRegistroComponent implements OnInit {
             "subtitulo":this.subtitulo_text,
             "parrafo":this.parrafo_text 
           });
-          console.log(this.newsModel.desglose);
+          //console.log(this.newsModel.desglose);
           this.subtitulo_text = "";
           this.parrafo_text = "";
           this.validator.limpiaInputRow(document.getElementById("subtituloNews"));
@@ -158,7 +158,7 @@ export class PublicacionesRegistroComponent implements OnInit {
 
     edicionContenidoSubtitulo(content:any, event:any){
       this.subtitulo_edit = event.value;
-      console.log(this.subtitulo_edit);
+      //console.log(this.subtitulo_edit);
       const validacion = event.value != '' && this.validator.filtroAlfaNumerico (event.value) && this.subtitulo_edit != content.subtitulo;
       if (validacion) {
         this.validator.correctoInputRow(event);
@@ -386,7 +386,7 @@ export class PublicacionesRegistroComponent implements OnInit {
             this.newsModel.fuentes_de_consulta
           ).subscribe(
             response => {
-              console.log(response.message);
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 setTimeout(function () {

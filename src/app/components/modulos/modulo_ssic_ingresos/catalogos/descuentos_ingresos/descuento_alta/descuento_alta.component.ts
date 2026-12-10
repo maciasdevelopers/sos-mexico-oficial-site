@@ -83,7 +83,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
   }
 
   cuotaPorcServDesc(forma_aplicar:string){
-    console.log(forma_aplicar);
+    //console.log(forma_aplicar);
     var selectedFormaAplicacion = document.getElementById("selectedFormaAplicacion");
     const validacion = forma_aplicar != '' && this.validator.filtroAlfaNumerico(forma_aplicar);
     this.descuentosModelo.aplicacion = validacion ? forma_aplicar : '';
@@ -107,7 +107,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
   tipoDescuentoServDesc(tipo_descuento:string){
     var fechaInicioDesc = document.getElementById("fechaInicioDesc");
     var fechaFinDesc = document.getElementById("fechaFinDesc");
-    console.log(tipo_descuento);
+    //console.log(tipo_descuento);
     var selectedTipoDescuento = document.getElementById("selectedTipoDescuento");
     const validacion = tipo_descuento != '' && this.validator.filtroAlfaNumerico(tipo_descuento);
     this.descuentosModelo.tipo = validacion ? tipo_descuento : '';
@@ -194,7 +194,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -86,7 +86,7 @@ export class ReembolsosService {
   }
 
   reembolsos_load_anexos_docs(docsReemAnexos:any,reemAnexosNames:any,token_reem:any,partida:any) :Observable<any>{
-    console.log(docsReemAnexos);
+    //console.log(docsReemAnexos);
 
     const formData = new FormData();
     formData.append("tokenReembolso", token_reem);
@@ -95,7 +95,7 @@ export class ReembolsosService {
     for (var i = 0; i < docsReemAnexos.length; i++) {
       formData.append("docsReemAnexos[]", docsReemAnexos[i]);
     }
-    console.log(formData);
+    //console.log(formData);
     return this._http.post(this.url+'reembolso_load_docs',formData).pipe(
       catchError(this.handlerError)
     );
@@ -162,7 +162,7 @@ export class ReembolsosService {
     for (var i = 0; i < docsReemAnexos.length; i++) {
       formData.append("docsReemAnexos[]", docsReemAnexos[i]);
     }
-    console.log(formData);
+    //console.log(formData);
     return this._http.post(this.url+'reembolso_add_new',formData).pipe(
       catchError(this.handlerError)
     );

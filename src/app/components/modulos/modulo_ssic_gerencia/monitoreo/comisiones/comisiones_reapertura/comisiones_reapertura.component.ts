@@ -70,11 +70,11 @@ export class GerenciaComisionesReaperturaComponent implements OnInit {
         this.comi_all_view = true;
         if (response.status == 'success') {
           this.list_comi_soliaper = response.comi_listado;
-          console.log(this.list_comi_soliaper);
+          //console.log(this.list_comi_soliaper);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

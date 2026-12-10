@@ -43,7 +43,7 @@ export class ServNavSuperiorService {
       formData.append('avatar_user_img', avatar_user_img, avatar_user_img.name);
     }    
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     formData.append('json',json);
     return this._httpClient.post(this.url+'user_update_avatar',formData)
     .pipe(catchError(this.errorHandler));
@@ -52,7 +52,7 @@ export class ServNavSuperiorService {
   updateIdioma(lenguaje:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"lenguaje":lenguaje});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post<any>(this.url+'update_language',parametros, {headers: headers}).pipe(catchError(this.errorHandler)); // enviar las peticiones ajax
   }
@@ -85,7 +85,7 @@ export class ServNavSuperiorService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
     let parametros = 'json='+json;
     return this._httpClient.post<any>(this.url+'permisos_acceso_ingresos',parametros, {headers: headers}).pipe(catchError(this.errorHandler));
-    console.log(json);
+    //console.log(json);
   }
 //ingresos
 //finanzas
@@ -102,7 +102,7 @@ acceso_finanzas_acceso_ordenesdepago(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
     let parametros = 'json='+json;
-    console.log(json);
+    //console.log(json);
     return this._httpClient.post<any>(this.url+'permisos_vhum_acceso_reem',parametros, {headers: headers}).pipe(catchError(this.errorHandler));
   }
 
@@ -110,7 +110,7 @@ acceso_finanzas_acceso_ordenesdepago(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
     let parametros = 'json='+json;
-    console.log(json);
+    //console.log(json);
     return this._httpClient.post<any>(this.url+'permisos_vhum_acceso_just',parametros, {headers: headers}).pipe(catchError(this.errorHandler));
   }
 

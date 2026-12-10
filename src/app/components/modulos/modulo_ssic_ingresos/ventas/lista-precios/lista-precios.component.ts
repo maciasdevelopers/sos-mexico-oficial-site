@@ -88,12 +88,12 @@ export class ListaPreciosComponent implements OnInit {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogo_monedas_api = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -103,11 +103,11 @@ export class ListaPreciosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.esquemasImpuestos = response.esquemas;
-          console.log(this.esquemasImpuestos); 
+          //console.log(this.esquemasImpuestos); 
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -120,7 +120,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -133,7 +133,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -143,11 +143,11 @@ export class ListaPreciosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.lista_precios_mercancias = response.price_list;
-          console.log(this.lista_precios_mercancias);
+          //console.log(this.lista_precios_mercancias);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -157,11 +157,11 @@ export class ListaPreciosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.lista_precios_servicios = response.price_list;
-          console.log(this.lista_precios_servicios);
+          //console.log(this.lista_precios_servicios);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -207,7 +207,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -222,7 +222,7 @@ export class ListaPreciosComponent implements OnInit {
   }
 
   esquemaImpAplicar(esquema_token: any,articulo:any) {
-    console.log(esquema_token);
+    //console.log(esquema_token);
     var desgPayConcepto = document.getElementById(articulo.id_esq_impuest);
     let impList = this.esquemasImpuestos.find((row: any) => row.esquema_token === esquema_token);
     const validacion = esquema_token != '' && typeof impList !== 'undefined';
@@ -350,7 +350,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         } else {
@@ -395,7 +395,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -463,13 +463,13 @@ export class ListaPreciosComponent implements OnInit {
     this._catImp.seleccionarEsquemaImpuestosInfo(esquema_token).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.esquemas);
+          //console.log(response.esquemas);
           this.window_detalle_esquema = true;
           this.impEsquemasDetalle = response.esquemas; 
         }
       }, 
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -576,7 +576,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -641,7 +641,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -697,7 +697,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -762,7 +762,7 @@ export class ListaPreciosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

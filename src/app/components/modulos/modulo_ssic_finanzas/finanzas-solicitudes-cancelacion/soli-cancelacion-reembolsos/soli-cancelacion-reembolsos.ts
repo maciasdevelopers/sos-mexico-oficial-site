@@ -66,7 +66,7 @@ export class SoliCancelacionReembolsos implements OnInit{
   }
 
   solicitud_de_cancelacion_reembolso(canc_soli: any) {
-    console.log(canc_soli);
+    //console.log(canc_soli);
     this.desglose_solicitud_cancelacion = [];
     this.desglose_solicitud_cancelacion.push(canc_soli);
 
@@ -77,13 +77,13 @@ export class SoliCancelacionReembolsos implements OnInit{
           this.desglose_solicitud_cancelacion_compras = response.info_compras;
           this.desglose_solicitud_cancelacion_orden_pago = response.info_orden_pago;
 
-          console.log(this.desglose_solicitud_cancelacion_acreedor);
-          console.log(this.desglose_solicitud_cancelacion_compras);
-          console.log(this.desglose_solicitud_cancelacion_orden_pago);
+          //console.log(this.desglose_solicitud_cancelacion_acreedor);
+          //console.log(this.desglose_solicitud_cancelacion_compras);
+          //console.log(this.desglose_solicitud_cancelacion_orden_pago);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -100,12 +100,12 @@ export class SoliCancelacionReembolsos implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   solicitaDesvinculacionReembolso(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
-    console.log(this.desglose_solicitud_cancelacion_orden_pago);
+    //console.log(this.desglose_solicitud_cancelacion_orden_pago);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -144,7 +144,7 @@ export class SoliCancelacionReembolsos implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

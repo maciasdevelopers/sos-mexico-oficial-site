@@ -75,7 +75,7 @@ export class OrdenPagoService {
       "page": page,
       "per_page": perPage
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpClient.post(this.url+'finanzas_orden_pago_pruebalistageneralordenespago',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -91,7 +91,7 @@ export class OrdenPagoService {
 
   ordenPagoSolicitarCancelacion(orden_pago:any,contabilizacion:any,observaciones:any):Observable<any>{
     let data = {"orden_pago":orden_pago,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
-    console.log(data);
+    //console.log(data);
     return this.httpClient.post(this.url+'finanzas_orden_pago_solicitar_cancelacion_orden_pago',data)
     .pipe(catchError(this.handlerError));
   }
@@ -156,7 +156,7 @@ export class OrdenPagoService {
 
   actualizar_orden_pago(orden_pago:any):Observable<any>{
     let data = {"orden_pago":orden_pago};
-    console.log(data);
+    //console.log(data);
     return this.httpClient.post(this.url+'finanzas_orden_pago_actualizar_orden_pago',data)
     .pipe(catchError(this.handlerError));
   }
@@ -170,7 +170,7 @@ export class OrdenPagoService {
 
   /*buscarYConciliarDoctos(payload: ConciliacionPayload): Observable<RespuestaConciliacionApi> {
     let data = {"payload":payload};
-    console.log(data);
+    //console.log(data);
     return this.httpClient.post<RespuestaConciliacionApi>(this.url+'finanzas_orden_pago_buscar_conciliar_doctos',data).pipe(
       catchError(this.handlerError)
     );
@@ -178,7 +178,7 @@ export class OrdenPagoService {
 
   buscarYConciliarDoctos(rfc_emisor:string,rfc_receptor:string,documentos:any): Observable<RespuestaConciliacionApi> {
     let data = {"rfc_emisor":rfc_emisor,"rfc_receptor":rfc_receptor,"documentos":documentos};
-    console.log(data);
+    //console.log(data);
     return this.httpClient.post<RespuestaConciliacionApi>(this.url+'finanzas_orden_pago_buscar_conciliar_doctos',data).pipe(
       catchError(this.handlerError) 
     );
@@ -202,7 +202,7 @@ export class OrdenPagoService {
     observaciones_vinculacion: string
   ): Observable<any> {
     const formdataCompra = new FormData();
-    console.log(cfdi_conceptos);
+    //console.log(cfdi_conceptos);
 
     formdataCompra.append("fecha_contabilizacion", fecha_contabilizacion);
     formdataCompra.append("token_proveedor", tokenProveedor);
@@ -250,7 +250,7 @@ export class OrdenPagoService {
   verOrdenesPagoProveedor(token_proveedor:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpClient.post(this.url+'finanzas_orden_pago_detalleordenpagocompras',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -277,14 +277,14 @@ export class OrdenPagoService {
 
   pagoNominaDesglose(token_ordenPago:string,token_nominas_periodos:string):Observable<any>{
     let data = {"token_ordenPago":token_ordenPago,"token_nominas_periodos":token_nominas_periodos};
-    console.log(data)
+    //console.log(data)
     return this.httpClient.post(this.url+'finanzas_orden_pago_nomina_desglose',data)
     .pipe(catchError(this.handlerError));
   }
 
   pagoNominaEspecieDesglose(token_ordenPago:string,token_nominas_especie:string):Observable<any>{
     let data = {"token_ordenPago":token_ordenPago,"token_nominas_especie":token_nominas_especie};
-    console.log(data);
+    //console.log(data);
     return this.httpClient.post(this.url+'finanzas_orden_pago_nomina_especie_desglose',data).pipe(
       catchError(this.handlerError)
     );
@@ -613,7 +613,7 @@ export class OrdenPagoService {
     deu_saldo_aplicar:any,
     pay_observacion:any,
     evidencias_pagos:any):Observable<any>{
-    console.log(deu_saldo_aplicar);
+    //console.log(deu_saldo_aplicar);
     const formDataPago = new FormData();
     /*var json_convert = JSON.stringify(
       {  
@@ -786,11 +786,11 @@ export class OrdenPagoService {
   pagoDirecto(token_proveedor:any,tokenCaja:any,tokenCuenta:any,tokenMonedero:any,
     token_formaPago:any,token_metodoPago:any,token_moneda:any,
     tipoCambio:any,selectedOrdenPagoCompra:any,imagenEvidenciaPagos:any,divEvidenciaVencidos:any):Observable<any>{
-    console.log(token_proveedor);
+    //console.log(token_proveedor);
     const formDataPago = new FormData();
 
     for (let a = 0; a < imagenEvidenciaPagos.length; a++) {
-      console.log(imagenEvidenciaPagos[a].name);
+      //console.log(imagenEvidenciaPagos[a].name);
       formDataPago.append("imagenEvidenciaPagos"+a,imagenEvidenciaPagos[a],imagenEvidenciaPagos[a].name)
     }
     formDataPago.append("length",imagenEvidenciaPagos.length)
@@ -810,12 +810,12 @@ export class OrdenPagoService {
   //,this.arraySistemasContables,this.observacionesPago
   pagoReembolsoSinAuth(token_reembolso:any,saldo_pago_total:any,facturas_seleccionadas:any,evidencias_pagos:any):Observable<any>{
     const formData = new FormData();
-    console.log(JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"saldo_pago_total":saldo_pago_total,"token_reembolso":token_reembolso,"facturas_seleccionadas":facturas_seleccionadas}));
+    //console.log(JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"saldo_pago_total":saldo_pago_total,"token_reembolso":token_reembolso,"facturas_seleccionadas":facturas_seleccionadas}));
     for (var i = 0; i < evidencias_pagos.length; i++) {
       formData.append("evidencias_pagos[]", evidencias_pagos[i]);
     }
     formData.append('json',JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"saldo_pago_total":saldo_pago_total,"token_reembolso":token_reembolso,"facturas_seleccionadas":facturas_seleccionadas}));
-    console.log(formData);
+    //console.log(formData);
     return this.httpClient.post(this.url+'finanzas_orden_pago_registrapagoreembolso_nivel_uno',formData).pipe(
       catchError(this.handlerError)
     );
@@ -823,12 +823,12 @@ export class OrdenPagoService {
 //,this.arraySistemasContables,this.observacionesPago
   pagoDirectoReembolso(token_reembolso:any,saldo_pago_total:any,facturas_seleccionadas:any,evidencias_pagos:any):Observable<any>{
     const formData = new FormData();
-    console.log(JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"saldo_pago_total":saldo_pago_total,"token_reembolso":token_reembolso,"facturas_seleccionadas":facturas_seleccionadas}));
+    //console.log(JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"saldo_pago_total":saldo_pago_total,"token_reembolso":token_reembolso,"facturas_seleccionadas":facturas_seleccionadas}));
     for (var i = 0; i < evidencias_pagos.length; i++) {
       formData.append("evidencias_pagos[]", evidencias_pagos[i]);
     }
     formData.append('json',JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"saldo_pago_total":saldo_pago_total,"token_reembolso":token_reembolso,"facturas_seleccionadas":facturas_seleccionadas}));
-    console.log(formData);
+    //console.log(formData);
     return this.httpClient.post(this.url+'finanzas_orden_pago_registrapagoreembolso_directo',formData).pipe(
       catchError(this.handlerError)
     );
@@ -846,7 +846,7 @@ export class OrdenPagoService {
       "name_cuenta_banc":name_cuenta_banc,
       "name_cuenta_mone":name_cuenta_mone
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpClient.post(this.url+'finanzas_orden_pago_detenerpagoreembolso',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -865,7 +865,7 @@ export class OrdenPagoService {
       "name_cuenta_banc":name_cuenta_banc,
       "name_cuenta_mone":name_cuenta_mone
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpClient.post(this.url+'finanzas_orden_pago_autorizarpagoreembolso',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)

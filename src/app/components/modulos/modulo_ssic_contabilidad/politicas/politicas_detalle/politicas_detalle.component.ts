@@ -92,7 +92,7 @@ export class ContabPoliticDetalleComponent implements OnInit {
 
   viewDocumento(caja_file:any,anexos_num_list:any,name_documento:any,extension:any,html_doc:any){
     $("#"+caja_file+anexos_num_list).addClass("card_file_clicked");
-    console.log(extension);
+    //console.log(extension);
     this.name_view_documento = name_documento;
     this.html_type_documento = extension;
     if (extension != "xml") {
@@ -121,11 +121,11 @@ export class ContabPoliticDetalleComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.update_politica_anexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement+" "+nameFile)
+          //console.log(typoElement+" "+nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             if (this.update_politica_anexos.length > 0) {
@@ -160,14 +160,14 @@ export class ContabPoliticDetalleComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.update_politica_anexos.length);
+    //console.log(this.update_politica_anexos.length);
   }
 
-  public fileOverPolitUPDT(event:any){console.log(event);}
-  public fileLeavePolitUPDT(event:any){console.log(event);}
+  public fileOverPolitUPDT(event:any){//console.log(event);}
+  public fileLeavePolitUPDT(event:any){//console.log(event);}
 
   deleteAnexosPolitUPDT(posicion:any){
     Swal.fire({
@@ -184,7 +184,7 @@ export class ContabPoliticDetalleComponent implements OnInit {
         if (result.isConfirmed) {
           //this.update_politica_anexos.splice(posicion,1);
           this.update_politica_files.splice(posicion,1);
-          console.log(this.update_politica_anexos.length);
+          //console.log(this.update_politica_anexos.length);
         }
       }
     );

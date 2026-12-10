@@ -92,7 +92,7 @@ export class PromocionInfo {
     this._promoServ.getViewPromociones(this.tknPromocion).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosPromocion);
+          //console.log(response.datosPromocion);
           this.datosDetallePromo = response.datosPromocion;
           //this.tknPromocion = response.datosPromocion[0]['token_promocion'];
           this.promocionesModelo.alias = response.datosPromocion[0]['alias_promocion'];
@@ -103,7 +103,7 @@ export class PromocionInfo {
           this.promocionesModelo.fecha_inicia = response.datosPromocion[0]['periodo_inicio'];
           this.promocionesModelo.fecha_termina = response.datosPromocion[0]['periodo_fin'];
 
-          console.log(this.promocionesModelo.alias+" + "+response.datosPromocion[0]['alias_promocion']);
+          //console.log(this.promocionesModelo.alias+" + "+response.datosPromocion[0]['alias_promocion']);
 
           this.servDetallePromo = response.datosPromocion[0]['servicios'];
           this.servDetalleVinculados = response.datosPromocion[0]['serviciosVinculados'];
@@ -129,7 +129,7 @@ export class PromocionInfo {
 
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -158,7 +158,7 @@ export class PromocionInfo {
   }
 
   cuotaPorcServPromo(forma_aplicar:string){
-    console.log(forma_aplicar);
+    //console.log(forma_aplicar);
     var selectedFormaAplicacion = document.getElementById("selectedFormaAplicacion");
     const validacion = forma_aplicar != '' && this.validator.filtroAlfaNumerico(forma_aplicar);
     this.promocionesModelo.aplicacion = validacion ? forma_aplicar : '';
@@ -200,7 +200,7 @@ export class PromocionInfo {
   }
 
   tipoDescuentoServPromo(tipo_promocion:string){
-    console.log(tipo_promocion);
+    //console.log(tipo_promocion);
     var selectedTipoDescuento = document.getElementById("selectedTipoDescuento");
     const validacion = tipo_promocion != '' && this.validator.filtroAlfaNumerico(tipo_promocion);
     this.promocionesModelo.tipo = validacion ? tipo_promocion : '';
@@ -342,7 +342,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -387,7 +387,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -431,7 +431,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -475,7 +475,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -519,7 +519,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -563,7 +563,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -607,7 +607,7 @@ export class PromocionInfo {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

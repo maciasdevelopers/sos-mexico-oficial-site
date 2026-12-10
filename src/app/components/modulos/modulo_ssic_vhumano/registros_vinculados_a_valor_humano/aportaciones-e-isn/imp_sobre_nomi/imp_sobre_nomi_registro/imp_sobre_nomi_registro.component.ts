@@ -78,14 +78,14 @@ export class IsnRegistroComponent implements OnInit {
   descarga_estados_mexico() {
     this.fedEstMunServ.fedEstMunCatalogoActivo().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.fed_catalogo_activo = response.federaciones;
-          console.log(this.fed_catalogo_activo);
+          //console.log(this.fed_catalogo_activo);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -94,25 +94,25 @@ export class IsnRegistroComponent implements OnInit {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
     this.modelNominaImp.fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelNominaImp.fecha_contabilizacion);
+    //console.log(this.modelNominaImp.fecha_contabilizacion);
   }
 
   select_fecha_vencimiento(event: any) {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
     this.modelNominaImp.fecha_vencimiento = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelNominaImp.fecha_vencimiento);
+    //console.log(this.modelNominaImp.fecha_vencimiento);
   }
 
   select_fecha_presentacion(event: any) {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
     this.modelNominaImp.fecha_presentacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelNominaImp.fecha_vencimiento);
+    //console.log(this.modelNominaImp.fecha_vencimiento);
   }
 
   changeEstadoNomina(opcion: any) {
-    console.log(opcion);
+    //console.log(opcion);
     var contribNominaEstado = document.getElementById("contribNominaEstado");
     const entFed = this.fed_catalogo_activo.find((row: any) => row.fed_est_mun_token === opcion.fed_est_mun_token);
     const validacion = opcion.fed_est_mun_token != '' && typeof entFed !== 'undefined';
@@ -121,7 +121,7 @@ export class IsnRegistroComponent implements OnInit {
   }
 
   selectEjercicio() {
-    console.log(this.ejercicio.getFullYear());
+    //console.log(this.ejercicio.getFullYear());
     var contribNominaEjercicio = document.getElementById("contribNominaEjercicio");
     const validacion = this.ejercicio.getFullYear() && this.validator.filtroNum(this.ejercicio.getFullYear());
     this.modelNominaImp.ejercicio = validacion ? this.ejercicio.getFullYear() : '';
@@ -130,7 +130,7 @@ export class IsnRegistroComponent implements OnInit {
       this.min_ejercicio = new Date(parseInt(this.modelNominaImp.ejercicio), 0, 1);
       this.max_ejercicio = new Date(parseInt(this.modelNominaImp.ejercicio), 11, 31);
     }
-    console.log(this.modelNominaImp);
+    //console.log(this.modelNominaImp);
   }
 
   selectEjercicioPeriodo() {
@@ -167,11 +167,11 @@ export class IsnRegistroComponent implements OnInit {
       this.modelNominaImp.periodo_fin = '';
       this.validator.errorInputRow(contribNominaEjercicioPeriodo);
     }
-    console.log(this.modelNominaImp);
+    //console.log(this.modelNominaImp);
   }
 
   changeTipoDeclaracion(opcion: any) {
-    console.log(opcion);
+    //console.log(opcion);
     var contribNominaTipoDeclaracion = document.getElementById("contribNominaTipoDeclaracion");
     const tdec = this.tipos_declaracion.find((row: any) => row.tipo === opcion.tipo);
     const validacion = opcion.tipo != '' && typeof tdec !== 'undefined';
@@ -231,7 +231,7 @@ export class IsnRegistroComponent implements OnInit {
     const validacion = event.value != '' && this.validator.filtroNum(event.value);
     this.modelNominaImp.impuesto_actualizado = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelNominaImp.impuesto_actualizado);
+    //console.log(this.modelNominaImp.impuesto_actualizado);
   }
 
   //impuesto_descuento
@@ -332,11 +332,11 @@ export class IsnRegistroComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsImpNominaAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.ImpNominaAnexosNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -372,18 +372,18 @@ export class IsnRegistroComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsImpNominaAnexos.length);
+    //console.log(this.docsImpNominaAnexos.length);
   }
 
   public fileOverImpNomina(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveImpNomina(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosImpNomina(posicion: any) {
@@ -402,7 +402,7 @@ export class IsnRegistroComponent implements OnInit {
           this.filesImpNomina.splice(posicion, 1);
           this.docsImpNominaAnexos.splice(posicion, 1);
           this.ImpNominaAnexosNames.splice(posicion, 1);
-          console.log(this.docsImpNominaAnexos.length);
+          //console.log(this.docsImpNominaAnexos.length);
         }
       }
     );

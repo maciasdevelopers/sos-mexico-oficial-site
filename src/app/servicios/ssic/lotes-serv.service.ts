@@ -49,7 +49,7 @@ export class LotesServService {
     if (imagenAltaPdfevidencialote != undefined) {
       formData.append('imagenAltaPdfevidencialote', imagenAltaPdfevidencialote, imagenAltaPdfevidencialote.name);
     }
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_actualizaegresoslote',formData)
     .pipe(catchError(this.handlerError));
   }
@@ -80,7 +80,7 @@ export class LotesServService {
     if (imagenAltaPdfevidencialote) {
       formData.append('imagenAltaPdfevidencialote', imagenAltaPdfevidencialote, imagenAltaPdfevidencialote.name);
     }
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_registraLote',formData)
     .pipe(catchError(this.handlerError));
   }

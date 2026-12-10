@@ -76,7 +76,7 @@ export class SeguimientoInsideOrdenPagoCompraComponent implements OnInit, OnChan
     const cambioOrden = changes['orden_de_pago_token'];
     if (idCompra || cambioOrden) {
       if (this.compra_token && this.orden_de_pago_token) {
-        console.log(this.compra_token+" "+this.orden_de_pago_token);
+        //console.log(this.compra_token+" "+this.orden_de_pago_token);
         this.ver_orden_pago(this.compra_token,this.orden_de_pago_token);
       }
     }
@@ -85,15 +85,15 @@ export class SeguimientoInsideOrdenPagoCompraComponent implements OnInit, OnChan
   ver_orden_pago(token_compras:any,token_orden_pago:any){
     this._comprServ.seguimientoOrdenPagoCompra(token_compras,token_orden_pago).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.compra_efectivo_seguimiento_pagos = response.seguimiento_orden_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
           this.compra_efectivo_pagos_historial = response.pagos_realizados;
-          console.log(this.compra_efectivo_seguimiento_pagos);
+          //console.log(this.compra_efectivo_seguimiento_pagos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

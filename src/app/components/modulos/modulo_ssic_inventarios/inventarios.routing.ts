@@ -56,7 +56,7 @@ import { InventariosGuard } from "../../../servicios/ssic_guards/inventarios-gua
 //import { ListaGastoEgresosComponent } from "./gastos/lista/listagastoegresos.component";
 //import { AltaGastoEgresosComponent } from "./gastos/alta/altagastoegresos.component";
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
   //registros relacionados con movimientos al inventario
   { path: 'ordenes_de_recepcion', component: InventariosOrdenesRecepcionComponent, canActivate: [AuthGuardService,InventariosGuard] },

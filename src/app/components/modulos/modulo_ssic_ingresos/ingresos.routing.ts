@@ -30,7 +30,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 import { IngresosGuard } from "../../../servicios/ssic_guards/ingresos-guard";
 	//AltaVentasIngresosComponent
 
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
 		//ventas
 		{path:'ventas',component: VentasMainComponent,canActivate:[AuthGuardService,IngresosGuard]},

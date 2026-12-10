@@ -85,7 +85,7 @@ export class ReporteImpuestosSobreNomina implements OnInit {
 
   private procesarRespuestaAcree(response: any) {
     if (response.status === 'success') {
-      console.log(response);
+      //console.log(response);
       this.reporteContabilidadISNCFDI = response.reporte_general;
       this.cd.detectChanges();
     } else {

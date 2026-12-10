@@ -84,7 +84,7 @@ export class OrdenesProduccionService {
   listaOrdenesProduccOrigen():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'listaordenesproduccion-origen',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -93,7 +93,7 @@ export class OrdenesProduccionService {
   detalleOrdenesProduccOrigen(token_produccion:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row'),"token_produccion":token_produccion});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'detalleordenproduccion-origen',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -102,7 +102,7 @@ export class OrdenesProduccionService {
   detalleBitacoraOrdenProducc(token_produccion:any,token_bitacora:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row'),"token_produccion":token_produccion,"token_bitacora":token_bitacora});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'bitacoraordenproduccion-origen',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -111,7 +111,7 @@ export class OrdenesProduccionService {
   listaOrdenesProduccLogistica():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'listaordenesproduccion-logistica',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -120,7 +120,7 @@ export class OrdenesProduccionService {
   listaOrdenesProduccMaquilador():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'listaordenesproduccion-maquilador',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -134,7 +134,7 @@ export class OrdenesProduccionService {
       "cantidad":orden_cantidad,"unidad_medida":orden_unidad_medida,"procedencia":orden_procedencia,
       "destino":orden_destino,"salida_tentativa":fecha_salida_tentativa,"llegada_tentativa":fecha_llegada_tentativa,
       "observaciones_maquila":orden_observaciones_maquila});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'registrarordenproduccion',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -144,7 +144,7 @@ export class OrdenesProduccionService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row'),"token_produccion":token_produccion,
       "txt_fecha_salida_final":txt_fecha_salida_final});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'validarsalidaordenprod',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -154,7 +154,7 @@ export class OrdenesProduccionService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row'),"token_produccion":token_produccion,
       "txt_fecha_salida_final":txt_fecha_salida_final});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'registrarsalidaordenprod',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -174,7 +174,7 @@ export class OrdenesProduccionService {
       "camion":orden_conf_camion,
       "placas":orden_conf_placas,
     }));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'confirmareceptordenaduana',formData).pipe(
       catchError(this.handlerError)
     );
@@ -194,14 +194,14 @@ export class OrdenesProduccionService {
       "camion":orden_conf_camion,
       "placas":orden_conf_placas,
     }));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'confirmareceptordenalmacen',formData).pipe(
       catchError(this.handlerError)
     );
   }
 
   confirmarDescargaLogistica(token_produccion:any,token_solicitud:any,cantidad:any,imagenEvidenciasDescarga:any):Observable<any>{
-    console.log(cantidad);
+    //console.log(cantidad);
     const formData = new FormData();
     for (var i = 0; i < imagenEvidenciasDescarga.length; i++) {
       formData.append("imgEvidencias[]", imagenEvidenciasDescarga[i]);
@@ -212,7 +212,7 @@ export class OrdenesProduccionService {
       "token_solicitud":token_solicitud,
       "cantidad_descarga":cantidad,
     }));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'confirmardescargaorden',formData).pipe(
       catchError(this.handlerError)
     );
@@ -232,7 +232,7 @@ export class OrdenesProduccionService {
       "fecha_llegada_tentativa":fecha_llegada_tentativa,
       "observaciones_salida":observaciones_salida
     }));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'confirmardescargaorden',formData).pipe(
       catchError(this.handlerError)
     );
@@ -241,7 +241,7 @@ export class OrdenesProduccionService {
   eliminaOrdenP(token_produccion:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row'),"token_produccion":token_produccion});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'deleteordenprod',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -250,7 +250,7 @@ export class OrdenesProduccionService {
   restauraOrdenP(token_produccion:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row'),"token_produccion":token_produccion});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'retaurarordenprod',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -258,7 +258,7 @@ export class OrdenesProduccionService {
   deletepermOrdenP(token_produccion:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row'),"token_produccion":token_produccion});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'deletepermordenprod',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -267,14 +267,14 @@ export class OrdenesProduccionService {
   solicitaEntregaMaquilador(token_produccion:any,cantidad:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('app-token-row'),"token_produccion":token_produccion,"cantidad_entrega":cantidad});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'solicitaentregamaquilador',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
   }
 
   entregalogisticatomaquilador(token_produccion:any,token_solicitud:any,cantidad:any,imagenEvidenciasEntregaToMaq:any):Observable<any>{
-    console.log(cantidad);
+    //console.log(cantidad);
     const formData = new FormData();
     for (var i = 0; i < imagenEvidenciasEntregaToMaq.length; i++) {
       formData.append("imgEvidencias[]", imagenEvidenciasEntregaToMaq[i]);
@@ -285,7 +285,7 @@ export class OrdenesProduccionService {
       "token_solicitud":token_solicitud,
       "cantidad_new":cantidad,
     }));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'entregatomaquilador',formData).pipe(
       catchError(this.handlerError)
     );

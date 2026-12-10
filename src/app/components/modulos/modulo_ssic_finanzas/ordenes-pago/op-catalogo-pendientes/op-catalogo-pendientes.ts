@@ -85,7 +85,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
     this.relInterna.mensajeOrdPagoSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_pendientes") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.ordenes_pago_lista_pendientes.length === 0) this.lista_ordenes_pago_pendientes();
         }
       }
@@ -248,7 +248,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         } else {
@@ -265,7 +265,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
   }
 
   recarga_orden_pago(pago_ord_item:any) {
-    console.log(pago_ord_item);
+    //console.log(pago_ord_item);
 
     this.ordenes_pago_lista_pendientes = this.ordenes_pago_lista_pendientes.filter(
       (row: any) => row.token_ordenPago !== pago_ord_item.token_ordenPago
@@ -313,7 +313,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

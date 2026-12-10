@@ -63,11 +63,11 @@ export class InventServVentasMostradorListaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaServTrueMostrador = response.datosServicio;
-          console.log(this.listaServTrueMostrador);
+          //console.log(this.listaServTrueMostrador);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -77,7 +77,7 @@ export class InventServVentasMostradorListaComponent implements OnInit {
   }
   
   solicita_auth_servicio(token_cat_servicios:any){
-    console.log(token_cat_servicios);
+    //console.log(token_cat_servicios);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -112,7 +112,7 @@ export class InventServVentasMostradorListaComponent implements OnInit {
                 timer: 3000
               })
             }
-          }, error => {console.log(error);}
+          }, error => {//console.log(error);}
         );
       }
     });
@@ -155,7 +155,7 @@ export class InventServVentasMostradorListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

@@ -75,11 +75,11 @@ export class ListaGastoEgresosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayGastosVig = response.datosGasto;
-          console.log(this.arrayGastosVig);
+          //console.log(this.arrayGastosVig);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -92,7 +92,7 @@ export class ListaGastoEgresosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -106,7 +106,7 @@ export class ListaGastoEgresosComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
 
@@ -117,7 +117,7 @@ export class ListaGastoEgresosComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -127,7 +127,7 @@ export class ListaGastoEgresosComponent implements OnInit {
       this.gastoServ.listagastosDetalle(token_lote).subscribe(
         response => {
           if (response.status == 'success') {
-            console.log(response.datosLote);
+            //console.log(response.datosLote);
             this.datosDetalleGasto = response.datosLote;
             this.modelLote.token_lote = response.datosLote[0]['token_lote'];
             this.modelLote.fechaLote = response.datosLote[0]['fecha_lote'];
@@ -139,7 +139,7 @@ export class ListaGastoEgresosComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -180,12 +180,12 @@ export class ListaGastoEgresosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         }
       })
-      console.log(this.modelLote)
+      //console.log(this.modelLote)
     }
 
     btnRestLoteListaPap(token_lote:any){
@@ -224,12 +224,12 @@ export class ListaGastoEgresosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         }
       })
-      console.log(this.modelLote)
+      //console.log(this.modelLote)
     }
 
     btnDelLoteListaPape(token_lote:any){
@@ -268,16 +268,16 @@ export class ListaGastoEgresosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         }
       })
-      console.log(this.modelLote)
+      //console.log(this.modelLote)
     }
 
     checkFechaLote(event:any){
-      console.log(event.value);
+      //console.log(event.value);
       if (event.value == '') {
         this.validator.errorInput(event,'Inserta fecha de lote');
         this.modelLote.fechaLote = '';
@@ -386,7 +386,7 @@ export class ListaGastoEgresosComponent implements OnInit {
       })
     }
 
-    onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+    onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
     /*actualizaLote(form:{reset:() => void;}):void{
       Swal.fire({
@@ -431,7 +431,7 @@ export class ListaGastoEgresosComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           } else {
@@ -458,7 +458,7 @@ export class ListaGastoEgresosComponent implements OnInit {
           }
         }
       })
-      console.log(this.modelLote)
+      //console.log(this.modelLote)
     }*/
 
 

@@ -99,7 +99,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
     this.relInterna.mensajeComiReemSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_comi_registro") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.catalogo_monedas_api.length === 0) this.monedas_lista();
           if (this.arrayComisionados.length === 0) this.lista_empleados();
         }
@@ -116,7 +116,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -125,11 +125,11 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
   lista_empleados() {
     this.comi_serv.comisionados_lista().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.arrayComisionados = response.comisionados_lista;
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -145,7 +145,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
 
     let ultimo_dia = new Date(f_actual.getFullYear(), f_actual.getMonth() + 1, 0).getDate();
     this.max_date = año + "-" + mes + "-" + ultimo_dia;
-    console.log(this.min_date + " " + this.max_date);
+    //console.log(this.min_date + " " + this.max_date);
   }
 
   keyupProyectoComision(event: any) {
@@ -155,7 +155,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
   }
 
   changeEmpleadoComision(comisionado_token: string) {
-    console.log(comisionado_token);
+    //console.log(comisionado_token);
     var comi_sionado_opcion = document.getElementById("comi_sionado_opcion")
     const comi_sionables_lista = this.arrayComisionados.find((trab: any) => trab.comisionado_token === comisionado_token);
     const validacion = comisionado_token != "" && typeof comi_sionables_lista !== 'undefined';
@@ -212,7 +212,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
   }
 
   keyupValidateMonedaComi(event: any) {
-    console.log(event.value);
+    //console.log(event.value);
     const validar = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
     const mnd = this.catalogo_monedas_api.find((row: any) => row.langEN === event.value || row.code === event.value);
     this.comi_moneda_tkn = validar ? mnd.code : '';
@@ -239,7 +239,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
     this.dirServ.postCodPostalDipomex(c_postal).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response.cod_postal);
+          //console.log(response.cod_postal);
           this.dipomex_cod_postal_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
           this.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
           this.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -258,7 +258,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }

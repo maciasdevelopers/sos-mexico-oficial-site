@@ -161,14 +161,14 @@ export class InventKardexComponent implements OnInit, OnDestroy {
     this.deprec_registradas_activo = [];
     this.actFijo.activoFijoDeprecionesRegistradas(token_activof_unidad).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.deprec_registradas_activo = response.depreciaciones;
           this.modal_activo_kardex_detalle = true;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -232,14 +232,14 @@ export class InventKardexComponent implements OnInit, OnDestroy {
     this.infoProductoKardex = [];
     this.productoServ.verKardexProducto(token_cat_productos).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.infoProductoKardex = response.producto_kardex;
           this.modal_producto_kardex_detalle = true;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

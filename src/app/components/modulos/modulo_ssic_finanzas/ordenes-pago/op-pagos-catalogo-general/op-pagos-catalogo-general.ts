@@ -86,7 +86,7 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
     this.relInterna.mensajeOrdPagoSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_pagos_done") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.list_pagos_done.length === 0) this.lista_pagos_realizados('hoy');
         }
       }
@@ -209,7 +209,7 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
     this.ordenPago.desglosePagoRealizado(token_pagos).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.pago_desglose_info = response.pagos_realizados;
           this.pago_desglose_view = true;
         }
@@ -225,7 +225,7 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
           })
         }
       },
-      error => { console.log(error); }
+      error => { //console.log(error); }
     );
   }
 
@@ -241,7 +241,7 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    //console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
@@ -297,7 +297,7 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });

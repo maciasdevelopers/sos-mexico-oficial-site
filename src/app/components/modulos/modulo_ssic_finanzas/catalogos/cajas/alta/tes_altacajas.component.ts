@@ -72,14 +72,14 @@ export class AltaCajasTesoreriaComponent implements OnInit {
   listarEstablecimientos(){
     this.estabServ.listaEstablecimientoscomplete().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecimientos = response.listaEstablecimientos;
-          console.log(this.arrayEstablecimientos);
+          //console.log(this.arrayEstablecimientos);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -89,14 +89,14 @@ export class AltaCajasTesoreriaComponent implements OnInit {
       const estab = this.arrayEstablecimientos.find((row:any) => row.estab_folio === folio_establecimiento);
       this.employServ.listaResponsables(estab.token_establecimiento).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           if (response.status == 'success') {
             this.arrayListRespons = response.personal;
             //console.log(this.arrayListRespons);
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       ); 
     } else {
@@ -104,11 +104,11 @@ export class AltaCajasTesoreriaComponent implements OnInit {
         response => {
           if (response.status == 'success') {
             this.arrayListRespons = response.empleados;
-            console.log(this.arrayListRespons);
+            //console.log(this.arrayListRespons);
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -118,12 +118,12 @@ export class AltaCajasTesoreriaComponent implements OnInit {
     this.monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -151,7 +151,7 @@ export class AltaCajasTesoreriaComponent implements OnInit {
   }
 
   validaMonedaCaja(opcion:any){
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogoMonedasApi.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     const validar = opcion._filtro_busqueda != '' && this.validator.filtroAlfaNumerico(opcion._filtro_busqueda) && typeof mnd !== 'undefined';
@@ -240,7 +240,7 @@ export class AltaCajasTesoreriaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         )

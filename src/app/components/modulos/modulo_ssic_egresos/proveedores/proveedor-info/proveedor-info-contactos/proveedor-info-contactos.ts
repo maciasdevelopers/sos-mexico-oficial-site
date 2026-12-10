@@ -383,15 +383,15 @@ export class ProveedorInfoContactos {
 
   contRegistradoNewPhoneProbar(){
     if (this.formInsideData.valid) {
-      console.log(this.formInsideData);
+      //console.log(this.formInsideData);
       //const phone = this.formInsideData.get('telefono')?.value;
-      console.log(this.formInsideData.value.telefono);
+      //console.log(this.formInsideData.value.telefono);
       const phone = this.formInsideData.value.telefono;
       if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
+        //console.log('Número internacional:', phone.internationalNumber);
+        //console.log('Número nacional:', phone.nationalNumber);
+        //console.log('Código de país:', phone.countryCode);
+        //console.log('Dial code:', phone.dialCode);
       }
     }
   }
@@ -492,7 +492,7 @@ export class ProveedorInfoContactos {
 
     if (tel.phoneForm.valid) {
       const phoneNumber = tel.phoneForm.get('phone')?.value;
-      console.log('Número de teléfono registrado:',phoneNumber);
+      //console.log('Número de teléfono registrado:',phoneNumber);
     }
   }
 
@@ -700,15 +700,15 @@ export class ProveedorInfoContactos {
 
   probarNewTextPhone() {
     if (this.formInsideData.valid) {
-      console.log(this.formInsideData);
+      //console.log(this.formInsideData);
       //const phone = this.formInsideData.get('telefono')?.value;
-      console.log(this.formInsideData.value.telefono);
+      //console.log(this.formInsideData.value.telefono);
       const phone = this.formInsideData.value.telefono;
       if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
+        //console.log('Número internacional:', phone.internationalNumber);
+        //console.log('Número nacional:', phone.nationalNumber);
+        //console.log('Código de país:', phone.countryCode);
+        //console.log('Dial code:', phone.dialCode);
       }
     }
   }
@@ -833,7 +833,7 @@ export class ProveedorInfoContactos {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     })

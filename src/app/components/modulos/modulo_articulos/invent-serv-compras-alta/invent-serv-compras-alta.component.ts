@@ -98,11 +98,11 @@ export class InventServComprasAltaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayClasifServicios = response.listClass;
-          console.log(this.arrayClasifServicios);
+          //console.log(this.arrayClasifServicios);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -111,7 +111,7 @@ export class InventServComprasAltaComponent implements OnInit {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
           /*
             "number": 784,
@@ -125,7 +125,7 @@ export class InventServComprasAltaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -135,11 +135,11 @@ export class InventServComprasAltaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogoUnidadesMedINVENT = response.listaUMedida;
-          console.log(this.catalogoUnidadesMedINVENT);
+          //console.log(this.catalogoUnidadesMedINVENT);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -160,12 +160,12 @@ export class InventServComprasAltaComponent implements OnInit {
       response => {
         this.view_proveedores = true;
         if (response.status == 'success') {
-          console.log(response.proveedores);
+          //console.log(response.proveedores);
           this.arrayCatProv = response.proveedores;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -182,7 +182,7 @@ export class InventServComprasAltaComponent implements OnInit {
   }
 
   selectGeneroServ(event:any){
-    console.log(event.value);
+    //console.log(event.value);
     this.modelServ.genero = event.value != '' ? event.value : '';
     event.value != '' ? this.validator.correctoSelectBrowser(event) : this.validator.errorSelectBrowser(event);
     this.servicioValidate();
@@ -191,7 +191,7 @@ export class InventServComprasAltaComponent implements OnInit {
   //unidades de medida
     keyupUnidadMedidaSalidaApiServ(opcion:any){
       var selectedUnidadMedidaSAT = document.getElementById("selectedUnidadMedidaSAT");
-      console.log(opcion);
+      //console.log(opcion);
       const umed = this.catalogoUnidadesMedINVENT.find((row:any) => row.nombre === opcion.nombre);
       const validacion = opcion.nombre != "" && this.validator.filtroAlfaNumerico(opcion.nombre) == true && typeof umed !== 'undefined'; 
       this.modelServ.unidad_medida_clave = validacion ? umed.nombre : "";
@@ -217,7 +217,7 @@ export class InventServComprasAltaComponent implements OnInit {
     prov_row.encendido = event.checked;
     prov_row.tiene_clave = event.checked ? 'false' : null;
     prov_row.asigned_clave = event.checked ? '' : null;
-    console.log(token_cat_proveedores);
+    //console.log(token_cat_proveedores);
   }
 
   decideHabilitaClave(event:any,token_cat_proveedores:any){
@@ -230,7 +230,7 @@ export class InventServComprasAltaComponent implements OnInit {
     const prov_row = this.arrayCatProv.find((row:any) => row.token_cat_proveedores === token_cat_proveedores);
     prov_row.asigned_clave = validar ? event.value : '';
     validar ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(prov_row);
+    //console.log(prov_row);
   }
 
   keypressProvServClave(event:any){
@@ -242,7 +242,7 @@ export class InventServComprasAltaComponent implements OnInit {
 
   //registro
     servicioValidate(){
-      console.log(this.modelServ);
+      //console.log(this.modelServ);
       const validacion = this.modelServ.concepto != '' && this.validator.filtroAlfaNumerico(this.modelServ.concepto) == true && this.modelServ.genero != '' && this.modelServ.unidad_medida_clave != '';
       this.validateServ = validacion ? true : false;
     }
@@ -262,7 +262,7 @@ export class InventServComprasAltaComponent implements OnInit {
           this.progressBarRegistro = true;
           this.arrayClaveProvServ = this.arrayCatProv.filter((row:any) => row.encendido == true).map((row:any) => ({token_cat_proveedores:row.token_cat_proveedores,encendido:row.encendido,tiene_clave:row.tiene_clave,clave:row.asigned_clave}));
           this.modelServ.proveedor = this.arrayClaveProvServ;
-          console.log(this.modelServ.proveedor);
+          //console.log(this.modelServ.proveedor);
           this._servicioServ.registraServEgresos(
             this.modelServ.concepto,
             this.modelServ.clasificacion,
@@ -304,7 +304,7 @@ export class InventServComprasAltaComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

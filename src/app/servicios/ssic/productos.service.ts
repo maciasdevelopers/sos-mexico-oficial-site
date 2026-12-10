@@ -26,7 +26,7 @@ export class ProductosService {
     prodIngresosVigentes():Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'listavntsProductosVigentes',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -44,7 +44,7 @@ export class ProductosService {
     detalleMercancia(token_cat_productos:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'detallemercancia',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -73,7 +73,7 @@ export class ProductosService {
     prodInventariosBusquedaByCode(scanner_codigo:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"scanner_codigo":scanner_codigo});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_detalleproductoByCode',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -91,7 +91,7 @@ export class ProductosService {
     inventariosDetalleProducto(dattknprod:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proddata":dattknprod});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_detalle_producto_inventarios',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -100,7 +100,7 @@ export class ProductosService {
     mostradorDetalleProducto(dattknprod:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proddata":dattknprod});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_detalle_producto_mostrador',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -109,7 +109,7 @@ export class ProductosService {
     verAlmacenProducto(dattknprod:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proddata":dattknprod});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_detalleproducto_almacen',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -171,7 +171,7 @@ export class ProductosService {
         "pedimentoAduanal":pedimentoAduanal,
         "sat_clave_code":sat_clave_code
       });
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_updategeneralesproducto',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -187,7 +187,7 @@ export class ProductosService {
         "unidad_salida_clave":unidad_salida_clave,
         "moneda_codigo":moneda_codigo
       });
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_updategeneralesmostradorproducto',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -196,7 +196,7 @@ export class ProductosService {
     agregaCaracterisicasProd(token_cat_productos:any,nuevas_caracteristicas:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos,"nuevas_caracteristicas":nuevas_caracteristicas});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_agregacaracteristicaproducto',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -206,7 +206,7 @@ export class ProductosService {
     eliminaCaracterisicasProd(token_cat_productos:any,caracteristicas:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos,"caracteristicas":caracteristicas});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_deletecaracteristicaproducto',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -216,7 +216,7 @@ export class ProductosService {
     agregaClavesProd(token_cat_productos:any,nuevas_claves:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos,"nuevas_claves":nuevas_claves});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_agregaclavesinternasproducto',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -226,7 +226,7 @@ export class ProductosService {
     eliminaClavesProd(token_cat_productos:any,claves:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos,"claves":claves});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_deleteclavesinternasproducto',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -236,7 +236,7 @@ export class ProductosService {
     recargaProvProductoDetalle(token_cat_productos:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'recargaprovproductos',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -249,7 +249,7 @@ export class ProductosService {
         "token_cat_productos":token_cat_productos,
         "prv_claves":prv_claves
       });
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_updateclaveprodproveedor',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -263,7 +263,7 @@ export class ProductosService {
         "token_cat_productos":token_cat_productos,
         "prv_claves":prv_claves
       });
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_deleteclaveprodproveedor',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -276,7 +276,7 @@ export class ProductosService {
         "user_token":sessionStorage.getItem('inside_session_code'),
         "token_cat_productos":token_cat_productos,
         "prv_claves":prv_claves});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_appendclaveprodproveedor',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -289,7 +289,7 @@ export class ProductosService {
         "user_token":sessionStorage.getItem('inside_session_code'),
         "token_cat_productos":token_cat_productos,
         "docs_delete":docs_delete});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_deleteanexosproducto',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -306,8 +306,8 @@ export class ProductosService {
       }
       
       formData.append("json",json);
-      console.log(formData);
-      console.log(json);
+      //console.log(formData);
+      //console.log(json);
       return this._httpClient.post(this.url+'inventarios_catalogos_registraanexosproducto',formData)
       .pipe(catchError(this.handlerError));
     }
@@ -315,7 +315,7 @@ export class ProductosService {
     cambiaAlmacenProd(dattknprod:any,tknTabAlm:any,tknDetAlm:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proddata":dattknprod,"tknTabAlm":tknTabAlm,"tknDetAlm":tknDetAlm});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'changalmproducto',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -324,7 +324,7 @@ export class ProductosService {
     solicitarValidateProducto(token_cat_productos:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_productos_solicita_valid',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -334,7 +334,7 @@ export class ProductosService {
     catalogoProductosNotAutorizados():Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_productos_no_autorizados',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -343,7 +343,7 @@ export class ProductosService {
     productoAutorizar(token_cat_productos:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_validacion_proceso_productos',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -352,7 +352,7 @@ export class ProductosService {
     moverPapeleraProducto(dattknprod:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proddata":dattknprod});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_producto_papelera_save',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -361,7 +361,7 @@ export class ProductosService {
     restauraProducto(dattknprod:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proddata":dattknprod});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_producto_restaurar',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -370,7 +370,7 @@ export class ProductosService {
     eliminaDefProducto(dattknprod:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proddata":dattknprod});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'inventarios_catalogos_producto_delete_perm',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -419,8 +419,8 @@ export class ProductosService {
       }
       
       formData.append("json",json);
-      console.log(formData);
-      console.log(json);
+      //console.log(formData);
+      //console.log(json);
       return this._httpClient.post(this.url+'inventarios_catalogos_createarticulo',formData)
       .pipe(catchError(this.handlerError));
     }
@@ -436,7 +436,7 @@ export class ProductosService {
 
     prodMercanciasProcessBuyFaceProrrateos(cant_art_prorrateo:number):Observable<any>{
       let data = {"cant_art_prorrateo":cant_art_prorrateo};
-      console.log(data);
+      //console.log(data);
       return this._httpClient.post(this.url+'egresos_compras_prorrateos_prorratear_productos',data)
       .pipe(catchError(this.handlerError));
     }
@@ -444,7 +444,7 @@ export class ProductosService {
     catalogoProductosAsociados():Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json:any = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'modulo_mostrador_productos_catalogo',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -453,7 +453,7 @@ export class ProductosService {
     mostradorEliminaProducto(token_cat_productos:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'modulo_mostrador_productos_papelera_save',parametros, {headers: headers}).pipe(
         catchError(this.handlerError)
@@ -463,7 +463,7 @@ export class ProductosService {
     catalogoProductosEliminadosMostrador():Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json:any = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'modulo_mostrador_productos_papelera_catalogo',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -472,7 +472,7 @@ export class ProductosService {
     catalogoProductosMostradorRestaurar(token_cat_productos:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'modulo_mostrador_productos_restaurar',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -481,7 +481,7 @@ export class ProductosService {
     catalogoProductosMostradorDeletePerm(token_cat_productos:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'modulo_mostrador_productos_eliminar',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
@@ -500,7 +500,7 @@ export class ProductosService {
       let json:any = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"concepto":concepto,"precio":precio,
         "unidad_salida_clave":unidad_salida_clave,"unidad_salida_homologada":unidad_salida_homologada,
         "moneda_codigo":moneda_codigo,"moneda_homologada":moneda_homologada,"claves_internas":listaClaveProd,"impuestos":impuestos});
-      console.log(json);
+      //console.log(json);
       let parametros = 'json='+json;
       //createarticulo_asociados
       return this._httpClient.post(this.url+'inventarios_catalogos_mostrador_createarticulo',parametros, {headers: headers})

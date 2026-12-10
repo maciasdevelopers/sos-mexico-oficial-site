@@ -132,7 +132,7 @@ export class PuntoDeVentaInfo implements OnInit {
     this.pvserv.verPuntoVenta(this.tokenPuntoDeVentaRegistrado).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.puntoVenta)
+          //console.log(response.puntoVenta)
           this.puntoVentaDetalle = response.puntoVenta;
           this.puntoVentaDetalle.forEach((pvta:any) => {
             this.pVentaModel.alias = pvta.pv_alias;
@@ -203,7 +203,7 @@ export class PuntoDeVentaInfo implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -211,14 +211,14 @@ export class PuntoDeVentaInfo implements OnInit {
   listarEstablecimientos(){
     this.estabServ.listaEstablecimientoscomplete().pipe(takeUntil(this.destruir$)).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecimientos = response.listaEstablecimientos;
-          console.log(this.arrayEstablecimientos);
+          //console.log(this.arrayEstablecimientos);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -250,13 +250,13 @@ export class PuntoDeVentaInfo implements OnInit {
     if (folio_establecimiento != "---") {
       this.employServ.listaResponsables(folio_establecimiento).pipe(takeUntil(this.destruir$)).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           if (response.status == 'success') {
             this.listTrabajadoresRespons = response.personal;
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -264,18 +264,18 @@ export class PuntoDeVentaInfo implements OnInit {
         response => {
           if (response.status == 'success') {
             this.listTrabajadoresRespons = response.empleados;
-            console.log(this.listTrabajadoresRespons);
+            //console.log(this.listTrabajadoresRespons);
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
   }
 
   changeEmpleadoPuntoVenta(trabajador_nombre: string,puntoVenta:any) {
-    console.log(trabajador_nombre);
+    //console.log(trabajador_nombre);
     var selectedTrabajador = document.getElementById("selectedTrabajador")
     const workerList = this.listTrabajadoresRespons.find((trab: any) => trab.nombre_completo === trabajador_nombre);
     this.pVentaModel.responsable = workerList.token_empleado_vhum;
@@ -390,7 +390,7 @@ export class PuntoDeVentaInfo implements OnInit {
       );
       this.cd.detectChanges();
     }
-    console.log('Cajas vinculadas:', this.pVentaModel.cajas_vinculadas);
+    //console.log('Cajas vinculadas:', this.pVentaModel.cajas_vinculadas);
   }
 
   decideVinculaBankAccounts(event: any) {
@@ -498,7 +498,7 @@ export class PuntoDeVentaInfo implements OnInit {
                     }
                   },
                   error =>{
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -506,7 +506,7 @@ export class PuntoDeVentaInfo implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -517,7 +517,7 @@ export class PuntoDeVentaInfo implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -541,7 +541,7 @@ export class PuntoDeVentaInfo implements OnInit {
       );
       this.cd.detectChanges();
     }
-    console.log('Cuentas vinculadas:', this.pVentaModel.cuentas_banc_vinculadas);
+    //console.log('Cuentas vinculadas:', this.pVentaModel.cuentas_banc_vinculadas);
   }
 
   decideVinculaMonedElectr(event: any) {
@@ -638,7 +638,7 @@ export class PuntoDeVentaInfo implements OnInit {
       );
       this.cd.detectChanges();
     }
-    console.log('Monederos vinculados:', this.pVentaModel.monederos_electr_vinculados);
+    //console.log('Monederos vinculados:', this.pVentaModel.monederos_electr_vinculados);
   }
 
   decideVinculaDevices(event: any) {
@@ -733,7 +733,7 @@ export class PuntoDeVentaInfo implements OnInit {
       );
       this.cd.detectChanges();
     }
-    console.log('Dispositivos vinculados:', this.pVentaModel.dispositivos_vinculados);
+    //console.log('Dispositivos vinculados:', this.pVentaModel.dispositivos_vinculados);
   }
 
   keyupPuntoVentaObservaciones(event:any){
@@ -908,7 +908,7 @@ export class PuntoDeVentaInfo implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -180,7 +180,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -213,7 +213,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
     this._comprServ.verDesgloseCompletoCompra(token_compras).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.compras_desglose = response.compra_info;
           response.compra_info.forEach((row: any) => {
             this.dataCFDI_emisor_Token = row.proveedor_token;
@@ -268,7 +268,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -314,11 +314,11 @@ export class DesgloseRegistroCompraComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.productosVincLista = response.listaArticulos;
-          console.log(this.productosVincLista);
+          //console.log(this.productosVincLista);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -328,12 +328,12 @@ export class DesgloseRegistroCompraComponent implements OnInit {
     this._provServ.verDetalleProveedor(this.dataCFDI_emisor_Token).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.proveedorSeleccionado = response.proveedor;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -388,7 +388,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -433,7 +433,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -442,7 +442,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
 
   cargaXmlUpdtCompra(e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
-    console.log(doc_xml.type);
+    //console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml'; 
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
     validacion_xml ? this.lecturaInternaXML(objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
@@ -516,7 +516,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
         );
       } else {
         this.dataCFDI_emisor_Rfc = child.getAttribute('Rfc');
-        console.log(this.dataCFDI_emisor_Rfc);
+        //console.log(this.dataCFDI_emisor_Rfc);
       }
     });
   }
@@ -531,7 +531,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
         this.dataCFDI_receptor_UsoCFDI = child.getAttribute('UsoCFDI');
       } else {
         this.dataCFDI_receptor_Rfc = child.getAttribute('Rfc');
-        console.log(this.dataCFDI_receptor_Rfc);
+        //console.log(this.dataCFDI_receptor_Rfc);
       }
     });
   }
@@ -552,7 +552,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
         } else {
           this.dataCFDI_complemento_UUID = rChild.getAttribute("UUID");
           this.dataCFDI_complemento_SelloCFD = rChild.getAttribute("SelloCFD");
-          console.log(this.dataCFDI_complemento_UUID);
+          //console.log(this.dataCFDI_complemento_UUID);
         }
       });
     });
@@ -560,7 +560,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
 
   lecturaInternaXML(objeto: any) {
     this.dataCFDI_comprobante = [];
-    console.log("lectura comienza");
+    //console.log("lectura comienza");
     this.limpiaXMLData();
     if (this.imagenEvidenciaXml) {
       const reader = new FileReader();
@@ -629,16 +629,16 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                     this.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
                     const moneda_CFDI = this.catalogo_monedas_api.find((row: any) => row.code === this.dataCFDI_comprobante_Moneda);
                     this.dataCFDI_comprobante_MoneDecimales = moneda_CFDI.decimales;
-                    console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
-                    console.log(this.dataCFDI_comprobante);
+                    //console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
+                    //console.log(this.dataCFDI_comprobante);
 
                     var cfdi_num_lista = 1;
                     nodo_conceptos.forEach(child => {
                       const raiz_conceptos: any = child.children();
-                      console.log(raiz_conceptos);
+                      //console.log(raiz_conceptos);
                       var list_conceptos:any = [];
                       raiz_conceptos.forEach((cChild: any) => {
-                        console.log(cChild.getAttribute("Cantidad"));
+                        //console.log(cChild.getAttribute("Cantidad"));
                         var list_impuestos:any = [];
                         var list_retenciones:any = [];
                         var total_retenciones: number = 0;
@@ -650,7 +650,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                         nodo_impuestos.forEach((iChild: any) => {
                           const interior_nodo = iChild.children();
                           interior_nodo.forEach((iChild: any) => {
-                            console.log(iChild.name());
+                            //console.log(iChild.name());
                             let iNodo_name = iChild.name();
 
                             if (iNodo_name == "cfdi:Retenciones") {
@@ -666,7 +666,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                                   "impuesto_relacionado": "",
                                   "impuesto_relacion_nombre": "",
                                 });
-                                console.log(rtChild.getAttribute("Base"));
+                                //console.log(rtChild.getAttribute("Base"));
                                 ++ret_id;
                               });
                             }
@@ -684,7 +684,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                                   "impuesto_relacionado": "",
                                   "impuesto_relacion_nombre": "",
                                 });
-                                console.log(rtChild.getAttribute("Base"));
+                                //console.log(rtChild.getAttribute("Base"));
                                 ++tras_id;
                               });
                             }
@@ -699,10 +699,10 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                         var cantidadPartida = cChild.getAttribute("Cantidad") ? cChild.getAttribute("Cantidad") : 0;
                         var valorUnitarioPartida = cChild.getAttribute("ValorUnitario") ? cChild.getAttribute("ValorUnitario").toString() : 0;
                         var descuentoPartida = cChild.getAttribute("Descuento") ? cChild.getAttribute("Descuento").toString() : 0;
-                        console.log(cChild.getAttribute("Importe"));
-                        console.log(descuentoPartida);
-                        console.log(total_traslados.toString());
-                        console.log(total_retenciones.toString());
+                        //console.log(cChild.getAttribute("Importe"));
+                        //console.log(descuentoPartida);
+                        //console.log(total_traslados.toString());
+                        //console.log(total_retenciones.toString());
 
                         list_retenciones.forEach((ret: any) => {
                           if (ret.TipoFactor == "Exento") {
@@ -710,7 +710,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                           } else {
                             total_retenciones += parseFloat(ret.Importe);
                           }
-                          console.log(total_retenciones);
+                          //console.log(total_retenciones);
                         });
 
                         list_traslados.forEach((tras: any) => {
@@ -719,9 +719,9 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                           } else {
                             total_traslados += parseFloat(tras.Importe);
                           }
-                          console.log(total_traslados);
+                          //console.log(total_traslados);
                         });
-                        console.log(descuentoPartida);
+                        //console.log(descuentoPartida);
                         const cfdiSubtotal = parseFloat(cChild.getAttribute("Importe")) - parseFloat(descuentoPartida) + parseFloat(total_traslados.toString()) - parseFloat(total_retenciones.toString());
                         const expandRowsRetenciones: { [s: string]: boolean } = {};
                         const expandRowsTraslados: { [s: string]: boolean } = {};
@@ -784,7 +784,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
 
                     nodo_impuestos.forEach(child => {
                       const raiz_impuestos: any = child.children();
-                      console.log(raiz_impuestos);
+                      //console.log(raiz_impuestos);
 
                       this.dataCFDI_impuestos_retenidos_total = child.getAttribute('TotalImpuestosRetenidos');
                       this.dataCFDI_impuestos_retenidos_lista = [];
@@ -800,7 +800,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                               "TasaOCuota": rtChild.getAttribute("TasaOCuota"),
                               "Importe": rtChild.getAttribute("Importe"),
                             });
-                            console.log(rtChild.getAttribute("Base"));
+                            //console.log(rtChild.getAttribute("Base"));
                           });
                         }
                       });
@@ -819,7 +819,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                               "TasaOCuota": rtChild.getAttribute("TasaOCuota"),
                               "Importe": rtChild.getAttribute("Importe"),
                             });
-                            console.log(rtChild.getAttribute("Base"));
+                            //console.log(rtChild.getAttribute("Base"));
                           });
                         }
                       });
@@ -838,7 +838,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           } else {
@@ -1139,7 +1139,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -176,11 +176,11 @@ export class ProveedoresAnticipoComponent implements OnInit{
       response => {
         if(response.status == 'success'){
           this.lista_proveedores = response.proveedores;
-          console.log(this.lista_proveedores);
+          //console.log(this.lista_proveedores);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -194,14 +194,14 @@ export class ProveedoresAnticipoComponent implements OnInit{
       response => {
         if(response.status == 'success'){
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
   }
 
   valMoned(object:any){
-    console.log(object.value)
+    //console.log(object.value)
     if (object.value != '' && this.validator.filtroAlfaNumerico(object.value) == true) {
       for (let val = 0; val < this.catalogo_monedas_api.length ; val++) {
         const esval = this.catalogo_monedas_api[val];

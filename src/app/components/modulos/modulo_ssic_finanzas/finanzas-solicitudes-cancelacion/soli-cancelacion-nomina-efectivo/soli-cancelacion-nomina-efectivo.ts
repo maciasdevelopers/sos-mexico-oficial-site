@@ -73,11 +73,11 @@ export class SoliCancelacionNominaEfectivo implements OnInit{
       response => {
         if (response.status == 'success') {
           this.desgloseSoliCancelacionDispersionEfectivo = response.orden_pago;
-          console.log(this.desgloseSoliCancelacionDispersionEfectivo);
+          //console.log(this.desgloseSoliCancelacionDispersionEfectivo);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -94,8 +94,8 @@ export class SoliCancelacionNominaEfectivo implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelacionOrdenDispersionNominaEfectivo(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -137,7 +137,7 @@ export class SoliCancelacionNominaEfectivo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -115,7 +115,7 @@ export class AltaCotizacionComponent implements OnInit {
 
     this.emp_moneda_code = this.sessionContext.empresa_data?.e_moneda_code;
     this.emp_moneda_decimales = this.sessionContext.empresa_data?.e_moneda_decimales;
-    console.log(this.emp_moneda_code + " " + this.emp_moneda_decimales);
+    //console.log(this.emp_moneda_code + " " + this.emp_moneda_decimales);
   }
 
   public paginarData(array: any[]): any[] {
@@ -144,7 +144,7 @@ export class AltaCotizacionComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -156,11 +156,11 @@ export class AltaCotizacionComponent implements OnInit {
         if (response.status == 'success') {
           //console.log(response.listMedidas);
           this.lista_unidad_medida = response.unidades_medida;
-          console.log(this.lista_unidad_medida);
+          //console.log(this.lista_unidad_medida);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -168,14 +168,14 @@ export class AltaCotizacionComponent implements OnInit {
   listFormaPago() {
     this._fpago.getformapago().subscribe((data: InterfPagoForma[]) => {
       this.lista_forma_pago = data;
-      console.log(this.lista_forma_pago);
+      //console.log(this.lista_forma_pago);
     })
   }
 
   listMetodoPago() {
     this._mPago.getMetodo().subscribe((data: InterfMetodoPago[]) => {
       this.lista_metodo_pago = data;
-      console.log(this.lista_metodo_pago);
+      //console.log(this.lista_metodo_pago);
     });
   }
 
@@ -195,11 +195,11 @@ export class AltaCotizacionComponent implements OnInit {
         if (response.status == 'success') {
           response.listado.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
           this.lista_proveedores = response.listado;
-          console.log(this.lista_proveedores);
+          //console.log(this.lista_proveedores);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -211,11 +211,11 @@ export class AltaCotizacionComponent implements OnInit {
         if (response.status == 'success') {
           this.verCotiSoliList = true;
           this.cotiSolicitudes = response.solicitudes;
-          console.log(this.cotiSolicitudes);
+          //console.log(this.cotiSolicitudes);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -261,7 +261,7 @@ export class AltaCotizacionComponent implements OnInit {
     this._reqService.detalleRequisicion(token_requisicion).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.reqDetalle = response.desglose_true;
         }
         if (response.status == 'error') {
@@ -276,7 +276,7 @@ export class AltaCotizacionComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -288,7 +288,7 @@ export class AltaCotizacionComponent implements OnInit {
   selecciona_proveedor(event: any) {
     for (let a = 0; a < this.lista_proveedores.length; a++) {
       const row = this.lista_proveedores[a];
-      console.log(event.checked);
+      //console.log(event.checked);
       if (event.checked == true) {
         if (row["token_cat_proveedores"] == event.value) {
           row["encendido"] = true;
@@ -345,7 +345,7 @@ export class AltaCotizacionComponent implements OnInit {
         }
       }
     }
-    console.log(this.lista_proveedor_seleccionado);
+    //console.log(this.lista_proveedor_seleccionado);
     if (this.lista_proveedor_seleccionado.length < 3) {
       for (let i = 0; i < this.cotiSolicitudes.length; i++) {
         const soli = this.cotiSolicitudes[i];
@@ -460,7 +460,7 @@ export class AltaCotizacionComponent implements OnInit {
                 }
                 desg["adicionales"].push({ "clave": desg["nueva_clave_nombre"], "proveedores": array_interno });
                 desg["nueva_clave_nombre"] = "";
-                console.log(desg["adicionales"]);
+                //console.log(desg["adicionales"]);
               }
             }
           }
@@ -495,7 +495,7 @@ export class AltaCotizacionComponent implements OnInit {
                 }
               }
             }
-            console.log(desg["adicionales"]);
+            //console.log(desg["adicionales"]);
           }
         }
       }
@@ -523,7 +523,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -552,7 +552,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -581,7 +581,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -592,7 +592,7 @@ export class AltaCotizacionComponent implements OnInit {
   validaMonedaCotizacion(event: any, token_solicitud: any, token_detalle_requisicion: any, proveedor: any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
 
-    console.log(event.value);
+    //console.log(event.value);
     for (let a = 0; a < this.cotiSolicitudes.length; a++) {
       const soli = this.cotiSolicitudes[a];
       if (soli["token_solicitud_cotizacion"] == token_solicitud) {
@@ -605,7 +605,7 @@ export class AltaCotizacionComponent implements OnInit {
 
                 const index_mnd = this.catalogo_monedas_api.findIndex((row: any) => row.langEN === event.value);
                 const desglose_mnd = this.catalogo_monedas_api[index_mnd];
-                console.log(desglose_mnd["code"] + " " + this.emp_moneda_code);
+                //console.log(desglose_mnd["code"] + " " + this.emp_moneda_code);
                 prv["moneda"] = validacion ? desglose_mnd["code"] : '';
                 if (validacion && desglose_mnd["code"] == this.emp_moneda_code) {
                   prv["tipo_cambio"] = "1." + "0".repeat(parseInt(this.emp_moneda_decimales));
@@ -617,7 +617,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -646,7 +646,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -702,7 +702,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -730,7 +730,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -758,7 +758,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -786,7 +786,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -814,7 +814,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -842,7 +842,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -870,7 +870,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -897,7 +897,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -925,7 +925,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -953,7 +953,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -974,7 +974,7 @@ export class AltaCotizacionComponent implements OnInit {
                 /*for (let i = 0; i < this.lista_unidad_medida.length; i++) {
                   const row = this.lista_unidad_medida[i];
                   if (row["unidad_medida"] == event.value) {
-                    console.log(row);
+                    //console.log(row);
                     if (event.value != "" && this.validator.filtroAlfaNumerico(event.value)) {
                       prv["unidad_medida"] = row["token_unidad_medida"];
                       this.validator.correctoInputRow(event);
@@ -998,7 +998,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -1035,7 +1035,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -1063,7 +1063,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -1124,7 +1124,7 @@ export class AltaCotizacionComponent implements OnInit {
               }
             }
             const arreglo_vacio = desg["proveedores"].filter((row: any) => row.length == 0);
-            console.log(arreglo_vacio);
+            //console.log(arreglo_vacio);
           }
         }
       }
@@ -1148,8 +1148,8 @@ export class AltaCotizacionComponent implements OnInit {
       prv2.posicion = "";
       prv3.posicion = "";
     }
-    console.log(this.lista_proveedor_select_mejor_opcion[0]);
-    console.log(desg.proveedores_mejor_opcion);
+    //console.log(this.lista_proveedor_select_mejor_opcion[0]);
+    //console.log(desg.proveedores_mejor_opcion);
   }
 
   /*mejor_opcion_estrellas(token_solicitud:any,token_detalle_requisicion:any,token_cat_proveedores:any,event:any){
@@ -1175,7 +1175,7 @@ export class AltaCotizacionComponent implements OnInit {
 
               }
             }
-            console.log(desg["proveedores_mejor_opcion"]);
+            //console.log(desg["proveedores_mejor_opcion"]);
           }
         }
       }
@@ -1205,7 +1205,7 @@ export class AltaCotizacionComponent implements OnInit {
 
               }
             }
-            console.log(desg["proveedores_mejor_opcion"]);
+            //console.log(desg["proveedores_mejor_opcion"]);
           }
         }
       }
@@ -1223,9 +1223,9 @@ export class AltaCotizacionComponent implements OnInit {
             var some_selected = desg["proveedores_mejor_opcion"].some((row: any) => row.selected_observaciones == "");
             desg["proveedores_opcion_bool"] = some_selected;
             if (some_selected == true) {
-              console.log("listas llenas")
+              //console.log("listas llenas")
             } else {
-              console.log("listas vacias")
+              //console.log("listas vacias")
             }
           }
         }
@@ -1254,7 +1254,7 @@ export class AltaCotizacionComponent implements OnInit {
   }
 
   guardar_cotizacion(token_solicitud: any, token_detalle_requisicion: any, prov_cotizaciones: any, adicionales: any, proveedores_mejor_opcion: any, comentarios_finales: any) {
-    console.log("codigo de guardadoi de cotiozación");
+    //console.log("codigo de guardadoi de cotiozación");
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -1289,7 +1289,7 @@ export class AltaCotizacionComponent implements OnInit {
                 timer: 3000
               })
             }
-          }, error => { console.log(error); }
+          }, error => { //console.log(error); }
         );
       }
     })

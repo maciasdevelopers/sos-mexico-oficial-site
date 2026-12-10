@@ -139,7 +139,7 @@ export class InventServiciosMainComponent implements OnInit {
   getRespuestaServicioComprasVer(){
     this.relInterna.mensajeVerServCompras$.subscribe(
       (mensaje:any) => {
-        console.log(mensaje)
+        //console.log(mensaje)
         this.relInterna.token_cat_servicios_compras$.subscribe(
           (mensaje_serv:any) => {
             this.verServicioCompras(mensaje_serv);
@@ -152,7 +152,7 @@ export class InventServiciosMainComponent implements OnInit {
   getRespuestaServicioVentasVer(){
     this.relInterna.mensajeVerServVentas$.subscribe(
       (mensaje:any) => {
-        console.log(mensaje)
+        //console.log(mensaje)
         this.relInterna.token_cat_servicios_ventas$.subscribe(
           (mensaje_serv:any) => {
             this.verServicioVentasAll(mensaje_serv);
@@ -165,7 +165,7 @@ export class InventServiciosMainComponent implements OnInit {
   getRespuestaServicioMostradorVer(){
     this.relInterna.mensajeVerServMostrador$.subscribe(
       (mensaje:any) => {
-        console.log(mensaje)
+        //console.log(mensaje)
         this.relInterna.token_cat_servicios_mostrador$.subscribe(
           (mensaje_serv:any) => {
             this.verServicioVentasMostrador(mensaje_serv);
@@ -179,12 +179,12 @@ export class InventServiciosMainComponent implements OnInit {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -194,11 +194,11 @@ export class InventServiciosMainComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaServClasificacion = response.listClass;
-          console.log(this.listaServClasificacion);
+          //console.log(this.listaServClasificacion);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -208,11 +208,11 @@ export class InventServiciosMainComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogoUnidadesMedINVENT = response.listaUMedida;
-          console.log(this.catalogoUnidadesMedINVENT);
+          //console.log(this.catalogoUnidadesMedINVENT);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -233,12 +233,12 @@ export class InventServiciosMainComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaGeneralServiciosTRUE = response.datosServicio;
-          console.log(this.listaGeneralServiciosTRUE);
+          //console.log(this.listaGeneralServiciosTRUE);
           this.arrayBitacoraServ = response.bitacora;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -257,13 +257,13 @@ export class InventServiciosMainComponent implements OnInit {
     this._servicioServ.viewServEgresosVigentes(token_cat_servicios).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosServicio);
+          //console.log(response.datosServicio);
           this.datosDetalleServCompras = response.datosServicio;
           this.datosDetalleServCompras.forEach((row:any) => {
             this.servicioModelo.concepto = row.servicio;
             this.servicioModelo.clasificacion = row.clasificacion_token;
             this.servicioModelo.genero = row.genero_token;
-            console.log(this.servicioModelo.genero);
+            //console.log(this.servicioModelo.genero);
             this.servicioModelo.unidad_medida_clave = row.unidad_medida_clave;
 
             this.infoForm.patchValue({serv_medida_unidad: row.unidad_medida_clave});
@@ -274,13 +274,13 @@ export class InventServiciosMainComponent implements OnInit {
             this.servicioModelo.unidad_medida_homologada = row.unidad_medida_homologada;
             this.servicioModelo.clave_sat = row.sat_clave_code;
             this.servicioModelo.proveedor = row.proveedores;
-            console.log(this.catProvLista);
+            //console.log(this.catProvLista);
           });
           this.llenarProvClavesNuevasList();
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -289,24 +289,24 @@ export class InventServiciosMainComponent implements OnInit {
     this._servicioServ.viewServEgresosVigentes(token_cat_servicios).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosServicio);
+          //console.log(response.datosServicio);
           this.datosDetalleServVentas = response.datosServicio;
           this.datosDetalleServVentas.forEach((row:any) => {
             this.servicioModelo.concepto = row.servicio;
             this.servicioModelo.clasificacion = row.clasificacion_token;
             this.servicioModelo.genero = row.genero_token;
-            console.log(this.servicioModelo.genero);
+            //console.log(this.servicioModelo.genero);
             this.servicioModelo.unidad_medida_clave = row.unidad_medida_clave;
             this.servicioModelo.unidad_medida_homologada = row.unidad_medida_homologada;
             this.servicioModelo.clave_sat = row.sat_clave_code;
             this.servicioModelo.proveedor = row.proveedores;
-            console.log(this.catProvLista);
+            //console.log(this.catProvLista);
           });
           this.llenarProvClavesNuevasList();
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -315,7 +315,7 @@ export class InventServiciosMainComponent implements OnInit {
     this._servicioServ.InventariosCatalogosMostradorServicioPerfil(token_cat_servicios).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosServicio);
+          //console.log(response.datosServicio);
           this.datosDetalleServMostrador = response.datosServicio;
           this.modelServ.concepto = response.datosServicio[0]['servicio'];
           this.modelServ.fechaAlta = response.datosServicio[0]['fechaAlta'];
@@ -334,7 +334,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -386,7 +386,7 @@ export class InventServiciosMainComponent implements OnInit {
     this._provServ.catalogoProveedoresForProcesos().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.proveedores);
+          //console.log(response.proveedores);
           this.catProvLista = response.proveedores;
           this.catProvLista.forEach((rowMax:any) => {
             let coinciden:any = this.servicioModelo.proveedor.find((rowMin:any) => rowMin.token_cat_proveedores === rowMax.token_cat_proveedores);
@@ -398,7 +398,7 @@ export class InventServiciosMainComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -452,7 +452,7 @@ export class InventServiciosMainComponent implements OnInit {
         rowMax.tiene_clave = event.checked == true ? 'true' : 'false';
       }
     });
-    console.log(token_cat_proveedores);
+    //console.log(token_cat_proveedores);
     //this.servicioValidate();
   }
 
@@ -528,7 +528,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -554,7 +554,7 @@ export class InventServiciosMainComponent implements OnInit {
     this.modelServBack.moneda_codigo = monData.code;
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && typeof monData !== 'undefined' && this.modelServBack.moneda_codigo != this.modelServ.moneda_codigo;
     validacion && monData ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelServBack.moneda_codigo);
+    //console.log(this.modelServBack.moneda_codigo);
     //this.servicioValidate();
   }
 
@@ -618,7 +618,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {
@@ -630,13 +630,13 @@ export class InventServiciosMainComponent implements OnInit {
   listaEliminadosServicios(){
     this._servicioServ.servEgresosEliminados().subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.listaServiciosDeleted = response.datosServicio;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -679,7 +679,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -724,7 +724,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -769,7 +769,7 @@ export class InventServiciosMainComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

@@ -62,7 +62,7 @@ export class GanttProyectosComponent implements OnInit,OnDestroy{
   permisos_settings(){
     this._proyServ.permisos_proyectos().subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.boolean_permiso_proyectos = response.permisos_proyectos;
           this.boolean_permiso_tareas = response.permisos_tareas;
@@ -72,7 +72,7 @@ export class GanttProyectosComponent implements OnInit,OnDestroy{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -82,7 +82,7 @@ export class GanttProyectosComponent implements OnInit,OnDestroy{
       this.listaGantt = [];
       this._proyServ.gantt_proyectos().subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           if (response.status == 'success') {
             //this.listaGantt = response.gantt_proyectos; https://www.angular-gantt.com/configuration/data/
             this.listaGantt = [
@@ -92,7 +92,7 @@ export class GanttProyectosComponent implements OnInit,OnDestroy{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }

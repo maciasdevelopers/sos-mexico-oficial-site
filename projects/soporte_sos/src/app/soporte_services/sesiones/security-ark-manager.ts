@@ -54,7 +54,7 @@ export class SecurityArkManager {
       "support_password":session.support_password,
       "support_token_device":session.support_token_device
     };
-    console.log(credenciales);
+    //console.log(credenciales);
       
     let headers = new HttpHeaders().set('Content-Type','application/json');
     return this.http.post(`${this.apiUrl}support-sign-in`,credenciales, {headers: headers,withCredentials: true})
@@ -63,7 +63,7 @@ export class SecurityArkManager {
 
   time_activity_count():void{
     this.parar_actividad_vigilancia();
-    console.log('inactivo');
+    //console.log('inactivo');
     this.user_activo = new NotIdle()
       .whenInteractive()
       .within(5, 1000)
@@ -92,7 +92,7 @@ export class SecurityArkManager {
   }
 
   inactividad_alerta():void{
-    console.log('inactivo');
+    //console.log('inactivo');
     if (localStorage.getItem('user_code')) {
       this.parar_actividad_vigilancia();
       let segundosRestantes = 60;

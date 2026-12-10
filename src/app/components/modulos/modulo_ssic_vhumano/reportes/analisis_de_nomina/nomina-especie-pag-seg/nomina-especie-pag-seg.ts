@@ -73,15 +73,15 @@ export class NominaEspeciePagSeg implements OnInit{
     //token_nominas_periodos: any, nomina_especie_ord_pago_token: any
     this.nominaServ.nominaEspecieSeguimientoOrdenPago(nomina.token_nominas_periodos, nomina.nomina_especie_ord_pago_token).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.nomina_especie_seguimiento_pagos = response.seguimiento_orden_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
           this.nomina_especie_pagos_historial = response.pagos_realizados;
-          console.log(this.nomina_especie_seguimiento_pagos);
+          //console.log(this.nomina_especie_seguimiento_pagos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

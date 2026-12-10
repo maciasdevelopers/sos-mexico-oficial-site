@@ -98,7 +98,7 @@ export class EgresosComisionesListasDeletedComponent implements OnInit {
     this.relInterna.mensajeComiReemSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_comi_eliminadas") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.array_comisiones_deshabilitadas.length === 0) this.lista_comisiones_deshabilitadas();
         }
       }
@@ -126,14 +126,14 @@ export class EgresosComisionesListasDeletedComponent implements OnInit {
   lista_comisiones_deshabilitadas() {
     this.comi_serv.comision_deshabilitadas().subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.array_comisiones_deshabilitadas = response.comi_listado;
-          console.log(this.array_comisiones_deshabilitadas);
+          //console.log(this.array_comisiones_deshabilitadas);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -142,14 +142,14 @@ export class EgresosComisionesListasDeletedComponent implements OnInit {
     this.comi_serv.comision_detalle_get_data(token_comision_main).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.comi_viewModal = true;
           this.arrayComisionDetalle = response.comi_contenido;
-          console.log(this.arrayComisionDetalle);
+          //console.log(this.arrayComisionDetalle);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

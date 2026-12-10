@@ -82,13 +82,13 @@ export class EstadoMovimientosFinancierosClienteComponent implements OnInit {
   lista_clientes(){
     this.clientServ.catalogoClientesGeneral('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.catalogoClientes = response.clientes;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -140,7 +140,7 @@ export class EstadoMovimientosFinancierosClienteComponent implements OnInit {
   verMovimientosCliente(){
     this.mov_finan.listMovimFinanCliente(this.token_cliente,this.mov_client_periodo_inicio,this.mov_client_periodo_fin).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           const prv = this.catalogoClientes.find((row: any) => row.token_cat_clientes === this.token_cliente);
           this.name_cliente = prv.nombre_comercial;
@@ -155,7 +155,7 @@ export class EstadoMovimientosFinancierosClienteComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }

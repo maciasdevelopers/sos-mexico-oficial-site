@@ -194,7 +194,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   getRespuestaProductoGeneralesVer(){
     this.relInterna.mensajeVerGeneralesProd$.subscribe(
       (mensaje:any) => {
-        console.log(mensaje)
+        //console.log(mensaje)
         if (mensaje == "ver producto mostra_vent") {
           this.relInterna.token_cat_productos$.subscribe(
             (mensaje_prod:any) => {
@@ -215,7 +215,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   getRespuestaProductoAlmacenamientoVer(){
     this.relInterna.mensajeVerAlmacenamientoProd$.subscribe(
       (mensaje:any) => {
-        console.log(mensaje)
+        //console.log(mensaje)
         if (mensaje == "ver producto") {
           this.relInterna.token_cat_productos$.subscribe(
             (mensaje_prod:any) => {
@@ -249,11 +249,11 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.arrayClasifProductos = response.listClass;
-          console.log(this.arrayClasifProductos);
+          //console.log(this.arrayClasifProductos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -262,12 +262,12 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -276,12 +276,12 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     this._medidasCat.inventUnidadesMedidaCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.unidades_medida);
+          //console.log(response.unidades_medida);
           this.unidadMedidaCatalogoApi = response.unidades_medida;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -302,7 +302,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         this.arrayCatProv = response.status == 'success'? response.proveedores : [];
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -401,7 +401,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
 
     this.productoServ.inventariosDetalleProducto(token_cat_productos).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status === 'success') {
           this.productoDetalleInfo = response.producto;
           this.prodGeneralesWindow = true;
@@ -414,8 +414,8 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
           }*/
           
           this.productoDetalleInfo.forEach((product_v:any) => {
-            console.log(product_v);
-            console.log(product_v.clasificacion);
+            //console.log(product_v);
+            //console.log(product_v.clasificacion);
             this.obtenGeneroProducto(product_v.clasificacion);
             this.modelProd.concepto = product_v.producto;
             this.modelProd.familia = product_v.familia;
@@ -443,21 +443,21 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
             this.arrayCatProv.forEach((prv:any) => {
               let coinciden:any = product_v.rel_proveedores.find((rel:any) => rel.token_cat_proveedores === prv.token_cat_proveedores);
               if (!coinciden) {
-                console.log(prv)
+                //console.log(prv)
                 this.arrayProvForVinc.push(prv);
               } else {
                 let relacion:any = product_v.rel_proveedores.findIndex((rel:any) => rel.token_cat_proveedores === prv.token_cat_proveedores);
                 product_v.rel_proveedores[relacion]["folio"] = prv.folio;
                 product_v.rel_proveedores[relacion]["rfc_prov"] = prv.rfc_prov;
                 product_v.rel_proveedores[relacion]["nombre"] = prv.nombre;
-                console.log(coinciden.folio);
+                //console.log(coinciden.folio);
               }
             });
           });
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -466,12 +466,12 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     this._clasifServ.getGeneroProd(clasificacion).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayGeneroClass = response.genero;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -499,7 +499,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   selectGeneroProd(event:any,product_v:any){
     this.modelProd.genero = event.value;
     const validacion = event.value != "" && this.modelProd.genero != product_v.genero;
-    console.log(event.value);
+    //console.log(event.value);
     if (validacion) {
       this._clasifServ.getClasificacionCompleta(this.classProdAlta,event.value).subscribe(
         response => {
@@ -508,7 +508,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
       this.validator.correctoSelectBrowser(event);
@@ -541,7 +541,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   validaStockProd(){
     var textStockmin = document.getElementById("textStockmin");
     var textStockmax = document.getElementById("textStockmax");
-    console.log(this.modelProd.stock_min+" < "+this.modelProd.stock_max);
+    //console.log(this.modelProd.stock_min+" < "+this.modelProd.stock_max);
     const validacion = parseInt(""+this.modelProd.stock_min) > 0 && parseInt(""+this.modelProd.stock_max) > 0 && parseInt(""+this.modelProd.stock_max) > parseInt(""+this.modelProd.stock_min);
     this.boolValidacionStock = validacion ? true : false;
     validacion ? this.validator.correctoInputRow(textStockmin) : this.validator.errorInputRow(textStockmin);
@@ -573,14 +573,14 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     this.modelProd.moneda_codigo = monData.code;
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && this.modelProd.moneda_codigo != product_v.moneda_aplicable_clave;
     validacion && monData ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelProd.moneda_codigo);
+    //console.log(this.modelProd.moneda_codigo);
   }
 
   keyupValidateCuentaContable(event:any,product_v:any){
     this.modelProd.cuenta_contable = event.value;
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && this.modelProd.cuenta_contable != product_v.cuenta_contable;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelProd.cuenta_contable);
+    //console.log(this.modelProd.cuenta_contable);
   }
 
   checkUsoDestinoProducto(tipo_uso:any,product_v:any){
@@ -735,7 +735,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     }).then((result) => {
       if (result.isConfirmed) {
         this.listaCaracteristicasProdOLD.map((row:any) => row.eliminacion_proceso = false);
-        console.log(this.listaCaracteristicasProdOLD);
+        //console.log(this.listaCaracteristicasProdOLD);
         this.listaClaveProdOLD.map((row:any) => row.eliminacion_proceso = false);
         this.clavesDeleted = 0;
       }
@@ -765,7 +765,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
       prov_row.asigned_clave = event.value;
       const validar = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && prov_row.asigned_clave != prov_row.asigned_clave_background;
       validar ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-      console.log(prov_row);
+      //console.log(prov_row);
     });
   }
 
@@ -773,7 +773,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     detalle_info.forEach((det:any) => {
       const prov_row = det.rel_proveedores.find((row:any) => row.token_cat_proveedores === token_cat_proveedores);
       prov_row.eliminacion_proceso = event.checked ? true : false;
-      console.log(prov_row);
+      //console.log(prov_row);
     });
   }
 
@@ -795,7 +795,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     const prov_row = this.arrayCatProv.find((row:any) => row.token_cat_proveedores === token_cat_proveedores);
     prov_row.asigned_clave = validar ? event.value : '';
     validar ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(prov_row);
+    //console.log(prov_row);
   }
 
   keypressProvProdClave(event:any){
@@ -810,7 +810,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     detalle_info.forEach((det:any) => {
       const doc = det.anexos.find((row:any) => row.token_documento === token_documento);
       doc.eliminacion_proceso = event.checked ? true : false;
-      console.log(doc);
+      //console.log(doc);
     });
   }
 
@@ -823,7 +823,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsReemAnexos.push(file,droppedFile.relativePath);
           var nameFile = file.name;
           if (file.size <= 2000000 && this.validator.filtroTipoArchivo(file.type) == true) {
@@ -850,18 +850,18 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log("docsReemAnexos.length "+this.docsProdAnexos.length);
+    //console.log("docsReemAnexos.length "+this.docsProdAnexos.length);
   }
   
   public fileOverProd(event:any){
-    console.log(event);
+    //console.log(event);
   }
   
   public fileLeaveProd(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosProd(name:any){
@@ -998,7 +998,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
               MPmoneda_codigo,MPcuenta_contable,MPuso_prod,MPnum_serie,MPnum_lote,MPpedimentoAduanal,MPsat_clave_code
             ).subscribe(
               response => {
-                console.log(response.status+" "+this.translate.instant(response.message))
+                //console.log(response.status+" "+this.translate.instant(response.message))
                 if (response.status === 'success') {
                   this.successMensajes.push(this.translate.instant(response.message));
                 } else {
@@ -1013,7 +1013,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1034,7 +1034,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1055,7 +1055,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1076,7 +1076,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1097,7 +1097,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1118,7 +1118,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1139,7 +1139,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1160,7 +1160,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1181,7 +1181,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1202,7 +1202,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1223,13 +1223,13 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
           
           setTimeout(() => {
-            console.log(this.successMensajes);
+            //console.log(this.successMensajes);
             if (this.successMensajes.length > 0) {
               this.verGeneralesProd(product_v.token_cat_productos);
               this.lista_general_productos();
@@ -1260,7 +1260,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         if (response.status === 'success') {
           this.productoAlmacenDetalle = response.producto;
           this.productoAlmacenDetalle.forEach((product_v:any) => {
-            console.log(product_v);
+            //console.log(product_v);
             product_v.almacen_materia_prima.forEach((row:any) => {
               row.datosDir.forEach((estab:any) => {
                 estab.desgloseAlm1.forEach((desg:any) => {
@@ -1292,7 +1292,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -1333,7 +1333,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1359,7 +1359,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
           }*/
           
           this.productoMostradorDetalle.forEach((product_v:any) => {
-            console.log(product_v);
+            //console.log(product_v);
             this.modelProd.concepto = product_v.producto;
             this.modelProd.precio_aplicable = product_v.precio_aplicable
             this.modelProd.unidad_salida_clave = product_v.unidad_medida_salida_clave;
@@ -1370,7 +1370,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -1388,7 +1388,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     this.modelProd.moneda_decimales = monData.decimales;
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && this.modelProd.moneda_codigo != product_v.moneda_aplicable_clave;
     validacion && monData ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelProd.moneda_codigo);
+    //console.log(this.modelProd.moneda_codigo);
     product_v.precio_aplicable_format = numeral(this.modelProd.precio_aplicable).format('$0,0.'+'0'.repeat(parseInt(this.modelProd.moneda_decimales)))+" "+this.modelProd.moneda_codigo;
   }
 
@@ -1437,7 +1437,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
           if (Object.values(validaciones).some(Boolean)) {
             this.productoServ.updateGeneralesMostraVentProducto(product_mostrador.token_cat_productos,MPconcepto,MPPrecioAplicable,MPunidad_salida_clave,MPmoneda_codigo).subscribe(
               response => {
-                console.log(response.status+" "+this.translate.instant(response.message))
+                //console.log(response.status+" "+this.translate.instant(response.message))
                 if (response.status === 'success') {
                   this.successMensajes.push(this.translate.instant(response.message));
                 } else {
@@ -1452,7 +1452,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1473,7 +1473,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -1494,13 +1494,13 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
           
           setTimeout(() => {
-            console.log(this.successMensajes);
+            //console.log(this.successMensajes);
             if (this.successMensajes.length > 0) {
               this.verGeneralesMostraVentProd(product_mostrador.token_cat_productos);
               this.lista_general_productos();
@@ -1522,7 +1522,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
 
 //otros procesos
   solicita_auth_producto(token_cat_productos:any){
-    console.log(token_cat_productos);
+    //console.log(token_cat_productos);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -1557,7 +1557,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
                 timer: 3000
               })
             }
-          }, error => {console.log(error);}
+          }, error => {//console.log(error);}
         );
       }
     });
@@ -1601,7 +1601,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -1617,7 +1617,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -1660,7 +1660,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -1705,7 +1705,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

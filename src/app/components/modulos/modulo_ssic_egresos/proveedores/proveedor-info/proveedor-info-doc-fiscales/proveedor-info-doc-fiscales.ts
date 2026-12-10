@@ -143,7 +143,7 @@ export class ProveedorInfoDocFiscales {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
   
-  onScanError(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanError(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   saveDocSituacionFiscal(provInfo:any){
     Swal.fire({
@@ -162,7 +162,7 @@ export class ProveedorInfoDocFiscales {
           this.modeloDocFiscalesPRV.docSituacionFiscal
         ).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function(){
@@ -187,7 +187,7 @@ export class ProveedorInfoDocFiscales {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -257,7 +257,7 @@ export class ProveedorInfoDocFiscales {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorCumplim(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorCumplim(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   saveDocCumplimientoObFiscales(provInfo:any){
     Swal.fire({
@@ -276,7 +276,7 @@ export class ProveedorInfoDocFiscales {
           this.modeloDocFiscalesPRV.docCumplimientoObFiscales
         ).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function(){
@@ -301,7 +301,7 @@ export class ProveedorInfoDocFiscales {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -371,7 +371,7 @@ export class ProveedorInfoDocFiscales {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorContratos(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorContratos(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   saveDocContratos(provInfo:any){
     Swal.fire({
@@ -390,7 +390,7 @@ export class ProveedorInfoDocFiscales {
           this.modeloDocFiscalesPRV.docContratos
         ).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function(){
@@ -415,7 +415,7 @@ export class ProveedorInfoDocFiscales {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

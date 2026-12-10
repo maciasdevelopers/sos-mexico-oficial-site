@@ -65,7 +65,7 @@ export class AltaGastoEgresosComponent implements OnInit {
   }
 
   checkFechaLote(event:any){
-    console.log(event.value);
+    //console.log(event.value);
     if (event.value == '') {
       this.validator.errorInput(event,'Inserta fecha de lote');
       this.modelLote.fechaLote = '';
@@ -174,7 +174,7 @@ export class AltaGastoEgresosComponent implements OnInit {
     })
   }
 
-  onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
   registraLote(form:{reset:() => void;}):void{
     Swal.fire({
@@ -219,7 +219,7 @@ export class AltaGastoEgresosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         } else {
@@ -246,7 +246,7 @@ export class AltaGastoEgresosComponent implements OnInit {
         }
       }
     })
-    console.log(this.modelLote)
+    //console.log(this.modelLote)
   }
 
 }

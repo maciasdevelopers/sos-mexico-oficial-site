@@ -94,11 +94,11 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.impuestosListaEnabled = response.impuestos;
-          console.log(this.impuestosListaEnabled);
+          //console.log(this.impuestosListaEnabled);
         }
       }, 
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -116,7 +116,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
 
   seleccionarImpuestoForEsquemas(impVig:any,event:any){
     impVig.vinculacion = event.checked == true ? true : false; 
-    console.log(this.impuestosListaEnabled);
+    //console.log(this.impuestosListaEnabled);
   }
 
   get validaEsquemaNuevo():Boolean{
@@ -173,7 +173,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -186,11 +186,11 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.impEsquemasListaTrue = response.esquemas;
-          console.log(this.impEsquemasListaTrue);
+          //console.log(this.impEsquemasListaTrue);
         }
       }, 
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -199,13 +199,13 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
     this._catImp.seleccionarEsquemaImpuestosInfo(esquema_token).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.esquemas);
+          //console.log(response.esquemas);
           this.window_detalle_esquema = true;
           this.impEsquemasDetalle = response.esquemas; 
         }
       }, 
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -249,7 +249,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -295,7 +295,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -306,7 +306,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
     detEsq.esquema_concepto_respaldo = validacion ? event.value : "";
     validacion ? this.validator.correctoTextareaRow(event) : this.validator.errorTextareaRow(event);
-    console.log(detEsq);
+    //console.log(detEsq);
   }
 
   updateConceptoEsquemaImpuesto(esquema_token:any,esquema_concepto:any){
@@ -348,7 +348,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -397,7 +397,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         } else {
@@ -443,7 +443,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         } else {
@@ -492,7 +492,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -508,11 +508,11 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.impEsquemasListaFalse = response.esquemas;
-          console.log(this.impEsquemasListaFalse);
+          //console.log(this.impEsquemasListaFalse);
         }
       }, 
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -556,7 +556,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -602,7 +602,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

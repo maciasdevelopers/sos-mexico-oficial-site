@@ -190,7 +190,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
     this._intanServ.viewActivoIntan(token_act_intang).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosActivo);
+          //console.log(response.datosActivo);
           this.modal_activo_familia_detalle = true;
           this.view_form_reg_act_diferido = true;
           this.detalleActivoDiferido = response.datosActivo;
@@ -216,7 +216,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -229,14 +229,14 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
     this.modeloActIntangible.categoria = event.value;
     let validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && this.modeloActIntangible.categoria != activo.categoria;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modeloActIntangible);
+    //console.log(this.modeloActIntangible);
   }
 
   catCuentaContable(event:any,activo:any) {
     this.modeloActIntangible.categoriaCuentaContable = event.value;
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && this.modeloActIntangible.categoriaCuentaContable != activo.categoria_cuenta_contable;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modeloActIntangible);
+    //console.log(this.modeloActIntangible);
   }
 
   amortizacionContablePeriodo(clave: any,activo:any) {
@@ -245,7 +245,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
     this.modeloActIntangible.amortizacionContablePeriodo = clave;
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined' && this.modeloActIntangible.amortizacionContablePeriodo != activo.amortizacion_contable_periodo;
     validacion ? this.validator.correctoSelectBrowser(edit_actd_amort_cont_periodo) : this.validator.errorSelectBrowser(edit_actd_amort_cont_periodo);
-    console.log(this.modeloActIntangible);
+    //console.log(this.modeloActIntangible);
   }
 
   amortizacionContableTiempoEjecucion(event:any,activo:any) {
@@ -273,7 +273,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
     this.modeloActIntangible.amortizacionFiscalPeriodo = clave;
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined' && this.modeloActIntangible.amortizacionFiscalPeriodo != activo.amortizacion_fiscal_periodo;
     validacion ? this.validator.correctoSelectBrowser(edit_actd_amort_fiscal_periodo) : this.validator.errorSelectBrowser(edit_actd_amort_fiscal_periodo);
-    console.log(this.modeloActIntangible);
+    //console.log(this.modeloActIntangible);
   }
 
   amortizacionFiscalTiempoEjecucion(event:any,activo:any) {
@@ -352,7 +352,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -395,7 +395,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -469,7 +469,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -515,7 +515,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

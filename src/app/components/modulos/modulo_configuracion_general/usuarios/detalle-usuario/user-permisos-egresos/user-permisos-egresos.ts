@@ -75,7 +75,7 @@ export class UserPermisosEgresos {
   userEgresosPermAcceso(eegr_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(eegr_perm);
+    //console.log(eegr_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -114,7 +114,7 @@ export class UserPermisosEgresos {
   userEgresosPermCrear(eegr_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(eegr_perm);
+    //console.log(eegr_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -153,7 +153,7 @@ export class UserPermisosEgresos {
   userEgresosPermEditar(eegr_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(eegr_perm);
+    //console.log(eegr_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -192,7 +192,7 @@ export class UserPermisosEgresos {
   userEgresosPermConsultar(eegr_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(eegr_perm);
+    //console.log(eegr_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -231,7 +231,7 @@ export class UserPermisosEgresos {
   userEgresosPermCancelar(eegr_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(eegr_perm);
+    //console.log(eegr_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -270,7 +270,7 @@ export class UserPermisosEgresos {
   userEgresosPermEliminar(eegr_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(eegr_perm);
+    //console.log(eegr_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -309,7 +309,7 @@ export class UserPermisosEgresos {
   userEgresosPermVerDocs(eegr_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(eegr_perm);
+    //console.log(eegr_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,

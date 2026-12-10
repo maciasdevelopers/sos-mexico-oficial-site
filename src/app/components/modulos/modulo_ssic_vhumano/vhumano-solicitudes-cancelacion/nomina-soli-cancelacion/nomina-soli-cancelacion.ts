@@ -105,14 +105,14 @@ export class NominaSoliCancelacion implements OnInit{
 
     this.vhumCancelServ.solicitud_cancelacion_nomina(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.solicitud_cancel_nomina_vinculada = response.nomina_vinculada;
           this.solicitud_cancel_nomina_desglose = response.desglose_nomina;
           this.solicitud_cancel_nomina_ordenes_pago = response.orden_pago;
           this.cancelacion_nomina_habilitada = response.cancelacion_habilitada;
           this.calculaNominaTotales();
-          console.log(this.solicitud_cancel_nomina_vinculada);
+          //console.log(this.solicitud_cancel_nomina_vinculada);
         } else {
           let translate_response = this.translate.instant(response.message);
           Swal.fire({
@@ -125,7 +125,7 @@ export class NominaSoliCancelacion implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -253,8 +253,8 @@ export class NominaSoliCancelacion implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelNominaEfectivo(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -296,7 +296,7 @@ export class NominaSoliCancelacion implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

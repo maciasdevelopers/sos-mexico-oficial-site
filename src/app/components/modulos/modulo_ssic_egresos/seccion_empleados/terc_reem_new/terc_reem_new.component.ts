@@ -177,7 +177,7 @@ export class TercReemRegistrarComponent implements OnInit {
         response => {
           if (response.status == 'success') {
             this.catalogo_monedas_api = response.monedas;
-            console.log(this.catalogo_monedas_api);
+            //console.log(this.catalogo_monedas_api);
           }
         }
       )
@@ -189,12 +189,12 @@ export class TercReemRegistrarComponent implements OnInit {
       this._fpago.getApiFormaPago().subscribe(
         response => {
           if (response.status == 'success') {
-            console.log(response.forma_pago);
+            //console.log(response.forma_pago);
             this.catalogoFormaPagoApi = response.forma_pago;
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -212,7 +212,7 @@ export class TercReemRegistrarComponent implements OnInit {
     let ultimo_dia = new Date(f_actual.getFullYear(), f_actual.getMonth() + 1, 0).getDate();
     //this.min_date = año+"-"+mes+"-0"+primer_dia;
     this.max_date = año + "-" + mes + "-" + ultimo_dia;
-    console.log(this.min_date + " " + this.max_date);
+    //console.log(this.min_date + " " + this.max_date);
   }
 
   getRespuestaRegistroProveed() {
@@ -232,11 +232,11 @@ export class TercReemRegistrarComponent implements OnInit {
           if (response.status == 'success') {
             response.listado.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
             this.list_proveedores_general = response.listado;
-            console.log(this.list_proveedores_general);
+            //console.log(this.list_proveedores_general);
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -246,14 +246,14 @@ export class TercReemRegistrarComponent implements OnInit {
   define_acreedor_first() {
     const acreeedor = this.sessionContext.empresa_data?.acreedor;
     this.acree_dor_user = acreeedor;
-    console.log(this.acree_dor_user);
+    //console.log(this.acree_dor_user);
     if (acreeedor.length == 1) {
       acreeedor.forEach((arc: any) => {
         this.newFaseUNO.usuario_acreedor_token = arc.token_cat_acreedores;
-        console.log(this.newFaseUNO.usuario_acreedor_token);
+        //console.log(this.newFaseUNO.usuario_acreedor_token);
         this.newFaseUNO.usuario_acreedor_titular = arc.acr_titular;
       });
-      console.log("comisionesLista");
+      //console.log("comisionesLista");
       this.comisionesLista();
     }
   }
@@ -266,7 +266,7 @@ export class TercReemRegistrarComponent implements OnInit {
     this.newFaseUNO.usuario_acreedor_token = validacion ? acr_l.token_cat_acreedores : "";
     this.newFaseUNO.usuario_acreedor_titular = validacion ? acr_l.acr_titular : "";
     validacion ? this.validator.correctoSelectBrowser(reem_acreedor_data) : this.validator.errorSelectBrowser(reem_acreedor_data);
-    console.log(this.newFaseUNO.usuario_acreedor_titular + " " + this.newFaseUNO.usuario_acreedor_token);
+    //console.log(this.newFaseUNO.usuario_acreedor_titular + " " + this.newFaseUNO.usuario_acreedor_token);
     if (validacion) {
       this.comisionesLista();
     }
@@ -277,11 +277,11 @@ export class TercReemRegistrarComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayComisionesLista = response.comisiones_lista;
-          console.log(this.arrayComisionesLista);
+          //console.log(this.arrayComisionesLista);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -297,7 +297,7 @@ export class TercReemRegistrarComponent implements OnInit {
   totalComision() {
     const total_comi_saldo = this.newFaseUNO.comisionesSelected.length > 0 ? this.newFaseUNO.comisionesSelected.reduce((acc: any, row: any) => {
       if (row["dinero_recibido_simple"] != null) {
-        console.log(row["dinero_recibido_simple"]);
+        //console.log(row["dinero_recibido_simple"]);
         return acc + parseFloat(row["dinero_recibido_simple"]);
       }
       return acc;
@@ -330,7 +330,7 @@ export class TercReemRegistrarComponent implements OnInit {
       if (result.isConfirmed) {
         this.reem_serv.save_reembolsos_fase_uno(this.newFaseUNO).subscribe(
           response => {
-            console.log(response);
+            //console.log(response);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.newFaseUNO.token_reembolso_main = response.token_reembolso_main;
@@ -352,7 +352,7 @@ export class TercReemRegistrarComponent implements OnInit {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         )
       }
     })
@@ -410,7 +410,7 @@ export class TercReemRegistrarComponent implements OnInit {
   }
 
   keyupValidateMonedaEntrante(opcion: any) {
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var reem_moneda_entrante = document.getElementById("reem_moneda_entrante");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     this.newFaseDOS.reem_moneda_nombre = typeof mnd !== 'undefined' ? mnd.code : '';
@@ -429,7 +429,7 @@ export class TercReemRegistrarComponent implements OnInit {
 
   cargaXmlReem(e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
-    console.log(doc_xml.name);
+    //console.log(doc_xml.name);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
     this.newFaseDOS.factura_xml_name = validacion_xml ? doc_xml.name : null;
@@ -472,9 +472,9 @@ export class TercReemRegistrarComponent implements OnInit {
   }
 
   revisa_emisor_proveedor_registrado(objeto: any) {
-    console.log(this.newFaseDOS.reem_tkn_proveedor);
+    //console.log(this.newFaseDOS.reem_tkn_proveedor);
     let data_prov = this.list_proveedores_general.find((row: any) => row.token_cat_proveedores === this.newFaseDOS.reem_tkn_proveedor && row.rfc_prov.toUpperCase() === this.newFaseDOS.dataCFDI_emisor_Rfc.toUpperCase());
-    console.log(data_prov)
+    //console.log(data_prov)
     this.newFaseDOS.dataCFDI_emisor_Rfc_registrado = typeof data_prov !== 'undefined' ? true : false;
     this.newFaseDOS.dataCFDI_emisor_Token = typeof data_prov !== 'undefined' ? data_prov.token_cat_proveedores : '';
 
@@ -540,7 +540,7 @@ export class TercReemRegistrarComponent implements OnInit {
 
   lecturaInternaXML(objeto: any) {
     this.newFaseDOS.dataCFDI_comprobante = [];
-    console.log("lectura comienza");
+    //console.log("lectura comienza");
     this.limpiaXMLData();
     if (this.imagenEvidenciaXml) {
       const reader = new FileReader();
@@ -613,16 +613,16 @@ export class TercReemRegistrarComponent implements OnInit {
                       this.newFaseDOS.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
                       const moneda_CFDI = this.catalogo_monedas_api.find((row: any) => row.code === this.newFaseDOS.dataCFDI_comprobante_Moneda);
                       this.newFaseDOS.dataCFDI_comprobante_MoneDecimales = moneda_CFDI.decimales;
-                      console.log("dataCFDI_comprobante_MoneDecimales " + this.newFaseDOS.dataCFDI_comprobante_MoneDecimales);
-                      console.log(this.newFaseDOS.dataCFDI_comprobante);
+                      //console.log("dataCFDI_comprobante_MoneDecimales " + this.newFaseDOS.dataCFDI_comprobante_MoneDecimales);
+                      //console.log(this.newFaseDOS.dataCFDI_comprobante);
 
                       var num_lista = 1;
                       nodo_conceptos.forEach(child => {
                         const raiz_conceptos: any = child.children();
-                        console.log(raiz_conceptos);
+                        //console.log(raiz_conceptos);
                         var list_conceptos: any = [];
                         raiz_conceptos.forEach((cChild: any) => {
-                          console.log(cChild.getAttribute("Cantidad"));
+                          //console.log(cChild.getAttribute("Cantidad"));
                           var list_impuestos: any = [];
                           var list_retenciones: any = [];
                           var total_retenciones: number = 0;
@@ -634,7 +634,7 @@ export class TercReemRegistrarComponent implements OnInit {
                           nodo_impuestos.forEach((iChild: any) => {
                             const interior_nodo = iChild.children();
                             interior_nodo.forEach((iChild: any) => {
-                              console.log(iChild.name());
+                              //console.log(iChild.name());
                               let iNodo_name = iChild.name();
 
                               if (iNodo_name == "cfdi:Retenciones") {
@@ -650,7 +650,7 @@ export class TercReemRegistrarComponent implements OnInit {
                                     "impuesto_relacionado": "",
                                     "impuesto_relacion_nombre": "",
                                   });
-                                  console.log(rtChild.getAttribute("Base"));
+                                  //console.log(rtChild.getAttribute("Base"));
                                   ++ret_id;
                                 });
                               }
@@ -668,7 +668,7 @@ export class TercReemRegistrarComponent implements OnInit {
                                     "impuesto_relacionado": "",
                                     "impuesto_relacion_nombre": "",
                                   });
-                                  console.log(rtChild.getAttribute("Base"));
+                                  //console.log(rtChild.getAttribute("Base"));
                                   ++tras_id;
                                 });
                               }
@@ -683,10 +683,10 @@ export class TercReemRegistrarComponent implements OnInit {
                           var cantidadPartida = cChild.getAttribute("Cantidad") ? cChild.getAttribute("Cantidad") : 0;
                           var valorUnitarioPartida = cChild.getAttribute("ValorUnitario") ? cChild.getAttribute("ValorUnitario").toString() : 0;
                           var descuentoPartida = cChild.getAttribute("Descuento") ? cChild.getAttribute("Descuento").toString() : 0;
-                          console.log(cChild.getAttribute("Importe"));
-                          console.log(descuentoPartida);
-                          console.log(total_traslados.toString());
-                          console.log(total_retenciones.toString());
+                          //console.log(cChild.getAttribute("Importe"));
+                          //console.log(descuentoPartida);
+                          //console.log(total_traslados.toString());
+                          //console.log(total_retenciones.toString());
 
                           list_retenciones.forEach((ret: any) => {
                             if (ret.TipoFactor == "Exento") {
@@ -694,7 +694,7 @@ export class TercReemRegistrarComponent implements OnInit {
                             } else {
                               total_retenciones += parseFloat(ret.Importe);
                             }
-                            console.log(total_retenciones);
+                            //console.log(total_retenciones);
                           });
 
                           list_traslados.forEach((tras: any) => {
@@ -703,9 +703,9 @@ export class TercReemRegistrarComponent implements OnInit {
                             } else {
                               total_traslados += parseFloat(tras.Importe);
                             }
-                            console.log(total_traslados);
+                            //console.log(total_traslados);
                           });
-                          console.log(descuentoPartida);
+                          //console.log(descuentoPartida);
                           const cfdiSubtotal = parseFloat(cChild.getAttribute("Importe")) - parseFloat(descuentoPartida) + parseFloat(total_traslados.toString()) - parseFloat(total_retenciones.toString());
                           const expandRowsRetenciones: { [s: string]: boolean } = {};
                           const expandRowsTraslados: { [s: string]: boolean } = {};
@@ -821,7 +821,7 @@ export class TercReemRegistrarComponent implements OnInit {
 
                       nodo_impuestos.forEach(child => {
                         const raiz_impuestos: any = child.children();
-                        console.log(raiz_impuestos);
+                        //console.log(raiz_impuestos);
 
                         this.newFaseDOS.dataCFDI_impuestos_retenidos_total = child.hasAttribute("TotalImpuestosRetenidos") ? parseFloat(child.getAttribute('TotalImpuestosRetenidos')) : 0;
                         this.newFaseDOS.dataCFDI_impuestos_retenidos_lista = [];
@@ -837,7 +837,7 @@ export class TercReemRegistrarComponent implements OnInit {
                                 "TasaOCuota": rtChild.getAttribute("TasaOCuota"),
                                 "Importe": rtChild.getAttribute("Importe"),
                               });
-                              console.log(rtChild.getAttribute("Base"));
+                              //console.log(rtChild.getAttribute("Base"));
                             });
                           }
                         });
@@ -856,7 +856,7 @@ export class TercReemRegistrarComponent implements OnInit {
                                 "TasaOCuota": rtChild.getAttribute("TasaOCuota"),
                                 "Importe": rtChild.getAttribute("Importe"),
                               });
-                              console.log(rtChild.getAttribute("Base"));
+                              //console.log(rtChild.getAttribute("Base"));
                             });
                           }
                         });
@@ -875,7 +875,7 @@ export class TercReemRegistrarComponent implements OnInit {
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               );
             } else {
@@ -925,7 +925,7 @@ export class TercReemRegistrarComponent implements OnInit {
     for (let i = 0; i < docs.length; i++) {
       this.imagenAnexosReem.push(docs.item(i)!);
     }
-    console.log(this.imagenAnexosReem);
+    //console.log(this.imagenAnexosReem);
     this.imagenEvidenciaXml = null;
     this.imagenEvidenciaPdf = null;
     this.newFaseDOS.resultXml = '';
@@ -1015,7 +1015,7 @@ export class TercReemRegistrarComponent implements OnInit {
           this.imagenEvidenciaPdf,
           this.imagenAnexosReem).subscribe(
             response => {
-              console.log(response);
+              //console.log(response);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response });
@@ -1052,7 +1052,7 @@ export class TercReemRegistrarComponent implements OnInit {
                   "reembolsos_anexos": escenario === 'ANEXOS' ? this.imagenAnexosReem : [],
                   "reem_observacion": this.newFaseDOS.reem_observacion
                 });
-                console.log(this.arrayreembolsosSave);
+                //console.log(this.arrayreembolsosSave);
                 this.suma_total_reem();
                 this.validator.limpiaInputRow(document.getElementById("reem_date_gasto"));
                 this.validator.limpiaInputRow(document.getElementById("reem_ticket_gasto"));
@@ -1082,7 +1082,7 @@ export class TercReemRegistrarComponent implements OnInit {
                 this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response });
               }
             },
-            error => { console.log(error); }
+            error => { //console.log(error); }
           );
       }
     })
@@ -1091,7 +1091,7 @@ export class TercReemRegistrarComponent implements OnInit {
   suma_total_reem() {
     const total_comi_saldo = this.newFaseUNO.comisionesSelected.length > 0 ? this.newFaseUNO.comisionesSelected.reduce((acc: any, row: any) => {
       if (row["dinero_recibido_simple"] != null) {
-        console.log(row["dinero_recibido_simple"]);
+        //console.log(row["dinero_recibido_simple"]);
         return acc + parseFloat(row["dinero_recibido_simple"]);
       }
       return acc;
@@ -1122,19 +1122,19 @@ export class TercReemRegistrarComponent implements OnInit {
         if (result.isConfirmed) {
           this.reem_serv.save_reembolsos_fase_dos_delete(this.newFaseUNO.token_reembolso_main, token_solicitud_reem).subscribe(
             response => {
-              console.log(response);
+              //console.log(response);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response });
                 this.arrayreembolsosSave.splice(posicion, 1);
-                console.log(this.arrayreembolsosSave.length);
+                //console.log(this.arrayreembolsosSave.length);
                 this.suma_total_reem();
               }
               if (response.status == 'error') {
                 this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response });
               }
             },
-            error => { console.log(error); }
+            error => { //console.log(error); }
           );
         }
       }
@@ -1161,7 +1161,7 @@ export class TercReemRegistrarComponent implements OnInit {
       if (result.isConfirmed) {
         this.reem_serv.save_reembolsos_fase_tres(this.newFaseUNO).subscribe(
           response => {
-            console.log(response);
+            //console.log(response);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               setTimeout(function () {
@@ -1190,7 +1190,7 @@ export class TercReemRegistrarComponent implements OnInit {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     })

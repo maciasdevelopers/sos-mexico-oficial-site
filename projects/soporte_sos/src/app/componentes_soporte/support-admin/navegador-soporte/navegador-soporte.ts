@@ -23,14 +23,14 @@ export class NavegadorSoporte implements OnInit, OnDestroy {
     private ark_security:SecurityArkManager,
     private sessionContext: SupportSesionService
   ) {
-    // console.log(this.sessionContext.lenguaje);
+    // //console.log(this.sessionContext.lenguaje);
     // this.translate.use(this.sessionContext.lenguaje/*this.settings_lenguaje_string*/);
   }
 
   ngOnInit(): void {
     this.sessionContext.lenguaje$.pipe(takeUntil(this.destruiyeAdmiNavBar$)).subscribe(lang => {
       if (lang) {
-        console.log(lang);
+        //console.log(lang);
         this.translate.use(lang);
       }
     });

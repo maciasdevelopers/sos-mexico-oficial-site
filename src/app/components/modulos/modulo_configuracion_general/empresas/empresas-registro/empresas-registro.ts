@@ -113,7 +113,7 @@ export class ConfigGralEmpresasRegistroComponent implements OnInit{
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
-      console.log(this.AllRegFisArray);
+      //console.log(this.AllRegFisArray);
       
     });
 
@@ -121,7 +121,7 @@ export class ConfigGralEmpresasRegistroComponent implements OnInit{
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PfAllRegFisArray);
+      //console.log(this.PfAllRegFisArray);
       
     });
 
@@ -129,7 +129,7 @@ export class ConfigGralEmpresasRegistroComponent implements OnInit{
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PmAllRegFisArray);
+      //console.log(this.PmAllRegFisArray);
       
     });
   }
@@ -137,7 +137,7 @@ export class ConfigGralEmpresasRegistroComponent implements OnInit{
   listando_paises(){
     this._pais.getListaPais().subscribe((data:InterfPais[]) => {
       this.lista_paises = data;
-      console.log(this.lista_paises);
+      //console.log(this.lista_paises);
     });
   }
 
@@ -279,7 +279,7 @@ export class ConfigGralEmpresasRegistroComponent implements OnInit{
     } else {
       frc_novacio = this.emp_rfc_generico;
     }
-    console.log(frc_novacio);
+    //console.log(frc_novacio);
     var cdna1ProvFis = frc_novacio.substring(0,4);
     var cdna2ProvFis = frc_novacio.substring(4,10);
     var cdna3ProvFis = frc_novacio.substring(10,13);
@@ -770,7 +770,7 @@ export class ConfigGralEmpresasRegistroComponent implements OnInit{
       if (!valida_abrev) this.validator.errorInput(txt_abrev,"Error en abreviación");
       if (this.tknRegimenFiscal == "") this.validator.errorSelectBrowser(selRegimenFiscal);
     }
-    console.log(this.validatePersonales);
+    //console.log(this.validatePersonales);
   }
 
   decideEditarDataEmpresa(){
@@ -848,7 +848,7 @@ export class ConfigGralEmpresasRegistroComponent implements OnInit{
               })
             }
           },
-          error => {console.log(error);}
+          error => {//console.log(error);}
         );
       }
     })

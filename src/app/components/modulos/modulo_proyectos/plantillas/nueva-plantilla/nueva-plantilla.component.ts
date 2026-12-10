@@ -70,11 +70,11 @@ export class NuevaPlantillaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayEmpleados = response.empleados;
-          console.log(this.arrayEmpleados);
+          //console.log(this.arrayEmpleados);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -92,7 +92,7 @@ export class NuevaPlantillaComponent implements OnInit {
   }
 
   evidUploadCheck(){
-    console.log(this.plantilla_proy_bool_upload_evid);
+    //console.log(this.plantilla_proy_bool_upload_evid);
     if (this.plantilla_proy_bool_upload_evid == false) {
       this.plantilla_proy_bool_upload_evid = true;
       $("#radioUploadEvid").prop("checked",true);
@@ -103,7 +103,7 @@ export class NuevaPlantillaComponent implements OnInit {
   }
 
   evidDeleteUploadedCheck(){
-    console.log(this.plantilla_proy_bool_delete_evid_uploaded);
+    //console.log(this.plantilla_proy_bool_delete_evid_uploaded);
     if (this.plantilla_proy_bool_delete_evid_uploaded == false) {
       this.plantilla_proy_bool_delete_evid_uploaded = true;
       $("#radioDeletedUploadedEvid").prop("checked",true);
@@ -253,7 +253,7 @@ export class NuevaPlantillaComponent implements OnInit {
   }
 
   addResponsableTarea(posicion:any,token_pers_equipo:any){
-    console.log(posicion+" "+token_pers_equipo);
+    //console.log(posicion+" "+token_pers_equipo);
 
     for (let a = 0; a < this.plantilla_equipo_trabajo_selected.length; a++) {
       const tar_plant = this.plantilla_equipo_trabajo_selected[a];
@@ -267,11 +267,11 @@ export class NuevaPlantillaComponent implements OnInit {
         }
       }
     }
-    console.log(this.plantilla_lista_tareas);
+    //console.log(this.plantilla_lista_tareas);
   }
 
   deleteResponsableTarea(posicion:any,token_pers_equipo:any){
-    console.log(posicion+" "+token_pers_equipo);
+    //console.log(posicion+" "+token_pers_equipo);
 
     for (let a = 0; a < this.plantilla_equipo_trabajo_selected.length; a++) {
       const tar_plant = this.plantilla_equipo_trabajo_selected[a];
@@ -290,7 +290,7 @@ export class NuevaPlantillaComponent implements OnInit {
         }
       }
     }
-    console.log(this.plantilla_lista_tareas);
+    //console.log(this.plantilla_lista_tareas);
   }
 
   validaTarListados(event:any,posicion:any){
@@ -305,7 +305,7 @@ export class NuevaPlantillaComponent implements OnInit {
   }
 
   removerTarea(posicion:any){
-    console.log(posicion);
+    //console.log(posicion);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea eliminar la evidencia seleccionada?",
@@ -318,14 +318,14 @@ export class NuevaPlantillaComponent implements OnInit {
     }).then(
       (result) => {
         if (result.isConfirmed) {
-          console.log(posicion+1);
+          //console.log(posicion+1);
           for (let i = 0; i < this.plantilla_lista_tareas.length; i++) {
             const tar_plant = this.plantilla_lista_tareas[i];
             if (tar_plant["posicion"] == posicion) {
               this.plantilla_lista_tareas.splice(i,1); 
             }
           }
-          console.log("plantilla_lista_tareas.length "+this.plantilla_lista_tareas.length);
+          //console.log("plantilla_lista_tareas.length "+this.plantilla_lista_tareas.length);
           if (this.plantilla_lista_tareas.length == 0) {
             this.plantilla_proy_validate_tareas = false;
           }
@@ -407,7 +407,7 @@ export class NuevaPlantillaComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
             

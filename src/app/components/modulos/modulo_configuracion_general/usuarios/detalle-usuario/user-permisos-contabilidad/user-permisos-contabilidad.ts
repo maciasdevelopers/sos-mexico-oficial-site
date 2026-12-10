@@ -77,7 +77,7 @@ export class UserPermisosContabilidad {
   userContabilidadPermAcceso(cont_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(cont_perm);
+    //console.log(cont_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -116,7 +116,7 @@ export class UserPermisosContabilidad {
   userContabilidadPermCrear(cont_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(cont_perm);
+    //console.log(cont_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -155,7 +155,7 @@ export class UserPermisosContabilidad {
   userContabilidadPermEditar(cont_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(cont_perm);
+    //console.log(cont_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -194,7 +194,7 @@ export class UserPermisosContabilidad {
   userContabilidadPermConsultar(cont_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(cont_perm);
+    //console.log(cont_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -233,7 +233,7 @@ export class UserPermisosContabilidad {
   userContabilidadPermCancelar(cont_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(cont_perm);
+    //console.log(cont_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -272,7 +272,7 @@ export class UserPermisosContabilidad {
   userContabilidadPermEliminar(cont_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(cont_perm);
+    //console.log(cont_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -311,7 +311,7 @@ export class UserPermisosContabilidad {
   userContabilidadPermVerDocs(cont_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(cont_perm);
+    //console.log(cont_perm);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,

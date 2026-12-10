@@ -82,7 +82,7 @@ export class ListaCotizacionComponent implements OnInit {
   }
 
   cerrarModal(modal:any){
-    console.log(modal);
+    //console.log(modal);
     $(modal).removeClass("open");
   }
 
@@ -91,14 +91,14 @@ export class ListaCotizacionComponent implements OnInit {
     this._cotService.solicitudesCotizacionCotizadas().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.view_lista_cotizaciones = true;
           this.lista_cotizaciones = response.solicitudes;
-          console.log(this.lista_cotizaciones);
+          //console.log(this.lista_cotizaciones);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -109,15 +109,15 @@ export class ListaCotizacionComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.view_lista_cotizaciones = true;
-          console.log(response);
+          //console.log(response);
           this.lista_cotizaciones = response.solicitudes;
           new DataTable('#buy_table_cotizaciones').ajax.reload();
           //setInterval(function () {table_cotizaciones.ajax.reload();}, 30000);
-          console.log(this.lista_cotizaciones);
+          //console.log(this.lista_cotizaciones);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -127,17 +127,17 @@ export class ListaCotizacionComponent implements OnInit {
     this._cotService.solicitud_cotizacion_detalle(token_solicitud_cotizacion).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.cotizacion_content = response.solicitudes;
           for (let c = 0; c < this.cotizacion_content.length; c++) {
             const inside = this.cotizacion_content[c];
-            console.log("#tableCotizacionList"+inside["modal_cotizacion"]);
+            //console.log("#tableCotizacionList"+inside["modal_cotizacion"]);
           }
-          console.log(this.cotizacion_content);
+          //console.log(this.cotizacion_content);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -181,7 +181,7 @@ export class ListaCotizacionComponent implements OnInit {
             det["coti_desc_open"] = false;
             var bool_desicion = det["coti_especificaciones_open"] == false ? true : false;
             this.adicionales_content = [];
-            console.log(inside["cotizacionesDetalle"][d]);
+            //console.log(inside["cotizacionesDetalle"][d]);
 
             this.requi_tipo_front = det["requi_tipo_front"];
             this.requi_caracteristicas_list = det["requi_caracteristicas_list"];
@@ -258,7 +258,7 @@ export class ListaCotizacionComponent implements OnInit {
           det["coti_des_open"] = false;
           var bool_desicion = det["coti_especificaciones_open"] == false ? true : false;
           this.adicionales_content = [];
-          console.log(inside["cotizacionesDetalle"][d]);
+          //console.log(inside["cotizacionesDetalle"][d]);
 
           this.requi_tipo_front = det["requi_tipo_front"];
           this.requi_caracteristicas_list = det["requi_caracteristicas_list"];
@@ -283,7 +283,7 @@ export class ListaCotizacionComponent implements OnInit {
     for (let c = 0; c < this.cotizacion_content.length; c++) {
       const inside = this.cotizacion_content[c];
       if (inside["token_solicitud_cotizacion"] == token_solicitud_cotizacion) {
-        console.log(inside["token_solicitud_cotizacion"]);
+        //console.log(inside["token_solicitud_cotizacion"]);
         this.class_lista_cotizaciones = "col-12";
         this.class_moore_cotizaciones = "col-12 noneView";
         if (event.checked == true) {
@@ -292,7 +292,7 @@ export class ListaCotizacionComponent implements OnInit {
           $("#seccionCotizacionDetalleMOpcion"+inside["modal_cotizacion"]).removeClass("noneView");
         } else {
           inside["cotizaciones_ver_mejor_opcion"] = false;
-          console.log("#tableCotizacionList"+inside["modal_cotizacion"]);
+          //console.log("#tableCotizacionList"+inside["modal_cotizacion"]);
           $("#seccionCotizacionDetalle"+inside["modal_cotizacion"]).removeClass("noneView");
           $("#seccionCotizacionDetalleMOpcion"+inside["modal_cotizacion"]).addClass("noneView");
         }
@@ -370,7 +370,7 @@ export class ListaCotizacionComponent implements OnInit {
               this.cotiSelToAuth.push(det);
             }
           }
-          console.log(this.cotiSelToAuth);
+          //console.log(this.cotiSelToAuth);
 
           this._cotService.cotAuthByList(token_solicitud_cotizacion,this.cotiSelToAuth).subscribe(
             response => {
@@ -398,7 +398,7 @@ export class ListaCotizacionComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -445,7 +445,7 @@ export class ListaCotizacionComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -468,7 +468,7 @@ export class ListaCotizacionComponent implements OnInit {
     this._reqService.detalleRequisicion(token_requisicion).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.reqDetalle = response.desglose_true;
         }
         if (response.status == 'error') {
@@ -483,7 +483,7 @@ export class ListaCotizacionComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

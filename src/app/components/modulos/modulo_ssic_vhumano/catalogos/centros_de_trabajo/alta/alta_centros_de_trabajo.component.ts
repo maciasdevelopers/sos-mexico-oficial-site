@@ -105,20 +105,20 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
 
   descarga_riesgo_actividades() {
     this.actividades_riesgo_divisiones = this.imssRiesgAct.getDivisiones();
-    console.log(this.actividades_riesgo_divisiones);
+    //console.log(this.actividades_riesgo_divisiones);
   }
 
   descarga_establecimientos() {
     this.estabServ.listaEstablecimientosNoTrabCentros().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.catalogo_establecimientos = response.establecimientos;
-          console.log(this.catalogo_establecimientos);
+          //console.log(this.catalogo_establecimientos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -146,7 +146,7 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
   }
 
   onNodeSelected(event: any): void {
-    console.log(event.node.link);
+    //console.log(event.node.link);
   }
 
   onNodeExpand(event: any) {
@@ -164,7 +164,7 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
 
   changeCenTrabActRiesDivision(opcion: any) {
     var cenTrabActRiesDiv = document.getElementById("cenTrabActRiesDiv");
-    console.log(opcion);
+    //console.log(opcion);
     const riesdiv = this.actividades_riesgo_divisiones.find((row: any) => row.division_id === opcion.division_id);
     const validacion = opcion.division_id != "" && this.validator.filtroNum(opcion.division_id) == true && typeof riesdiv !== 'undefined';
     this.centTrabModel.riesgo_division = validacion ? riesdiv.division_id : "";
@@ -181,12 +181,12 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
 
   descarga_riesgo_grupos(division_id: string) {
     this.actividades_riesgo_grupos = this.imssRiesgAct.getGruposPorDivision(division_id);
-    console.log(this.actividades_riesgo_grupos);
+    //console.log(this.actividades_riesgo_grupos);
   }
 
   changeCenTrabActRiesGrupos(opcion: any) {
     var cenTrabActRiesGrupo = document.getElementById("cenTrabActRiesGrupo");
-    console.log(opcion);
+    //console.log(opcion);
     const riesgrupo = this.actividades_riesgo_grupos.find((row: any) => row.key === opcion.key);
     const validacion = opcion.key != "" && this.validator.filtroAlfaNumerico(opcion.key) == true && typeof riesgrupo !== 'undefined';
     this.centTrabModel.riesgo_grupo = validacion ? riesgrupo.grupo : "";
@@ -201,12 +201,12 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
 
   descarga_riesgo_fracciones(grupo_key: string) {
     this.actividades_riesgo_fracciones = this.imssRiesgAct.getActividadesPorGrupo(this.centTrabModel.riesgo_division, grupo_key);
-    console.log(this.actividades_riesgo_fracciones);
+    //console.log(this.actividades_riesgo_fracciones);
   }
 
   changeCenTrabActRiesFracciones(opcion: any) {
     var cenTrabActRiesFraccion = document.getElementById("cenTrabActRiesFraccion");
-    console.log(opcion);
+    //console.log(opcion);
     const riesfracc = this.actividades_riesgo_fracciones.find((row: any) => row.key === opcion.key);
     const validacion = opcion.key != "" && this.validator.filtroAlfaNumerico(opcion.key) == true && typeof riesfracc !== 'undefined';
     this.centTrabModel.riesgo_fraccion = validacion ? riesfracc.fraccion : "";
@@ -216,7 +216,7 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
 
   //changeCenTrabDivision(opcion:any){
   //  var cenTrabDivision = document.getElementById("cenTrabDivision");
-  //  console.log(opcion);
+  //  //console.log(opcion);
   //  const riesgo = this.riesgos_de_trabajo_clasificacion_lista.find((row:any) => row.clase === opcion.clase);
   //  const validacion = opcion.clase != "" && this.validator.filtroAlfaNumerico(opcion.clase) == true && typeof riesgo !== 'undefined'; 
   //  this.centTrabModel.division = validacion ? riesgo.data_db : "";
@@ -293,7 +293,7 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -96,7 +96,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -105,12 +105,12 @@ export class DashboardPrincipalComponent implements OnInit {
     this.prodservice.listaMedidas().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listMedidas);
+          //console.log(response.listMedidas);
           this.array_unidad_medida = response.listMedidas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -142,7 +142,7 @@ export class DashboardPrincipalComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -153,7 +153,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -162,12 +162,12 @@ export class DashboardPrincipalComponent implements OnInit {
     this.prodservice.notificacionesMin().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.notificaciones);
+          //console.log(response.notificaciones);
           this.arrayNotificaciones = response.notificaciones;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -176,12 +176,12 @@ export class DashboardPrincipalComponent implements OnInit {
     this.prodservice.notificacionesAll().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.notificaciones);
+          //console.log(response.notificaciones);
           this.arrayNotificaciones = response.notificaciones;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -190,7 +190,7 @@ export class DashboardPrincipalComponent implements OnInit {
     var dropdownNotificaciones = document.getElementById("listNotificaciones");
     if (dropdownNotificaciones?.classList.contains("active-listNotificaciones")) {
       this.arrayNotificaciones.length = 0;
-      console.log(this.arrayNotificaciones);
+      //console.log(this.arrayNotificaciones);
       dropdownNotificaciones?.classList.remove("active-listNotificaciones");
     } else {
       this.notificacionesMin();
@@ -202,7 +202,7 @@ export class DashboardPrincipalComponent implements OnInit {
     this.prodservice.verNotificacion(token_notificacion).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.respuesta);
+          //console.log(response.respuesta);
           if (this.arrayNotificaciones.length <= 5) {
             this.notificacionesMin();
           } else {
@@ -211,7 +211,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -249,14 +249,14 @@ export class DashboardPrincipalComponent implements OnInit {
     this.prodservice.listaOrdenesProduccOrigen().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.origenarrayOrdenes = response.ordenes;
           this.origenarrayOrdenesCompleted = response.completed;
           this.origenarrayOrdenesDeleted = response.deleted;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -272,13 +272,13 @@ export class DashboardPrincipalComponent implements OnInit {
       this.prodservice.detalleOrdenesProduccOrigen(token_produccion).subscribe(
         response => {
           if (response.status == 'success') {
-            console.log(response);
+            //console.log(response);
             this.arrayDetalleOrden = response.orden;
             this.tkn_orden_produccion = token_produccion;
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -336,7 +336,7 @@ export class DashboardPrincipalComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -349,12 +349,12 @@ export class DashboardPrincipalComponent implements OnInit {
     this.prodservice.detalleBitacoraOrdenProducc(token_produccion,token_bitacora).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayDetalleBitacora = response.statusOrden;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -418,7 +418,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -449,7 +449,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -480,7 +480,7 @@ export class DashboardPrincipalComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -684,7 +684,7 @@ export class DashboardPrincipalComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {

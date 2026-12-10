@@ -160,14 +160,14 @@ export class OpLiberadas implements OnInit, OnDestroy {
   }
 
   apagarVentanaGeneralPagos(){
-    console.log('Pago general registrado. Refrescando datos...');
+    //console.log('Pago general registrado. Refrescando datos...');
     this.orden_pago_simple_ver = false;
     this.orden_pago_general_token = "";
     this.ordenes_pago_listaProceso = [];
   }
 
   apagarVentanaGeneralMultipago(){
-    console.log('Multipago registrado. Refrescando datos...');
+    //console.log('Multipago registrado. Refrescando datos...');
     this.multipago_window_ver = false;
   }
 
@@ -215,7 +215,7 @@ export class OpLiberadas implements OnInit, OnDestroy {
     this.relInterna.mensajeOrdPagoSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_liberadas") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.ordenes_pago_lista_liberadas.length === 0) this.ver_ordenes_pago_liberadas('hoy');
         }
       }

@@ -76,7 +76,7 @@ export class SpermisosUserIngresos {
   userIngresosPermAll(ingr_seccion: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(ingr_seccion);
+    //console.log(ingr_seccion);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -121,7 +121,7 @@ export class SpermisosUserIngresos {
   userIngresosPermAcceso(ingr_seccion: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(ingr_seccion);
+    //console.log(ingr_seccion);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,

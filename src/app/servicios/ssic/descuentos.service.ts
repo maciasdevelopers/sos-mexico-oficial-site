@@ -63,7 +63,7 @@ export class DescuentosService {
       "fecha_inicia":descuentosModelo.fecha_inicia,
       "fecha_termina":descuentosModelo.fecha_termina
     };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url+'ingresos_catalogos_registranuevodescuento',data)
     .pipe(catchError(this.handlerError));
   }
@@ -79,7 +79,7 @@ export class DescuentosService {
       "fecha_inicia":fecha_inicia,
       "fecha_termina":fecha_termina
     };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url+'ingresos_catalogos_updategeneralesdescuento',data)
     .pipe(catchError(this.handlerError));
   }
@@ -142,7 +142,7 @@ export class DescuentosService {
 
     vincularServicioDesc(token_descuento:any,token_cat_servicios:any):Observable<any>{
       let data = {"token_descuento":token_descuento,"token_cat_servicios":token_cat_servicios};
-      console.log(data);
+      //console.log(data);
       return this._httpClient.post(this.url+'ingresos_catalogos_vincdescuentoservicio',data)
       .pipe(catchError(this.handlerError));
     }

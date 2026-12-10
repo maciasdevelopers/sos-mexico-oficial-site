@@ -77,7 +77,7 @@ export class PolizaDeEgresos implements OnInit, OnChanges, OnDestroy{
     const poliza_desglose = changes['poliza_desglose'];
     if (poliza_fecha_registro || poliza_moneda || poliza_concepto || poliza_desglose) {
       if (this.poliza_fecha_registro && this.poliza_moneda && this.poliza_concepto && this.poliza_desglose) {
-        console.log(this.poliza_fecha_registro+" "+this.poliza_moneda+" "+this.poliza_concepto);
+        //console.log(this.poliza_fecha_registro+" "+this.poliza_moneda+" "+this.poliza_concepto);
         //this.ver_orden_pago(this.compra_token,this.orden_de_pago_token);
       }
     }

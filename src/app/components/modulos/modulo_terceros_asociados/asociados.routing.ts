@@ -10,7 +10,7 @@ import { AltaVentasMostradorComponent } from "./altaventamostrador/altaventamost
 import { CatalogoVentasMostradorComponent } from "./catalogoventamostrador/catalogoventamostrador.component";
 
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const assocRutas: Routes = [
   //portal_para_terceros_asociados
   {path:'',redirectTo:'home',pathMatch:'full',resolve:[AssocGuardService]},

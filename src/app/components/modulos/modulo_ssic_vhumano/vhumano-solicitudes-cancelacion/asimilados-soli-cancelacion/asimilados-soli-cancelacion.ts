@@ -70,11 +70,11 @@ export class AsimiladosSoliCancelacion implements OnInit{
 
     this.vhumCancelServ.solicitud_cancelacion_asimilados(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.perm_asim_ejecutar_cancelacion = response.cancelacion_habilitada; 
           this.asimilados_documento_vinculado = response.asim_reporte_vinculado;
-          console.log(this.asimilados_documento_vinculado);
+          //console.log(this.asimilados_documento_vinculado);
         } else {
           let translate_response = this.translate.instant(response.message);
           Swal.fire({
@@ -87,7 +87,7 @@ export class AsimiladosSoliCancelacion implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -104,8 +104,8 @@ export class AsimiladosSoliCancelacion implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelAsimilados(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -147,7 +147,7 @@ export class AsimiladosSoliCancelacion implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

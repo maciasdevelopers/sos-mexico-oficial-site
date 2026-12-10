@@ -50,11 +50,11 @@ export class RegistrateSsicComponent implements OnInit {
   onRegistro(form: { reset: () => void; }): void{
     //this._UsuariosService.registroCliente(this.usuario).subscribe(//funciones de callback
     //  response => {
-    //    console.log(response);
+    //    //console.log(response);
     //    form.reset();
     //  },
     //  error => {
-    //    console.log(<any>error);
+    //    //console.log(<any>error);
     //  }
     //);
   }

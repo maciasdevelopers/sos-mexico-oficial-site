@@ -201,7 +201,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       response => {
         if (response.status == 'success') {
           this.listaCFDICartaPorteUUID = response.cartas_porte;
-          console.log(this.listaCFDICartaPorteUUID);
+          //console.log(this.listaCFDICartaPorteUUID);
         }
       }
     )
@@ -263,7 +263,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
           cantidad_empaquetada: totalLlego     // Reflejo para la entrega final
         };
       });
-      console.log(articulosDisponibles);
+      //console.log(articulosDisponibles);
       
       if (articulosDisponibles.length === 0) {
         console.warn('No hay artículos con cantidad mayor a 0 para empaquetar.');
@@ -404,7 +404,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   agregarPaqueteAUnidad() {
     if (!this.listado_nuevos_paquetes_para_envio) this.listado_nuevos_paquetes_para_envio = [];
     const articulosList = this.transito_puntos_productos.filter((article:any) => article.cantidad_transitar > 0);
-    console.log(articulosList);
+    //console.log(articulosList);
 
     // Mapeamos los artículos seleccionados en la tabla superior
     const articulosBulto = this.transito_puntos_productos.filter((article:any) => article.cantidad_transitar > 0);
@@ -660,15 +660,15 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
 
   probarTextPhone(idx:any){
     if (this.phoneForm[idx].valid) {
-      console.log(this.phoneForm);
+      //console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
       //console.log(this.phoneForm[idx].value.telefono);
       const phone = this.phoneForm[idx].value.telefono;
       //if (phone) {
-      //  console.log('Número internacional:', phone.internationalNumber);
-      //  console.log('Número nacional:', phone.nationalNumber);
-      //  console.log('Código de país:', phone.countryCode);
-      //  console.log('Dial code:', phone.dialCode);
+      //  //console.log('Número internacional:', phone.internationalNumber);
+      //  //console.log('Número nacional:', phone.nationalNumber);
+      //  //console.log('Código de país:', phone.countryCode);
+      //  //console.log('Dial code:', phone.dialCode);
       //}
     }
   }
@@ -734,7 +734,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
           if (response.status == 'success') {
             transporte.carta_porte_relacionada = validacion ? cPorte.cfdi_comprobante_registrado_carta_porte_id_ccp : '';
             transporte.dataCFDIComplemento_carta_porte_obj = response.carta_porte;
-            console.log(transporte.dataCFDIComplemento_carta_porte_obj);
+            //console.log(transporte.dataCFDIComplemento_carta_porte_obj);
           }
         }
       );
@@ -841,8 +841,8 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     const mapaArticulos = new Map<string,any>();
     (transporte.paquetes_por_unidad || []).forEach((paquete: any) => {
       if (this.habilita_paquetes_add || this.tipo_punto_transbordo === 'last_mile_hub/estacion_reparto') {
-        console.log("reempaquetado");
-        console.log(paquete);
+        //console.log("reempaquetado");
+        //console.log(paquete);
         (paquete.articulos || []).forEach((artPkg: any) => {
           const clave = artPkg.token_detcompra;
           const cantidad_paq_tr = Number(artPkg.cantidad_transitar) || 0;
@@ -887,8 +887,8 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
           }
         });
       } else {
-        console.log("sin reempaquetar");
-        console.log(paquete);
+        //console.log("sin reempaquetar");
+        //console.log(paquete);
         (paquete.articulosPaquete || []).forEach((artPkg: any) => {
           const clave = artPkg.token_detcompra;
           const cantidad_paq_tr = Number(artPkg.cantidad_empaquetada) || 0;
@@ -936,7 +936,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     });
 
     transporte.articulos_por_unidad = Array.from(mapaArticulos.values());
-    console.log(transporte.articulos_por_unidad);
+    //console.log(transporte.articulos_por_unidad);
   }
 
   especificaciones_transporte(event:any): void {
@@ -973,7 +973,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
             this.anexosTransitoNames.push({ "typoElement": typoElement, "nameFile": nameFile });
             this.anexosTransitoDocs.push(file);
 
-            console.log(`Archivo aceptado: ${nameFile}`);
+            //console.log(`Archivo aceptado: ${nameFile}`);
           } else {
             // 4. Manejo de errores específico
             let mensajeError = '';
@@ -1001,11 +1001,11 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   }
 
   public fileOverTransito(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveTransito(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosTransito(posicion: number) {

@@ -35,7 +35,7 @@ export class ComprasServService {
 
   comprasSolicitarCancelacion(token_compras: any, contabilizacion: any, observaciones: any): Observable<any> {
     let data = { "token_compras": token_compras, "solicitud_fecha_contabilizacion": contabilizacion, "solicitud_observaciones": observaciones };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url + 'egresos_compras_solicitar_cancelacion_compra', data)
       .pipe(catchError(this.handlerError));
   }
@@ -136,7 +136,7 @@ export class ComprasServService {
       "user_token": sessionStorage.getItem('inside_session_code'), "tokenProveedor": tokenProveedor,
       "token_articulo": token_articulo, "identificador": identificador
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_detalleproductoproveedor', parametros, { headers: headers }).pipe(
       catchError(this.handlerError));
@@ -191,7 +191,7 @@ export class ComprasServService {
     compra_anexos: any,
     pagar: any): Observable<any> {
     const formdataCompra = new FormData();
-    console.log(cfdi_conceptos);
+    //console.log(cfdi_conceptos);
 
     formdataCompra.append("fecha_contabilizacion", fecha_contabilizacion);
     formdataCompra.append("fecha_vencimiento", fecha_vencimiento);
@@ -255,7 +255,7 @@ export class ComprasServService {
     imagenEvidenciaVerificacion: File,
     imagenEvidenciaAnexos: File): Observable<any> {
     const formdataCompra = new FormData();
-    console.log(arrayDesgloceCompra);
+    //console.log(arrayDesgloceCompra);
     if (imagenEvidenciaXMl) {
       formdataCompra.append('imagenEvidenciaXMl', imagenEvidenciaXMl, imagenEvidenciaXMl.name);
     } else {
@@ -300,7 +300,7 @@ export class ComprasServService {
         }
       )
     );
-    console.log(uuid_anticipo);
+    //console.log(uuid_anticipo);
 
     return this._httpClient.post(this.url + 'egresos_compras_registracompraByINSTRUCCION', formdataCompra).pipe(
       catchError(this.handlerError)
@@ -381,7 +381,7 @@ export class ComprasServService {
 
   verDesgloseCompletoCompra(token_compra: any): Observable<any> {
     let data = {"token_compra": token_compra};
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url + 'egresos_compras_desglosecompletocompra', data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
@@ -389,7 +389,7 @@ export class ComprasServService {
   activar_aplica_facturas_recep(token_compra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_desglose_activar_aplicafacturasrecep', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -399,7 +399,7 @@ export class ComprasServService {
   deshabilitar_aplica_facturas_recep(token_compra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_desglose_deshabilitar_aplicafacturasrecep', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -409,7 +409,7 @@ export class ComprasServService {
   autorizaCompra(token_compra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_autorizarcompra', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -423,7 +423,7 @@ export class ComprasServService {
       "token_compras": token_compra,
       "token_cat_proveedores": token_cat_proveedores
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_registra_orden_recepcion', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -437,7 +437,7 @@ export class ComprasServService {
       "token_compras": token_compra,
       "uuid_orden_recepcion": uuid_orden_recepcion
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_activa_orden_recepcion', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -451,7 +451,7 @@ export class ComprasServService {
       "token_compras": token_compra,
       "token_cat_proveedores": token_cat_proveedores
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_registra_orden_devengacion', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -465,7 +465,7 @@ export class ComprasServService {
       "token_compras": token_compra,
       "uuid_orden_devengacion": uuid_orden_devengacion
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_activa_orden_devengacion', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -479,7 +479,7 @@ export class ComprasServService {
       "token_compras": token_compra,
       "token_cat_proveedores": token_cat_proveedores
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_registra_orden_pago', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -493,7 +493,7 @@ export class ComprasServService {
       "token_compras": token_compra,
       "token_orden_pago": token_orden_pago
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_activa_orden_pago', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -509,7 +509,7 @@ export class ComprasServService {
   cancelaCompra(token_compra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_cancelarcompra', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -558,7 +558,7 @@ export class ComprasServService {
   detalleComprasDevengServ(token_compra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_detallecomprasdevengserv', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -600,7 +600,7 @@ export class ComprasServService {
 
   detailProrrateos(token_prorrateo: any): Observable<any> {
     let data = { "token_prorrateo": token_prorrateo };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url + 'egresos_compras_detailegresosprorrateos', data).pipe(
       catchError(this.handlerError)
     );
@@ -620,9 +620,9 @@ export class ComprasServService {
 
   guardarprorrateos(fecha_contabilizacion: string, prorrateo_moneda: string, arraySelectedProrrateos: any): Observable<any> {
     let json = JSON.stringify({ "fecha_contabilizacion": fecha_contabilizacion, "prorrateo_moneda": prorrateo_moneda, "arraySelectedProrrateos": arraySelectedProrrateos });
-    console.log(json);
+    //console.log(json);
     let data = { "fecha_contabilizacion": fecha_contabilizacion, "prorrateo_moneda": prorrateo_moneda, "arraySelectedProrrateos": arraySelectedProrrateos };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url + 'egresos_compras_guardaregresosprorrateos', data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
@@ -631,7 +631,7 @@ export class ComprasServService {
   rechazosComprasAutorizadas(token_compra: any, token_detcompra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra, "token_detcompra": token_detcompra });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_rechazoscomprasautorizadas', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -696,7 +696,7 @@ export class ComprasServService {
   //CFDI relacionados
   partidasComprasCFDIRelacionados(CFDIRelacionadosListUUID: any): Observable<any> {
     let data = {"cfdi_relacionados_uuids": CFDIRelacionadosListUUID};
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url + 'egresos_compras_partidas_by_uuid_cfdi', data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
@@ -722,7 +722,7 @@ export class ComprasServService {
   ): Observable<any> {
 
     const formDataDescuento = new FormData();
-    console.log(cfdiConceptos);
+    //console.log(cfdiConceptos);
 
     formDataDescuento.append("fechaContabilizacion", fechaContabilizacion);
     formDataDescuento.append("descuentoTotal", descuentoTotal);
@@ -773,7 +773,7 @@ export class ComprasServService {
       "soliDescObserv": soliDescObserv,
       "soliDescComprasVinculadas": soliDescComprasVinculadas
     };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url + 'egresos_compras_aprobacion_solicitud_descuento', data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
@@ -781,7 +781,7 @@ export class ComprasServService {
   cancelarComprasDescuentos(token_compras_descuentos: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compras_descuentos": token_compras_descuentos });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_cancelarcomprasdescuentos', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -807,7 +807,7 @@ export class ComprasServService {
       "establecimiento": establecimiento,
       "observaciones": observaciones
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_registrardevolucion', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -827,7 +827,7 @@ export class ComprasServService {
   autorizarComprasDevoluciones(token_compras_devoluciones: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compras_devoluciones": token_compras_devoluciones });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_autorizarcomprasdevoluciones', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -837,7 +837,7 @@ export class ComprasServService {
   cancelarComprasDevoluciones(token_compras_devoluciones: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compras_devoluciones": token_compras_devoluciones });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_cancelarcomprasdevoluciones', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)
@@ -872,7 +872,7 @@ export class ComprasServService {
     //pagar:any
   ): Observable<any> {
     const formdataCompra = new FormData();
-    console.log(cfdi_conceptos);
+    //console.log(cfdi_conceptos);
     imagenEvidenciaXMl ? formdataCompra.append('imagenEvidenciaXMl', imagenEvidenciaXMl, imagenEvidenciaXMl.name) : formdataCompra.append('imagenEvidenciaXMl', '');
     imagenEvidenciaPdf ? formdataCompra.append('imagenEvidenciaPdf', imagenEvidenciaPdf, imagenEvidenciaPdf.name) : formdataCompra.append('imagenEvidenciaPdf', '');
     imagenEvidenciaVerificacion ? formdataCompra.append('imagenEvidenciaVerificacion', imagenEvidenciaVerificacion, imagenEvidenciaVerificacion.name) : formdataCompra.append('imagenEvidenciaVerificacion', '');
@@ -908,7 +908,7 @@ export class ComprasServService {
       //"datosCajaToken":datosCajaToken,
     });
 
-    console.log(json)
+    //console.log(json)
     //console.log(uuid_anticipo);
     formdataCompra.append('json', json);
 
@@ -938,7 +938,7 @@ export class ComprasServService {
       "compras_seleccionadas":comprasSeleccionadas,
       "observaciones":observaciones
     });
-    console.log(json);
+    //console.log(json);
     const formdataCompra = new FormData(); 
     formdataCompra.append("fecha_contabilizacion", fecha_contabilizacion);
     formdataCompra.append("cfdi_comprobante", JSON.stringify(modeloTrasladoCFDI.dataCFDI_comprobante_obj));

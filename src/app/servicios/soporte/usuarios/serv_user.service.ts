@@ -80,7 +80,7 @@ export class UsuariosService {
       "user_permiso_ver_documentos":user_permiso_ver_documentos,
       "user_empresas":user_empresas
     };
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(this.url+'registrar_usuario_nuevo',data)
     .pipe(catchError(this.handlerError));
   }
@@ -93,7 +93,7 @@ export class UsuariosService {
 
   usuarios_catalogo_desglose(usuario_token:any): Observable<any>{
     let data = {"usuario_token":usuario_token};
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(this.url+'usuarios_desglose_completo',data)
     .pipe(catchError(this.handlerError));
   }
@@ -114,7 +114,7 @@ export class UsuariosService {
   devilJerarquiaPermisoIngr(token_personal:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_personal":token_personal});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'actualizapaternopersonal',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -124,7 +124,7 @@ export class UsuariosService {
   powerJerarquiaPermisoIngr(token_personal:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_personal":token_personal});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'actualizapaternopersonal',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -134,7 +134,7 @@ export class UsuariosService {
   user_acceso_modulo_terceros(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_acceso_modulo_terceros',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
@@ -143,7 +143,7 @@ export class UsuariosService {
   user_solicitar_permiso_jerarquia(usuario_empresa:any,usuario_user:any,modulo:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"modulo":modulo});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_solicitar_permiso_jerarquia',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
@@ -151,7 +151,7 @@ export class UsuariosService {
   user_solicitar_permiso_crear(usuario_empresa:any,usuario_user:any,modulo:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"modulo":modulo});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_solicitar_permiso_crear',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
@@ -159,7 +159,7 @@ export class UsuariosService {
   user_solicitar_permiso_editar(usuario_empresa:any,usuario_user:any,modulo:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"modulo":modulo});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_solicitar_permiso_editar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
@@ -167,7 +167,7 @@ export class UsuariosService {
   user_solicitar_permiso_consulta(usuario_empresa:any,usuario_user:any,modulo:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"modulo":modulo});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_solicitar_permiso_consulta',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
@@ -175,7 +175,7 @@ export class UsuariosService {
   user_solicitar_permiso_eliminar(usuario_empresa:any,usuario_user:any,modulo:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"modulo":modulo});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_solicitar_permiso_eliminar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
@@ -183,7 +183,7 @@ export class UsuariosService {
   user_solicitar_permiso_ver_docs(usuario_empresa:any,usuario_user:any,modulo:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"modulo":modulo});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_solicitar_permiso_ver_docs',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
@@ -200,7 +200,7 @@ export class UsuariosService {
 
   user_modulo_solicita_permiso(modulo:string,permiso:string): Observable<any>{
     let data = {"modulo":modulo,"permiso":permiso};
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(this.url+'mi_usuario_solicitar_permisos',data)
     .pipe(catchError(this.handlerError));
   }

@@ -111,7 +111,7 @@ export class ComprasSolicitudesDeDescuentoComponent implements OnInit, OnDestroy
     this.loading = false;
     if (response.status === 'success') {
       this.listaComprasSoliDescuentos = response.descuentos;
-      console.log(this.listaComprasSoliDescuentos);
+      //console.log(this.listaComprasSoliDescuentos);
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
     } else {
       this.listaComprasSoliDescuentos = []; // O manejar mensaje de "sin datos"

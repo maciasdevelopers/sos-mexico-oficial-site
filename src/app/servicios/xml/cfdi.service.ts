@@ -28,7 +28,7 @@ export class CFDIService {
   obtenRFCEmisor(nodo_emisor:any):String{
     let rfc_emisor = '';
     nodo_emisor.forEach((emi:any) => {
-      console.log(emi.getAttribute('Rfc')); 
+      //console.log(emi.getAttribute('Rfc')); 
       rfc_emisor = emi.getAttribute('Rfc');
     });
     return rfc_emisor;
@@ -37,7 +37,7 @@ export class CFDIService {
   obtenReceptor(nodo_receptor:any):String{
     let rfc_receptor = '';
     nodo_receptor.forEach((child:any) => {
-      console.log(child.getAttribute('Rfc'));
+      //console.log(child.getAttribute('Rfc'));
       rfc_receptor = child.getAttribute('Rfc');
     });
     return rfc_receptor;
@@ -49,7 +49,7 @@ export class CFDIService {
       const childNodes = child.children();
       const timbreFiscalDigital = childNodes.getNodesByName("tfd:TimbreFiscalDigital");
       timbreFiscalDigital.forEach((timbre:any) => {
-        console.log(timbre.getAttribute("UUID"));
+        //console.log(timbre.getAttribute("UUID"));
         complemento_uuid = timbre.getAttribute("UUID");
       });
     });
@@ -61,7 +61,7 @@ export class CFDIService {
     nodo_complemento.forEach((child:any) => {
       const raiz_complemento: any = child.children();
       raiz_complemento.forEach((rChild: any) => {
-        console.log(rChild.getAttribute("UUID"));
+        //console.log(rChild.getAttribute("UUID"));
         complemento_uuid = rChild.getAttribute("UUID");
       });
     });
@@ -73,7 +73,7 @@ export class CFDIService {
     nodo_complemento.forEach((child:any) => {
       const raiz_complemento: any = child.children();
       raiz_complemento.forEach((rChild: any) => {
-        console.log(rChild.getAttribute("SelloCFD"));
+        //console.log(rChild.getAttribute("SelloCFD"));
         complemento_sellocfd = rChild.getAttribute("SelloCFD");
       });
     });
@@ -86,7 +86,7 @@ export class CFDIService {
       const childNodes = child.children();
       const timbreFiscalDigital = childNodes.getNodesByName("tfd:TimbreFiscalDigital");
       timbreFiscalDigital.forEach((timbre:any) => {
-        console.log(timbre.getAttribute("SelloCFD"));
+        //console.log(timbre.getAttribute("SelloCFD"));
         complemento_SelloCFD = timbre.getAttribute("SelloCFD");
       });
     });
@@ -99,7 +99,7 @@ export class CFDIService {
       const raiz_complemento = child.children();
       const nodo_carta_aporte = raiz_complemento.getNodesByName("cartaporte31:CartaPorte");
       nodo_carta_aporte.forEach((rcp:any) => {
-        console.log(rcp.getAttribute("IdCCP"));
+        //console.log(rcp.getAttribute("IdCCP"));
         carta_porte_IdCCP = rcp.getAttribute("IdCCP");
       });
     });
@@ -206,7 +206,7 @@ export class CFDIService {
   validaEstadoCFDICompras(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
     let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
     let json = JSON.stringify({"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
-    console.log(json);
+    //console.log(json);
     return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_compras',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
@@ -214,7 +214,7 @@ export class CFDIService {
   validaEstadoCFDIPagos(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
     let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
     let json = JSON.stringify({"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
-    console.log(json);
+    //console.log(json);
     return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_pagos',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
@@ -222,7 +222,7 @@ export class CFDIService {
   validaEstadoCFDIDescuentos(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
     let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
     let json = JSON.stringify({"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
-    console.log(json);
+    //console.log(json);
     return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_descuentos_compras',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
@@ -235,7 +235,7 @@ export class CFDIService {
 
   validaEstructXmlIngresos(imagenEvidenciaXMl:File,emisor:any,receptor:any):Observable<any>{
     const formdataXml = new FormData();
-    console.log(imagenEvidenciaXMl.name);
+    //console.log(imagenEvidenciaXMl.name);
     formdataXml.append('imagenEvidenciaXMl',imagenEvidenciaXMl,imagenEvidenciaXMl.name);
     formdataXml.append('proveedor',JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
       "emisor":emisor,"receptor":receptor}));
@@ -246,10 +246,10 @@ export class CFDIService {
 
   validaEstructXmlEgresos(imagenEvidenciaXMl:File,tokenProveedor:any,rfcProveedor:any):Observable<any>{
     const formdataXml = new FormData();
-    console.log(imagenEvidenciaXMl.name);
+    //console.log(imagenEvidenciaXMl.name);
     formdataXml.append('imagenEvidenciaXMl',imagenEvidenciaXMl,imagenEvidenciaXMl.name);
     const json_data = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proveedor_token":tokenProveedor,"proveedor_rfc":rfcProveedor});
-    console.log(json_data);
+    //console.log(json_data);
     formdataXml.append('json',json_data);
     return this._httpClient.post(this.url+'egresos_compras_validaestructxmlegresos',formdataXml).pipe(
       catchError(this.handlerError)
@@ -269,7 +269,7 @@ export class CFDIService {
   detalle_soli_facturacion(token_cfdi:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cfdi":token_cfdi});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'ingresos_facturacion_detalle_solicitud_facturacion',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -288,7 +288,7 @@ export class CFDIService {
         "monto_emision":emision_monto
       }
     );
-    console.log(json);
+    //console.log(json);
     /*let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'emision_factura',parametros, {headers: headers}).pipe(
@@ -299,7 +299,7 @@ export class CFDIService {
       formData.append("docsAnexos[]", docsAnexos[i]);
     }
     formData.append('json',json);
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'ingresos_facturacion_emision_factura',formData).pipe(
       catchError(this.handlerError)
     );
@@ -309,7 +309,7 @@ export class CFDIService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
       "token_solicitud_cfdi":token_solicitud,"token_documento":token_documento});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'detalle_solicitud_cfdi',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -319,7 +319,7 @@ export class CFDIService {
     clave_motivo_cancelacion:any,motivo_cancelacion:any,client_tkn_soli:any,rfc_soli:any,
     emp_soli:any,email_referencia:any,fact_pagada:any,tentativa_pago:any,
     mes_de_venta:any,importe_venta:any,listXmlSoli:any):Observable<any>{
-    console.log(docsAnexos);
+    //console.log(docsAnexos);
     let json = JSON.stringify({
       "user_token":sessionStorage.getItem('inside_session_code'),
       "token_cfdi":token_cfdi,
@@ -337,7 +337,7 @@ export class CFDIService {
       "soliCfdiImporteVenta":importe_venta,
       "soliCfdiXmlSoli":listXmlSoli
     });
-    console.log(json);
+    //console.log(json);
     /*let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+"r_solicitud_cfdi",parametros, {headers: headers})
@@ -348,7 +348,7 @@ export class CFDIService {
       formData.append("docsAnexos[]", docsAnexos[i]);
     }
     formData.append('solicitud',json);
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'cancelar_solicitud_cfdi',formData).pipe(
       catchError(this.handlerError)
     );
@@ -358,7 +358,7 @@ export class CFDIService {
   visorCfdiEstadoXmlIngresos(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'visor_cfdi_estado_xml_ingresos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -404,7 +404,7 @@ export class CFDIService {
   procesarLoteCFDIConciliar(items: CfdiCarga[],origenProceso: string): Observable<any> {
     let data_ = {"origen_proceso":origenProceso,"cfdis": JSON.stringify(items)};
     let data = {"origen_proceso":origenProceso,"cfdis": items};
-    console.log(data_);
+    //console.log(data_);
     return this._httpClient.post(this.url+'carga_masiva_cfdi_conciliacion', data).pipe(
       catchError(this.handlerError)
     );

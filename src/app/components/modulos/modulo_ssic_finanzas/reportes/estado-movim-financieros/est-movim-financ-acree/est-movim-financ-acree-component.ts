@@ -82,13 +82,13 @@ export class EstadoMovimientosFinancierosAcreeComponent {
     this.acreedServ.catalogoAcreedoresGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           //response.acreedores.sort((a:any,b:any) => a.acr_titular.localeCompare(b.acr_titular));
           this.list_acreedores_general = response.acreedores;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -140,7 +140,7 @@ export class EstadoMovimientosFinancierosAcreeComponent {
   verMovimientosAcreedor(){
     this.mov_finan.listMovimFinanAcreedor(this.token_acreedor,this.mov_acreedor_periodo_inicio,this.mov_acreedor_periodo_fin).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           const dacree = this.list_acreedores_general.find((row: any) => row.token_cat_acreedores === this.token_acreedor);
           this.name_acreedor = dacree.nombre_comercial;
@@ -155,7 +155,7 @@ export class EstadoMovimientosFinancierosAcreeComponent {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }

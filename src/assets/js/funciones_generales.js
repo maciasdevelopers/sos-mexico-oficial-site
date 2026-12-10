@@ -27,21 +27,21 @@ $('.tabs').tabs();
         trVacio.addClass("noneView");
         var valor = datoBusqueda.value.toLowerCase();
         let total = 0;
-        console.log("hijos tbody "+tbody.rows.length+" "+valor);
+        //console.log("hijos tbody "+tbody.rows.length+" "+valor);
 
         for (let i = 1; i < tbody.rows.length; i++) {
-            console.log(tbody.rows[i]);
+            //console.log(tbody.rows[i]);
             let found = false;
             var celdasXtr = tbody.rows[i].getElementsByClassName("tdView");
             for (let j = 0; j < celdasXtr.length; j++) {
                 const comparacion = celdasXtr[j].innerHTML.toLowerCase();
-                console.log(comparacion.indexOf(valor));
+                //console.log(comparacion.indexOf(valor));
                 if (valor.length == 0 || comparacion.indexOf(valor) > -1) {
                     found = true;
                     total++;
                 } 
             }
-            console.log("found "+found);
+            //console.log("found "+found);
             if (found) {
                 tbody.rows[i].classList.remove("noneView");
             } else {
@@ -54,7 +54,7 @@ $('.tabs').tabs();
         } else {
             //tbody.rows.classList.add("noneView");
             for (let i = 1; i < tbody.rows.length; i++) {
-                console.log(tbody.rows[i]);
+                //console.log(tbody.rows[i]);
                 tbody.rows[i].classList.add("noneView");
             }
             trVacio.removeClass("noneView");
@@ -142,7 +142,7 @@ $('.tabs').tabs();
     //validaciones numericas
         function soloNumeros(e){
             var key = e.charCode;
-            console.log(key);
+            //console.log(key);
             return key >= 48 && key <= 57;
         };
     
@@ -226,7 +226,7 @@ $('.tabs').tabs();
                     cantidadBase.classList.remove("error");
                     var nuMoneda = numeral(cantidadBase.value);
                     cantidadBase.value = nuMoneda.format('$0,0.00');
-                    console.log(nuMoneda.format('$0,0.00'));
+                    //console.log(nuMoneda.format('$0,0.00'));
                 }
             }
         }
@@ -365,7 +365,7 @@ $('.tabs').tabs();
                     cantidadBase.classList.remove("error");
                     var nuMoneda = numeral(cantidadBase.value);
                     cantidadBase.value = nuMoneda.format('$0,0.00');
-                    console.log(nuMoneda.format('$0,0.00'));
+                    //console.log(nuMoneda.format('$0,0.00'));
                 }
             }
         }

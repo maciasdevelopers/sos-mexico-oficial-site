@@ -70,10 +70,10 @@ export class ImssSoliCancelacion implements OnInit{
 
     this.vhumCancelServ.solicitud_cancelacion_imss(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.desglose_solicitud_cancel_imss = response.apport_vinculada;
-          console.log(this.desglose_solicitud_cancel_imss);
+          //console.log(this.desglose_solicitud_cancel_imss);
           this.permiso_ejecutar_cancelacion = response.cancelacion_habilitada; 
         } else {
           let translate_response = this.translate.instant(response.message);
@@ -87,7 +87,7 @@ export class ImssSoliCancelacion implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -104,8 +104,8 @@ export class ImssSoliCancelacion implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelImss(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -147,7 +147,7 @@ export class ImssSoliCancelacion implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

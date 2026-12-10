@@ -116,16 +116,16 @@ export class NominaDesglose implements OnInit{
   verNominaDesglose(nomina: any) {
     this.nominaServ.nominaDesgloseDispersion(nomina.token_nominas_periodos).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.nomina_detalle_token = nomina.token_nominas_periodos;
           this.nomina_desglose_dispersion = response.desglose;
-          console.log(this.nomina_desglose_dispersion);
+          //console.log(this.nomina_desglose_dispersion);
           this.calculaNominaTotales();
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -676,7 +676,7 @@ export class NominaDesglose implements OnInit{
 
   cargaXmlDispersionIndividual(disper_list:any, e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
-    console.log(doc_xml.type);
+    //console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
     validacion_xml ? this.lecturaInternaXMLIndividual(disper_list, objeto) : this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_invalid') });
@@ -801,7 +801,7 @@ export class NominaDesglose implements OnInit{
                   });
                 });
 
-                console.log(disper_list.nomina_cfdi_comprobante);
+                //console.log(disper_list.nomina_cfdi_comprobante);
 
                 nodo_conceptos.forEach(concepts => {
                   var list_conceptos: any = [];
@@ -818,7 +818,7 @@ export class NominaDesglose implements OnInit{
                     });
                   });
                   disper_list.nomina_cfdi_conceptos = list_conceptos;
-                  console.log(disper_list.nomina_cfdi_conceptos);
+                  //console.log(disper_list.nomina_cfdi_conceptos);
                 });
                 
                 const nodo_cfdi_relacionados = childNodes.getNodesByName("cfdi:CfdiRelacionados");
@@ -981,17 +981,17 @@ export class NominaDesglose implements OnInit{
                   });
                 });
 
-                console.log(disper_list.nomina_cfdi_nomina);
-                console.log(disper_list.nomina_cfdi_complemento);
+                //console.log(disper_list.nomina_cfdi_nomina);
+                //console.log(disper_list.nomina_cfdi_complemento);
                 disper_list.nomina_factura_xml = this.imagenEvidenciaXml;
-                console.log(disper_list);
+                //console.log(disper_list);
               } else {
                 this.validator.errorInputRow(objeto);
                 this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         } else {
@@ -1034,7 +1034,7 @@ export class NominaDesglose implements OnInit{
   veInfoCFDI(disper_list:any){
     this.window_info_cfdi = true;
     this.nomina_dispersion_trabajador = disper_list ? [disper_list] : [];
-    console.log(this.nomina_dispersion_trabajador);
+    //console.log(this.nomina_dispersion_trabajador);
   }
 
   keepOrder = (a: any, b: any): number => {

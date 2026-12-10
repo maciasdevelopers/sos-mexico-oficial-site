@@ -100,7 +100,7 @@ export class CalculadoraRetencionIsrIva implements OnInit {
             this.perfilesCalculo = [];
             break;
         }
-        console.log(this.perfilesCalculo);
+        //console.log(this.perfilesCalculo);
       }
     }
 
@@ -123,7 +123,7 @@ export class CalculadoraRetencionIsrIva implements OnInit {
             this.perfilesCalculo = [];
             break;
         }
-        console.log(this.perfilesCalculo);
+        //console.log(this.perfilesCalculo);
       }
     }
 
@@ -166,7 +166,7 @@ export class CalculadoraRetencionIsrIva implements OnInit {
       $("#retencionLIVA_ID").prop("disabled",false);
       const perfil = this.perfilesCalculo.find((row:any) => row.clave === objeto.value);
       const validacion = objeto.value != "" && this.validator.filtroAlfaNumerico(objeto.value) && typeof perfil !== 'undefined';
-      console.log(perfil.name)
+      //console.log(perfil.name)
       this.perfil_selected = validacion ? perfil.clave : '';
       validacion ? this.validator.correctoSelectBrowser(objeto) : this.validator.errorSelectBrowser(objeto);
       this.retencion_isr_porcentaje = 0.0;
@@ -259,7 +259,7 @@ export class CalculadoraRetencionIsrIva implements OnInit {
   //IVA
     ivaPorcentaje(){
       var selectorIVA = document.getElementById("selectorIVA");
-      console.log(this.ivaConfigurado.name);
+      //console.log(this.ivaConfigurado.name);
       const validacion = this.ivaConfigurado.name != "" && ((this.ivaConfigurado.name.includes('%') && this.validator.filtroCuoPorc(this.ivaConfigurado.name) == true) || (this.ivaConfigurado.name <= 99 && this.validator.filtroAlfaNumerico(this.ivaConfigurado.name) == true) || this.ivaConfigurado.name == 'Exento');
       if (this.ivaConfigurado.name == 'Exento' || this.ivaConfigurado.name == '0%') {
         this.iva_establecido_percent = validacion ? 0 : 0;
@@ -361,7 +361,7 @@ export class CalculadoraRetencionIsrIva implements OnInit {
         //LIVA
         this.retencion_iva_liva_cant = (calculos[percent]?.() ?? 0);
         this.retencion_iva_liva_view = numeral(this.retencion_iva_liva_cant).format('0,0.'+'0'.repeat(parseInt(this.retencion_decimales)));
-        console.log(this.retencion_iva_liva_cant)
+        //console.log(this.retencion_iva_liva_cant)
         //subtotal
         this.retencion_subtotal = parseFloat(this.retencion_importe.toString()) + parseFloat(this.iva_establecido_cant.toString());
         this.retencion_subtotal_view = numeral(this.retencion_subtotal).format('0,0.'+'0'.repeat(parseInt(this.retencion_decimales)));
@@ -371,7 +371,7 @@ export class CalculadoraRetencionIsrIva implements OnInit {
         //Total
         this.retencion_total = this.retencion_subtotal - this.retencion_isr - this.retencion_iva_liva_cant;
         this.retencion_total_view = numeral(this.retencion_total).format('0,0.'+'0'.repeat(parseInt(this.retencion_decimales)));
-        console.log(this.retencion_total+" "+this.retencion_total_view);
+        //console.log(this.retencion_total+" "+this.retencion_total_view);
         break;
       case 'seccionIVA':
         //importe
@@ -380,7 +380,7 @@ export class CalculadoraRetencionIsrIva implements OnInit {
         //LIVA
         this.retencion_iva_liva_cant = (calculos[percent]?.() ?? 0);
         this.retencion_iva_liva_view = numeral(this.retencion_iva_liva_cant).format('0,0.'+'0'.repeat(parseInt(this.retencion_decimales)));
-        console.log(this.retencion_iva_liva_cant)
+        //console.log(this.retencion_iva_liva_cant)
         //subtotal
         this.retencion_subtotal = parseFloat(this.retencion_importe.toString()) + parseFloat(this.iva_establecido_cant.toString());
         this.retencion_subtotal_view = numeral(this.retencion_subtotal).format('0,0.'+'0'.repeat(parseInt(this.retencion_decimales)));
@@ -441,17 +441,17 @@ export class CalculadoraRetencionIsrIva implements OnInit {
         //Importe
         this.retencion_importe = parseFloat(this.retencion_total.toString()) / (parseFloat(this.iva_establecido_percent.toString()) - parseFloat(this.retencion_isr_porcentaje.toString()) + parseFloat(this.factor.toString()));
         this.retencion_importe_view = numeral(this.retencion_importe).format('0,0.'+'0'.repeat(parseInt(this.retencion_decimales)));
-        console.log(this.retencion_total);
-        console.log(this.iva_establecido_percent);
-        console.log(this.retencion_isr_porcentaje);
-        console.log(this.factor);
+        //console.log(this.retencion_total);
+        //console.log(this.iva_establecido_percent);
+        //console.log(this.retencion_isr_porcentaje);
+        //console.log(this.factor);
         //IVA
         this.iva_establecido_cant = (this.retencion_importe * this.iva_establecido_percent) * factor_redondeo / factor_redondeo;
         this.iva_establecido_view = numeral(this.iva_establecido_cant).format('0,0.'+'0'.repeat(parseInt(this.retencion_decimales)));
         //LIVA
         this.retencion_iva_liva_cant = (calculos[percent]?.() ?? 0);
         this.retencion_iva_liva_view = numeral(this.retencion_iva_liva_cant).format('0,0.'+'0'.repeat(parseInt(this.retencion_decimales)));
-        console.log(this.retencion_iva_liva_cant)
+        //console.log(this.retencion_iva_liva_cant)
         //subtotal
         this.retencion_subtotal = parseFloat(this.retencion_importe.toString()) + parseFloat(this.iva_establecido_cant.toString());
         this.retencion_subtotal_view = numeral(this.retencion_subtotal).format('0,0.'+'0'.repeat(parseInt(this.retencion_decimales)));

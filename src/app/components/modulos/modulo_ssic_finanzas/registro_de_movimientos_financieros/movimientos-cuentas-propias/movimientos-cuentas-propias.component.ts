@@ -193,7 +193,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
   private procesarRespuestaEXTPRVList(response: any) {
     if (response.status === 'success') {
       this.list_movimientos_registrados = response.movimientos;
-      console.log(this.list_movimientos_registrados);
+      //console.log(this.list_movimientos_registrados);
       this.cd.detectChanges();
     } else {
       this.list_movimientos_registrados = [];
@@ -223,7 +223,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.cancelacion_movimiento_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cancelacion_movimiento_fecha_contabilizacion);
+    //console.log(this.cancelacion_movimiento_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion_mcp(event:any){
@@ -260,7 +260,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
         this.cancelacion_movimiento_form = false;
         this.movimDinero.catalogoMovimientoCuentasPropiasCancelar(this.cancelacion_movimiento_token,this.cancelacion_movimiento_fecha_contabilizacion,this.cancelacion_movimiento_observaciones).subscribe(
           response => {
-            console.log(response);
+            //console.log(response);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               setTimeout(function(){
@@ -290,7 +290,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
 
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -300,14 +300,14 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
   listando_movimientos_cancelados(){
     this.movimDinero.catalogoMovimientosCanceladosCuentasPropias().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.list_movimientos_cancelados = response.movimientos;
-          console.log(this.list_movimientos_cancelados);
+          //console.log(this.list_movimientos_cancelados);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -330,14 +330,14 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
   listadoCajas(){
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.listaCajasRegistradas = response.caja;
-          console.log(this.listaCajasRegistradas);
+          //console.log(this.listaCajasRegistradas);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -350,7 +350,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -358,14 +358,14 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
   listarMonederosElect(){
     this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response =>{
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.listMonederoElectro = response.monedero;
-          console.log(this.listMonederoElectro);
+          //console.log(this.listMonederoElectro);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -376,7 +376,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
           this.catalogo_monedas_filtro_busqueda = response.monedas.map((item:any) => ({searchField: `${item.code} ${item.langEN}`}));
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -398,7 +398,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
       }))
     ];
 
-    console.log(this.opcionesAgrupadas);
+    //console.log(this.opcionesAgrupadas);
   }
 
   onpresNumer(e:KeyboardEvent){
@@ -432,13 +432,13 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
           break;
       }
     }
-    console.log(this.movimiento_origen_tipo+" "+this.movimiento_origen_token);
+    //console.log(this.movimiento_origen_tipo+" "+this.movimiento_origen_token);
   }
 
   movim_nuevo_registro_fecha_contabilizacion(event: any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.movimiento_fecha_contabilizacion = validacion ? event.value : '';
-    console.log(this.movimiento_fecha_contabilizacion);
+    //console.log(this.movimiento_fecha_contabilizacion);
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -482,7 +482,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
     //token_caja
     //token_cuenta
     //token_cuentaMon
-    console.log(this.movimiento_destino_tipo+" "+this.movimiento_destino_token);
+    //console.log(this.movimiento_destino_tipo+" "+this.movimiento_destino_token);
   }
 
   movim_nuevo_registro_monto(event:any){
@@ -492,7 +492,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
   }
 
   movim_nuevo_registro_moneda(opcion:any){
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     this.movimiento_moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
@@ -539,11 +539,11 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.anexosMovimDocs.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement+" "+nameFile)
+          //console.log(typoElement+" "+nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.anexosMovimNames.push({"typoElement":typoElement,"nameFile":nameFile});
@@ -579,18 +579,18 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.anexosMovimDocs.length);
+    //console.log(this.anexosMovimDocs.length);
   }
 
   public fileOverMovim(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveMovim(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosMovim(posicion:any){
@@ -609,7 +609,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
           this.anexosMovimFiles.splice(posicion,1);
           this.anexosMovimDocs.splice(posicion,1);
           this.anexosMovimNames.splice(posicion,1);
-          console.log(this.anexosMovimDocs.length);
+          //console.log(this.anexosMovimDocs.length);
         }
       }
     );
@@ -674,7 +674,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
           this.anexosMovimDocs
         ).subscribe(
           response => {
-            console.log(response);
+            //console.log(response);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               setTimeout(function(){
@@ -701,7 +701,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
               })
             }
           },
-          error => {console.log(error);}
+          error => {//console.log(error);}
         );
       }
     })

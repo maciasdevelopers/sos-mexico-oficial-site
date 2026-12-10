@@ -89,11 +89,11 @@ export class SoliCancelacionMovDeu implements OnInit{
           if (response.status == 'success') {
             this.desglose_solicitud_cancelacion.push(canc_soli);
             this.estadoCuentaDeudor = response.movimientos;
-            console.log(this.estadoCuentaDeudor);
+            //console.log(this.estadoCuentaDeudor);
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -108,8 +108,8 @@ export class SoliCancelacionMovDeu implements OnInit{
       const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
       canc_mov.comentarios_confirma_cancelacion = validacion ? event.value : "";
       validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-      console.log(canc_mov.comentarios_confirma_cancelacion);
-      console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+      //console.log(canc_mov.comentarios_confirma_cancelacion);
+      //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
     }
   
     confirmaCancelacionMovDeudor(canc_mov: any) {
@@ -153,7 +153,7 @@ export class SoliCancelacionMovDeu implements OnInit{
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

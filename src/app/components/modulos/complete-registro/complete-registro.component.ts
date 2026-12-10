@@ -22,9 +22,9 @@ export class CompleteRegistroComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayEmpresa = response.arrayEmpVig;
-          console.log(response.arrayEmpVig);
+          //console.log(response.arrayEmpVig);
         }
-      }, error => {console.log(error);}
+      }, error => {//console.log(error);}
     );
   }
 

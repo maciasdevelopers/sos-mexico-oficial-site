@@ -67,10 +67,10 @@ export class SeriesCatalogoComponent implements OnInit{
         tap(response => {
           if (response?.status === 'success') {
             this.seriesCatalogoTrue = response.series;
-            console.log(this.seriesCatalogoTrue);
+            //console.log(this.seriesCatalogoTrue);
           }
         })
-      ).subscribe({error: error => console.log(error)});
+      ).subscribe({error: error => //console.log(error)});
     }
 
     verSerie(row:any,serie_token:any){
@@ -85,11 +85,11 @@ export class SeriesCatalogoComponent implements OnInit{
           if (response.status == 'success') {
             const index_s = this.seriesCatalogoTrue.findIndex((row:any) => row.serie_token == serie_token);
             this.seriesCatalogoTrue[index_s]["detalle"] = response.serie;
-            console.log(response);
+            //console.log(response);
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -131,7 +131,7 @@ export class SeriesCatalogoComponent implements OnInit{
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         }
@@ -146,7 +146,7 @@ export class SeriesCatalogoComponent implements OnInit{
             this.seriesCatalogoPapalera = response.series;
           }
         })
-      ).subscribe({error: error => console.log(error)});
+      ).subscribe({error: error => //console.log(error)});
     }
 
     serieRestaurar(serie_token:any){
@@ -186,7 +186,7 @@ export class SeriesCatalogoComponent implements OnInit{
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         }
@@ -230,7 +230,7 @@ export class SeriesCatalogoComponent implements OnInit{
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         }
@@ -297,7 +297,7 @@ export class SeriesCatalogoComponent implements OnInit{
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         }

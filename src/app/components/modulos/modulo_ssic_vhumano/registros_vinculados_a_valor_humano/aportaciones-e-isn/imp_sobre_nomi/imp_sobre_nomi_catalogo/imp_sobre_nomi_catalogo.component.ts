@@ -156,7 +156,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
       if (data.status == 'success') {
         this.entidades_federativas = data.entidades_federativas;
       }
-      console.log(this.entidades_federativas);
+      //console.log(this.entidades_federativas);
     });
   }
 
@@ -231,7 +231,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
   private procesarRespuestaDecIsnList(response: any) {
     if (response.status === 'success') {
       this.catalogo_declaraciones_isn = response.isn_lista;
-      console.log(this.catalogo_declaraciones_isn);
+      //console.log(this.catalogo_declaraciones_isn);
       this.cd.detectChanges();
     } else {
       this.catalogo_declaraciones_isn = [];
@@ -247,17 +247,17 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
     this.ver_isn_seguimiento_pagos = true;
     this.nominaServ.isnSeguimientoOrdenPago(nomi_imp_token, nomi_imp_ord_pago_token).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           const rep = this.catalogo_declaraciones_isn.find((row: any) => row.nomi_imp_token === nomi_imp_token);
           this.isn_detalle_folio = typeof rep !== 'undefined' ? rep.nomi_imp_folio : '';
           this.isn_seguimiento_pagos = response.seguimiento_orden_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
           this.isn_pagos_historial = response.pagos_realizados;
-          console.log(this.isn_seguimiento_pagos);
+          //console.log(this.isn_seguimiento_pagos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -265,10 +265,10 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
   verDetalleISN(nomi_imp_token: string) {
     this.nominaServ.desglose_impuesto_sobre_nomina(nomi_imp_token).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.desglose_impdeclaraciones_nomina = response.isn_desglose;
-          console.log(this.desglose_impdeclaraciones_nomina);
+          //console.log(this.desglose_impdeclaraciones_nomina);
           this.modal_desglose_declaracion_isn = true;
           this.imp_sobre_nomina_form = true;
           this.desglose_impdeclaraciones_nomina.forEach((isn: any) => {
@@ -290,10 +290,10 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
 
             const [y, m, d] = isn.nomi_imp_periodo_inicio_edit.split('-').map(Number);
             const mes_periodo_inicio = new Date(y, m - 1, d);
-            console.log(isn.nomi_imp_periodo_inicio_edit + " " + mes_periodo_inicio);
+            //console.log(isn.nomi_imp_periodo_inicio_edit + " " + mes_periodo_inicio);
             const mes_periodo_fin = new Date(isn.nomi_imp_periodo_fin_edit);
             mes_periodo_fin.setDate(new Date(mes_periodo_fin.getFullYear(), mes_periodo_fin.getMonth() + 1, 0).getDate());
-            console.log(mes_periodo_fin);
+            //console.log(mes_periodo_fin);
             this.isnForm.patchValue({ periodo: [mes_periodo_inicio, mes_periodo_fin] });
 
             this.modelNominaImp.tipo_declaracion = isn.nomi_imp_tipo_declaracion;
@@ -316,7 +316,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             this.modelNominaImp.observaciones = isn.observaciones;
           });
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -324,25 +324,25 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
   //  this.modelNominaImp.fecha_contabilizacion = event.value;
   //  const validacion = event.value != "" && this.validator.filtroFecha(event.value) && typeof isninfo !== 'undefined' && this.modelNominaImp.fecha_contabilizacion != isninfo.nomi_imp_fecha_contabilizacion_edit;
   //  validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  //  console.log(this.modelNominaImp.fecha_contabilizacion);
+  //  //console.log(this.modelNominaImp.fecha_contabilizacion);
   //}
 
   select_fecha_presentacion(event:any, isninfo:any) {
     this.modelNominaImp.fecha_presentacion = event.value;
     const validacion = event.value != "" && this.validator.filtroFecha(event.value) && typeof isninfo !== 'undefined' && this.modelNominaImp.fecha_presentacion != isninfo.nomi_imp_fecha_presentacion_edit;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelNominaImp.fecha_vencimiento);
+    //console.log(this.modelNominaImp.fecha_vencimiento);
   }
 
   select_fecha_vencimiento(event:any,isninfo:any): void {
     this.modelNominaImp.fecha_vencimiento = event.value;
     const validacion = event.value != "" && this.validator.filtroFecha(event.value) && typeof isninfo !== 'undefined' && this.modelNominaImp.fecha_vencimiento != isninfo.nomi_imp_fecha_vencimiento_edit;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelNominaImp.fecha_vencimiento);
+    //console.log(this.modelNominaImp.fecha_vencimiento);
   }
 
   changeEstadoMonina(entidad_federativa:any,isninfo:any): void {
-    console.log(entidad_federativa);
+    //console.log(entidad_federativa);
     var contribNominaEstado = document.getElementById("contribNominaEstado");
     const entFed = this.entidades_federativas.find((row: any) => row.entidad === entidad_federativa);
     this.modelNominaImp.estado = entFed.token_entidad_federativa;
@@ -360,7 +360,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
       this.min_ejercicio = new Date(parseInt(this.modelNominaImp.ejercicio), 0, 1);
       this.max_ejercicio = new Date(parseInt(this.modelNominaImp.ejercicio), 11, 31);
     }
-    console.log(this.modelNominaImp);
+    //console.log(this.modelNominaImp);
   }
 
   selectEjercicioPeriodo(isninfo:any): void {
@@ -389,7 +389,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
   }
 
   changeTipoDeclaracion(tipo:any,isninfo:any): void {
-    console.log(tipo);
+    //console.log(tipo);
     var contribNominaTipoDeclaracion = document.getElementById("contribNominaTipoDeclaracion");
     const tdec = this.tipos_declaracion.find((row: any) => row.tipo === tipo);
     this.modelNominaImp.tipo_declaracion = tdec.valor;
@@ -435,7 +435,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
     this.modelNominaImp.impuesto_actualizado = event.value;
     const validacion = event.value != '' && this.validator.filtroNum(event.value) && typeof isninfo !== 'undefined' && this.modelNominaImp.impuesto_actualizado != isninfo.nomi_imp_impuesto_actualizado;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelNominaImp.impuesto_actualizado);
+    //console.log(this.modelNominaImp.impuesto_actualizado);
   }
 
   //impuesto_descuento
@@ -555,11 +555,11 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsImpNominaAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.ImpNominaAnexosNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -597,18 +597,18 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsImpNominaAnexos.length);
+    //console.log(this.docsImpNominaAnexos.length);
   }
 
   public fileOverImpNomina(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveImpNomina(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosImpNomina(posicion: any) {
@@ -627,7 +627,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
           this.filesImpNomina.splice(posicion, 1);
           this.docsImpNominaAnexos.splice(posicion, 1);
           this.ImpNominaAnexosNames.splice(posicion, 1);
-          console.log(this.docsImpNominaAnexos.length);
+          //console.log(this.docsImpNominaAnexos.length);
         }
       }
     );
@@ -791,7 +791,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
 
   cargaXmlISN(nomi_imp_token: string, e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
-    console.log(doc_xml.type);
+    //console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
     validacion_xml ? this.lecturaInternaXML(nomi_imp_token, objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
@@ -817,7 +817,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
   lecturaInternaXML(nomi_imp_token: string, objeto: any) {
     const isn_data = this.catalogo_declaraciones_isn.find((row: any) => row.nomi_imp_token === nomi_imp_token);
     //this.isnCfdiComprobante = [];
-    console.log("lectura comienza");
+    //console.log("lectura comienza");
     this.limpiaXMLData();
     if (this.imagenEvidenciaXml) {
       const reader = new FileReader();
@@ -847,7 +847,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
           const valida_cion_emisor_rfc = emisor_Rfc.toLowerCase() === isn_data.nomi_imp_estado_rfc.toLowerCase();
 
           const valida_cion_receptor_Rfc = receptor_Rfc.toLowerCase() === rfc_emp_nomina_receptor.toLowerCase();
-          console.log("valida_cion_receptor_Rfc " + receptor_Rfc);
+          //console.log("valida_cion_receptor_Rfc " + receptor_Rfc);
 
           const valida_cion_UUID = complemento_UUID && emisor_Rfc && receptor_Rfc && xmlNode.getAttribute('Total');
 
@@ -882,7 +882,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
                       "MetodoDePago": xmlNode.getAttribute('MetodoPago') ? xmlNode.getAttribute('MetodoPago') : '---',
                       "LugarDeExpedición": xmlNode.getAttribute('LugarExpedicion') ? xmlNode.getAttribute('LugarExpedicion') : '---',
                     });
-                    console.log(isn_data.nomi_imp_cfdi_comprobante);
+                    //console.log(isn_data.nomi_imp_cfdi_comprobante);
 
                     nodo_emisor.forEach((child: any) => {
                       isn_data.nomi_imp_cfdi_emisor.push({
@@ -916,7 +916,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
                         });
                       });
                       isn_data.nomi_imp_cfdi_conceptos = list_conceptos;
-                      console.log(isn_data.nomi_imp_cfdi_conceptos);
+                      //console.log(isn_data.nomi_imp_cfdi_conceptos);
                     });
 
                     nodo_complemento.forEach((child: any) => {
@@ -935,14 +935,14 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
                       });
                     });
 
-                    console.log(isn_data.nomi_imp_cfdi_complemento);
+                    //console.log(isn_data.nomi_imp_cfdi_complemento);
                     isn_data.nomi_imp_factura_xml = this.imagenEvidenciaXml;
                     //isn_data.nomi_imp_cfdi_comprobante = this.isnCfdiComprobante;
                     //isn_data.nomi_imp_cfdi_emisor = this.isnCfdiEmisor;
                     //isn_data.nomi_imp_cfdi_receptor = this.isnCfdiReceptor;
                     //isn_data.nomi_imp_cfdi_conceptos = this.isnCfdiConceptos;
                     //isn_data.nomi_imp_cfdi_complemento = this.isnCfdiComplemento;
-                    console.log(isn_data);
+                    //console.log(isn_data);
                   } else {
                     this.validator.errorInputRow(objeto);
                     this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El documento CFDI ya se encuentra vinculado a otros procesos de impuestos sobre nómina' });
@@ -953,7 +953,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           } else {
@@ -1019,7 +1019,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
         this.nominaServ.carga_cfdi_isn(nomi_imp_token, nominas_facts).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
-            console.log(response);
+            //console.log(response);
             if (response.status == 'success') {
               Swal.fire({
                 position: 'center',
@@ -1044,7 +1044,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1063,7 +1063,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    //console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
@@ -1122,7 +1122,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });
@@ -1165,7 +1165,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1179,12 +1179,12 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
   listando_isn_deleted_declaraciones() {
     this.nominaServ.catalogo_deleted_impuesto_sobre_nomina().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.catalogo_deleted_declaraciones_isn = response.isn_lista;
-          console.log(this.catalogo_deleted_declaraciones_isn);
+          //console.log(this.catalogo_deleted_declaraciones_isn);
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -1225,7 +1225,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1269,7 +1269,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

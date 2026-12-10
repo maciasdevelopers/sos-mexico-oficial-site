@@ -395,7 +395,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -405,7 +405,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.prodservCatGeneral = response.listaArticulos;
-          console.log(this.prodservCatGeneral);
+          //console.log(this.prodservCatGeneral);
           const expandRowsProductos: { [s: string]: boolean } = {};
           this.prodservCatGeneral.forEach((row: any) => {
             row.expandedRowsProductos = expandRowsProductos;
@@ -413,7 +413,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -424,10 +424,10 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       tap(response => {
         if (response?.status === 'success') {
           this.seriesCatalogoTrue = response.series;
-          console.log(this.seriesCatalogoTrue);
+          //console.log(this.seriesCatalogoTrue);
         }
       })
-    ).subscribe({ error: error => console.log(error) });
+    ).subscribe({ error: error => //console.log(error) });
   }
 
   //lotes
@@ -436,11 +436,11 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.listLotesTrue = response.datosLote;
-          console.log(this.listLotesTrue);
+          //console.log(this.listLotesTrue);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -451,11 +451,11 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.listaPedimentosTrue = response.datosPedimento;
-          console.log(this.listaPedimentosTrue);
+          //console.log(this.listaPedimentosTrue);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -578,7 +578,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
           this.catalogo_monedas_filtro_busqueda = response.monedas.map((item: any) => ({ searchField: `${item.code} ${item.langEN}` }));
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -589,13 +589,13 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     this._medidasCat.inventUnidadesMedidaEnabledCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listaUMedida);
+          //console.log(response.listaUMedida);
           this.unidadMedidaCatalogoInventario = response.listaUMedida;
 
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -604,14 +604,14 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   recargaEstablecimientos() {
     this.estabServ.listaEstablecimientoscomplete().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecCompras = response.listaEstablecimientos;
-          console.log(this.arrayEstablecCompras);
+          //console.log(this.arrayEstablecCompras);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -676,7 +676,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   private procesarRespuestaRetImp(response: any) {
     if (response.status === 'success') {
       this.impRetencionesCatalogo = response.impuestos;
-      console.log(this.impRetencionesCatalogo);
+      //console.log(this.impRetencionesCatalogo);
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
     } else {
       this.impRetencionesCatalogo = []; // O manejar mensaje de "sin datos"
@@ -732,7 +732,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     if (response.status === 'success') {
       this.impTrasladosCatalogo = response.impuestos;
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-      console.log(this.impTrasladosCatalogo);
+      //console.log(this.impTrasladosCatalogo);
     } else {
       this.impTrasladosCatalogo = []; // O manejar mensaje de "sin datos"
     }
@@ -774,7 +774,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       (mensaje: any) => {
         $('#windowProveedorRegistro').modal('hide');
         $('.modal-backdrop').remove();
-        console.log("services reg.");
+        //console.log("services reg.");
         mensaje == "servicio registrado" ? this.descargaDataProvComprasList(this.provToken) : null;
         mensaje == "servicio registrado" ? this.listar_catalogo_general_prod_serv() : null;
       }
@@ -789,13 +789,13 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
 
   selectProveedor(opcion: any) {
-    console.log(opcion.token_cat_proveedores);
+    //console.log(opcion.token_cat_proveedores);
     var selectedCatProv = document.getElementById("selectedCatProv");
     let data_prov = this.lista_proveedores.find((row: any) => opcion.token_cat_proveedores != '' && row.token_cat_proveedores == opcion.token_cat_proveedores);
     this.provToken = typeof data_prov !== 'undefined' ? data_prov.token_cat_proveedores : '';
@@ -807,7 +807,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   valMoned(opcion: any) {
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     this.dataCFDI_comprobante_Moneda = typeof mnd !== 'undefined' ? mnd.code : '';
@@ -832,18 +832,18 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
 
   descargaDataProvComprasList(token_cat_proveedores: any) {
     this.proveedorSeleccionado = [];
-    console.log("token_cat_proveedores " + token_cat_proveedores);
+    //console.log("token_cat_proveedores " + token_cat_proveedores);
     this._provServ.verDetalleProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.proveedorSeleccionado = response.proveedor;
-          console.log(this.proveedorSeleccionado);
+          //console.log(this.proveedorSeleccionado);
           this.listar_articulos_proveedor(token_cat_proveedores);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -868,11 +868,11 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.productosVincLista = response.listaArticulos;
-          console.log(this.productosVincLista);
+          //console.log(this.productosVincLista);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -881,7 +881,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     this._provServ.listarAnticiposDisponiblesProveedor(this.provToken).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response.anticipos_registrados);
+          //console.log(response.anticipos_registrados);
           this.aplica_anticipo_a_proveedor = "";
           this.proveedorAnticipoTotal = response.anticipo_total;
           this.proveedorAnticipoTotalFormat = response.anticipo_total_format;
@@ -896,7 +896,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   select_fecha_contabilizacion(event: any): void {
-    console.log(event.value);
+    //console.log(event.value);
     const validacion_xml = event.value != "" && this.validator.filtroFecha(event.value);
     this.fcontab_compra_modelo.fecha_contabilizacion = validacion_xml ? event.value : '';
     validacion_xml ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -945,7 +945,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -972,7 +972,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -993,7 +993,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     let art = this.prodservCatGeneral.find((row: any) => row.listado === listado);
     art.prov_relacionado_clave = validar ? event.value : '';
     validar ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(art);
+    //console.log(art);
   }
 
   validaRegClaveProdPRV(listado: any) {
@@ -1049,7 +1049,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1067,18 +1067,18 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     row_man_concept.articulo_guardar_tkn = '';
     row_man_concept.articulo_guardar_identificador = '';
     row_man_concept.articulo_homologado_view = false;
-    console.log(this.articulos_nuevo_registro);
+    //console.log(this.articulos_nuevo_registro);
   }
 
   guardaArticuloCompraXML(row_man_concept:any, token_articulo: any, identificador: any, noIdentificacionXML: any) {
     let gen_art_cat = this.prodservCatGeneral.find((row: any) => row.token_articulo === token_articulo);
 
-    console.log(identificador + " " + noIdentificacionXML);
+    //console.log(identificador + " " + noIdentificacionXML);
     if (identificador == 'Producto') {
       this._comprServ.verificaArticuloProd(this.provToken, token_articulo, identificador).subscribe(
         response => {
           if (response.status == 'success') {
-            console.log(row_man_concept);
+            //console.log(row_man_concept);
             row_man_concept.clasificacion = "";
             row_man_concept.Descripcion = gen_art_cat.concepto;
             row_man_concept.articulo_homologado_serie_bool = response.bool_serie;
@@ -1105,15 +1105,15 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
       this._comprServ.verificaArticuloServ(this.provToken, token_articulo, identificador).subscribe(
         response => {
           if (response.status == 'success') {
-            console.log("gen_art_cat.listado " + gen_art_cat.listado)
-            console.log(row_man_concept);
+            //console.log("gen_art_cat.listado " + gen_art_cat.listado)
+            //console.log(row_man_concept);
             row_man_concept.clasificacion = "";
             row_man_concept.Descripcion = gen_art_cat.concepto;
             row_man_concept.articulo_homologado_token = token_articulo;
@@ -1138,11 +1138,11 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
-    console.log(row_man_concept);
+    //console.log(row_man_concept);
   }
 
   verConceptoProductoDOSUMedida(row_man_concept:any, simbolo: any) {
@@ -1151,7 +1151,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     const validacion = simbolo != "" && this.validator.filtroAlfaNumerico(simbolo) && typeof medUni !== 'undefined';
     row_man_concept.Unidad = validacion && medUni ? medUni.nombre : "";
     validacion ? this.validator.correctoSelectBrowser(selectedUMedCatInvent) : this.validator.errorSelectBrowser(selectedUMedCatInvent);
-    console.log(row_man_concept);
+    //console.log(row_man_concept);
     this.functionValidaXmlContentArticulos(row_man_concept);
   }
 
@@ -1159,7 +1159,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
     row_man_concept.ValorUnitario = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_man_concept);
+    //console.log(row_man_concept);
     this.functionValidaXmlContentArticulos(row_man_concept);
     this.calculo_partida_importeDOS(row_man_concept);
   }
@@ -1168,7 +1168,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
     row_man_concept.Cantidad = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.articulos_nuevo_registro);
+    //console.log(this.articulos_nuevo_registro);
     this.functionValidaXmlContentArticulos(row_man_concept);
     this.calculo_partida_importeDOS(row_man_concept);
   }
@@ -1178,7 +1178,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     row_man_concept.Descuento = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     row_man_concept.DescuentoFormat = validacion ? numeral(event.value).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.articulos_nuevo_registro);
+    //console.log(this.articulos_nuevo_registro);
     this.functionValidaXmlContentArticulos(row_man_concept);
     this.calculo_partida_importeDOS(row_man_concept);
   }
@@ -1188,7 +1188,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     row_man_concept.TotalRetenciones = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     row_man_concept.TotalRetencionesFormat = validacion ? numeral(event.value).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.articulos_nuevo_registro);
+    //console.log(this.articulos_nuevo_registro);
     this.functionValidaXmlContentArticulos(row_man_concept);
     this.calculo_partida_importeDOS(row_man_concept);
   }
@@ -1231,7 +1231,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   toggleRetencion(row: any, row_man_concept:any) {
-    console.log(this.articulos_nuevo_registro);
+    //console.log(this.articulos_nuevo_registro);
 
     const isExpanded = !!row_man_concept.expandedRowsRetenciones[row.id];
     row_man_concept.expandedRowsRetenciones = {};
@@ -1258,7 +1258,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         });
       }
     }
-    console.log(this.articulos_nuevo_registro);
+    //console.log(this.articulos_nuevo_registro);
   }
 
   habilita_guarda_imp_retencion(row_man_concept:any): Boolean {
@@ -1282,7 +1282,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     row_man_concept.TotalTraslados = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     row_man_concept.TotalTrasladosFormat = validacion ? numeral(event.value).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.articulos_nuevo_registro);
+    //console.log(this.articulos_nuevo_registro);
     this.functionValidaXmlContentArticulos(row_man_concept);
     this.calculo_partida_importeDOS(row_man_concept);
   }
@@ -1325,7 +1325,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   toggleTraslado(row: any, row_man_concept:any) {
-    console.log(this.articulos_nuevo_registro);
+    //console.log(this.articulos_nuevo_registro);
 
     const isExpanded = !!row_man_concept.expandedRowsTraslados[row.id];
     row_man_concept.expandedRowsTraslados = {};
@@ -1353,7 +1353,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         });
       }
     }
-    console.log(this.articulos_nuevo_registro);
+    //console.log(this.articulos_nuevo_registro);
   }
 
   habilita_guarda_imp_traslado(row_man_concept:any): Boolean {
@@ -1380,7 +1380,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     row_man_concept.ImporteFormat = numeral(importe_compra).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
 
     var total_compra = base_uno - parseFloat(row_man_concept.Descuento) + parseFloat(row_man_concept.TotalTraslados) - parseFloat(row_man_concept.TotalRetenciones);
-    console.log("importe " + total_compra);
+    //console.log("importe " + total_compra);
     row_man_concept.Subtotal = numeral(total_compra).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));;
     row_man_concept.SubtotalFormat = numeral(total_compra).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
     //totalConImpuestoConversion
@@ -1454,7 +1454,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -1492,7 +1492,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   checkFechaLote(event: any) {
     let validacion = event.value != '' && this.validator.filtroFecha(event.value) == true;
     this.modelLote.fechaLote = validacion ? event.value : '';
-    console.log(this.modelLote.fechaLote)
+    //console.log(this.modelLote.fechaLote)
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -1569,7 +1569,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     })
   }
 
-  onScanErrorPed(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorPed(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   get verificaDataPed(): boolean {
     //console.log("validarty "+this.modelLote.fechaLote+" "+this.modelLote.numeroLote)
@@ -1622,12 +1622,12 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelLote)
+    //console.log(this.modelLote)
   }
 
   artLoteCancelar(row_man_concept:any) {
@@ -1743,7 +1743,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     })
   }
 
-  onScanError(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanError(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   get verificaData(): boolean {
     return (this.modelPedim.fechaPedim != '' && this.modelPedim.numeroPedim != '' && this.modelPedim.aduana != '' && this.modelPedim.comentarios != '');
@@ -1795,12 +1795,12 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelPedim)
+    //console.log(this.modelPedim)
   }
 
   artPrdPedimentoCancelar(row_man_concept:any) {
@@ -1827,7 +1827,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   selectUsoArticuloXml(event: any, row_cfdi_concept: any) {
-    console.log(event.value);
+    //console.log(event.value);
     row_cfdi_concept.temp_articulo_uso = event.value != '' ? event.value : '';
 
     if (event.value === 'activo_fijo' && this.listActivosFijos.length === 0) {
@@ -1858,11 +1858,11 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     row_man_concept.temp_articulo_efecto_fiscal = "";
     row_man_concept.articulo_homologado_view_uso = false;
     this.functionValidaXmlContentArticulos(row_man_concept);
-    console.log(row_man_concept);
+    //console.log(row_man_concept);
   }
 
   verConceptoXMLActivosLista(row_man_concept:any) {
-    console.log(row_man_concept.articulo_homologado_identificador);
+    //console.log(row_man_concept.articulo_homologado_identificador);
     row_man_concept.articulo_homologado_view_activos = !row_man_concept.articulo_homologado_view_activos ? true : false;
   }
 
@@ -1876,7 +1876,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     row_man_concept.temp_activo_fijo = token_activo;
 
     this.expandRowsActivoFijo = { [token_activo]: true };
-    console.log(row_man_concept);
+    //console.log(row_man_concept);
     if (!row_man_concept) return;
   }
 
@@ -1908,7 +1908,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
 
     this.expandRowsActivoDiferido = { [token_activo]: true };
 
-    console.log(row_man_concept);
+    //console.log(row_man_concept);
 
     if (!row_man_concept) return;
     
@@ -1929,7 +1929,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         amort_fiscal_observaciones: '',
       });
     }
-    console.log(row_man_concept.temp_activo_diferido_foliado);
+    //console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
@@ -1943,28 +1943,28 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     afoli.amort_contable_periodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(amort_cont_periodo) : this.validator.errorSelectBrowser(amort_cont_periodo);
-    console.log(row_man_concept.temp_activo_diferido_foliado);
+    //console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortContableTiempo(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
     afoli.amort_contable_tiempo = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_man_concept.temp_activo_diferido_foliado);
+    //console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortContableFechaAPartir(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
     afoli.amort_contable_fecha_apartir = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_man_concept.temp_activo_diferido_foliado);
+    //console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortContableObservaciones(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
     afoli.amort_contable_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_man_concept.temp_activo_diferido_foliado);
+    //console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortFiscalPeriodo(clave:any, afoli: any, row_man_concept:any) {
@@ -1973,28 +1973,28 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     afoli.amort_fiscal_periodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(amort_fisc_periodo) : this.validator.errorSelectBrowser(amort_fisc_periodo);
-    console.log(row_man_concept.temp_activo_diferido_foliado);
+    //console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortFiscalTiempo(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
     afoli.amort_fiscal_tiempo = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_man_concept.temp_activo_diferido_foliado);
+    //console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortFiscalFechaAPartir(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
     afoli.amort_fiscal_fecha_apartir = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_man_concept.temp_activo_diferido_foliado);
+    //console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   keyupACTDFoliadoAmortFiscalObservaciones(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
     afoli.amort_fiscal_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_man_concept.temp_activo_diferido_foliado);
+    //console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   artActivoDiferidoValidar(row_man_concept:any): Boolean {
@@ -2104,7 +2104,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   functionValidaXmlContentArticulos(row_man_concept:any) {
     try {
       var result_validacion: any = this.validarGeneralArticulo(row_man_concept);
-      console.log(result_validacion);
+      //console.log(result_validacion);
       this.selectvalidatexmlArticulos = result_validacion;
       row_man_concept.activa_desglose = result_validacion;
     } catch (error: any) {
@@ -2132,8 +2132,8 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         this.recreaPrincipalLineRegistro();
         this.calculaTotalesCompra();
         this.selectvalidatexmlArticulos = false;
-        console.log(this.dataCFDI_conceptos);
-        console.log(this.articulos_nuevo_registro);
+        //console.log(this.dataCFDI_conceptos);
+        //console.log(this.articulos_nuevo_registro);
       }
     })
   }
@@ -2160,7 +2160,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   verPartDownRetenciones(row_man_concept:any) {
-    console.log(row_man_concept);
+    //console.log(row_man_concept);
     row_man_concept.articulo_retenciones_modal = !row_man_concept.articulo_retenciones_modal ? true : false;
   }
 
@@ -2323,11 +2323,11 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.anexosCompraDocs.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.anexosCompraNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -2363,18 +2363,18 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.anexosCompraDocs.length);
+    //console.log(this.anexosCompraDocs.length);
   }
 
   public fileOverCompra(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveCompra(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosCompra(posicion: any) {
@@ -2393,7 +2393,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           this.anexosCompraFiles.splice(posicion, 1);
           this.anexosCompraDocs.splice(posicion, 1);
           this.anexosCompraNames.splice(posicion, 1);
-          console.log(this.anexosCompraDocs.length);
+          //console.log(this.anexosCompraDocs.length);
         }
       }
     );
@@ -2479,7 +2479,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     ).subscribe(
       response => {
         let translate_response = this.translate.instant(response.message);
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.cargandoCompras = '';
           Swal.fire({
@@ -2505,7 +2505,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -2560,7 +2560,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -2614,7 +2614,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

@@ -59,9 +59,9 @@ export class PerfilUsuarioComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.datos_usuario = response.info_user; 
-          console.log(this.datos_usuario);
+          //console.log(this.datos_usuario);
         }
-      }, error => {console.log(error)}
+      }, error => {//console.log(error)}
     );
   }
 

@@ -158,7 +158,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
   private procesarRespuestaGralDispersion(response: any) {
     if (response.status === 'success') {
       this.ordenes_disper_general = response.ordenes;//.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-      console.log(this.ordenes_disper_general);
+      //console.log(this.ordenes_disper_general);
       this.cd.detectChanges();
     } else {
       this.ordenes_disper_general = [];
@@ -266,7 +266,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         } else {
@@ -324,7 +324,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -335,7 +335,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     this.ordenPago.actualizar_orden_pago(disp_ord_item.token_ordenPago).subscribe({
       next: (response) => {
         if (response.status === 'success') {
-          console.log(response);
+          //console.log(response);
 
           disp_ord_item.autorizacion_pay = response.autorizacion_pay;
           disp_ord_item.autorizacion_pay_translate = response.autorizacion_pay_translate;
@@ -389,7 +389,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.cancelacion_dispers_efectivo_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cancelacion_dispers_efectivo_fecha_contabilizacion);
+    //console.log(this.cancelacion_dispers_efectivo_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion_efectivo(event:any){
@@ -445,7 +445,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });
@@ -469,7 +469,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.cancelacion_dispers_especie_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cancelacion_dispers_especie_fecha_contabilizacion);
+    //console.log(this.cancelacion_dispers_especie_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion_especie(event:any){
@@ -525,7 +525,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               })
             }
           },
-          error => { console.log(error); }
+          error => { //console.log(error); }
         );
       }
     });

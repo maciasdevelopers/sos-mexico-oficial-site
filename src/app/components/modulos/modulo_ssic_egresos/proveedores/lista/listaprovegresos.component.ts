@@ -130,7 +130,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -316,7 +316,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -351,7 +351,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   
         // Seleccionamos la primera cámara (o puedes dar a elegir si hay varias)
         const cameraId = devices[0].id;
-        console.log('Cámara seleccionada:', cameraId);
+        //console.log('Cámara seleccionada:', cameraId);
   
         const html5QrCode = new Html5Qrcode("viewScannerQrRfcProv");
         
@@ -379,16 +379,16 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   }
 
   scanYesRfcProv(decodedText: any, decodedResult: any) {
-    console.log(`Scan result: ${decodedText}`, decodedResult);
+    //console.log(`Scan result: ${decodedText}`, decodedResult);
     this.validateQRcodeProv = true;
     this.window_prov_detalle_view = true;
     this.token_proveedor_info = decodedText;
   }
 
-  onScanErrorRfcProv(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorRfcProv(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   solicita_auth_prov(token_proveedor: any) {
-    console.log(token_proveedor);
+    //console.log(token_proveedor);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -423,7 +423,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
                 timer: 3000
               })
             }
-          }, error => { console.log(error); }
+          }, error => { //console.log(error); }
         );
       }
     })
@@ -472,7 +472,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {
@@ -519,7 +519,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {
@@ -566,7 +566,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {

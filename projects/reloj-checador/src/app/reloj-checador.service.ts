@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { Capacitor } from '@capacitor/core';
-import { global } from '../../../../src/app/servicios/global_ssic';
+import { RelojApiConfigService } from './reloj-api-config.service';
 
 export type TipoMarcacion = 'ENTRADA' | 'SALIDA_COMIDA' | 'REGRESO_COMIDA' | 'SALIDA';
 
@@ -94,13 +93,14 @@ export interface SolicitudAsistencia {
 
 @Injectable({ providedIn: 'root' })
 export class RelojChecadorService {
-  private readonly apiUrl = !Capacitor.isNativePlatform()
-    && ['localhost', '127.0.0.1'].includes(location.hostname)
-    ? '/api/'
-    : global.urlApi;
-  private readonly baseUrl = `${this.apiUrl}vhum_reloj_checador`;
+  private readonly baseUrl: string;
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(
+    private readonly http: HttpClient,
+    apiConfig: RelojApiConfigService
+  ) {
+    this.baseUrl = `${apiConfig.apiUrl}vhum_reloj_checador`;
+  }
 
   estado(): Observable<{ status: string } & RelojEstado> {
     return this.http.get<{ status: string } & RelojEstado>(`${this.baseUrl}/estado`);

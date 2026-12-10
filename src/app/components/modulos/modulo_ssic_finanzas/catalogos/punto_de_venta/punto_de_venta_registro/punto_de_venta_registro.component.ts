@@ -127,14 +127,14 @@ export class PuntoVentaRegistroComponent implements OnInit {
   listarEstablecimientos(){
     this.estabServ.listaEstablecimientoscomplete().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecimientos = response.listaEstablecimientos;
-          console.log(this.arrayEstablecimientos);
+          //console.log(this.arrayEstablecimientos);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -165,14 +165,14 @@ export class PuntoVentaRegistroComponent implements OnInit {
     if (folio_establecimiento != "---") {
       this.employServ.listaResponsables(folio_establecimiento).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           if (response.status == 'success') {
             this.listTrabajadoresRespons = response.personal;
             //console.log(this.listTrabajadoresRespons);
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       ); 
     } else {
@@ -180,18 +180,18 @@ export class PuntoVentaRegistroComponent implements OnInit {
         response => {
           if (response.status == 'success') {
             this.listTrabajadoresRespons = response.empleados;
-            console.log(this.listTrabajadoresRespons);
+            //console.log(this.listTrabajadoresRespons);
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
   }
 
   changeEmpleadoPuntoVenta(trabajador_token: string) {
-    console.log(trabajador_token);
+    //console.log(trabajador_token);
     var selectedTrabajador = document.getElementById("selectedTrabajador")
     const workerList = this.listTrabajadoresRespons.find((trab: any) => trab.token_empleado_vhum === trabajador_token);
     const validacion = trabajador_token != "" && typeof workerList !== 'undefined';
@@ -293,7 +293,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
         (item: any) => item.token_caja !== cja.token_caja
       );
     }
-    console.log('Cajas vinculadas:', this.pVentaModel.cajas_vinculadas);
+    //console.log('Cajas vinculadas:', this.pVentaModel.cajas_vinculadas);
   }
 
   decideVinculaBankAccounts(event: any) {
@@ -390,7 +390,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
                     }
                   },
                   error =>{
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -398,7 +398,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -409,7 +409,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -431,7 +431,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
         (item: any) => item.token_cuenta !== ctaBank.token_cuenta
       );
     }
-    console.log('Cuentas vinculadas:', this.pVentaModel.cuentas_banc_vinculadas);
+    //console.log('Cuentas vinculadas:', this.pVentaModel.cuentas_banc_vinculadas);
   }
 
   decideVinculaMonedElectr(event: any) {
@@ -516,7 +516,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
         (item: any) => item.token_cuentaMon !== monElect.token_cuentaMon
       );
     }
-    console.log('Monederos vinculados:', this.pVentaModel.monederos_electr_vinculados);
+    //console.log('Monederos vinculados:', this.pVentaModel.monederos_electr_vinculados);
   }
 
   decideVinculaDevices(event: any) {
@@ -599,7 +599,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
         (item: any) => item.token_dispositivos !== disp.token_dispositivos
       );
     }
-    console.log('Dispositivos vinculados:', this.pVentaModel.dispositivos_vinculados);
+    //console.log('Dispositivos vinculados:', this.pVentaModel.dispositivos_vinculados);
   }
 
   keyupPuntoVentaObservaciones(event:any){
@@ -707,7 +707,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

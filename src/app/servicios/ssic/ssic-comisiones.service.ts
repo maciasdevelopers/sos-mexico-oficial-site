@@ -109,7 +109,7 @@ export class SsicComisionesService {
 
   list_reem_salidas_comision(usuario_acreedor_token:any) :Observable<any>{
     let data = {"usuario_acreedor_token":usuario_acreedor_token};
-    console.log(data)
+    //console.log(data)
     return this._http.post(this.url+'comision_reem_listas',data)
     .pipe(catchError(this.handlerError));
   }

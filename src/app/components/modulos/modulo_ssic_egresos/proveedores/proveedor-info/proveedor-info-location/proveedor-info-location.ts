@@ -81,7 +81,7 @@ export class ProveedorInfoLocation {
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.dipomex_cod_postal_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
             this.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -162,7 +162,7 @@ export class ProveedorInfoLocation {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -259,7 +259,7 @@ export class ProveedorInfoLocation {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -86,7 +86,7 @@ export class ReclasificacionDesglose {
     this._comprServ.verDesgloseCompletoCompra(this.compra_seguimiento_token).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.compras_desglose = response.compra_info;
           response.compra_info.forEach((row: any) => {
             this.compra_moneda_code_registrada = row.compras_moneda_code;
@@ -123,7 +123,7 @@ export class ReclasificacionDesglose {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }

@@ -50,11 +50,11 @@ export class InventServComprasListaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaServiciosComprasTrue = response.datosServicio;
-          console.log(this.listaServiciosComprasTrue);
+          //console.log(this.listaServiciosComprasTrue);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -106,7 +106,7 @@ export class InventServComprasListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

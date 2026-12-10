@@ -89,7 +89,7 @@ export class NominaInfoDatosGenerales implements OnInit{
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.nomina_fecha_contabilizacion = validacion ? event.value : '';
     validacion && this.nomina_fecha_contabilizacion != nomina.nomina_fecha_contabilizacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.nomina_fecha_contabilizacion);
+    //console.log(this.nomina_fecha_contabilizacion);
   }
 
   keyupObservacionNomina(event:any,nomina: any){
@@ -144,7 +144,7 @@ export class NominaInfoDatosGenerales implements OnInit{
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

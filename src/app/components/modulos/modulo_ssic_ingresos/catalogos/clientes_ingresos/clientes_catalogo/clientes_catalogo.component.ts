@@ -119,7 +119,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     if (response.status === 'success') {
       response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
       this.list_clientes_general = response.clientes;
-      console.log(this.list_clientes_general)
+      //console.log(this.list_clientes_general)
       this.cd.detectChanges();
     } else {
       this.list_clientes_general = [];
@@ -248,7 +248,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     Html5Qrcode.getCameras().then(devices => {
       if (devices && devices.length) {
         cameraId = devices[0].id;
-        console.log(cameraId);
+        //console.log(cameraId);
       }
     }).catch(err => {
       // handle err
@@ -266,7 +266,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     this.tokenInfoCliente = decodedText;
   }
 
-  onScanErrorRfcCliente(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+  onScanErrorRfcCliente(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
   functViewClienteData(clienteData:any){
     this.windowInfoCliente = true;
@@ -310,7 +310,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -355,7 +355,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
             }
           },
           (error: any) => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -366,15 +366,15 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     this.view_bool_deleted_catalogos = false;
     this._clientServ.catalogoEliminadosClientes().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.view_bool_deleted_catalogos = true;
           this.catClientEliminados = response.clientes;
-          console.log(response.clientes);
+          //console.log(response.clientes);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -418,7 +418,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -464,7 +464,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -482,7 +482,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
 
   verBitacoraCliente(){
     // TODO: Implementar vista de bitácora de cliente
-    console.log("Ver bitácora de cliente");
+    //console.log("Ver bitácora de cliente");
   }
 
   descarga_excel_clientes_general() {

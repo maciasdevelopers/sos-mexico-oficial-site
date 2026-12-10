@@ -72,7 +72,7 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
     this.relInterna.mensajeSoliCancelEEGR$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_eegr_soli_cancelacion") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.list_cancel_soli.length === 0) this.ver_solicitudes_cancelacion('hoy');
         }
       }
@@ -149,12 +149,12 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
 
     this.eegrCancelServ.solicitud_cancelacion_compra(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.windowSoliCancelacionCompraInfo = true;
           this.desglose_solicitud_buy_cancel_ord_p = response.canceled_orden_pago; 
           this.desglose_solicitud_cancel_compra = response.data_compras;
-          console.log(this.desglose_solicitud_cancel_compra);
+          //console.log(this.desglose_solicitud_cancel_compra);
         } else {
           let translate_response = this.translate.instant(response.message);
           Swal.fire({
@@ -167,7 +167,7 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -184,8 +184,8 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelCompra(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -228,7 +228,7 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

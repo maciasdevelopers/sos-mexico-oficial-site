@@ -43,12 +43,12 @@ export class ProductosVmostradorRegistroComponent implements OnInit{
     this._medidasCat.inventUnidadesMedidaEnabledCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listaUMedida);
+          //console.log(response.listaUMedida);
           this.unidadMedidaCatalogoApi = response.listaUMedida;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -57,7 +57,7 @@ export class ProductosVmostradorRegistroComponent implements OnInit{
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
           /*
             "number": 784,
@@ -71,7 +71,7 @@ export class ProductosVmostradorRegistroComponent implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -213,7 +213,7 @@ export class ProductosVmostradorRegistroComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

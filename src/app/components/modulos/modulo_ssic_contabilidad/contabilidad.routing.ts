@@ -39,7 +39,7 @@ import { ContabilidadSolicitudesCancelacion } from "./contabilidad-solicitudes-c
 
 
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
   //politicas
   //{path:'politicas',component:ContabilidadPoliticasHomeComponent,canActivate:[AuthGuardService,ContabilidadGuard] },

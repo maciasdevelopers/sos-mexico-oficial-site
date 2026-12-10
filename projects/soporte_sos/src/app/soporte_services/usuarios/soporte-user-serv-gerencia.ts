@@ -46,7 +46,7 @@ export class SoporteUserServGerencia {
 
   user_permisos_gerencia_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(`${this.apiUrl}user_permisos_gerencia_acceso`,data)
     .pipe(catchError(this.handlerError));
   }

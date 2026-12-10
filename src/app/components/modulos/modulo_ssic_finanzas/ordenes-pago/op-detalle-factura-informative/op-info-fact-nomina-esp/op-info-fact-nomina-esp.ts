@@ -103,15 +103,15 @@ export class OpDetalleFactNomiESP implements OnChanges{
     const cambioFactura = changes['factura_token'];
     if (cambioFactura) {
       if (this.factura_token) {
-        console.log(this.factura_token);
+        //console.log(this.factura_token);
         this.nominas_especie_info_view = false;
         this.nominaServ.nominaEspecieDesgloseCompleto(this.factura_token).subscribe({
           next: (resp) => {
-            console.log(resp);
+            //console.log(resp);
             if (resp.status === 'success') {
               this.nominas_especie_info_view = true;
               this.data_nominas_especie = resp.reporte_nomina;
-              console.log(this.data_nominas_especie);
+              //console.log(this.data_nominas_especie);
               this.data_nominas_especie.forEach((row:any) => {
                 this.data_nominas_especie_desglose = row.desglose_completo;
               });

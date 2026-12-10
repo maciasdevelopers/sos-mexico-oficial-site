@@ -44,7 +44,7 @@ export class CentrosTrabajoService {
       "descripcion":centro_trab.centrotrab_descripcion,
       "ubicacion":centro_trab.centrotrab_ubicacion,
     });
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_registra_centro_trabajo',parametros, {headers: headers}).pipe(
@@ -55,7 +55,7 @@ export class CentrosTrabajoService {
   catalogoGeneralCentrosTrabajo(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_catalogos_centros_de_trabajo',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -64,7 +64,7 @@ export class CentrosTrabajoService {
 
   detalleCentroTrabajo(centrotrab_uuid:any):Observable<any>{
     let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"centrotrab_uuid":centrotrab_uuid,});
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_centros_de_trabajo_detalle',parametros, {headers: headers}).pipe(
@@ -84,7 +84,7 @@ export class CentrosTrabajoService {
       "descripcion":centro_trab.centrotrab_descripcion,
       "ubicacion":centro_trab.centrotrab_ubicacion,
     });
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_centros_de_trabajo_actualiza',parametros, {headers: headers}).pipe(
@@ -95,7 +95,7 @@ export class CentrosTrabajoService {
   catalogoCentrosTrabajoActivos(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_catalogos_centros_de_trabajo_activos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -105,7 +105,7 @@ export class CentrosTrabajoService {
   catalogoCentrosTrabajoEliminados(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_catalogos_centros_de_trabajo_eliminados',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -114,7 +114,7 @@ export class CentrosTrabajoService {
 
   altaCentroTrabajo(centrotrab_uuid:any):Observable<any>{
     let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"centrotrab_uuid":centrotrab_uuid});
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_alta_centro_trabajo',parametros, {headers: headers}).pipe(
@@ -124,7 +124,7 @@ export class CentrosTrabajoService {
 
   bajaCentroTrabajo(centrotrab_uuid:any,baja_motivo:any,fecha_contabilizacion:any):Observable<any>{
     let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"centrotrab_uuid":centrotrab_uuid,"baja_motivo":baja_motivo,"fecha_contabilizacion":fecha_contabilizacion});
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_baja_centro_trabajo',parametros, {headers: headers}).pipe(
@@ -135,7 +135,7 @@ export class CentrosTrabajoService {
   catalogoCentrosTrabajoInactivos(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_catalogos_centros_de_trabajo_inactivos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -144,7 +144,7 @@ export class CentrosTrabajoService {
 
   eliminaCentroTrabajo(centrotrab_uuid:any):Observable<any>{
     let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"centrotrab_uuid":centrotrab_uuid,});
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_elimina_centro_trabajo',parametros, {headers: headers}).pipe(
@@ -154,7 +154,7 @@ export class CentrosTrabajoService {
 
   restauraCentroTrabajo(centrotrab_uuid:any):Observable<any>{
     let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"centrotrab_uuid":centrotrab_uuid,});
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_restaura_centro_trabajo',parametros, {headers: headers}).pipe(
@@ -164,7 +164,7 @@ export class CentrosTrabajoService {
 
   eliminacionPermanenteCentroTrabajo(centrotrab_uuid:any):Observable<any>{
     let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"centrotrab_uuid":centrotrab_uuid,});
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_eliminacion_permanente_centro_trabajo',parametros, {headers: headers}).pipe(

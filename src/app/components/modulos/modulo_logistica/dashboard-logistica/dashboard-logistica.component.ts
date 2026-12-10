@@ -81,7 +81,7 @@ export class DashboardLogisticaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -115,7 +115,7 @@ export class DashboardLogisticaComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             )
           }
@@ -126,7 +126,7 @@ export class DashboardLogisticaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -135,12 +135,12 @@ export class DashboardLogisticaComponent implements OnInit {
     this.prodservice.notificacionesMin().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.notificaciones);
+          //console.log(response.notificaciones);
           this.arrayNotificaciones = response.notificaciones;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -149,12 +149,12 @@ export class DashboardLogisticaComponent implements OnInit {
     this.prodservice.notificacionesAll().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.notificaciones);
+          //console.log(response.notificaciones);
           this.arrayNotificaciones = response.notificaciones;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -163,7 +163,7 @@ export class DashboardLogisticaComponent implements OnInit {
     var dropdownNotificaciones = document.getElementById("listNotificaciones");
     if (dropdownNotificaciones?.classList.contains("active-listNotificaciones")) {
       this.arrayNotificaciones.length = 0;
-      console.log(this.arrayNotificaciones);
+      //console.log(this.arrayNotificaciones);
       dropdownNotificaciones?.classList.remove("active-listNotificaciones");
     } else {
       this.notificacionesMin();
@@ -175,7 +175,7 @@ export class DashboardLogisticaComponent implements OnInit {
     this.prodservice.verNotificacion(token_notificacion).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.respuesta);
+          //console.log(response.respuesta);
           if (this.arrayNotificaciones.length <= 5) {
             this.notificacionesMin();
           } else {
@@ -184,7 +184,7 @@ export class DashboardLogisticaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -218,7 +218,7 @@ export class DashboardLogisticaComponent implements OnInit {
     this.prodservice.listaOrdenesProduccLogistica().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.logisticaarrayOrdenes = response.ordenes;
           this.logisticaarrayOrdenesCompleted = response.completed;
           this.logisticaarrayOrdenesProdDel = response.deleted;
@@ -234,7 +234,7 @@ export class DashboardLogisticaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -339,7 +339,7 @@ export class DashboardLogisticaComponent implements OnInit {
       this.prodservice.confirmarRegistroAduana(token_produccion,token_solicitud,this.orden_conf_chofer,
         this.orden_conf_camion,this.orden_conf_placas,this.imagenEvidenciasReceptAduana).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
             setTimeout(function(){
@@ -368,7 +368,7 @@ export class DashboardLogisticaComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -386,7 +386,7 @@ export class DashboardLogisticaComponent implements OnInit {
       this.prodservice.confirmarRegistroAlmacen(token_produccion,token_solicitud,this.orden_conf_chofer,
         this.orden_conf_camion,this.orden_conf_placas,this.imagenEvidenciasReceptAduana).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
             setTimeout(function(){
@@ -415,7 +415,7 @@ export class DashboardLogisticaComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -473,7 +473,7 @@ export class DashboardLogisticaComponent implements OnInit {
     if (this.cantidad_descarga != "" && this.validator.filtroNum(this.cantidad_descarga) == true) {
       this.prodservice.confirmarDescargaLogistica(token_produccion,token_solicitud,this.cantidad_descarga,this.imagenEvidenciasDescarga).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
             setTimeout(function(){
@@ -498,7 +498,7 @@ export class DashboardLogisticaComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -568,7 +568,7 @@ export class DashboardLogisticaComponent implements OnInit {
     if (cantidad_new != "" && this.validator.filtroNum(cantidad_new) == true) {
       this.prodservice.entregalogisticatomaquilador(token_produccion,token_solicitud,cantidad_new,this.imagenEvidenciasEntregaToMaq).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
             setTimeout(function(){
@@ -593,7 +593,7 @@ export class DashboardLogisticaComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -642,7 +642,7 @@ export class DashboardLogisticaComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {

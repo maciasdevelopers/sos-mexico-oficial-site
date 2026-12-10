@@ -146,7 +146,7 @@ export class LoginComponent implements OnInit {
       },
       error:(err) => {
         $("#progress_login").addClass("noneView");
-        console.log('Error login:', err);
+        //console.log('Error login:', err);
         this.manejarErrorLogin(err || 'Error al iniciar sesión');
       }
     });
@@ -191,7 +191,7 @@ export class LoginComponent implements OnInit {
       this.usuario.token_device = data;
     });
     (window as any).receiveFCMToken = (token: string) => {
-      console.log('Token recibido desde Android:', token);
+      //console.log('Token recibido desde Android:', token);
       this.usuario.token_device = token;
     }
   }
@@ -204,10 +204,10 @@ export class LoginComponent implements OnInit {
   }
 
   onSendCodeVerif(form: { reset: () => void; }): void {
-    console.log(this.usuario);
+    //console.log(this.usuario);
     this.sentinela.sendCodePassUpdate(this.usuario, null).subscribe(//funciones de callback
       response => {
-        console.log(response);
+        //console.log(response);
         let translate_response = this.translate.instant(response.message);
         if (response.status == 'success') {
           let mensaje_serv = this.translate.instant(response.message);
@@ -224,7 +224,7 @@ export class LoginComponent implements OnInit {
           //emailjs.send(user['email'],contenidoHtml,parametros,'')
           emailjs.send('service_dejznyj', 'template_jpadj0q', parametros, 'H1Nl6vkZbsBm1MtNF')
             .then((response) => {
-              console.log("success", response.status, response.text);
+              //console.log("success", response.status, response.text);
               this.process_reset_pass = "one";
               this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: mensaje_serv });
             }, (err) => {
@@ -232,7 +232,7 @@ export class LoginComponent implements OnInit {
               this.usuario.email = "";
               this.email_user = "";
               this.user_token_text = "";
-              console.log("falla", err);
+              //console.log("falla", err);
               Swal.fire({
                 position: 'top-end',
                 icon: 'warning',
@@ -249,7 +249,7 @@ export class LoginComponent implements OnInit {
         //form.reset();
       },
       error => {
-        console.log(<any>error);
+        //console.log(<any>error);
       }
     );
   }
@@ -262,10 +262,10 @@ export class LoginComponent implements OnInit {
   }
 
   onVerifiyCodeVerif() {
-    console.log(this.usuario);
+    //console.log(this.usuario);
     this.sentinela.verifCodePassUpdate(this.user_token_text, this.code_verif_txt).subscribe(//funciones de callback
       response => {
-        console.log(response);
+        //console.log(response);
         let translate_response = this.translate.instant(response.message);
         if (response.status == 'success') {
           this.process_reset_pass = "two";
@@ -283,7 +283,7 @@ export class LoginComponent implements OnInit {
         //form.reset();
       },
       error => {
-        console.log(<any>error);
+        //console.log(<any>error);
       }
     );
   }
@@ -378,7 +378,7 @@ export class LoginComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

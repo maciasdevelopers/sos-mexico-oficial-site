@@ -60,7 +60,7 @@ export class TECIAltaDeviceComponent implements OnInit {
 
     this.dispositivo.listaTipoDispositivo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayTipoDips = response.dispositivo;
           
@@ -68,19 +68,19 @@ export class TECIAltaDeviceComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
 
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayCajaMonedero = response.caja;
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -91,7 +91,7 @@ export class TECIAltaDeviceComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -102,7 +102,7 @@ export class TECIAltaDeviceComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -115,7 +115,7 @@ export class TECIAltaDeviceComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -124,7 +124,7 @@ export class TECIAltaDeviceComponent implements OnInit {
   validaTipoDisp(event:any,modelDtCuenta:any){
     if (event.value != '') {
       modelDtCuenta.tipo_dispositivo = event.value;
-      console.log(this.dispositiv);
+      //console.log(this.dispositiv);
     }
   }
 
@@ -134,7 +134,7 @@ export class TECIAltaDeviceComponent implements OnInit {
     } else {
       this.validator.correctoInput(event,"Alias");
       modelDtCuenta.alias_dispositivo = event.value;
-      console.log(this.dispositiv);
+      //console.log(this.dispositiv);
     }
   }
 
@@ -144,14 +144,14 @@ export class TECIAltaDeviceComponent implements OnInit {
     } else {
       this.validator.correctoInput(event,"No. serie");
       modelDtCuenta.serie = event.value;
-      console.log(this.dispositiv);
+      //console.log(this.dispositiv);
     }
   }
 
   validaVigencia(event:any,modelDtCuenta:any){
     if (event.value != '') {
       modelDtCuenta.vigencia = event.value;
-      console.log(modelDtCuenta);
+      //console.log(modelDtCuenta);
     }
   }
 
@@ -159,28 +159,28 @@ export class TECIAltaDeviceComponent implements OnInit {
     if(event.value !=''){
       modelo.token_caja = event.value;
     }
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectCuentaDisp(event:any,modelo:any){
     if(event.value !=''){
       modelo.token_cuentaBanc = event.value;
     }
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectMonederoDisp(event:any,modelo:any){
     if(event.value !=''){
       modelo.token_monElect = event.value;
     }
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectResponsDisp(event:any,modelo:any){
     if(event.value !=''){
       modelo.token_responsable = event.value;
     }
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   regDispositivo(form:{reset:() => void;}):void{
@@ -219,7 +219,7 @@ export class TECIAltaDeviceComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         )

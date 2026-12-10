@@ -245,11 +245,11 @@ export class TercReemListasComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listReembolsosTrue = response.list_reem;
-          console.log(this.listReembolsosTrue);
+          //console.log(this.listReembolsosTrue);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -259,17 +259,17 @@ export class TercReemListasComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listReembolsosDeleted = response.list_reem;
-          console.log(this.listReembolsosDeleted);
+          //console.log(this.listReembolsosDeleted);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
 
   deshabilitarReembolso(token_reem: any) {
-    console.log(token_reem);
+    //console.log(token_reem);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -385,7 +385,7 @@ export class TercReemListasComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -444,7 +444,7 @@ export class TercReemListasComponent implements OnInit {
   }
 
   select_evidencias_pago(name_documento: any, extension: any, html_doc: any) {
-    console.log(extension);
+    //console.log(extension);
     this.name_view_evd = name_documento;
     this.html_type_evd = extension;
     if (extension == "pdf") {
@@ -458,7 +458,7 @@ export class TercReemListasComponent implements OnInit {
 
   cargaXmlReem(e: any, objeto: any, tkn_prov: any, rfc_prov: any, moneda: any, moneda_decimales: any): void {
     const doc_xml = objeto.files[0];
-    console.log(doc_xml.name);
+    //console.log(doc_xml.name);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
     validacion_xml ? this.lecturaInternaXML(objeto, tkn_prov, rfc_prov, moneda, moneda_decimales) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
@@ -500,7 +500,7 @@ export class TercReemListasComponent implements OnInit {
   }
 
   revisa_emisor_proveedor_registrado(objeto: any, tkn_prov: any, rfc_prov: any) {
-    console.log(rfc_prov);
+    //console.log(rfc_prov);
     let validaprv = rfc_prov.toUpperCase() === this.newFaseDOS.dataCFDI_emisor_Rfc;
     this.newFaseDOS.dataCFDI_emisor_Rfc_registrado = validaprv ? true : false;
     this.newFaseDOS.dataCFDI_emisor_Token = tkn_prov;
@@ -566,7 +566,7 @@ export class TercReemListasComponent implements OnInit {
 
   lecturaInternaXML(objeto: any, tkn_prov: any, rfc_prov: any, moneda: any, moneda_decimales: any) {
     this.newFaseDOS.dataCFDI_comprobante = [];
-    console.log("lectura comienza");
+    //console.log("lectura comienza");
     this.limpiaXMLData();
     if (this.imagenEvidenciaXml) {
       const reader = new FileReader();
@@ -639,16 +639,16 @@ export class TercReemListasComponent implements OnInit {
                       this.newFaseDOS.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
                       const validaMoneda = moneda === this.newFaseDOS.dataCFDI_comprobante_Moneda;
                       this.newFaseDOS.dataCFDI_comprobante_MoneDecimales = validaMoneda ? moneda_decimales : '';
-                      console.log("dataCFDI_comprobante_MoneDecimales " + this.newFaseDOS.dataCFDI_comprobante_MoneDecimales);
-                      console.log(this.newFaseDOS.dataCFDI_comprobante);
+                      //console.log("dataCFDI_comprobante_MoneDecimales " + this.newFaseDOS.dataCFDI_comprobante_MoneDecimales);
+                      //console.log(this.newFaseDOS.dataCFDI_comprobante);
 
                       var num_lista = 1;
                       nodo_conceptos.forEach(child => {
                         const raiz_conceptos: any = child.children();
-                        console.log(raiz_conceptos);
+                        //console.log(raiz_conceptos);
                         var list_conceptos: any = [];
                         raiz_conceptos.forEach((cChild: any) => {
-                          console.log(cChild.getAttribute("Cantidad"));
+                          //console.log(cChild.getAttribute("Cantidad"));
                           var list_impuestos: any = [];
                           var list_retenciones: any = [];
                           var total_retenciones: number = 0;
@@ -660,7 +660,7 @@ export class TercReemListasComponent implements OnInit {
                           nodo_impuestos.forEach((iChild: any) => {
                             const interior_nodo = iChild.children();
                             interior_nodo.forEach((iChild: any) => {
-                              console.log(iChild.name());
+                              //console.log(iChild.name());
                               let iNodo_name = iChild.name();
 
                               if (iNodo_name == "cfdi:Retenciones") {
@@ -676,7 +676,7 @@ export class TercReemListasComponent implements OnInit {
                                     "impuesto_relacionado": "",
                                     "impuesto_relacion_nombre": "",
                                   });
-                                  console.log(rtChild.getAttribute("Base"));
+                                  //console.log(rtChild.getAttribute("Base"));
                                   ++ret_id;
                                 });
                               }
@@ -694,7 +694,7 @@ export class TercReemListasComponent implements OnInit {
                                     "impuesto_relacionado": "",
                                     "impuesto_relacion_nombre": "",
                                   });
-                                  console.log(rtChild.getAttribute("Base"));
+                                  //console.log(rtChild.getAttribute("Base"));
                                   ++tras_id;
                                 });
                               }
@@ -709,10 +709,10 @@ export class TercReemListasComponent implements OnInit {
                           var cantidadPartida = cChild.getAttribute("Cantidad") ? cChild.getAttribute("Cantidad") : 0;
                           var valorUnitarioPartida = cChild.getAttribute("ValorUnitario") ? cChild.getAttribute("ValorUnitario").toString() : 0;
                           var descuentoPartida = cChild.getAttribute("Descuento") ? cChild.getAttribute("Descuento").toString() : 0;
-                          console.log(cChild.getAttribute("Importe"));
-                          console.log(descuentoPartida);
-                          console.log(total_traslados.toString());
-                          console.log(total_retenciones.toString());
+                          //console.log(cChild.getAttribute("Importe"));
+                          //console.log(descuentoPartida);
+                          //console.log(total_traslados.toString());
+                          //console.log(total_retenciones.toString());
 
                           list_retenciones.forEach((ret: any) => {
                             if (ret.TipoFactor == "Exento") {
@@ -720,7 +720,7 @@ export class TercReemListasComponent implements OnInit {
                             } else {
                               total_retenciones += parseFloat(ret.Importe);
                             }
-                            console.log(total_retenciones);
+                            //console.log(total_retenciones);
                           });
 
                           list_traslados.forEach((tras: any) => {
@@ -729,9 +729,9 @@ export class TercReemListasComponent implements OnInit {
                             } else {
                               total_traslados += parseFloat(tras.Importe);
                             }
-                            console.log(total_traslados);
+                            //console.log(total_traslados);
                           });
-                          console.log(descuentoPartida);
+                          //console.log(descuentoPartida);
                           const cfdiSubtotal = parseFloat(cChild.getAttribute("Importe")) - parseFloat(descuentoPartida) + parseFloat(total_traslados.toString()) - parseFloat(total_retenciones.toString());
                           const expandRowsRetenciones: { [s: string]: boolean } = {};
                           const expandRowsTraslados: { [s: string]: boolean } = {};
@@ -847,7 +847,7 @@ export class TercReemListasComponent implements OnInit {
 
                       nodo_impuestos.forEach(child => {
                         const raiz_impuestos: any = child.children();
-                        console.log(raiz_impuestos);
+                        //console.log(raiz_impuestos);
 
                         this.newFaseDOS.dataCFDI_impuestos_retenidos_total = child.hasAttribute("TotalImpuestosRetenidos") ? parseFloat(child.getAttribute('TotalImpuestosRetenidos')) : 0;
                         this.newFaseDOS.dataCFDI_impuestos_retenidos_lista = [];
@@ -863,7 +863,7 @@ export class TercReemListasComponent implements OnInit {
                                 "TasaOCuota": rtChild.getAttribute("TasaOCuota"),
                                 "Importe": rtChild.getAttribute("Importe"),
                               });
-                              console.log(rtChild.getAttribute("Base"));
+                              //console.log(rtChild.getAttribute("Base"));
                             });
                           }
                         });
@@ -882,7 +882,7 @@ export class TercReemListasComponent implements OnInit {
                                 "TasaOCuota": rtChild.getAttribute("TasaOCuota"),
                                 "Importe": rtChild.getAttribute("Importe"),
                               });
-                              console.log(rtChild.getAttribute("Base"));
+                              //console.log(rtChild.getAttribute("Base"));
                             });
                           }
                         });
@@ -901,7 +901,7 @@ export class TercReemListasComponent implements OnInit {
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               );
             } else {
@@ -1058,7 +1058,7 @@ export class TercReemListasComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsReemAnexos.push(file,droppedFile.relativePath);
           var nameFile = file.name;
           if (file.size <= 2000000 && this.validator.filtroTipoArchivo(file.type) == true) {
@@ -1086,18 +1086,18 @@ export class TercReemListasComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log("docsReemAnexos.length " + this.docsReemAnexos.length);
+    //console.log("docsReemAnexos.length " + this.docsReemAnexos.length);
   }
 
   public fileOverReem(event: any, posicion: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveReem(event: any, posicion: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosReem(posicion: any) {
@@ -1115,7 +1115,7 @@ export class TercReemListasComponent implements OnInit {
         if (result.isConfirmed) {
           this.docsReemAnexos.splice(posicion, 1);
           this.filesReem.splice(posicion, 1);
-          console.log(this.docsReemAnexos.length);
+          //console.log(this.docsReemAnexos.length);
         }
       }
     );

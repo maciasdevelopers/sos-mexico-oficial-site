@@ -795,7 +795,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
     this.recargaListaCuentaBancaria();
@@ -807,18 +807,18 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       response =>{
         if (response.status == 'success') {
           this.arrayCuentBanc = response.cuentas;
-          console.log(response.cuentas);
+          //console.log(response.cuentas);
           for (let i = 0; i < response.cuentas.length; i++) {
-            console.log(response.cuentas[i]['cuenta']);
+            //console.log(response.cuentas[i]['cuenta']);
             var cuuentaCifrado = this.encryptor.esclavo_strong(response.cuentas[i]['cuenta']);
-            console.log(cuuentaCifrado);
+            //console.log(cuuentaCifrado);
             this.arrayCuentBanc[i]['cuenta'] = cuuentaCifrado.replace(cuuentaCifrado.substring(cuuentaCifrado.length-4,0),'**** **** **** ');
             //console.log(this.arrayCuentBanc[i]['cuenta']);
           }
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -826,18 +826,18 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       response =>{
         if (response.status == 'success') {
           this.arrayCuentBankDelet = response.cuentas
-          console.log(response.cuentas);
+          //console.log(response.cuentas);
           for (let i = 0; i < response.cuentas.length; i++) {
-            console.log(response.cuentas[i]['cuenta']);
+            //console.log(response.cuentas[i]['cuenta']);
             var cuuentaCifrado = this.encryptor.esclavo_strong(response.cuentas[i]['cuenta']);
-            console.log(cuuentaCifrado);
+            //console.log(cuuentaCifrado);
             this.arrayCuentBankDelet[i]['cuenta'] = cuuentaCifrado.replace(cuuentaCifrado.substring(cuuentaCifrado.length-4,0),'**** **** **** ');
             //console.log(this.arrayCuentBankDelet[i]['cuenta']);
           }
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -847,7 +847,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     Html5Qrcode.getCameras().then(devices => {
       if (devices && devices.length) {
         cameraId = devices[0].id;
-        console.log(cameraId);
+        //console.log(cameraId);
       }
     }).catch(err => {
       // handle err
@@ -858,7 +858,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   }
 
   scanYesDevice(decodedText:any, decodedResult:any) {
-    console.log(`Scan result: ${decodedText}`, decodedResult);
+    //console.log(`Scan result: ${decodedText}`, decodedResult);
     this.validateQRcodeCuentaBanc = true;
     global.imagenUrlQrDispositivoTes = decodedText;
     Swal.fire({
@@ -869,7 +869,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       timer: 3000
     })
   }
-  onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
   functViewCuenta(event:any,token_cuenta:any){
     //alert(tknCuenta);
@@ -877,13 +877,13 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       response => {
         //console.log(response.status);
         if (response.status == 'success') {
-          console.log(response.cuenta);
+          //console.log(response.cuenta);
           this.arrayDetListCuenta = response.cuenta;
           
 
           this.tokenNewBanco = this.arrayDetListCuenta[0]['tokenBanco'];
           this.claveNewBanco = this.arrayDetListCuenta[0]['clave'];
-          console.log(this.arrayDetListCuenta[0]['tokenBanco']);
+          //console.log(this.arrayDetListCuenta[0]['tokenBanco']);
 
           this.arrayContractAccount = this.arrayDetListCuenta[0]['contrato'];
           this.contratoDetalle = this.arrayContractAccount[0]['no_contrato'];
@@ -920,7 +920,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -928,8 +928,8 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   verNoContrato(event:any){
     if (this.arrayContractAccount[0]['status'] == false) {
       this.arrayContractAccount[0]['status'] = true;
-      console.log(this.arrayContractAccount[0]['status']);
-      console.log(this.arrayContractAccount[0]['no_contrato']);
+      //console.log(this.arrayContractAccount[0]['status']);
+      //console.log(this.arrayContractAccount[0]['no_contrato']);
       this.contratoDetalle = this.arrayContractAccount[0]['no_contrato'];
       let contractCifrado:any = this.encryptor.esclavo(this.contratoDetalle);
       this.contratoDetalle = contractCifrado;
@@ -950,8 +950,8 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   verNoCuenta(event:any){
     if (this.arrayCuentaAccount[0]['status'] == false) {
       this.arrayCuentaAccount[0]['status'] = true;
-      console.log(this.arrayCuentaAccount[0]['status']);
-      console.log(this.arrayCuentaAccount[0]['no_cuenta']);
+      //console.log(this.arrayCuentaAccount[0]['status']);
+      //console.log(this.arrayCuentaAccount[0]['no_cuenta']);
       this.cuentaDetalle = this.arrayCuentaAccount[0]['no_cuenta'];
       let cuentaCifrado:any = this.encryptor.esclavo(this.cuentaDetalle);
       this.cuentaDetalle = cuentaCifrado;
@@ -972,8 +972,8 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   verNoClabeInter(event:any){
     if (this.arrayClabeInterAccount[0]['status'] == false) {
       this.arrayClabeInterAccount[0]['status'] = true;
-      console.log(this.arrayClabeInterAccount[0]['status']);
-      console.log(this.arrayClabeInterAccount[0]['clabe_inter']);
+      //console.log(this.arrayClabeInterAccount[0]['status']);
+      //console.log(this.arrayClabeInterAccount[0]['clabe_inter']);
       this.clabeInterDetalle = this.arrayClabeInterAccount[0]['clabe_inter'];
       let clabeInterCifrado:any = this.encryptor.esclavo(this.clabeInterDetalle);
       this.clabeInterDetalle = clabeInterCifrado;
@@ -1147,7 +1147,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     alert("moneda "+event.value);
     if(event.value != ''){
       this.txtMonedaCuenta = event.value;
-      console.log(this.txtMonedaCuenta);
+      //console.log(this.txtMonedaCuenta);
     } else {
       Swal.fire({
         position:'center',
@@ -1227,7 +1227,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         if (this.selectDetManCuenta != '' && this.referenceDetManjCuent != '') {
           this.arrayDetalleAdicional.push({"clave":this.selectDetManCuenta,"valor":this.referenceDetManjCuent});
           this.perfCuentBanc.opciones_adicionales = this.arrayDetalleAdicional;
-          console.log(this.perfCuentBanc.opciones_adicionales);
+          //console.log(this.perfCuentBanc.opciones_adicionales);
           $(".txtReferencia").val('');
         }
       }
@@ -1305,7 +1305,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
         Swal.fire(
@@ -1332,7 +1332,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       if (result.isConfirmed) {
         this.cuentaBan.deleteCuentaBancaria(token_cuenta).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaCuentaBancaria();
@@ -1355,7 +1355,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1378,7 +1378,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         let tknCuenta = $(event).parent("div.back").find("input.txtCuentaBanc").val();
         this.cuentaBan.restauraCuentaBancaria(token_cuenta).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaCuentaBancaria();
@@ -1401,7 +1401,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1424,7 +1424,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         let tknCuenta = $(event).parent("div.back").find("input.txtCuentaBanc").val();
         this.cuentaBan.eliminaPermCuentaBancaria(token_cuenta).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaCuentaBancaria();
@@ -1448,7 +1448,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }

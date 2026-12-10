@@ -85,11 +85,11 @@ export class CatalogoLoteInventComponent implements OnInit {
         this.view_lista_lotes = true;
         if (response.status == 'success') {
           this.listLotesTrue = response.datosLote;
-          console.log(this.listLotesTrue);
+          //console.log(this.listLotesTrue);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -104,11 +104,11 @@ export class CatalogoLoteInventComponent implements OnInit {
     this.loteServ.listaLotesDetalle(token_lote).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosLote);
+          //console.log(response.datosLote);
           this.datosDetalleLote = response.datosLote;
           const pos_index = this.listLotesTrue.findIndex((row:any) => row.token_lote == token_lote);
           this.listLotesTrue[pos_index]["contenido"] = response.datosLote;
-          console.log(this.listLotesTrue[pos_index]);
+          //console.log(this.listLotesTrue[pos_index]);
 
           this.modelLoteDetail.token_lote = response.datosLote[0]['token_lote'];
           this.modelLoteDetail.fechaLote = response.datosLote[0]['fecha_lote'];
@@ -122,7 +122,7 @@ export class CatalogoLoteInventComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -164,12 +164,12 @@ export class CatalogoLoteInventComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelLote)
+    //console.log(this.modelLote)
   }
 
   listaLotesDeleted(){
@@ -179,11 +179,11 @@ export class CatalogoLoteInventComponent implements OnInit {
         this.view_lotes_deleted = true;
         if (response.status == 'success') {
           this.arrayLotesDel = response.datosLote;
-          console.log(this.arrayLotesDel);
+          //console.log(this.arrayLotesDel);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -225,12 +225,12 @@ export class CatalogoLoteInventComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelLote)
+    //console.log(this.modelLote)
   }
 
   btnDelLoteListaPape(token_lote:any){
@@ -270,19 +270,19 @@ export class CatalogoLoteInventComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelLote)
+    //console.log(this.modelLote)
   }
 
 //registro
   checkFechaLote(event:any){
     let validacion = event.value != '' && this.validator.filtroFecha(event.value) == true;
     this.modelLote.fechaLote = validacion ? event.value : '';
-    console.log(this.modelLote.fechaLote)
+    //console.log(this.modelLote.fechaLote)
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -359,7 +359,7 @@ export class CatalogoLoteInventComponent implements OnInit {
     })
   }
 
-  onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
   get verificaData(): boolean{
     //console.log("validarty "+this.modelLote.fechaLote+" "+this.modelLote.numeroLote)
@@ -413,11 +413,11 @@ export class CatalogoLoteInventComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelLote)
+    //console.log(this.modelLote)
   }
 }

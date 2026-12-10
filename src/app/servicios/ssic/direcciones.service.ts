@@ -35,7 +35,7 @@ export class DireccionesService {
   postCodPostalDipomex(cod_postal:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"clave_cod_postal":cod_postal});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     let data = {"clave_cod_postal":cod_postal};
     return this.httpcliente.post(this.url+'dipomexcpostales',parametros, {headers: headers}).pipe(
@@ -47,7 +47,7 @@ export class DireccionesService {
     //https://my.locationiq.com/dashboard#playground
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"direccion":direccion});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'location_iq_dir',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -57,7 +57,7 @@ export class DireccionesService {
   postCodPostales(cod_postal:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"clave":cod_postal});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'postcpostales',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -77,7 +77,7 @@ export class DireccionesService {
   getEntidadFed(cod_postal:any,colonia:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"cod_postal":cod_postal,"token_colonia":colonia});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'getselectentfed',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)

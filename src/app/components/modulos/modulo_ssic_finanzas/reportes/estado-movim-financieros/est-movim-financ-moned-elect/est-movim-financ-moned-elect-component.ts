@@ -81,13 +81,13 @@ export class EstadoMovimientosFinancierosMonedElectComponent implements OnInit {
   listarMonederosElect(){
     this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response =>{
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.listMonederoElectro = response.monedero;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -139,7 +139,7 @@ export class EstadoMovimientosFinancierosMonedElectComponent implements OnInit {
   verMovimientosMonedero(){
     this.mov_finan.listMovimFinanMonederoElectronico(this.monedero_token,this.mov_monedero_periodo_inicio,this.mov_monedero_periodo_fin).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           const lmoned = this.listMonederoElectro.find((row: any) => row.token_cuentaMon === this.monedero_token);
           this.name_monedero = lmoned.cuenta_monedero;
@@ -154,7 +154,7 @@ export class EstadoMovimientosFinancierosMonedElectComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }

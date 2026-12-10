@@ -83,11 +83,11 @@ export class ListaPedimentoEgresosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaPedimentosTrue = response.datosPedimento;
-          console.log(this.listaPedimentosTrue);
+          //console.log(this.listaPedimentosTrue);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -101,7 +101,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
     this.pedimServ.listapedimentosDetalle(token_pedimento).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosPedimento);
+          //console.log(response.datosPedimento);
           const index_ped = this.listaPedimentosTrue.findIndex((row:any) => row.token_pedimento === token_pedimento);
           this.listaPedimentosTrue[index_ped]["detalle"] = response.datosPedimento;
           this.modelDetailPedim.token_pedimento = response.datosPedimento[0]['token_pedimento'];
@@ -117,7 +117,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -159,12 +159,12 @@ export class ListaPedimentoEgresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelPedim)
+    //console.log(this.modelPedim)
   }
 
   pedimentosDeletedList(){
@@ -172,11 +172,11 @@ export class ListaPedimentoEgresosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaPedimentosDeleted = response.datosPedimento;
-          console.log(this.listaPedimentosDeleted);
+          //console.log(this.listaPedimentosDeleted);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -218,12 +218,12 @@ export class ListaPedimentoEgresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelPedim)
+    //console.log(this.modelPedim)
   }
 
   btnDelPedimListaPape(token_pedimento:any){
@@ -263,12 +263,12 @@ export class ListaPedimentoEgresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelPedim)
+    //console.log(this.modelPedim)
   }
 
 //registro
@@ -357,7 +357,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
     })
   }
 
-  onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
   get verificaData(): boolean{
     return (this.modelPedim.fechaPedim != '' && this.modelPedim.numeroPedim != '' && this.modelPedim.aduana != '' && this.modelPedim.comentarios != '');
@@ -410,11 +410,11 @@ export class ListaPedimentoEgresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
     })
-    console.log(this.modelPedim)
+    //console.log(this.modelPedim)
   }
 }

@@ -85,7 +85,7 @@ export class OpCatalogoConcluidas implements OnInit, OnDestroy {
     this.relInterna.mensajeOrdPagoSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_concluidas") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.ordenes_pago_concluidas_lista.length === 0) this.ver_ordenes_pago_concluidas('hoy');
         }
       }
@@ -189,7 +189,7 @@ export class OpCatalogoConcluidas implements OnInit, OnDestroy {
     this.pagos_realizados_view = false;
     this.ordenPago.desglosePagoRealizado(token_pagos).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.pagos_realizados_array = response.pagos_realizados;
           this.pagos_realizados_view = true;
@@ -205,7 +205,7 @@ export class OpCatalogoConcluidas implements OnInit, OnDestroy {
           })
         }
       },
-      error => {console.log(error);}
+      error => {//console.log(error);}
     );
   }
 

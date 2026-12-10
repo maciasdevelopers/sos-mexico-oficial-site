@@ -2,8 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, of, switchMap, tap, throwError } from 'rxjs';
 import * as CryptoJS from 'crypto-js';
-import { Capacitor } from '@capacitor/core';
-import { global } from '../../../../src/app/servicios/global_ssic';
+import { RelojApiConfigService } from './reloj-api-config.service';
 
 export interface EmpresaVinculada {
   empresa_token: string;
@@ -20,12 +19,14 @@ interface LoginResponse {
 
 @Injectable({ providedIn: 'root' })
 export class RelojAuthService {
-  private readonly apiUrl = !Capacitor.isNativePlatform()
-    && ['localhost', '127.0.0.1'].includes(location.hostname)
-    ? '/api/'
-    : global.urlApi;
+  private readonly apiUrl: string;
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(
+    private readonly http: HttpClient,
+    apiConfig: RelojApiConfigService
+  ) {
+    this.apiUrl = apiConfig.apiUrl;
+  }
 
   get hasUserSession(): boolean {
     return !!sessionStorage.getItem('reloj_inside_session_code');

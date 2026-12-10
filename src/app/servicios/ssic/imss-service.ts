@@ -78,7 +78,7 @@ export class ImssService {
 
   desglose_aportacion_seg_social(aport_ssocial_token:any): Observable<any>{
     let data = {"aport_ssocial_token":aport_ssocial_token};
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(this.url+'valor_humano_aportaciones_seguridad_social_desglose',data)
     .pipe(catchError(this.handlerError));
   }

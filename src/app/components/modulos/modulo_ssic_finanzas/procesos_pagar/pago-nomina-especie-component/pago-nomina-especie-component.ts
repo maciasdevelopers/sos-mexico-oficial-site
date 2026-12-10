@@ -128,13 +128,13 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
   showCajasRegistradas() {
     this._cajServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.listaCajasRegistradas = response.caja;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -147,7 +147,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -155,13 +155,13 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
   getMonederosElectronicos() {
     this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.listaCuentasMonederoElectronico = response.monedero;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -171,7 +171,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -186,7 +186,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
         this.ordenPago.pagoNominaEspecieDesglose(this.orden_de_pago, this.nominas_especie).pipe(takeUntil(this.destruir$)).subscribe(
           response => {
             if (response.status == 'success') {
-              console.log(response);
+              //console.log(response);
               this.orden_pago_nomina_especie_form = true;
               this.limpiaSeccionPagos();
               this.ordenes_pago_listaProceso = response.desglose;
@@ -197,7 +197,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -217,7 +217,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     this.pay_order_moneda_code = "";
     this.pay_order_moneda_decimales = 0;
     //this.validator.limpiaInputRow(document.getElementById("selectedMonedaCode"));
-    console.log("selectedMonedaCode");
+    //console.log("selectedMonedaCode");
     this.pay_order_tipo_cambio = 1.00;
     //this.validator.limpiaInputRow(document.getElementById("pagos_tipo_cambio"));
     //$("#pagos_tipo_cambio").val(this.pay_order_tipo_cambio);
@@ -346,7 +346,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
       const montoFila = parseFloat(row.importe_por_pagar || 0) || 0;
       return acc + montoFila;
     }, 0);
-    console.log(total);
+    //console.log(total);
 
     // 2. Redondeo seguro a 2 decimales para evitar residuos (ej. 1500.0000000000002)
     return Math.round(total * 100) / 100;
@@ -392,7 +392,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     const saldo_restante = parseFloat((payOrderImporteValido - total_por_pagar).toFixed(numeroDecimales));
     
     // Este log ahora sí te va a pintar 0 en lugar de -3.63e-12
-    console.log('Saldo Restante Corregido:', saldo_restante);
+    //console.log('Saldo Restante Corregido:', saldo_restante);
     
     // 4. Construir el formato de Numeral
     const formatoNumeral = numeroDecimales > 0 ? `0,0.${'0'.repeat(numeroDecimales)}` : '0,0';
@@ -416,7 +416,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     });
 
     const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
-    console.log(cuent_list.length);
+    //console.log(cuent_list.length);
     cuent_list.forEach((account: any) => {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
       suma_order_importe += aplicar;
@@ -429,7 +429,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     });
 
     this.pay_order_importe = suma_order_importe + parseFloat(this.pay_importe.toString());
-    console.log(this.pay_order_importe);
+    //console.log(this.pay_order_importe);
     if (this.ordenes_pago_listaProceso.length == 1) {
       let ord = this.ordenes_pago_listaProceso[0];
       ord.importe_por_pagar = this.pay_order_importe > ord.importe_restante ? ord.importe_restante : this.pay_order_importe;
@@ -457,11 +457,11 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
     this.pay_order_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.pay_order_fecha_contabilizacion);
+    //console.log(this.pay_order_fecha_contabilizacion);
   }
 
   changeMonedaPagoSave(opcion: any) {
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     this.pay_order_moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
@@ -488,7 +488,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     const validacion = token_caja != "" && typeof caja !== 'undefined';
     caja.select_for_pagos = validacion ? event.checked : false;
     caja.monto_aplicar = validacion && caja.saldofloat < this.ordenes_pago_adeudo() ? caja.saldofloat : 0;
-    console.log(caja);
+    //console.log(caja);
     this.aumentaImporteAll();
   }
 
@@ -498,7 +498,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     caja_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumentaImporteAll() : null;
-    console.log(caja_list);
+    //console.log(caja_list);
   }
 
   //CuentasBancarias
@@ -507,7 +507,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     const validacion = token_cuenta != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
     cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumentaImporteAll();
   }
 
@@ -534,7 +534,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -542,7 +542,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -553,7 +553,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -566,7 +566,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     cuent_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumentaImporteAll() : null;
-    console.log(cuent_list);
+    //console.log(cuent_list);
   }
 
   //MonederoElectronico
@@ -575,7 +575,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     const validacion = token_cuentaMon != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
     cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumentaImporteAll();
   }
 
@@ -585,7 +585,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     moned.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumentaImporteAll() : null;
-    console.log(moned);
+    //console.log(moned);
   }
   
   keyupOrdenPImporteEspeciePorPagar(event: any, token_especie_desglose: any) {
@@ -613,11 +613,11 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsOrdPayAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.ordPayAnexosNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -653,18 +653,18 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsOrdPayAnexos.length);
+    //console.log(this.docsOrdPayAnexos.length);
   }
 
   public fileOverPagoOrden(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeavePagoOrden(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosPagoOrden(posicion: any) {
@@ -683,7 +683,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
           this.filespayOrder.splice(posicion, 1);
           this.docsOrdPayAnexos.splice(posicion, 1);
           this.ordPayAnexosNames.splice(posicion, 1);
-          console.log(this.docsOrdPayAnexos.length);
+          //console.log(this.docsOrdPayAnexos.length);
         }
       }
     );

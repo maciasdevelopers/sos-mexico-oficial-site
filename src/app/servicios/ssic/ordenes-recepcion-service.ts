@@ -28,7 +28,7 @@ export class OrdenesRecepcionService {
   }
 
   detalleOrdenRecepcion(orden_recepcion: any): Observable<any> {
-    console.log(orden_recepcion)
+    //console.log(orden_recepcion)
     let data = {"orden_recepcion": orden_recepcion};
     return this._httpClient.post(this.url + 'egresos_compras_detallecompras_recep', data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
@@ -47,7 +47,7 @@ export class OrdenesRecepcionService {
   establecePeriodoEspera(token_compras: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'egresos_compras_trueperiodoespera24hrs', parametros, { headers: headers }).pipe(
       catchError(this.handlerError)

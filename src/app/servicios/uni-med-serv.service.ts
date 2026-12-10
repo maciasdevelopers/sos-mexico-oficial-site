@@ -176,7 +176,7 @@ export class UniMedServService {
           
           if (this.cache.has(cacheKey)) {
             this.cache.delete(cacheKey);
-            console.log(`[CACHE] Eliminado después de actualizar unidad.`);
+            //console.log(`[CACHE] Eliminado después de actualizar unidad.`);
           }
         }
       }),
@@ -200,7 +200,7 @@ export class UniMedServService {
           
           if (this.cache.has(cacheKey)) {
             this.cache.delete(cacheKey);
-            console.log(`[CACHE] Eliminado después de habilitar unidad.`);
+            //console.log(`[CACHE] Eliminado después de habilitar unidad.`);
           }
         }
       }),
@@ -224,7 +224,7 @@ export class UniMedServService {
           
           if (this.cache.has(cacheKey)) {
             this.cache.delete(cacheKey);
-            console.log(`[CACHE] Eliminado después de deshabilitar unidad.`);
+            //console.log(`[CACHE] Eliminado después de deshabilitar unidad.`);
           }
         }
       }),
@@ -248,7 +248,7 @@ export class UniMedServService {
           
           if (this.cache.has(cacheKey)) {
             this.cache.delete(cacheKey);
-            console.log(`[CACHE] Eliminado después de eliminar unidad.`);
+            //console.log(`[CACHE] Eliminado después de eliminar unidad.`);
           }
         }
       }),
@@ -298,7 +298,7 @@ export class UniMedServService {
           
           if (this.cache.has(cacheKey)) {
             this.cache.delete(cacheKey);
-            console.log(`[CACHE] Eliminado después de restaurar unidad.`);
+            //console.log(`[CACHE] Eliminado después de restaurar unidad.`);
           }
         }
       }),
@@ -322,7 +322,7 @@ export class UniMedServService {
           
           if (this.cache.has(cacheKey)) {
             this.cache.delete(cacheKey);
-            console.log(`[CACHE] Eliminado después de eliminar definitivamente unidad.`);
+            //console.log(`[CACHE] Eliminado después de eliminar definitivamente unidad.`);
           }
         }
       }),
@@ -357,7 +357,7 @@ export class UniMedServService {
           
           if (this.cache.has(cacheKey)) {
             this.cache.delete(cacheKey);
-            console.log(`[CACHE] Eliminado después de eliminar definitivamente unidad.`);
+            //console.log(`[CACHE] Eliminado después de eliminar definitivamente unidad.`);
           }
         }
       }),

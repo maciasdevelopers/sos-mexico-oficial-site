@@ -79,7 +79,7 @@ export class ProductosCategoriasComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           )
         }
@@ -91,11 +91,11 @@ export class ProductosCategoriasComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaCategoriasProductos = response.categorias;
-          console.log(this.listaCategoriasProductos);
+          //console.log(this.listaCategoriasProductos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

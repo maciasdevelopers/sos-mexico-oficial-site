@@ -360,7 +360,7 @@ Recomendaciones concretas:
 - Enviar decimal como string; mostrar debe/haber y bloquear submit si no
   cuadra, pero repetir toda validacion en Laravel.
 - Mostrar errores HTTP 422/409 y el message recibido. No quedarse solo con
-  console.log ni mostrar exito si status != success.
+  //console.log ni mostrar exito si status != success.
 - Deshabilitar doble submit durante la peticion. El backend sigue siendo
   responsable de la idempotencia.
 - Una operacion fuente (compra, pago, nomina, etc.) debe solicitar al backend

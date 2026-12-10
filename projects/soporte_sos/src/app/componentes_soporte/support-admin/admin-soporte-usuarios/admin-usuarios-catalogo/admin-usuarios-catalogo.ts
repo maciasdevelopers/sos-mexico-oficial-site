@@ -68,39 +68,39 @@ export class AdminSoporteUsuarios implements OnInit{
   listando_catalogo_de_usuarios() {
     this.users.usuarios_catalogo_general().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.usuarios_cat_general = response.usuarios;
-          console.log(this.usuarios_cat_general);
+          //console.log(this.usuarios_cat_general);
           this.cd.detectChanges();
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
   usuarios_activos_function() {
     this.users.usuarios_activos().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.usuarios_cat_activos = response.usuarios;
-          console.log(this.usuarios_cat_activos);
+          //console.log(this.usuarios_cat_activos);
           this.cd.detectChanges();
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
   usuarios_eliminados_function() {
     this.users.usuarios_eliminados().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.usuarios_cat_eliminados = response.usuarios;
-          console.log(this.usuarios_cat_eliminados);
+          //console.log(this.usuarios_cat_eliminados);
           this.cd.detectChanges();
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -111,12 +111,12 @@ export class AdminSoporteUsuarios implements OnInit{
 
     this.users.usuarios_catalogo_desglose(usuario.usuario_token).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.user_desglose_info = response.usuario;
           this.cd.detectChanges();
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -145,7 +145,7 @@ export class AdminSoporteUsuarios implements OnInit{
         ...rawUser,
         menus: menusMap
       };
-      console.log('Información formateada:', this.user_desglose_empresa_permisos);
+      //console.log('Información formateada:', this.user_desglose_empresa_permisos);
       this.cd.detectChanges();
     }
   }
@@ -162,7 +162,7 @@ export class AdminSoporteUsuarios implements OnInit{
 
   handleSinglePermissionUpdate(payload: any) {
     // Procesa actualizaciones individuales emitidas desde cualquiera de los 10 componentes
-    console.log('Permiso cambiado:', payload);
+    //console.log('Permiso cambiado:', payload);
   }
 
   recrearEmailAccess(user: any) {
@@ -195,7 +195,7 @@ export class AdminSoporteUsuarios implements OnInit{
                     timer: 3000
                   });
               }
-            }, error => { console.log(error); }
+            }, error => { //console.log(error); }
           );
         }
       }
@@ -233,8 +233,8 @@ export class AdminSoporteUsuarios implements OnInit{
             primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataPass;
           }
           var segundaDataPass = this.encryptor.santoEncryptPass(primerDataPass);
-          console.log(primerDataCode);
-          console.log(primerDataPass);
+          //console.log(primerDataCode);
+          //console.log(primerDataPass);
           this.users.generaPassCodeUser(segundaDataCode, segundaDataPass, user.usuario_token).subscribe(
             response => {
               if (response.status == 'success') {
@@ -259,7 +259,7 @@ export class AdminSoporteUsuarios implements OnInit{
                 //emailjs.send(user['email'],contenidoHtml,parametros,'')
                 emailjs.send('service_dejznyj', 'template_v1nh0fl', parametros, 'H1Nl6vkZbsBm1MtNF')
                 .then((response) => {
-                  console.log("success", response.status, response.text);
+                  //console.log("success", response.status, response.text);
                   Swal.fire({
                     position: 'center',
                     icon: 'success',
@@ -268,7 +268,7 @@ export class AdminSoporteUsuarios implements OnInit{
                     timer: 3000
                   });
                 }, (err) => {
-                  console.log("falla", err);
+                  //console.log("falla", err);
                   Swal.fire({
                     position: 'top-end',
                     icon: 'warning',
@@ -278,7 +278,7 @@ export class AdminSoporteUsuarios implements OnInit{
                   })
                 });
               }
-            }, error => { console.log(error); }
+            }, error => { //console.log(error); }
           );
         }
       }
@@ -323,7 +323,7 @@ export class AdminSoporteUsuarios implements OnInit{
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -369,7 +369,7 @@ export class AdminSoporteUsuarios implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -414,7 +414,7 @@ export class AdminSoporteUsuarios implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {

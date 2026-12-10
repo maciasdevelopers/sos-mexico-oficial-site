@@ -71,7 +71,7 @@ export class SoliCancelacionGralNomina implements OnInit{
 
     this.fnzsSoliCanServ.solicitud_cancelacion_pago_nomina(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.desgloseSoliCancelacionDispersionPago = response.pagos_realizados;
           //this.desglose_solicitud_cancel_mov_acreedor = response.info_compras;
@@ -91,7 +91,7 @@ export class SoliCancelacionGralNomina implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -108,8 +108,8 @@ export class SoliCancelacionGralNomina implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelPagoNomina(cancel_soli_token:string, afectar_ordenes_pago:boolean, f_contabilizacion:string, comentarios_confirma_cancelacion:string) {
@@ -151,7 +151,7 @@ export class SoliCancelacionGralNomina implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

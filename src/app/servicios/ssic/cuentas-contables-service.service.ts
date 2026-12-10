@@ -43,7 +43,7 @@ export class CuentasContablesService {
   }
 
   registrarCuentaContable(cuenta:ContCuentaContableCatalogo):Observable<any>{
-    console.log(cuenta)
+    //console.log(cuenta)
     let data = {
       //"nombre":nombre,
       //"uuid_nivel_uno":niveluno_uuid,
@@ -75,7 +75,7 @@ export class CuentasContablesService {
       //created_at
       //updated_at
     };
-    console.log(data);
+    //console.log(data);
 
     return this._httpClient.post(this.url+'contabilidad_catalogos_cuenta_contable_registra',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax

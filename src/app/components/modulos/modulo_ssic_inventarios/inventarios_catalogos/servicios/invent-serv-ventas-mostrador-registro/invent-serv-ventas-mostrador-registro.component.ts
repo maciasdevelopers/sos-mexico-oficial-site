@@ -94,11 +94,11 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayClasifServicios = response.listClass;
-          console.log(this.arrayClasifServicios);
+          //console.log(this.arrayClasifServicios);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -122,7 +122,7 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
     this._provServ.catalogoProveedoresForProcesos().subscribe(
       response => {
           if (response.status == 'success') {
-            console.log(response);
+            //console.log(response);
             this.arrayCatProv = response.proveedores;
             for (let i = 0; i < this.arrayCatProv.length; i++) {
               const provlist = this.arrayCatProv[i];
@@ -136,7 +136,7 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
           }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -145,7 +145,7 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
           /*
             "number": 784,
@@ -159,7 +159,7 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -169,11 +169,11 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogoUnidadesMedidaAPI = response.unidades_medida;
-          console.log(this.catalogoUnidadesMedidaAPI);
+          //console.log(this.catalogoUnidadesMedidaAPI);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -183,11 +183,11 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogoUnidadesMedidaSAT = response.listMedidas;
-          console.log(this.catalogoUnidadesMedidaSAT);
+          //console.log(this.catalogoUnidadesMedidaSAT);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -222,7 +222,7 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
         const money = this.catalogoMonedasApi[i];
         if (money['langEN'] == event.value) {
           this.validator.correctoInputRow(event);
-          console.log(money["code"]);
+          //console.log(money["code"]);
           this.modelServ.moneda_codigo = money["code"];
           return;
         } else {
@@ -305,7 +305,7 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

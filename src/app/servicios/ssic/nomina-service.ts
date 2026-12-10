@@ -41,7 +41,7 @@ export class NominaService {
 
   activaOrdenPagoNomina(token_nominas_periodos:any): Observable<any>{
     let data = {"token_nominas_periodos":token_nominas_periodos};
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(this.url+'valor_humano_nomina_activa_orden_pago',data)
     .pipe(catchError(this.handlerError));
   }
@@ -140,7 +140,7 @@ export class NominaService {
       "fecha_contabilizacion":fecha_contabilizacion,
       "nomina_observacion":nomina_observacion
     };
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(this.url+'valor_humano_nomina_update_generales',data).pipe(
       catchError(this.handlerError)
     );

@@ -72,7 +72,7 @@ export class OpAcreeList implements OnInit {
     this.relInterna.mensajeOrdPagoSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_acreedores") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.list_acreedores_general.length === 0) this.catalogo_acreedores('hoy');
         }
       }
@@ -92,7 +92,7 @@ export class OpAcreeList implements OnInit {
   getRespuestaAcreedores() {
     this.relInterna.mensajeListaAcreedores$.subscribe(
       (mensaje: any) => {
-        console.log(mensaje)
+        //console.log(mensaje)
         if (mensaje == "listar_acreedores") {
           this.lista_acreedores();
         }
@@ -168,7 +168,7 @@ export class OpAcreeList implements OnInit {
   }
 
   onMovAcreeRegistrado(): void {
-    console.log('Movimiento registrado, actualizando información general...');
+    //console.log('Movimiento registrado, actualizando información general...');
     this.acreeWindowDesgloseDeudaVer = true;
     this.acreeTokenDesgloseDeuda = this.acreeTokenRegistroMov;
 

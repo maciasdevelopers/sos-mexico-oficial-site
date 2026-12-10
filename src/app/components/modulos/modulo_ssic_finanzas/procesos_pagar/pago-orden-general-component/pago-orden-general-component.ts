@@ -136,7 +136,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
 
         this.orden_pago_simple_form = true;
         this.ordenes_pago_listaProceso =  this.orden_de_pago_partida;
-        console.log(this.ordenes_pago_listaProceso);
+        //console.log(this.ordenes_pago_listaProceso);
         
         this.ordenes_pago_listaProceso_prv_token = this.ordenes_pago_listaProceso[0]["orden_emisor_personal_token"];
         this.ordenes_pago_listaProceso_prv_name = this.ordenes_pago_listaProceso[0]["orden_emisor_personal_nombre"];
@@ -159,7 +159,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -168,13 +168,13 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
   showCajasRegistradas() {
     this._cajServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.listaCajasRegistradas = response.caja;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -187,7 +187,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -195,13 +195,13 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
   getMonederosElectronicos() {
     this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.listaCuentasMonederoElectronico = response.monedero;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -446,7 +446,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     });
 
     const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
-    console.log(cuent_list.length);
+    //console.log(cuent_list.length);
     cuent_list.forEach((account: any) => {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
       suma_order_importe += aplicar;
@@ -467,7 +467,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     });
 
     this.pay_order_importe = suma_order_importe;
-    console.log(this.pay_order_importe);
+    //console.log(this.pay_order_importe);
     if (this.ordenes_pago_listaProceso.length == 1) {
       let ord = this.ordenes_pago_listaProceso[0];
       ord.importe_por_pagar = this.pay_order_importe > ord.importe_restante ? ord.importe_restante : this.pay_order_importe;
@@ -484,7 +484,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
   }
 
   changeMonedaPagoSave(opcion: any) {
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     this.pay_order_moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
@@ -512,7 +512,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     const validacion = token_caja != "" && typeof caja !== 'undefined';
     caja.select_for_pagos = validacion ? event.checked : false;
     caja.monto_aplicar = validacion && caja.saldofloat < this.ordenes_pago_adeudo() ? caja.saldofloat : 0;
-    console.log(caja);
+    //console.log(caja);
     this.aumentaImporteAll();
   }
 
@@ -522,7 +522,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     caja_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.aumentaImporteAll();
-    console.log(caja_list);
+    //console.log(caja_list);
   }
 
   selectCuentaDisp(event: any, token_cuenta: any) {
@@ -530,7 +530,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     const validacion = token_cuenta != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
     cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumentaImporteAll();
   }
 
@@ -557,7 +557,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -565,7 +565,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -576,7 +576,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -589,7 +589,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     cuent_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.aumentaImporteAll();
-    console.log(cuent_list);
+    //console.log(cuent_list);
   }
 
   selectMonederoElectronicoDisp(event: any, token_cuentaMon: any) {
@@ -597,7 +597,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     const validacion = token_cuentaMon != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
     cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumentaImporteAll();
   }
 
@@ -607,7 +607,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     moned.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.aumentaImporteAll();
-    console.log(moned);
+    //console.log(moned);
   }
 
   redacta_anticipo_aplicado(event: any): void {
@@ -637,7 +637,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       sald.monto_aplicar = sald.monto_real < this.ordenes_pago_adeudo() ? sald.monto_real : 0;
     }
 
-    console.log(sald);
+    //console.log(sald);
     this.aumentaImporteAll();
   }
 
@@ -645,8 +645,8 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     this.provSer.listarAnticiposDisponiblesProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
-          console.log(response.anticipos_registrados);
+          //console.log(response);
+          //console.log(response.anticipos_registrados);
           this.aplica_anticipo_a_proveedor = "";
           this.proveedorAnticipoTotal = response.anticipo_total;
           this.proveedorAnticipoTotalFormat = response.anticipo_total_format;
@@ -661,7 +661,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     this.provSer.listarSaldosDisponiblesProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response.saldos_registrados);
+          //console.log(response.saldos_registrados);
           this.ordenes_pago_listaProceso_prv_saldos_a_favor = response.saldos_registrados;
         }
       }
@@ -674,7 +674,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     sald.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.aumentaImporteAll();
-    console.log(sald);
+    //console.log(sald);
   }
 
   keyupOrdenPImportePorPagar(event: any, token_ordenPago: any) {
@@ -701,10 +701,10 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.ordPayAnexosNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -739,18 +739,18 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
         });
       } else {
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsOrdPayAnexos.length);
+    //console.log(this.docsOrdPayAnexos.length);
   }
 
   public fileOverPagoOrden(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeavePagoOrden(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosPagoOrden(posicion: any) {
@@ -769,7 +769,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
           this.filespayOrder.splice(posicion, 1);
           this.docsOrdPayAnexos.splice(posicion, 1);
           this.ordPayAnexosNames.splice(posicion, 1);
-          console.log(this.docsOrdPayAnexos.length);
+          //console.log(this.docsOrdPayAnexos.length);
         }
       }
     );

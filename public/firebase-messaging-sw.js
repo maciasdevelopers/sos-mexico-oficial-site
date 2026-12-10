@@ -17,7 +17,7 @@ const messaging = firebase.messaging();
 
 // Handler de mensajes en segundo plano
 messaging.onBackgroundMessage((payload) => {
-  console.log('[SW] Mensaje recibido en segundo plano:', payload);
+  //console.log('[SW] Mensaje recibido en segundo plano:', payload);
 
   const notificationTitle = payload.notification.title;
   const notificationOptions = {

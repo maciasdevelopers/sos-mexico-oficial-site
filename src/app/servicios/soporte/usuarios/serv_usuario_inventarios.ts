@@ -69,7 +69,7 @@ export class UserInventariosService {
 
   user_permisos_inventarios_editar(usuario_empresa:any,usuario_user:any,perm_editar:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_editar":perm_editar};
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(this.url+'user_permisos_inventarios_editar',data)
     .pipe(catchError(this.handlerError));
   }

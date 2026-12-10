@@ -36,7 +36,7 @@ export class UbicacionServService {
     }
 
     const error = (err:any) => {
-      console.log("Error "+err.code+":"+err.message);
+      //console.log("Error "+err.code+":"+err.message);
     }
 
     n.geolocation.getCurrentPosition(success,error,options);

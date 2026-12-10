@@ -129,7 +129,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     this.pipe = new DatePipe(this.sessionContext.empresa_data?.codigo_pais);//'es_MX'
     this.zona_horaria_utc = 'UTC-6';
     this.settings_lenguaje_string = "" + localStorage.getItem('system_lenguaje');
-    // console.log(this.sessionContext.lenguaje);
+    // //console.log(this.sessionContext.lenguaje);
     // this.translate.use(this.sessionContext.lenguaje/*this.settings_lenguaje_string*/);
   }
 
@@ -177,7 +177,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       (data) => {
         this.notificacionesList = data;
         this.cd.detectChanges();
-        console.log(this.notificacionesList);
+        //console.log(this.notificacionesList);
       }
     );
     //this.routerr.navigate(['./plataformas/ssic/contabilidad/catalogos/activos_fijos']);
@@ -207,7 +207,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     const acceso_valor_humano: boolean = sector_valor_humano.some((gere: any) => Boolean(gere.bool_acceso));
     const acceso_contabilidad: boolean = sector_contabilidad.some((gere: any) => Boolean(gere.bool_acceso));
     const acceso_tec_info: boolean = sector_tec_info.some((gere: any) => Boolean(gere.bool_acceso));
-    console.log(es_admin_emp);
+    //console.log(es_admin_emp);
 
     this.menuSSIC = [
       {
@@ -857,7 +857,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -882,7 +882,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
             }
           }
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -896,7 +896,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     this.sessionContext.selectEmpresaVinc(empresa_token)
     .subscribe({
       next: (context) => {
-        console.log(context);
+        //console.log(context);
         // Guardar token nuevo
         localStorage.setItem('user_code', context.large_token_access);
         sessionStorage.setItem('inside_session_code', context.large_token_access);
@@ -914,10 +914,10 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
   onNodeSelected(event: any): void {
     this.boolModuloElegido = true;
-    console.log(event.node.link);
+    //console.log(event.node.link);
     //console.log(this.identidad.habilita_reembolsos);
     //console.log(this.identidad.token_cat_acreedores);
-    //event.node.link ? (event.node.link == "activaListaEmpresas" ? this.activaListaEmpresas() : this.routerr.navigate([event.node.link])) : console.log("error al selecionar menu");
+    //event.node.link ? (event.node.link == "activaListaEmpresas" ? this.activaListaEmpresas() : this.routerr.navigate([event.node.link])) : //console.log("error al selecionar menu");
     if (event.node.link) {
       if (event.node.link == "activaListaEmpresas") {
         this.modalEmpresasVinculadasAlUsuarioVisible = true;
@@ -941,7 +941,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         }
       }
     } else {
-      console.log("error al selecionar menu");
+      //console.log("error al selecionar menu");
     }
   }
 
@@ -952,26 +952,26 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   verificarNotificacion(id: any, data: any) {
     this.notifServ.marcarComoLeida(id).pipe(takeUntil(this.destruiyeNavBar$)).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'ok') {
           this.listenNotificaciones();
           if (data.accion === 'activos_fijos_pendientes_depreciar') {
             this.routerr.navigate(['./plataformas/ssic/contabilidad/catalogos/activos_fijos']);
           }
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
   ignorarNotificacion(id: any) {
     this.notifServ.marcarComoLeida(id).pipe(takeUntil(this.destruiyeNavBar$)).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'ok') {
           this.listenNotificaciones();
           this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: response.message, key: 'toastIgnorarNotif' })
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -1006,11 +1006,11 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
                 enrutador.navigate(['./']);
               });
             } else {
-              console.log(response);
+              //console.log(response);
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

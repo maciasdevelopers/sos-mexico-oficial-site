@@ -73,11 +73,11 @@ export class SoliCancelacionOrdenDePago implements OnInit{
         if (response.status == 'success') {
           this.desglose_solicitud_cancelacion.push(canc_soli);
           this.desgloseSoliCancelacionOrdenPago = response.orden_pago;
-          console.log(this.desgloseSoliCancelacionOrdenPago);
+          //console.log(this.desgloseSoliCancelacionOrdenPago);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -94,8 +94,8 @@ export class SoliCancelacionOrdenDePago implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelacionOrdenPago(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -138,7 +138,7 @@ export class SoliCancelacionOrdenDePago implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

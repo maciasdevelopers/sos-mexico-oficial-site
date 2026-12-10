@@ -89,15 +89,15 @@ export class DeudoresRegistroComponent implements OnInit{
   getRegimenesFiscales(){
     this._regimen.getAllRegimenFiscal().subscribe((data) => {
       this.AllRegFisArray = data.status == 'success' ? data.listRegFisc : [];
-      data.status == 'success' ? console.log(this.AllRegFisArray) : null;
+      data.status == 'success' ? //console.log(this.AllRegFisArray) : null;
     });
     this._regimen.getPfRegimenFiscal().subscribe((data) => {
       this.PfAllRegFisArray = data.status == 'success' ? data.listRegFisc : [];
-      data.status == 'success' ? console.log(this.PfAllRegFisArray) : null;
+      data.status == 'success' ? //console.log(this.PfAllRegFisArray) : null;
     });
     this._regimen.getPmRegimenFiscal().subscribe((data) => {
       this.PmAllRegFisArray = data.status == 'success' ? data.listRegFisc : [];
-      data.status == 'success' ? console.log(this.PmAllRegFisArray) : null;
+      data.status == 'success' ? //console.log(this.PmAllRegFisArray) : null;
     });
   }
 
@@ -108,10 +108,10 @@ export class DeudoresRegistroComponent implements OnInit{
         this.listaRelationsTrab = this.listaRelationsNombres.filter((row:any) => row.people_relacionado_tipo === "TRAB");
         this.listaRelationsProv = this.listaRelationsNombres.filter((row:any) => row.people_relacionado_tipo === "PROV");
         this.listaRelationsAcr = this.listaRelationsNombres.filter((row:any) => row.people_relacionado_tipo === "ACREE");
-        response.status == 'success' ? console.log(this.listaRelationsNombres) : null;
+        response.status == 'success' ? //console.log(this.listaRelationsNombres) : null;
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -164,15 +164,15 @@ export class DeudoresRegistroComponent implements OnInit{
     this.deudorServ.deudorCuentaContablePreliminar(this.deudorModelo.tipoDeudor, this.deudorModelo.subtipoDeudor).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
+          //console.log(response);
           this.cuenta_contable_preliminar = response.cuenta_contable_preliminar;
         }
         if (response.status == "error") {
-          console.log(response);
+          //console.log(response);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -395,7 +395,7 @@ export class DeudoresRegistroComponent implements OnInit{
                 //emailjs.send(user['email'],contenidoHtml,parametros,'')
                 emailjs.send('service_dejznyj','template_v1nh0fl',parametros,'H1Nl6vkZbsBm1MtNF')
                 .then((response) => {
-                  console.log("success",response.status,response.text);
+                  //console.log("success",response.status,response.text);
                   Swal.fire({
                     position:'center',
                     icon: 'success',
@@ -407,7 +407,7 @@ export class DeudoresRegistroComponent implements OnInit{
                     window.location.reload();
                   },3000);
                 },(err) => {
-                  console.log("falla",err);
+                  //console.log("falla",err);
                   Swal.fire({
                     position:'top-end',
                     icon: 'warning',

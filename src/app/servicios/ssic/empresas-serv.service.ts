@@ -25,7 +25,7 @@ export class EmpresasServService {
   listaEmpresasCompleteRegistro():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'empresacompleteregistro',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -39,7 +39,7 @@ export class EmpresasServService {
   empresaPerfilInfo(empresa_token:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'catalogo_empresas_perfil',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -49,7 +49,7 @@ export class EmpresasServService {
   habilitaRegistroTrabajoCentros(empresa_token:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'catalogo_empresas_detalle',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -58,7 +58,7 @@ export class EmpresasServService {
   deshabilitaRegistroTrabajoCentros(empresa_token:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'catalogo_empresas_detalle',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -67,7 +67,7 @@ export class EmpresasServService {
   empresaDetalleInfo(empresa_token:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'catalogo_empresas_detalle',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -76,7 +76,7 @@ export class EmpresasServService {
   vincularEmpresaUsuario(empresa_token:any,usuario_token:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token,"usuario_token":usuario_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'empresa_vincular_usuario',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -85,7 +85,7 @@ export class EmpresasServService {
   listaEmpresasVinc():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'catalogo_empresas_vinculadas',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -94,7 +94,7 @@ export class EmpresasServService {
   selectEmpresaVinc(empresa_token:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'select_empresa_vinculada',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -103,7 +103,7 @@ export class EmpresasServService {
   empConfigEgresos(emp_token:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"emp_token":emp_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_settings_empresa_config_eegr',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -151,7 +151,7 @@ export class EmpresasServService {
       "sitio_web":sitio_web,
       "tknRegimenFiscal":tknRegimenFiscal
     };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url+'empresa_registrar',data)
     .pipe(catchError(this.handlerError));
   }

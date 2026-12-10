@@ -87,7 +87,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
     this.relInterna.mensajeOrdDisperSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_liberadas") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.ordenes_disper_liberadas.length === 0) this.ver_ordenes_dispersion_liberadas('hoy');
         }
       }
@@ -156,7 +156,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
   }
   
   private procesarRespuestaDispersionLiberadas(response: any) {
-    console.log(response)
+    //console.log(response)
     if (response.status === 'success') {
       this.ordenes_disper_liberadas = response.ordenes;//.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
       this.cd.detectChanges();

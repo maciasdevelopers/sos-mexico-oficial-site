@@ -57,16 +57,16 @@ export class PerfilEmpresaComponent implements OnInit {
   ver_empresa_data(empresa_token: string) {
     this.emp_serv.empresaPerfilInfo(empresa_token).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.empresa_detail_info = response.empresaInfo;
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
   habilitar_prov_para_trab_centros(empresa_token: any, event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     if (event.checked == true) {
       this.emp_serv.habilitaRegistroTrabajoCentros(empresa_token).subscribe(
         response => {
@@ -94,7 +94,7 @@ export class PerfilEmpresaComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -124,7 +124,7 @@ export class PerfilEmpresaComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }

@@ -78,14 +78,14 @@ export class NuevoProyectoComponent implements OnInit {
         if (response.status == 'success') {
           this.boolean_permiso_proyectos = response.permisos_proyectos;
           this.boolean_permiso_tareas = response.permisos_tareas;
-          console.log(this.boolean_permiso_tareas);
+          //console.log(this.boolean_permiso_tareas);
           this.boolean_permiso_informes = response.permisos_informes;
           this.boolean_permiso_eliminar = response.permisos_eliminar;
           this.boolean_permiso_ver_docs = response.permisos_ver_docs;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -97,11 +97,11 @@ export class NuevoProyectoComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayEmpleados = response.empleados;
-          console.log(this.arrayEmpleados);
+          //console.log(this.arrayEmpleados);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -111,11 +111,11 @@ export class NuevoProyectoComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listadoPlantillas = response.templates;
-          console.log(this.listadoPlantillas);
+          //console.log(this.listadoPlantillas);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -125,7 +125,7 @@ export class NuevoProyectoComponent implements OnInit {
     this._proyServ.proyectosList().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayProyectos = response.proyectos;
           if (this.boolean_permiso_proyectos == true) {
             var segundos = 0;
@@ -140,7 +140,7 @@ export class NuevoProyectoComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -198,7 +198,7 @@ export class NuevoProyectoComponent implements OnInit {
   validaFechaFinProyecto(event:any){
     var fecha = event.value.split('T')[0];
     var hora = event.value.split('T')[1];
-    console.log(fecha+" "+hora);
+    //console.log(fecha+" "+hora);
     if (event.value != "" && this.validator.filtroFecha(fecha) == true && this.validator.filtroHora(hora) == true) {
       this.new_proyectos.new_fecha_fin_proyecto = event.value;
       this.validator.correctoInputRow(event);
@@ -209,7 +209,7 @@ export class NuevoProyectoComponent implements OnInit {
   }
 
   evidUploadCheck(){
-    console.log(this.new_proyectos.bool_upload_evid);
+    //console.log(this.new_proyectos.bool_upload_evid);
     if (this.new_proyectos.bool_upload_evid == false) {
       this.new_proyectos.bool_upload_evid = true;
       $("#radioUploadEvid").prop("checked",true);
@@ -220,7 +220,7 @@ export class NuevoProyectoComponent implements OnInit {
   }
 
   evidDeleteUploadedCheck(){
-    console.log(this.new_proyectos.bool_delete_evid_uploaded);
+    //console.log(this.new_proyectos.bool_delete_evid_uploaded);
     if (this.new_proyectos.bool_delete_evid_uploaded == false) {
       this.new_proyectos.bool_delete_evid_uploaded = true;
       $("#radioDeletedUploadedEvid").prop("checked",true);
@@ -276,7 +276,7 @@ export class NuevoProyectoComponent implements OnInit {
   }
 
   addDependeProyecto(event:any){
-    console.log("event.checked "+event.checked);
+    //console.log("event.checked "+event.checked);
     if (event.checked == true) {
       this.new_proyectos.depende_proyecto.push(event.value);
     } else {
@@ -286,7 +286,7 @@ export class NuevoProyectoComponent implements OnInit {
         }
       }
     }
-    console.log("depende_proyecto "+this.new_proyectos.depende_proyecto.length);
+    //console.log("depende_proyecto "+this.new_proyectos.depende_proyecto.length);
   }
 
   get listoToCancel(): boolean {
@@ -377,7 +377,7 @@ export class NuevoProyectoComponent implements OnInit {
 
           var fecha = this.new_proyectos.new_fecha_fin_proyecto.split('T')[0];
           var hora = this.new_proyectos.new_fecha_fin_proyecto.split('T')[1];
-          console.log(fecha+" "+hora);
+          //console.log(fecha+" "+hora);
 
           if (this.new_proyectos.new_name_proyecto != "" && this.validator.filtroAlfaNumerico(this.new_proyectos.new_name_proyecto) == true &&
             this.new_proyectos.new_descrip_proyecto != "" && this.validator.filtroAlfaNumerico(this.new_proyectos.new_descrip_proyecto) == true &&
@@ -428,7 +428,7 @@ export class NuevoProyectoComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
             

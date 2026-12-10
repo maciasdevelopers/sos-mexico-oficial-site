@@ -73,8 +73,8 @@ export class ClientesService {
     data_listnewdireccionNac:any
   ):Observable<any>{
     const formData = new FormData();
-    console.log(data_docSituacionFiscal+" "+data_docCumplimientoObFiscales);
-    console.log(data_base64CodeSitFical);
+    //console.log(data_docSituacionFiscal+" "+data_docCumplimientoObFiscales);
+    //console.log(data_base64CodeSitFical);
 
     data_docSituacionFiscal ? formData.append('docSituacionFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('docSituacionFiscal','');
     formData.append('base64AltaPdfFiscal',data_base64CodeSitFical);
@@ -129,8 +129,8 @@ export class ClientesService {
 
     formData.append("listnewdireccionNac", JSON.stringify(data_listnewdireccionNac));
 
-    console.log(data_name_cliente);
-    console.log(formData);
+    //console.log(data_name_cliente);
+    //console.log(formData);
     return this._httpClient.post(this.url+'ingresos_catalogos_cliente_mx_registrar',formData)
     .pipe(catchError(this.handlerError));
   }
@@ -185,8 +185,8 @@ export class ClientesService {
     data_cod_postal:any
   ):Observable<any>{
     const formData = new FormData();
-    console.log(data_docSituacionFiscal+" "+data_docCumplimientoObFiscales);
-    console.log(data_base64CodeSitFical);
+    //console.log(data_docSituacionFiscal+" "+data_docCumplimientoObFiscales);
+    //console.log(data_base64CodeSitFical);
 
     data_docSituacionFiscal ? formData.append('docSituacionFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('docSituacionFiscal','');
     formData.append('base64AltaPdfFiscal',data_base64CodeSitFical);
@@ -237,8 +237,8 @@ export class ClientesService {
 
     formData.append('cod_postal',data_cod_postal ? 'true' : 'false');
 
-    console.log(data_name_cliente);
-    console.log(formData);
+    //console.log(data_name_cliente);
+    //console.log(formData);
     return this._httpClient.post(this.url+'ingresos_catalogos_cliente_ext_registrar',formData).pipe(
       catchError(this.handlerError)
     );
@@ -275,7 +275,7 @@ export class ClientesService {
 
   getViewcliente(token_clientes:any):Observable<any>{
     let data = {"token_clientes":token_clientes};
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url+'ingresos_catalogos_verclientes',data)
     .pipe(catchError(this.handlerError))
   }
@@ -328,7 +328,7 @@ export class ClientesService {
       "listaPrecios":clientInfo.lista_precios_token_edit,
       "regimen_fiscal":clientInfo.regimen_fiscal_token_edit
     };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url+'ingresos_catalogos_cliente_update_generales',data).pipe(
       catchError(this.handlerError)
     );
@@ -515,7 +515,7 @@ export class ClientesService {
     formData.append('tipoReferenciaCobro',data_tipoReferenciacobro);
     formData.append('clabeInterbancariaBanco',data_clabeInterbancariaBanco);
     docEstadoCuenta ? formData.append('docEstadoCuenta',docEstadoCuenta,docEstadoCuenta.name) : formData.append('docEstadoCuenta','');
-    console.log(formData);
+    //console.log(formData);
 
     return this._httpClient.post(this.url+'ingresos_catalogos_clientes_fcobro_update',formData)
     .pipe(catchError(this.handlerError));

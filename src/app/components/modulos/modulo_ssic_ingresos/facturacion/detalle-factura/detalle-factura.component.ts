@@ -159,7 +159,7 @@ export class DetalleFacturaComponent implements OnInit {
     }, 30);
 
     this.tokenCFDI = this.act_rute.snapshot.paramMap.get("tknCFDI");
-    console.log(this.tokenCFDI);
+    //console.log(this.tokenCFDI);
     this.detalleSolicitudCFDI(this.tokenCFDI);
 
     this.clientesLista();
@@ -187,7 +187,7 @@ export class DetalleFacturaComponent implements OnInit {
         if (response.status == 'success') {
           //console.log(response);
           this.arrayCFDIDet = response.cfdi;
-          console.log(this.arrayCFDIDet);
+          //console.log(this.arrayCFDIDet);
           this.folio_soli_cfdi = this.arrayCFDIDet[0]["folio_cfdi"];
           this.tkn_solicitud_cfdi = this.arrayCFDIDet[0]["token_solicitud_cfdi"];
           this.tkn_emisor = this.arrayCFDIDet[0]["tkn_emisor"];
@@ -203,7 +203,7 @@ export class DetalleFacturaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -213,11 +213,11 @@ export class DetalleFacturaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayClientes = response.clientes;
-          console.log(this.arrayClientes);
+          //console.log(this.arrayClientes);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );*/
   }
@@ -227,11 +227,11 @@ export class DetalleFacturaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           //this.arrayCatSat = response.catSat;
-          console.log(this.arrayCatSat);
+          //console.log(this.arrayCatSat);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -240,13 +240,13 @@ export class DetalleFacturaComponent implements OnInit {
     this._medidasCat.getClassifUmedida().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listMedidas);
+          //console.log(response.listMedidas);
           this.arrayCatUMedida = response.listMedidas;
 
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -272,7 +272,7 @@ export class DetalleFacturaComponent implements OnInit {
   cfdiCancelacionMotivos() {
     this.cfdiServ.motivosCancelacionCfdi().subscribe((data) => {
       this.arraMCancelacionCFDI = data;
-      console.log(this.arraMCancelacionCFDI);
+      //console.log(this.arraMCancelacionCFDI);
     });
   }
 
@@ -287,7 +287,7 @@ export class DetalleFacturaComponent implements OnInit {
     for (let i = 0; i < this.docsAnexos.length; i++) {
       const doc = this.docsAnexos[i];
       if (doc["token_doc_soli"] == token_documento) {
-        console.log(doc["html"]);
+        //console.log(doc["html"]);
         this.html_view_documento = this.sanitizer.bypassSecurityTrustHtml(doc["html"]);
       }
     }
@@ -328,7 +328,7 @@ export class DetalleFacturaComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -351,7 +351,7 @@ export class DetalleFacturaComponent implements OnInit {
         if (result.isConfirmed) {
           this.docsAnexos.splice(posicion, 1);
           this.files.splice(posicion, 1);
-          console.log(this.docsAnexos.length);
+          //console.log(this.docsAnexos.length);
         }
       }
     );
@@ -369,15 +369,15 @@ export class DetalleFacturaComponent implements OnInit {
           this.docsRespuesta.push(file);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(droppedFile.fileEntry, file);
-          console.log(typoElement + " " + nameFile);
+          //console.log(droppedFile.fileEntry, file);
+          //console.log(typoElement + " " + nameFile);
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml')) {
             if (typoElement == 'text/xml') {
               this.cfdiServ.validaEstructXmlIngresos(file, this.tkn_emisor, tkn_cliente).subscribe(
                 response => {
                   let translate_response = this.translate.instant(response.message);
                   if (response.status == 'success') {
-                    console.log(response);
+                    //console.log(response);
                     Swal.fire({
                       position: 'center',
                       icon: 'success',
@@ -387,14 +387,14 @@ export class DetalleFacturaComponent implements OnInit {
                     })
                     this.resultXml = 'validoXml';
 
-                    console.log(response.version + " " + response.serie + " " + response.Folio + " " + response.Fecha + " " + response.SubTotal);
+                    //console.log(response.version + " " + response.serie + " " + response.Folio + " " + response.Fecha + " " + response.SubTotal);
                     this.emision_serie = response.serie;
                     this.emision_folio = response.Folio;
                     this.emision_fecha = response.Fecha;
                     this.emision_monto = response.SubTotal;
                   }
                   if (response.status == 'errorValidate') {
-                    console.log(response)
+                    //console.log(response)
                     Swal.fire({
                       position: 'top-end',
                       icon: 'warning',
@@ -402,10 +402,10 @@ export class DetalleFacturaComponent implements OnInit {
                       showConfirmButton: false,
                       timer: 3000
                     })
-                    console.log(translate_response);
+                    //console.log(translate_response);
                   }
                   if (response.status == 'error') {
-                    console.log(response)
+                    //console.log(response)
                     Swal.fire({
                       position: 'top-end',
                       icon: 'warning',
@@ -413,11 +413,11 @@ export class DetalleFacturaComponent implements OnInit {
                       showConfirmButton: false,
                       timer: 3000
                     })
-                    console.log(translate_response);
+                    //console.log(translate_response);
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               );
             }
@@ -444,18 +444,18 @@ export class DetalleFacturaComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
-      console.log(this.docsRespuesta.length);
+      //console.log(this.docsRespuesta.length);
     }
   }
 
   public fileOverEmision(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveEmision(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   onEmiteFactura() {
@@ -492,7 +492,7 @@ export class DetalleFacturaComponent implements OnInit {
                 //emailjs.send(user['email'],contenidoHtml,parametros,'')
                 emailjs.send('service_dejznyj', 'template_jpadj0q', parametros, 'H1Nl6vkZbsBm1MtNF')
                   .then((response) => {
-                    console.log("success", response.status, response.text);
+                    //console.log("success", response.status, response.text);
                     Swal.fire({
                       position: 'center',
                       icon: 'success',
@@ -501,7 +501,7 @@ export class DetalleFacturaComponent implements OnInit {
                       timer: 3000
                     });
                   }, (err) => {
-                    console.log("falla", err);
+                    //console.log("falla", err);
                     Swal.fire({
                       position: 'top-end',
                       icon: 'warning',

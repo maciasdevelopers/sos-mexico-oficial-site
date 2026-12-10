@@ -24,7 +24,7 @@ export class CotizacionesService {
   cotiSolicitudes(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_solicitudes_cotizacion',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -34,7 +34,7 @@ export class CotizacionesService {
   solicitudesCotizacionCotizadas(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_solicitudes_cotizacion_cotizadas',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -43,7 +43,7 @@ export class CotizacionesService {
   solicitud_cotizacion_detalle(token_solicitud_cotizacion:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_solicitud_cotizacion":token_solicitud_cotizacion});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_solicitud_cotizacion_detalle',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -53,7 +53,7 @@ export class CotizacionesService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_solicitud":token_solicitud,
       "token_detalle_requisicion":token_detalle_requisicion,"prov_cotizaciones":prov_cotizaciones,"adicionales":adicionales,"proveedores_mejor_opcion":proveedores_mejor_opcion,"comentarios_finales":comentarios_finales});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_registrar_cotizacion_preq',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -71,7 +71,7 @@ export class CotizacionesService {
   cotizacion_detalle(token_cotizacion:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cotizacion":token_cotizacion});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_cotizacion_detalle',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -90,7 +90,7 @@ export class CotizacionesService {
   cotNewDirecta(cotizaciones_lista_new:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"cotizaciones_lista_new":cotizaciones_lista_new});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_registrar_cotizacion_directa',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -108,7 +108,7 @@ export class CotizacionesService {
   cotAuthByList(token_solicitud_cotizacion:any,listado:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_solicitud_cotizacion":token_solicitud_cotizacion,"listado":listado});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_autoriza_cotizacion_all',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -118,7 +118,7 @@ export class CotizacionesService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cotizacion":token_cotizacion,
       "token_detalle_cotizacion":token_detalle_cotizacion,"token_desc_detalle_cotiza":token_desc_detalle_cotiza});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_autoriza_cotizacion',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -128,7 +128,7 @@ export class CotizacionesService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cotizacion":token_cotizacion,
       "token_detalle_cotizacion":token_detalle_cotizacion,"token_desc_detalle_cotiza":token_desc_detalle_cotiza});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_desautoriza_cotizacion',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -137,7 +137,7 @@ export class CotizacionesService {
   cotDirectaAuth(token_cotizacion:any,token_detalle_cotizacion:any,token_desc_detalle_cotiza:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cotizacion":token_cotizacion,"token_detalle_cotizacion":token_detalle_cotizacion,"token_desc_detalle_cotiza":token_desc_detalle_cotiza});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_autoriza_cotizacion_directa',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -146,7 +146,7 @@ export class CotizacionesService {
   cotdirectaDesAuth(token_cotizacion:any,token_detalle_cotizacion:any,token_desc_detalle_cotiza:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cotizacion":token_cotizacion,"token_detalle_cotizacion":token_detalle_cotizacion,"token_desc_detalle_cotiza":token_desc_detalle_cotiza});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_desautoriza_cotizacion_directa',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -155,7 +155,7 @@ export class CotizacionesService {
   lastCotPrevReq(token_requisicion:any,token_detalle_requisicion:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_requisicion":token_requisicion,"token_detalle_requisicion":token_detalle_requisicion});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_last_cotizacion_preq',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -174,7 +174,7 @@ export class CotizacionesService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"cotizacion_tkn":cotizacion_tkn,
       "coti_token_detalle_cotizacion":coti_token_detalle_cotizacion,"coti_token_desc_detalle_cotiza":coti_token_desc_detalle_cotiza});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'egresos_compras_cotizacion_confirmar_contactoprov',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));

@@ -55,7 +55,7 @@ export class ActIntangiblesService {
     formData.append('user_token',sos_tokens);
     formData.append('imgActClassCaarga', imgActClassCaarga, imgActClassCaarga.name);
     formData.append('datosclass',JSON.stringify({"cActConcepto":cActConcepto,"cActContable":cActContable,"cActFiscal":cActFiscal}));
-    console.log(formData);
+    //console.log(formData);
     //console.log(json);
     //let parametros = 'json='+json;
     //return this._httpClient.post(this.url+'appendservicio',parametros, {headers: headers})
@@ -145,7 +145,7 @@ export class ActIntangiblesService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_act_intangs":token_act_intangs,
       "tknProveedor":proveedor,"activo_claveTkn":activo_claveTkn,"clave":clave});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'inventarios_catalogos_updateactivointangprov',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -155,7 +155,7 @@ export class ActIntangiblesService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_act_intangs":token_act_intangs,
     "tknProveedor":proveedor,"activo_claveTkn":activo_claveTkn});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'inventarios_catalogos_deleteactivointangprov',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -165,7 +165,7 @@ export class ActIntangiblesService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_act_intangs":token_act_intangs,
       "tknProveedor":proveedor,"clave":clave});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'inventarios_catalogos_nuevactivointangprov',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));

@@ -22,7 +22,7 @@ export class ImpresionServService {
                 this.impresora_epson = device;
                 resolve();
               } else {
-                console.log(`Error connecting to printer: ${errorCode}`);
+                //console.log(`Error connecting to printer: ${errorCode}`);
                 reject(`Error connecting to printer: ${errorCode}`)
               }
             }

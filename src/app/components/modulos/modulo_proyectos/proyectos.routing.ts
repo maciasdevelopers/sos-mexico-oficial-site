@@ -14,7 +14,7 @@ import { CatalogoProyectosComponent } from "./proyectos/proyectos_list/proyectos
 import { CalendarProyectosComponent } from './calendar-proyectos/calendar-proyectos.component';
 import { GanttProyectosComponent } from './gantt-proyectos/gantt-proyectos.component';
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
   {path:'nueva_plantilla',component: NuevaPlantillaComponent,canActivate:[AuthGuardService]},
   {path:'catalogo_plantillas',component: ListaPlantillasComponent,canActivate:[AuthGuardService]},

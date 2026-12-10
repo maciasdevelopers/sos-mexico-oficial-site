@@ -84,12 +84,12 @@ export class ProveedorInfoCreditos implements OnInit{
     this.monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogo_monedas_api = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -177,7 +177,7 @@ export class ProveedorInfoCreditos implements OnInit{
           provInfo.creditos_comienza_edit,
         ).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function () {
@@ -223,7 +223,7 @@ export class ProveedorInfoCreditos implements OnInit{
       if (result.isConfirmed) {
         this.proveedorServ.eliminaCreditosProv(token_proveedor, creditos_token_creditos).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function () {

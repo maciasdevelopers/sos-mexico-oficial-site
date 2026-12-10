@@ -96,11 +96,11 @@ export class RegistroEstablecimientoComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaEmpleados = response.empleados;
-          console.log(this.listaEmpleados);
+          //console.log(this.listaEmpleados);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -109,10 +109,10 @@ export class RegistroEstablecimientoComponent implements OnInit {
     this._pais.getApiPaisCatalogo().subscribe(
       response => {
         this.paisesLista = response.status == 'success' ? response.paises : [];
-        console.log(this.paisesLista)
+        //console.log(this.paisesLista)
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -151,7 +151,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
   }
 
   changefunctiontxtTipo(tipo:any){
-    console.log(tipo)
+    //console.log(tipo)
     var estabTipos = document.getElementById("estabTipos");
     let tpEstab = this.tipos_establecimiento.find((row:any) => tipo.tipo != '' && row.tipo === tipo.tipo);
     const validacion = tipo.tipo != "" && this.validator.filtroAlfaNumerico(tipo.tipo) && typeof tpEstab !== 'undefined';
@@ -187,8 +187,8 @@ export class RegistroEstablecimientoComponent implements OnInit {
   }
 
   changePais(pais:any){
-    console.log(event)
-    console.log(pais.langES)
+    //console.log(event)
+    //console.log(pais.langES)
     var estabSeccionTrabajo = document.getElementById("estabSeccionTrabajo");
     const registro = this.paisesLista.find((row:any) => row.langES === pais.langES);
     const validacion = pais.langES != "" && this.validator.filtroAlfaNumerico(pais.langES);
@@ -214,7 +214,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.estabModel.dipomex_cod_postal_estado = response.cod_postal["estado"]+" ("+response.cod_postal["estado_abreviatura"]+")";
             this.estabModel.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.estabModel.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -232,7 +232,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -261,15 +261,15 @@ export class RegistroEstablecimientoComponent implements OnInit {
 
   probarTextPhone(){
     if (this.phoneForm.valid) {
-      console.log(this.phoneForm);
+      //console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
-      console.log(this.phoneForm.value.telefono);
+      //console.log(this.phoneForm.value.telefono);
       const phone = this.phoneForm.value.telefono;
       if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
+        //console.log('Número internacional:', phone.internationalNumber);
+        //console.log('Número nacional:', phone.nationalNumber);
+        //console.log('Código de país:', phone.countryCode);
+        //console.log('Dial code:', phone.dialCode);
       }
     }
   }
@@ -346,7 +346,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

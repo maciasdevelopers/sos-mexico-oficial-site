@@ -35,7 +35,7 @@ export class ServiciosService {
   viewServIngresosVigentes(tknServicio: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "servdata": tknServicio });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'ingresos_catalogos_detalleingresosservicio', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -57,7 +57,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
       "fechaAlta": fechaAlta, "clasificacion": clasificacion, "genero": genero, "clave_sat": clave_sat, "concepto": concepto
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'ingresos_catalogos_actualizageneralservicioingresos', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -66,7 +66,7 @@ export class ServiciosService {
   vinculaImpuestoServicio(token_cat_servicio: any, token_cat_impuestos: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio, "token_cat_impuestos": token_cat_impuestos });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'ingresos_catalogos_vincimpuestoservicio', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -78,7 +78,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
       "token_cat_impuestos": token_cat_impuestos, "imp_art_token": imp_art_token
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'ingresos_catalogos_desvincimpuestoservicio', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -90,7 +90,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
       "tknCliente": token_cat_clientes, "serv_claveTkn": serv_claveTkn, "clave": clave
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'ingresos_catalogos_clavesactualizaclienteservicio', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -102,7 +102,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
       "tknCliente": token_cat_clientes, "serv_claveTkn": serv_claveTkn
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'ingresos_catalogos_deleteclavesclienteservicio', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -114,7 +114,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
       "tknCliente": token_cat_clientes, "clave": clave
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'ingresos_catalogos_newclienteclaveservicio', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -205,7 +205,7 @@ export class ServiciosService {
         "arrayAltaPromociones": arrayAltaPromociones,
         "arrayClaveClientServ": arrayClaveClientServ
       }));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url + 'ingresos_catalogos_registroservicioingresos', formData)
       .pipe(catchError(this.errorHandler));
   }
@@ -221,7 +221,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "concepto": concepto, "precio": precio,
       "unidad_medida": unidad_medida, "moneda_codigo": moneda_codigo, "impuestos": impuestos
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     //createarticulo_asociados
     return this._httpClient.post(this.url + 'inventarios_catalogos_mostrador_createservicio', parametros, { headers: headers })
@@ -240,7 +240,7 @@ export class ServiciosService {
   InventariosCatalogosMostradorServicioPerfil(token_cat_servicios: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json: any = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicios": token_cat_servicios });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     //createarticulo_asociados
     return this._httpClient.post(this.url + 'inventarios_catalogos_mostrador_servicioperfil', parametros, { headers: headers })
@@ -253,7 +253,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicios": token_cat_servicios,
       "concepto": concepto, "precio": precio, "moneda_codigo": moneda_codigo, "unidad_medida": unidad_medida
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_mostrador_servicioupdate', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -266,7 +266,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "concepto": concepto, "precio": precio,
       "unidad_medida": unidad_medida, "moneda_codigo": moneda_token, "impuestos": impuestos
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     //createarticulo_asociados
     return this._httpClient.post(this.url + 'inventarios_catalogos_general_createservicio', parametros, { headers: headers })
@@ -321,7 +321,7 @@ export class ServiciosService {
   viewServEgresosVigentes(tknServicio: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "servdata": tknServicio });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_detalleservicioegresos', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -343,7 +343,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio, "concepto": concepto, "clasificacion": clasificacion, "genero": genero,
       "clave_sat": clave_sat, "unidad_medida_clave": unidad_medida_clave, "proveedor_vinc": proveedor_vinc, "nuevo_proveedor": nuevo_proveedor
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_servicios_compras_update', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -355,7 +355,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
       "fechaAlta": fechaAlta, "clasificacion": clasificacion, "genero": genero, "clave_sat": clave_sat, "concepto": concepto
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_updateservicioventas', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -364,7 +364,7 @@ export class ServiciosService {
   recargaProvServicioDetalle(token_cat_servicios: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicios": token_cat_servicios });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_recargaprovservicios', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -376,7 +376,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
       "tknProveedor": proveedor, "serv_claveTkn": serv_claveTkn, "clave": clave, "tiene_clave": tiene_clave
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_updateservicioprov', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -388,7 +388,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
       "tknProveedor": proveedor, "serv_claveTkn": serv_claveTkn
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_deleteservicioprov', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -400,7 +400,7 @@ export class ServiciosService {
       "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
       "tknProveedor": proveedor, "clave": clave, "tiene_clave": tiene_clave
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_newservicioprov', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -409,7 +409,7 @@ export class ServiciosService {
   solicitarValidateServicio(token_cat_servicios: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicios": token_cat_servicios });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_servicios_solicita_valid', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -418,7 +418,7 @@ export class ServiciosService {
   moveToPapServEgresos(tknServicio: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "servdata": tknServicio });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_servicio_papelera_save', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -436,7 +436,7 @@ export class ServiciosService {
   servicioAutorizar(token_cat_servicios: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicios": token_cat_servicios });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_validacion_proceso_servicios', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -454,7 +454,7 @@ export class ServiciosService {
   restartServEgresos(tknServicio: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "servdata": tknServicio });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_servicio_restaurar', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));
@@ -481,7 +481,7 @@ export class ServiciosService {
       "unidad_medida_clave": unidad_medida_clave, 
       "proveedor": proveedor
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'inventarios_catalogos_appendservicio', parametros, { headers: headers })
       .pipe(catchError(this.errorHandler));

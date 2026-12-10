@@ -70,7 +70,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -80,11 +80,11 @@ export class ListaPreciosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayMercancias = response.datosProducto;
-          console.log(this.arrayMercancias);
+          //console.log(this.arrayMercancias);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -94,11 +94,11 @@ export class ListaPreciosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayServiciosVig = response.datosServicio;
-          console.log(this.arrayServiciosVig);
+          //console.log(this.arrayServiciosVig);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -108,11 +108,11 @@ export class ListaPreciosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.impuestosVigentesArray = response.catImpuesto;
-          console.log(this.impuestosVigentesArray); 
+          //console.log(this.impuestosVigentesArray); 
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -290,7 +290,7 @@ export class ListaPreciosComponent implements OnInit {
             
           }
         }
-        console.log(this.arrayMercancias);
+        //console.log(this.arrayMercancias);
       } else {
         this.validator.errorInputRow(event);
         for (let i = 0; i < this.arrayMercancias.length; i++) {
@@ -511,7 +511,7 @@ export class ListaPreciosComponent implements OnInit {
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               );
             }
@@ -537,7 +537,7 @@ export class ListaPreciosComponent implements OnInit {
           const serv = this.arrayServiciosVig[i];
           if (serv['c_token'] == token_cat_servicios) {
             this.arrayServiciosVig[i]['arrayListaPrecios'][position2]['precio_detalle'] = event.value;
-            console.log(this.arrayServiciosVig[i]);
+            //console.log(this.arrayServiciosVig[i]);
             this.precServ.simulaprecioservicio(this.arrayServiciosVig[i]['c_token'],event.value).subscribe(
               response => {
                 if (response.status == 'success') {
@@ -555,7 +555,7 @@ export class ListaPreciosComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           }
@@ -566,7 +566,7 @@ export class ListaPreciosComponent implements OnInit {
           const serv = this.arrayServiciosVig[i];
           if (serv['c_token'] == token_cat_servicios) {
             this.arrayServiciosVig[i]['arrayListaPrecios'][position2]['precio_detalle'] = '';
-            console.log(this.arrayServiciosVig[i]);
+            //console.log(this.arrayServiciosVig[i]);
           }
         }
       }
@@ -618,7 +618,7 @@ export class ListaPreciosComponent implements OnInit {
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }

@@ -73,12 +73,12 @@ export class OpDetalleFactVenta implements OnChanges{
     const cambioFactura = changes['factura_token'];
     if (cambioFactura) {
       if (this.factura_token) {
-        console.log(this.factura_token);
+        //console.log(this.factura_token);
         this.venta_info_view = false;
         this.buyServ.detalleComprasAutorizadas(this.factura_token).subscribe({
           next: (resp) => {
             if (resp.status === 'success') {
-              console.log(resp.compras);
+              //console.log(resp.compras);
               this.data_venta_detalle = resp.compras;
               this.venta_info_view = true;
             } else {

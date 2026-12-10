@@ -154,11 +154,11 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
       response => {
         if (response.status == 'success') {
           this.listaEmpleados = response.empleados;
-          console.log(this.listaEmpleados);
+          //console.log(this.listaEmpleados);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -169,7 +169,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
         this.paisesLista = response.status == 'success' ? response.paises : [];
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -235,7 +235,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
   infEstabView(token_establecimiento: any) { 
     this.estabServ.detalleEstablecimientos(token_establecimiento).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.establecimientoModal = true;
           this.establecimientoDetalle = response.status == 'success' ? response.arrayAlmacen : [];
@@ -263,7 +263,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
             if(row.aplica_ingresos) this.secciones_de_trabajo_selected.push('aplicaIngresos');
             if(row.aplica_egresos) this.secciones_de_trabajo_selected.push('aplicaEgresos');
             if(row.aplica_interno) this.secciones_de_trabajo_selected.push('aplicaProcesosInternos');
-            console.log(this.secciones_de_trabajo_selected);
+            //console.log(this.secciones_de_trabajo_selected);
             this.dataForm.patchValue({secciones: this.secciones_de_trabajo_selected});
 
             this.estabModel.ubicacion_pais = row.estab_ubicacion_pais;
@@ -288,7 +288,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -300,7 +300,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -313,7 +313,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
   }
 
   changefunctiontxtTipo(tipo:any,token_establecimiento:any){
-    console.log(tipo);
+    //console.log(tipo);
     var estabEditTipos = document.getElementById("estabEditTipos");
     const estab = this.establecimientoDetalle.find((row:any) => row.token_establecimiento === token_establecimiento);
     let tpEstab = this.tipos_establecimiento.find((row:any) => tipo != '' && row.data_db === tipo);
@@ -336,15 +336,15 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
 
   probarTextPhone(){
     if (this.dataForm.valid) {
-      console.log(this.dataForm);
+      //console.log(this.dataForm);
       //const phone = this.dataForm.get('telefono')?.value;
-      console.log(this.dataForm.value.telefono);
+      //console.log(this.dataForm.value.telefono);
       const phone = this.dataForm.value.telefono;
       if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
+        //console.log('Número internacional:', phone.internationalNumber);
+        //console.log('Número nacional:', phone.nationalNumber);
+        //console.log('Código de país:', phone.countryCode);
+        //console.log('Dial code:', phone.dialCode);
       }
     }
   }
@@ -383,7 +383,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
 
   changePais(pais:any,token_establecimiento:any){
     const estab = this.establecimientoDetalle.find((row:any) => row.token_establecimiento === token_establecimiento);
-    console.log(pais)
+    //console.log(pais)
     var estabEditPaises = document.getElementById("estabEditPaises");
     const registro = this.paisesLista.find((row:any) => row.alpha3 === pais);
     this.estabModel.ubicacion_pais = registro.alpha3;
@@ -404,7 +404,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.estabModel.dipomex_cod_postal_estado = response.cod_postal["estado"]+" ("+response.cod_postal["estado_abreviatura"]+")";
             this.estabModel.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.estabModel.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -422,7 +422,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -518,7 +518,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -562,7 +562,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -572,14 +572,14 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
   listarEstablecimientosDeleted() {
     this.estabServ.listaEstablecimientosDeleted().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecimientosFALSE = response.establecimientos;
-          console.log(this.arrayEstablecimientosFALSE);
+          //console.log(this.arrayEstablecimientosFALSE);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -621,7 +621,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -665,7 +665,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

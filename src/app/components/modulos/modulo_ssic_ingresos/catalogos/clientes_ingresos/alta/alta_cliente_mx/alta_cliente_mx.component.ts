@@ -183,12 +183,12 @@ export class AltaClienteMxComponent implements OnInit {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogo_monedas_api = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -201,7 +201,7 @@ export class AltaClienteMxComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -211,21 +211,21 @@ export class AltaClienteMxComponent implements OnInit {
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
-      console.log(this.AllRegFisArray);
+      //console.log(this.AllRegFisArray);
     });
 
     this._regimen.getPfRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PfAllRegFisArray);
+      //console.log(this.PfAllRegFisArray);
     });
 
     this._regimen.getPmRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PmAllRegFisArray);
+      //console.log(this.PmAllRegFisArray);
     });
   }
 
@@ -241,7 +241,7 @@ export class AltaClienteMxComponent implements OnInit {
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.modeloCliente.dipomex_cod_postal_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
             this.modeloCliente.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.modeloCliente.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -415,7 +415,7 @@ export class AltaClienteMxComponent implements OnInit {
           Swal.fire({ position: "top-end", icon: "warning", title: translate_response, showConfirmButton: false, timer: 3000 });
         }
       },
-      error => console.log(error)
+      error => //console.log(error)
     );
   }
 
@@ -469,7 +469,7 @@ export class AltaClienteMxComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -689,15 +689,15 @@ export class AltaClienteMxComponent implements OnInit {
 
   probarTextPhone() {
     if (this.phoneForm.valid) {
-      console.log(this.phoneForm);
+      //console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
-      console.log(this.phoneForm.value.telefono);
+      //console.log(this.phoneForm.value.telefono);
       const phone = this.phoneForm.value.telefono;
       if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
+        //console.log('Número internacional:', phone.internationalNumber);
+        //console.log('Número nacional:', phone.nationalNumber);
+        //console.log('Código de país:', phone.countryCode);
+        //console.log('Dial code:', phone.dialCode);
       }
     }
   }
@@ -944,7 +944,7 @@ export class AltaClienteMxComponent implements OnInit {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanError(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanError(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   cargaDocscumplimiento(e: any) {
     for (let i = 0; i < e.target.files.length; i++) {
@@ -1012,7 +1012,7 @@ export class AltaClienteMxComponent implements OnInit {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorCumplim(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorCumplim(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   cargaDocsContratos(e: any) {
     var local = this;
@@ -1081,7 +1081,7 @@ export class AltaClienteMxComponent implements OnInit {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorContratos(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorContratos(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   public dropped(files: NgxFileDropEntry[]) {
     this.files = files;
@@ -1254,7 +1254,7 @@ export class AltaClienteMxComponent implements OnInit {
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorEstadoCuenta(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorEstadoCuenta(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   decideTipoReferenciaPago(event: any, referenciaPago: any) {
     $("#txtClabeInt").prop("checked", false);
@@ -1565,7 +1565,7 @@ export class AltaClienteMxComponent implements OnInit {
             this.modeloCliente.listnewdireccionNac
           ).subscribe(
             response => {
-              console.log(response.message);
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
@@ -1578,7 +1578,7 @@ export class AltaClienteMxComponent implements OnInit {
                 this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
               }
             },
-            error => console.log(error)
+            error => //console.log(error)
           );
         }
       });

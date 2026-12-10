@@ -127,7 +127,7 @@ export class VisorDeCfdi implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -275,7 +275,7 @@ export class VisorDeCfdi implements OnInit {
           this.resultXml = 'validoXml';
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } catch (error: any) {
@@ -309,8 +309,8 @@ export class VisorDeCfdi implements OnInit {
     this.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
     const moneda_CFDI = this.catalogo_monedas_api.find((row: any) => row.code === this.dataCFDI_comprobante_Moneda);
     this.dataCFDI_comprobante_MoneDecimales = moneda_CFDI.decimales;
-    console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
-    console.log(this.dataCFDI_comprobante_obj);
+    //console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
+    //console.log(this.dataCFDI_comprobante_obj);
 
     const nodo_cfdi_relacionados = childNodes.getNodesByName("cfdi:CfdiRelacionados");
     this.llenaCfdiRelacionados(nodo_cfdi_relacionados);
@@ -338,7 +338,7 @@ export class VisorDeCfdi implements OnInit {
         impuestos.children().forEach((tipo: any) => {
           let iNodo_name = tipo.name();
           const nodes_impuestos = tipo.children();
-          console.log(iNodo_name);
+          //console.log(iNodo_name);
           nodes_impuestos.forEach((impItem: any) => {
             const row_imp = {
               id: (iNodo_name === "cfdi:Retenciones" ? list_retenciones : list_traslados).length + 1,
@@ -385,7 +385,7 @@ export class VisorDeCfdi implements OnInit {
         Impuestos: list_impuestos,
       }
     });
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
 
     this.calcularTotalesGenerales();
 
@@ -394,7 +394,7 @@ export class VisorDeCfdi implements OnInit {
       this.dataCFDI_impuestos_retenidos_total = parseFloat(child.getAttribute('TotalImpuestosRetenidos') || 0);
       this.dataCFDI_impuestos_trasladados_total = parseFloat(child.getAttribute('TotalImpuestosTrasladados') || 0);
       const raiz_impuestos: any = child.children();
-      console.log(raiz_impuestos);
+      //console.log(raiz_impuestos);
 
       this.dataCFDI_impuestos_retenidos_lista = [];
       raiz_impuestos.forEach((rChild: any) => {
@@ -414,7 +414,7 @@ export class VisorDeCfdi implements OnInit {
           } else if (iNodo_name == "cfdi:Traslados") {
             this.dataCFDI_impuestos_trasladados_lista.push(row_impuesto);
           }
-          console.log(rtChild.getAttribute("Base"));
+          //console.log(rtChild.getAttribute("Base"));
         });
       });
     });
@@ -462,7 +462,7 @@ export class VisorDeCfdi implements OnInit {
   obtenUUID(nodo_complemento: any) {
     nodo_complemento.forEach((child: any) => {
       const raiz_complemento: any = child.children();
-      console.log(raiz_complemento)
+      //console.log(raiz_complemento)
       const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
       nodo_timbre_fiscal.forEach((rChild: any) => {
         this.dataCFDIComplemento_obj = {

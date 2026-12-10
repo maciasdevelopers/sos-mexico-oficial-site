@@ -91,14 +91,14 @@ export class InstruccionCompraComponent implements OnInit{
     this._cotService.cotizaciones_autorizadas().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.view_lista_cotizaciones = true;
           this.lista_cotizaciones_auth = response.lista_cotizaciones;
-          console.log(this.lista_cotizaciones_auth);
+          //console.log(this.lista_cotizaciones_auth);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -111,17 +111,17 @@ export class InstruccionCompraComponent implements OnInit{
         this._provServ.verDetalleProveedor(row["token_cat_proveedores"]).subscribe(
           response => {
             if (response.status == 'success') {
-              console.log(response);
+              //console.log(response);
               row["proveedor_data"] = response.proveedor;
-              console.log(row["proveedor_data"]);
+              //console.log(row["proveedor_data"]);
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
         this.cotizacion_selected.push(row);
-        console.log(this.cotizacion_selected);
+        //console.log(this.cotizacion_selected);
       }
     }
   }
@@ -182,7 +182,7 @@ export class InstruccionCompraComponent implements OnInit{
                 timer: 3000
               })
             }
-          }, error => {console.log(error);}
+          }, error => {//console.log(error);}
         );
       }
     });

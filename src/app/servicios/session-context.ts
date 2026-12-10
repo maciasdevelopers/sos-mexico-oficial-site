@@ -44,7 +44,7 @@ export class SessionContextService {
   }
 
   setEmpresa(empresa: EmpresaContext): void {
-    console.log(empresa);
+    //console.log(empresa);
     this.empresaSubject.next(empresa);
   }
 
@@ -103,7 +103,7 @@ export class SessionContextService {
   }
 
   setModulos(modulos:any): void {
-    console.log(modulos);
+    //console.log(modulos);
     this.modulosSubject.next(modulos);
   }
 
@@ -227,7 +227,7 @@ export class SessionContextService {
     .pipe(
       tap((data) => {
         if (data.status === 'success') {
-          console.log('Sesión recuperada:', data);
+          //console.log('Sesión recuperada:', data);
           this.modulosSubject.next(data.listadoModulos);
           this.jerarquiaSubject.next(data.main_jerarquia);
           this.lenguajeSubject.next(data.lenguaje);

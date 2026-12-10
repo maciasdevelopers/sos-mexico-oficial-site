@@ -91,12 +91,12 @@ export class IndicadoresEconomicosComponent implements OnInit {
           this.udi_text = response.udi;
           this.tiie_text = response.tiie;
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
   async enviaChatGPT() {
-    console.log(this.chat_clave);
+    //console.log(this.chat_clave);
     if (this.chat_clave.trim() === '') {
       return;
     }
@@ -114,7 +114,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
           //this.chat_clave = "INPC";
           //this.enviaChatGPT();
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -126,7 +126,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
       this.inpc_save = "";
       this.validator.errorInputRow(event);
     }
-    console.log(this.inpc_save);
+    //console.log(this.inpc_save);
   }
 
   indicador_inpc_to_save() {
@@ -171,7 +171,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           } else {
@@ -191,7 +191,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
 
 
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -203,7 +203,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
 
 
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -215,7 +215,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
 
 
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -227,7 +227,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
 
 
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -239,7 +239,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
 
 
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -251,7 +251,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
 
 
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -263,7 +263,7 @@ export class IndicadoresEconomicosComponent implements OnInit {
 
 
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 }

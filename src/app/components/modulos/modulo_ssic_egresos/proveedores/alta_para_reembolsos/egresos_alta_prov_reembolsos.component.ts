@@ -215,14 +215,14 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
   ngOnInit(): void {
     this._pais.getListaPais().subscribe((data:InterfPais[]) => {
       this.arraYpais = data;
-      console.log(this.arraYpais);
+      //console.log(this.arraYpais);
     });
 
     this._regimen.getAllRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
-      console.log(this.AllRegFisArray);
+      //console.log(this.AllRegFisArray);
       //
     });
 
@@ -230,7 +230,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PfAllRegFisArray);
+      //console.log(this.PfAllRegFisArray);
       //
     });
 
@@ -238,7 +238,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PmAllRegFisArray);
+      //console.log(this.PmAllRegFisArray);
       //
     });
     this.listarMonedAS();
@@ -249,12 +249,12 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -272,7 +272,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
         this.dirServ.postCodPostalDipomex(event.value).subscribe(
           response => {
             if (response.status == "success") {
-              console.log(response.cod_postal);
+              //console.log(response.cod_postal);
               this.dipomex_cod_postal_estado = response.cod_postal["estado"]+" ("+response.cod_postal["estado_abreviatura"]+")";
               this.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
               this.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -670,7 +670,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       } else {
         frc_novacio = this.provModelo.rfc_generico;
       }
-      console.log(frc_novacio);
+      //console.log(frc_novacio);
       var cdna1ProvFis = frc_novacio.substring(0,4);
       var cdna2ProvFis = frc_novacio.substring(4,10);
       var cdna3ProvFis = frc_novacio.substring(10,13);
@@ -1417,7 +1417,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
         this.validatePersonales = false;
         this.validator.errorSelectBrowser(selRegimenFiscal);
       }
-      console.log(this.validatePersonales);
+      //console.log(this.validatePersonales);
       this.activaFunctionRegistro();
     }
 
@@ -1484,7 +1484,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       const validacion = this.txtMailPersonalProvv_reg != '' && this.validator.filtroCorreo(this.txtMailPersonalProvv_reg) == true;
       if (validacion) {
         this.contPersMailList.push(this.txtMailPersonalProvv_reg);
-        console.log(this.contPersMailList);
+        //console.log(this.contPersMailList);
         this.txtMailPersonalProvv_reg = '';
       }
       validacion ? this.validator.limpiaInputRow(contPersEmail) : this.validator.errorInputRow(contPersEmail);
@@ -1531,14 +1531,14 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       if (this.phoneForm.valid) {
         const phoneNumber = this.phoneForm.get('telefono')?.value;
         const dialCode = phoneNumber?.number;
-        console.log('Número de teléfono registrado:', phoneNumber+" "+dialCode);
+        //console.log('Número de teléfono registrado:', phoneNumber+" "+dialCode);
         // Aquí puedes manejar el número de teléfono según tus necesidades
       }
     }
 
     telefonoKeyupNumeroCont_reg(event:any){
       const phoneNumber = this.phoneForm.get('telefono')?.value;
-      console.log(event.value);
+      //console.log(event.value);
       const validacion = event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && this.phoneForm.valid;
       this.txtPhonePersonalAll = validacion ? phoneNumber : '';
       validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1699,7 +1699,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
           this.txtContactoCargoProvv_reg = "";
           this.contPersMailList = [];
           this.contPersTelefonoList = [];
-          console.log(this.listaContactoPersonal);
+          //console.log(this.listaContactoPersonal);
           this.activaFunctionRegistro();
         }
       })
@@ -1773,7 +1773,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
             //M.toast({html: "Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png", classes: 'rounded'});
           }
         }
-        console.log(this.typoSituacionFiscal);
+        //console.log(this.typoSituacionFiscal);
       }
       this.activaFunctionRegistro();
     }
@@ -1825,7 +1825,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       })
     }
 
-    onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+    onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
     cargaDocsContratos(e:any){
       var local = this;
@@ -1901,7 +1901,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       })
     }
 
-    onScanErrorContratos(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+    onScanErrorContratos(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
 
     public dropped(files: NgxFileDropEntry[]) {
@@ -1912,13 +1912,13 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
         if (droppedFile.fileEntry.isFile) {
           const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
           fileEntry.file((file: File) => {
-            console.log(droppedFile.fileEntry, file);
+            //console.log(droppedFile.fileEntry, file);
             var typoElement = file.type;
             var nameFile = file.name;
-            console.log(typoElement + " " + nameFile)
+            //console.log(typoElement + " " + nameFile)
             if (file.size <= 2000000 && this.validator.filtroTipoArchivo(typoElement) == true) {
               this.files_anexos.push(file);
-              console.log(this.validator.devuelveTipoArchivo(typoElement));
+              //console.log(this.validator.devuelveTipoArchivo(typoElement));
             } else {
               let mensajeError = '';
               if (file.size > 2000000) {
@@ -1946,17 +1946,17 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
         } else {
           // It was a directory (empty directories are added, otherwise only files)
           const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-          console.log(droppedFile.relativePath, fileEntry);
+          //console.log(droppedFile.relativePath, fileEntry);
         }
       }
     }
 
     public fileOver(event: any) {
-      console.log(event);
+      //console.log(event);
     }
   
     public fileLeave(event: any) {
-      console.log(event);
+      //console.log(event);
     }
   
     deleteAnexos(posicion: any) {
@@ -1977,7 +1977,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
           if (result.isConfirmed) {
             this.files_anexos.splice(posicion, 1);
             this.files.splice(posicion, 1);
-            console.log(this.files_anexos.length);
+            //console.log(this.files_anexos.length);
           }
         }
       );
@@ -2057,7 +2057,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       })
     }
 
-    onScanErrorCumplim(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+    onScanErrorCumplim(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
   //credito
     aceptaCreditoProv(event:any){
@@ -2073,7 +2073,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
     }
 
     monedaChange(event:any){
-      console.log(event.value);
+      //console.log(event.value);
       const mon_data = this.catalogoMonedasApi.find((row:any) => row.langEN === event.value); 
       const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && typeof mon_data !== 'undefined';
       this.token_monedaOrden = validacion ? mon_data.code : '';
@@ -2198,7 +2198,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
             //M.toast({html: "Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png", classes: 'rounded'});
           }
         }
-        console.log(this.htmlEstadoCuenta);
+        //console.log(this.htmlEstadoCuenta);
       }
       this.activaFunctionRegistro();
     }
@@ -2248,7 +2248,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
       })
     }
 
-    onScanErrorEstadoCuenta(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+    onScanErrorEstadoCuenta(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
 
     decideTipoReferenciaPago(event:any,referenciaPago:any){
@@ -2343,7 +2343,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
 
   //facturacion
     recibeFactAntesDespues(event:any){
-      console.log(event.checked);
+      //console.log(event.checked);
       if (event.checked == true) {
         this.receptFactura = true;
       } else {
@@ -2353,7 +2353,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
     }
 
   recibeProdAntesDespues(event:any){
-    console.log(event.checked);
+    //console.log(event.checked);
     if (event.checked == true) {
       this.classRecibeArtPago = false;
     } else {
@@ -2611,7 +2611,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
               this.listnewdireccionNac,
             ).subscribe(
               response => {
-                console.log(response.message);
+                //console.log(response.message);
                 let translate_response = this.translate.instant(response.message);
                 if (response.status == "success") {
                   setTimeout(function(){

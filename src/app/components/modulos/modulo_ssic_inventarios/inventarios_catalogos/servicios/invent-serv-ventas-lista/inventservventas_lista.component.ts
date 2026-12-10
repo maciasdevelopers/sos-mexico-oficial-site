@@ -54,11 +54,11 @@ export class InventServVentasListaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaServTrueVentas = response.datosServicio;
-          console.log(this.listaServTrueVentas);
+          //console.log(this.listaServTrueVentas);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -102,7 +102,7 @@ export class InventServVentasListaComponent implements OnInit {
                 timer: 3000
               })
             }
-          }, error => {console.log(error);}
+          }, error => {//console.log(error);}
         );
       }
     });
@@ -144,7 +144,7 @@ export class InventServVentasListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

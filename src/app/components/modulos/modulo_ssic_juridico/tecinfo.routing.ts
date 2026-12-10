@@ -9,7 +9,7 @@ import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
 	import { SoporteComponent } from "../modulo_ssic_tecinfo/soporte/menu_soporte/soporte.component";
 
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
 	//{path:'',component: ListaProdIngresosComponent,canActivate:[AuthGuardService]},
 	{path:'',redirectTo:'soporte_admin',pathMatch:'full',resolve:[AuthGuardService]},

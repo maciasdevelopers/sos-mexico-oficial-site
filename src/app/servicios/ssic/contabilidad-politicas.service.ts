@@ -100,7 +100,7 @@ export class ContabilidadPoliticasService {
   lista_politicas_detalle(tknPolit:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"tknPolit":tknPolit});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'contabilidad_politicas_detalle',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -108,26 +108,26 @@ export class ContabilidadPoliticasService {
   }
 
   politica_update(tknPolit:any,tipo_politica:any,politica_concepto:any,docs_anexos_politica:any) :Observable<any>{
-    console.log(docs_anexos_politica);
+    //console.log(docs_anexos_politica);
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"tknPolit":tknPolit,"tipo_politica":tipo_politica,"politica_concepto":politica_concepto});
-    console.log(json);
+    //console.log(json);
 
     const formData = new FormData();
     for (var i = 0; i < docs_anexos_politica.length; i++) {formData.append("docs_anexos_politica[]", docs_anexos_politica[i]);}
     formData.append('solicitud',json);
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'contabilidad_politica_update',formData).pipe(catchError(this.handlerError));
   }
 
   save_new_politica(politica_concepto:any,politica_tipo:any,docs_anexos_politica:any) :Observable<any>{
-    console.log(docs_anexos_politica);
+    //console.log(docs_anexos_politica);
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"politica_concepto":politica_concepto,"tipo_politica":politica_tipo});
-    console.log(json);
+    //console.log(json);
 
     const formData = new FormData();
     for (var i = 0; i < docs_anexos_politica.length; i++) {formData.append("docs_anexos_politica[]", docs_anexos_politica[i]);}
     formData.append('solicitud',json);
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'contabilidad_politica_nuevo_registro',formData).pipe(catchError(this.handlerError));
   }
 

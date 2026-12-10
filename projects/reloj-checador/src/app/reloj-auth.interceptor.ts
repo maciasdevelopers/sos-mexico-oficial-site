@@ -13,10 +13,7 @@ export class RelojAuthInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     const token = sessionStorage.getItem('reloj_inside_session_code');
     const companyToken = sessionStorage.getItem('reloj_moriah_key') ?? localStorage.getItem('reloj_moriah_key');
-    let authenticated = request.clone({
-      withCredentials: true,
-      setHeaders: { 'X-SOS-Client-App': 'reloj-checador' }
-    });
+    let authenticated = request.clone({ withCredentials: true });
 
     if (token) {
       authenticated = authenticated.clone({

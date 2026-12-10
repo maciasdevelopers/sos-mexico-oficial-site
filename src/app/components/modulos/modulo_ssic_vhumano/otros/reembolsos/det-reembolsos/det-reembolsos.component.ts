@@ -151,7 +151,7 @@ export class VHumReemDetComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
 
@@ -219,12 +219,12 @@ export class VHumReemDetComponent implements OnInit {
     this._provServ.catalogoProveedoresForProcesos().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayProveedores = response.proveedores;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -238,11 +238,11 @@ export class VHumReemDetComponent implements OnInit {
           this.arrayReembolsosDetalle = response.reem_det;
           this.folio_reem = this.arrayReembolsosDetalle[0]["folio_reem"];
           this.arrayReembolsosDetalle[0]["soliReemPag"] = this.arrayReembolsosDetalle[0]["soliReem"].slice(0, 10);
-          console.log(this.arrayReembolsosDetalle);
+          //console.log(this.arrayReembolsosDetalle);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -259,7 +259,7 @@ export class VHumReemDetComponent implements OnInit {
     const first = event.first;
     const rows = event.rows;
     this.arrayReembolsosDetalle[0]["soliReemPag"] = this.arrayReembolsosDetalle[0]["soliReem"].slice(first, first + rows);
-    console.log(this.arrayReembolsosDetalle);
+    //console.log(this.arrayReembolsosDetalle);
   }
 
   modalDocumento(posicion: any) {
@@ -309,7 +309,7 @@ export class VHumReemDetComponent implements OnInit {
                 timer: 3000
               })
             }
-          }, error => { console.log(error); }
+          }, error => { //console.log(error); }
         );
       }
     })
@@ -326,7 +326,7 @@ export class VHumReemDetComponent implements OnInit {
               for (let c = 0; c < soli["anexos"].length; c++) {
                 const doc = soli["anexos"][c];
                 if (doc["token_docs"] == token_docs) {
-                  console.log(doc["ext_doc"])
+                  //console.log(doc["ext_doc"])
                   this.name_view_documento = doc["name_documento"];
                   this.html_type_documento = doc["ext_doc"];
                   if (doc["ext_doc"] == "pdf" || doc["ext_doc"] == "jpg" || doc["ext_doc"] == "png") {
@@ -353,8 +353,8 @@ export class VHumReemDetComponent implements OnInit {
       this.arrayReembolsosDetalle[0]["soliReem"][posicion]["comments_auth_vh_write"] = "";
       this.validator.errorInputRow(event);
     }
-    console.log(this.arrayReembolsosDetalle[0]["soliReem"][posicion]["comments_auth_vh_write"]);
-    console.log(this.arrayReembolsosDetalle);
+    //console.log(this.arrayReembolsosDetalle[0]["soliReem"][posicion]["comments_auth_vh_write"]);
+    //console.log(this.arrayReembolsosDetalle);
   }
 
   authorizarReem(token_solicitud_reem: any, autorizacion_vh: any, observaciones: any) {
@@ -397,7 +397,7 @@ export class VHumReemDetComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

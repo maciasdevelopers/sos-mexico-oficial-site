@@ -85,11 +85,11 @@ export class CalculoDeDerechosComponent implements OnInit {
     //  response => {
     //    if (response.status == 'success') {
     //      this.listaImpArray = response.catImpuesto
-    //      console.log(this.listaImpArray);
+    //      //console.log(this.listaImpArray);
     //    }
     //  },
     //  error => {
-    //    console.log(error);
+    //    //console.log(error);
     //  }
     //);
     //this._catImp.impuestosVigentes().subscribe(
@@ -99,7 +99,7 @@ export class CalculoDeDerechosComponent implements OnInit {
     //    }
     //  },
     //  error => {
-    //    console.log(error);
+    //    //console.log(error);
     //  }
     //);
     //this._catImp.impuestosDeleted().subscribe(
@@ -109,7 +109,7 @@ export class CalculoDeDerechosComponent implements OnInit {
     //    }
     //  },
     //  error => {
-    //    console.log(error);
+    //    //console.log(error);
     //  }
     //);
 
@@ -119,12 +119,12 @@ export class CalculoDeDerechosComponent implements OnInit {
     //this._catImp.getImpuestosSelected(token_impuesto).subscribe(
     //  response => {
     //    if (response.status == 'success') {
-    //      console.log(response.datosImpuesto);
+    //      //console.log(response.datosImpuesto);
     //      this.detalleImpuestosArray = response.datosImpuesto;
     //    }
     //  },
     //  error => {
-    //    console.log(error);
+    //    //console.log(error);
     //  }
     //)
   }

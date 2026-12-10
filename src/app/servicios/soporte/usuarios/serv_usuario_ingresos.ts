@@ -51,7 +51,7 @@ export class UserIngresosService {
 
   user_permisos_ingresos_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(this.url+'user_permisos_ingresos_acceso',data)
     .pipe(catchError(this.handlerError));
   }

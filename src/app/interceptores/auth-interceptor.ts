@@ -56,12 +56,12 @@ export class AuthInterceptor implements HttpInterceptor {
           const refreshedToken = event.headers.get('X-Refreshed-Token');
 
           if (refreshedMoriah) {
-            console.log('Token de contexto de empresa refrescado automáticamente por el servidor');
+            //console.log('Token de contexto de empresa refrescado automáticamente por el servidor');
             sessionStorage.setItem('moriah_key', refreshedMoriah);
             localStorage.setItem('moriah_key', refreshedMoriah);
           }
           if (refreshedToken) {
-            console.log('Token de usuario refrescado automáticamente por el servidor');
+            //console.log('Token de usuario refrescado automáticamente por el servidor');
             sessionStorage.setItem('inside_session_code', refreshedToken);
             localStorage.setItem('user_code', refreshedToken);
           }
@@ -84,7 +84,7 @@ export class AuthInterceptor implements HttpInterceptor {
           req.url.includes('/session/context');
 
         if (error.status === 401) {
-          console.log("error en sesion "+req.url);
+          //console.log("error en sesion "+req.url);
           mensajeCuerpo = error.error?.message || error.error?.error || 'Su sesión ha expirado o es inválida. Inicie sesión nuevamente.';
           
           if (esRutaPublicaAuth) {
@@ -140,7 +140,7 @@ export class AuthInterceptor implements HttpInterceptor {
         }
 
         // Mostrar la alerta automáticamente para errores no 401 públicos
-        console.log('Error '+mensajeCuerpo)
+        //console.log('Error '+mensajeCuerpo)
         this.primeAlerts.add({ severity: severidad, summary: resumen, detail: mensajeCuerpo });
         // Lanzamos el error para que el componente también sepa que falló si es necesario
         return throwError(() => error);

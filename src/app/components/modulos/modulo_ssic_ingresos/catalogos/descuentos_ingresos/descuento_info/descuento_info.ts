@@ -103,7 +103,7 @@ export class DescuentoInfo implements OnInit{
     this._descServ.getViewDescuento(this.ingr_descuento_token).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosDescuento);
+          //console.log(response.datosDescuento);
           this.datosDetalleDesc = response.datosDescuento;
 
           this.datosDetalleDesc.forEach((desc:any) => {            
@@ -115,7 +115,7 @@ export class DescuentoInfo implements OnInit{
             this.descuentosModelo.fecha_inicia = desc.periodo_inicio;
             this.descuentosModelo.fecha_termina = desc.periodo_fin;
             this.validateVinculo = desc.validateVinculo;
-            console.log(this.descuentosModelo.alias+" + "+desc.alias_descuento);
+            //console.log(this.descuentosModelo.alias+" + "+desc.alias_descuento);
             
             this.infoFormDesc.patchValue({forma_de_aplicacion: desc.cuo_porc});
             this.infoFormDesc.patchValue({tipo_de_descuento: desc.aplicacion});
@@ -131,7 +131,7 @@ export class DescuentoInfo implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -149,7 +149,7 @@ export class DescuentoInfo implements OnInit{
   }
 
   cuotaPorcServDesc(forma_aplicar:string){
-    console.log(forma_aplicar);
+    //console.log(forma_aplicar);
     var selectedFormaAplicacion = document.getElementById("selectedFormaAplicacion");
     const validacion = forma_aplicar != '' && this.validator.filtroAlfaNumerico(forma_aplicar);
     this.descuentosModelo.aplicacion = validacion ? forma_aplicar : '';
@@ -179,7 +179,7 @@ export class DescuentoInfo implements OnInit{
   }
 
   tipoDescuentoServDesc(tipo_descuento:string){
-    console.log(tipo_descuento);
+    //console.log(tipo_descuento);
     var selectedTipoDescuento = document.getElementById("selectedTipoDescuento");
     const validacion = tipo_descuento != '' && this.validator.filtroAlfaNumerico(tipo_descuento);
     this.descuentosModelo.tipo = validacion ? tipo_descuento : '';
@@ -275,7 +275,7 @@ export class DescuentoInfo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -322,7 +322,7 @@ export class DescuentoInfo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -368,7 +368,7 @@ export class DescuentoInfo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -414,7 +414,7 @@ export class DescuentoInfo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -460,7 +460,7 @@ export class DescuentoInfo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -506,7 +506,7 @@ export class DescuentoInfo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -552,7 +552,7 @@ export class DescuentoInfo implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

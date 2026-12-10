@@ -152,11 +152,11 @@ export class ControlMovBancComponent implements OnInit {
         if (response.status == 'success') {
           response.clientes.sort((a:any,b:any) => a.nombre.localeCompare(b.nombre));
           this.list_clientes = response.clientes;
-          console.log(this.list_clientes);
+          //console.log(this.list_clientes);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
     
@@ -168,11 +168,11 @@ export class ControlMovBancComponent implements OnInit {
         if (response.status == 'success') {
           response.empleados.sort((a:any,b:any) => a.nombre_completo.localeCompare(b.nombre_completo));
           this.list_empleados = response.empleados;
-          console.log(this.list_empleados);
+          //console.log(this.list_empleados);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -183,12 +183,12 @@ export class ControlMovBancComponent implements OnInit {
 
     this._fpago.getformapago().subscribe((data:InterfPagoForma[]) => {
       this.array_forma_pago = data;
-      console.log(this.array_forma_pago);
+      //console.log(this.array_forma_pago);
     });
 
     this.monedasServ.getMonedasDos().subscribe((data) => {
       this.arrayMonedas = data;
-      console.log(data);
+      //console.log(data);
       //
     });
 
@@ -211,11 +211,11 @@ export class ControlMovBancComponent implements OnInit {
         if (response.status == 'success') {
           response.proveedores.sort((a:any,b:any) => a.nombre.localeCompare(b.nombre));
           this.list_proveedores = response.proveedores;
-          console.log(this.list_proveedores);
+          //console.log(this.list_proveedores);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -228,7 +228,7 @@ export class ControlMovBancComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -240,7 +240,7 @@ export class ControlMovBancComponent implements OnInit {
         if (cuenta_banc["token_cuenta"] == event.value) {
           /*this.mov_banc.catalogoMovimientosBancCuenta(event.value).subscribe(
             response => {
-              console.log(response.status);
+              //console.log(response.status);
               if (response.status == 'success') {
                 //this.arrayListaDelCaja = response.caja;
                 this.token_cuenta_banc = event.value;
@@ -249,18 +249,18 @@ export class ControlMovBancComponent implements OnInit {
                 
                 this.arrayCuentMovBanc = response.movimientos;
                 for (let i = 0; i < this.arrayCuentMovBanc.length; i++) {
-                  console.log(this.arrayCuentMovBanc[i]['numero_cuenta_back']);
+                  //console.log(this.arrayCuentMovBanc[i]['numero_cuenta_back']);
                   var cuentaCifrado = this.encryptor.esclavo_strong(this.arrayCuentMovBanc[i]['numero_cuenta_back']);
-                  console.log(cuentaCifrado);
+                  //console.log(cuentaCifrado);
                   this.arrayCuentMovBanc[i]['numero_cuenta'] = cuentaCifrado.replace(cuentaCifrado.substring(cuentaCifrado.length-4,0),'**** **** **** ');
                   //console.log(this.arrayCuentBanc[i]['cuenta']);
                 }
                 this.saldo_cuenta_banc = response.saldo_cuenta;
-                console.log(this.arrayCuentMovBanc);
+                //console.log(this.arrayCuentMovBanc);
               }
             },
             error =>{
-              console.log(error);
+              //console.log(error);
             }
           )*/
         }
@@ -275,23 +275,23 @@ export class ControlMovBancComponent implements OnInit {
   catalogoMovimientosBancCuentaWithToken(token_cuenta:any){
     /*this.mov_banc.catalogoMovimientosBancCuenta(token_cuenta).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           //this.arrayListaDelCaja = response.caja;
           this.arrayCuentMovBanc = response.movimientos;
           for (let i = 0; i < this.arrayCuentMovBanc.length; i++) {
-            console.log(this.arrayCuentMovBanc[i]['numero_cuenta_back']);
+            //console.log(this.arrayCuentMovBanc[i]['numero_cuenta_back']);
             var cuentaCifrado = this.encryptor.esclavo_strong(this.arrayCuentMovBanc[i]['numero_cuenta_back']);
-            console.log(cuentaCifrado);
+            //console.log(cuentaCifrado);
             this.arrayCuentMovBanc[i]['numero_cuenta'] = cuentaCifrado.replace(cuentaCifrado.substring(cuentaCifrado.length-4,0),'**** **** **** ');
             //console.log(this.arrayCuentBanc[i]['cuenta']);
           }
           this.saldo_cuenta_banc = response.saldo_cuenta;
-          console.log(this.arrayCuentMovBanc);
+          //console.log(this.arrayCuentMovBanc);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )*/
   }
@@ -359,7 +359,7 @@ export class ControlMovBancComponent implements OnInit {
         }
 
         if (event.value >= suma_facturas) {
-          console.log("suma_facturas "+suma_facturas);
+          //console.log("suma_facturas "+suma_facturas);
           this.saldo_ajuste = event.value;
           this.facturas_importe_total = numeral(suma_facturas).format('$0,0.00');
           restante_facturas = parseFloat(this.saldo_ajuste) - parseFloat(suma_facturas);
@@ -371,7 +371,7 @@ export class ControlMovBancComponent implements OnInit {
         }
       } else {
         this.saldo_ajuste = event.value;
-        console.log("cfdi_data.length "+this.cfdi_data.length+" saldo_ajuste "+this.saldo_ajuste);
+        //console.log("cfdi_data.length "+this.cfdi_data.length+" saldo_ajuste "+this.saldo_ajuste);
         this.validator.correctoInputRow(event);
       }
 
@@ -569,15 +569,15 @@ export class ControlMovBancComponent implements OnInit {
   validaCfdiImporteAplicado(event:any){
     if(event.value != '' && this.validator.filtroNum(event.value) == true){
       if(this.cfdi_data.length == 0){
-        console.log(event.value+" <= "+this.saldo_ajuste)
+        //console.log(event.value+" <= "+this.saldo_ajuste)
         if(parseFloat(event.value) <= parseFloat(this.saldo_ajuste)){
           this.cfdi_importe_aplicado = event.value;
           this.validator.correctoInputRow(event);
-          console.log("cfdi_importe_aplicado true");
+          //console.log("cfdi_importe_aplicado true");
         } else {
           this.cfdi_importe_aplicado = "";
           this.validator.errorInputRow(event);
-          console.log("cfdi_importe_aplicado false");
+          //console.log("cfdi_importe_aplicado false");
         }
       } else {
         var suma_facturas:any = 0;
@@ -609,7 +609,7 @@ export class ControlMovBancComponent implements OnInit {
   }
 
   monedaCfdiChange(event:any){
-    console.log(event.value);
+    //console.log(event.value);
     if(event.value != "" && this.validator.filtroAlfaNumerico(event.value)){
       for (let i = 0; i < this.arrayMonedas.length; i++) {
         const money = this.arrayMonedas[i];
@@ -992,7 +992,7 @@ export class ControlMovBancComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         } 
@@ -1034,7 +1034,7 @@ export class ControlMovBancComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

@@ -128,12 +128,12 @@ export class PortalAsociadosComponent implements OnInit {
         response => {
           if (response.status == 'success') {
             this.detalleVentaRegistrada = response.dataVenta;
-            console.log(this.detalleVentaRegistrada);
+            //console.log(this.detalleVentaRegistrada);
             this.token_venta_registrada = this.detalleVentaRegistrada[0]["token_ventas"];
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -145,12 +145,12 @@ export class PortalAsociadosComponent implements OnInit {
     this.factServ.getApiUsoCFDILista().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listado);
+          //console.log(response.listado);
           this.lista_uso_cfdi_complete = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -159,12 +159,12 @@ export class PortalAsociadosComponent implements OnInit {
     this.factServ.getApiUsoCFDIListaPF().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listado);
+          //console.log(response.listado);
           this.lista_uso_cfdi_pf = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -173,12 +173,12 @@ export class PortalAsociadosComponent implements OnInit {
     this.factServ.getApiUsoCFDIListaPM().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listado);
+          //console.log(response.listado);
           this.lista_uso_cfdi_pm = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -187,12 +187,12 @@ export class PortalAsociadosComponent implements OnInit {
     this.regFisServ.getApiRegimenFiscalAll().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listado);
+          //console.log(response.listado);
           this.lista_regimen_fiscal_complete = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -201,12 +201,12 @@ export class PortalAsociadosComponent implements OnInit {
     this.regFisServ.getApiRegimenFiscalPF().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listado);
+          //console.log(response.listado);
           this.lista_regimen_fiscal_pf = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -215,12 +215,12 @@ export class PortalAsociadosComponent implements OnInit {
     this.regFisServ.getApiRegimenFiscalPM().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.listado);
+          //console.log(response.listado);
           this.lista_regimen_fiscal_pm = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -238,7 +238,7 @@ export class PortalAsociadosComponent implements OnInit {
     if (event.value != "" && this.validator.filtroCodAccess(event.value) == true && event.value.length == 10) {
       this.acceso_codigo = event.value;
       this.validator.correctoInputRow(event);
-      console.log(this.encryptor.imperialEncrypt(this.acceso_codigo))
+      //console.log(this.encryptor.imperialEncrypt(this.acceso_codigo))
     } else {
       this.acceso_codigo = "";
       this.validator.errorInputRow(event);
@@ -268,10 +268,10 @@ export class PortalAsociadosComponent implements OnInit {
 
   onLoginAssociates(form: { reset: () => void; }): void{
     this.modulo_progresbar = true;
-    console.log("VENT-000000008");
+    //console.log("VENT-000000008");
     this.ventServ.ventaMostradorAcceso(this.encryptor.imperialEncrypt(this.acceso_codigo),this.encryptor.imperialEncrypt(this.acceso_password),this.acceso_folio_venta).subscribe(//funciones de callback
       response => {
-        console.log(response);
+        //console.log(response);
         let translate_response = this.translate.instant(response.message);
         if (response.status == "success") {
           setTimeout(() => {
@@ -317,7 +317,7 @@ export class PortalAsociadosComponent implements OnInit {
         form.reset();
       },
       error => {
-        console.log(<any>error);
+        //console.log(<any>error);
       }
     );
   }
@@ -427,7 +427,7 @@ export class PortalAsociadosComponent implements OnInit {
     if (event.value != "" && this.validator.strFilter(event.value) == true && (event.value.length === 3 || event.value.length == 4)) {
       for (let i = 0; i < this.lista_uso_cfdi_complete.length; i++) {
         const uso = this.lista_uso_cfdi_complete[i];
-        console.log(uso["clave_uso"]);
+        //console.log(uso["clave_uso"]);
         if (uso["clave_uso"] == event.value) {
           this.validator.correctoInputRow(event);
           this.razon_social_uso_cfdi = event.value;
@@ -438,7 +438,7 @@ export class PortalAsociadosComponent implements OnInit {
         }
       }
     } else {
-      console.log("error");
+      //console.log("error");
       this.validator.errorInputRow(event);
       this.razon_social_uso_cfdi = "";
     }
@@ -448,7 +448,7 @@ export class PortalAsociadosComponent implements OnInit {
     if (event.value != "" && this.validator.filtroAlfaNumerico(event.value) && (event.value.length === 3 || event.value.length == 4)) {
       for (let i = 0; i < this.lista_regimen_fiscal_complete.length; i++) {
         const reg = this.lista_regimen_fiscal_complete[i];
-        console.log(reg["clave"]);
+        //console.log(reg["clave"]);
         if (reg["clave"] == event.value) {
           this.validator.correctoInputRow(event);
           this.razon_social_regimen_fiscal = event.value;
@@ -459,7 +459,7 @@ export class PortalAsociadosComponent implements OnInit {
         }
       }
     } else {
-      console.log("error");
+      //console.log("error");
       this.validator.errorInputRow(event);
       this.razon_social_regimen_fiscal = "";
     }
@@ -476,7 +476,7 @@ export class PortalAsociadosComponent implements OnInit {
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.dirModelo.dipomex_cod_postal_estado = response.cod_postal["estado"]+" ("+response.cod_postal["estado_abreviatura"]+")";
             this.dirModelo.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.dirModelo.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -497,7 +497,7 @@ export class PortalAsociadosComponent implements OnInit {
             }
           }
         },
-        error => {console.log(error);}
+        error => {//console.log(error);}
       )
     } else {
       this.validator.errorInputRow(event)
@@ -541,7 +541,7 @@ export class PortalAsociadosComponent implements OnInit {
     if (this.phoneForm.valid) {
       const phoneNumber = this.phoneForm.get('telefono')?.value;
       const dialCode = phoneNumber?.number;
-      console.log('Número de teléfono registrado:', phoneNumber+" "+dialCode);
+      //console.log('Número de teléfono registrado:', phoneNumber+" "+dialCode);
       // Aquí puedes manejar el número de teléfono según tus necesidades
     }
   }
@@ -553,7 +553,7 @@ export class PortalAsociadosComponent implements OnInit {
       this.razon_social_telefono_dial = phoneNumber?.dialCode;
       this.razon_social_telefono_number = phoneNumber?.number;
       this.razon_social_telefono_all = phoneNumber;
-      console.log(event.value+" "+phoneNumber?.dialCode+" "+phoneNumber?.number);
+      //console.log(event.value+" "+phoneNumber?.dialCode+" "+phoneNumber?.number);
     } else {
       this.razon_social_telefono_dial = "";
       this.razon_social_telefono_number = "";
@@ -634,7 +634,7 @@ export class PortalAsociadosComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

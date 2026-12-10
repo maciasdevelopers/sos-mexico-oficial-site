@@ -82,7 +82,7 @@ export class ProveedorInfoPago {
   listFormaPago() {
     this.formaPagoServ.getformapago().subscribe((data: InterfPagoForma[]) => {
       this.listaFormasPagoIn = data;
-      console.log(this.listaFormasPagoIn);
+      //console.log(this.listaFormasPagoIn);
     })
   }
 
@@ -123,7 +123,7 @@ export class ProveedorInfoPago {
           //M.toast({html: "Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png", classes: 'rounded'});
         }
       }
-      console.log(this.htmlEstadoCuenta);
+      //console.log(this.htmlEstadoCuenta);
     }
   }
 
@@ -171,7 +171,7 @@ export class ProveedorInfoPago {
     })
   }
 
-  onScanErrorEstadoCuenta(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorEstadoCuenta(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   decideTipoReferenciaPago(event: any, referenciaPago: any,provInfo:any) {
     $("#txtClabeInt").prop("checked", false);
@@ -282,7 +282,7 @@ export class ProveedorInfoPago {
           provInfo.forma_pago_token_edit
         ).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function () {

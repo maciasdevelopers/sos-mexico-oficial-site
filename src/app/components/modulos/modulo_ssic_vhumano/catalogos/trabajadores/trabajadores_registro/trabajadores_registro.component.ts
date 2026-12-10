@@ -250,8 +250,8 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
       {turno:'Nocturno'}
     ];
 
-    console.log(this.trab_sexo);
-    console.log(this.trab_estado_civil);
+    //console.log(this.trab_sexo);
+    //console.log(this.trab_estado_civil);
   }
 
   monedasCatalogoApi(){
@@ -259,7 +259,7 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
       response => {
         if(response.status == 'success'){
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -270,21 +270,21 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
       if (data.status == 'success') {
         this.regimenes_fiscales_list = data.listRegFisc;
       }
-      console.log(this.regimenes_fiscales_list);
+      //console.log(this.regimenes_fiscales_list);
     });
   }
 
   descarga_centros_de_trabajo(){
     this.ctraserv.catalogoCentrosTrabajoActivos().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.catalogo_centros_trabajo = response.cent_trab;
-          console.log(this.catalogo_centros_trabajo);
+          //console.log(this.catalogo_centros_trabajo);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -292,7 +292,7 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
   listandoPaises(){
     this._pais.getListaPais().subscribe((data:InterfPais[]) => {
       this.paises_lista = data;
-      console.log(this.paises_lista);
+      //console.log(this.paises_lista);
     });
   }
 
@@ -300,12 +300,12 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
     this.bancos.getListaBancos().subscribe(
       response => {
          if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.lista_bancos = response.banco;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -372,7 +372,7 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.modeloTrab.domicilio_estado = response.cod_postal["estado"]+" ("+response.cod_postal["estado_abreviatura"]+")";
             this.validator.correctoInputRow(trabDomicilioEstado);
             this.modeloTrab.domicilio_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
@@ -401,10 +401,10 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
   }
 
   seleccionaColoniatrab(colonia_name:any){
-    console.log(colonia_name);
+    //console.log(colonia_name);
     var trabDomicilioColonia = document.getElementById("trabDomicilioColonia");
     const col_vinc = this.modeloTrab.domicilio_colonias_por_cp.find((col:any) => col === colonia_name);
-    console.log(col_vinc);
+    //console.log(col_vinc);
     const validacion = colonia_name != "" && this.validator.filtroAlfaNumerico(colonia_name) && col_vinc != "" && this.validator.filtroAlfaNumerico(col_vinc); 
     this.modeloTrab.domicilio_colonia_vinculada = validacion ? colonia_name : '';
     validacion ? this.validator.correctoSelectBrowser(trabDomicilioColonia) : this.validator.errorSelectBrowser(trabDomicilioColonia);
@@ -440,15 +440,15 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
 
   probarTextPhone(){
     if (this.phoneForm.valid) {
-      console.log(this.phoneForm);
+      //console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
-      console.log(this.phoneForm.value.telefono);
+      //console.log(this.phoneForm.value.telefono);
       const phone = this.phoneForm.value.telefono;
       if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
+        //console.log('Número internacional:', phone.internationalNumber);
+        //console.log('Número nacional:', phone.nationalNumber);
+        //console.log('Código de país:', phone.countryCode);
+        //console.log('Dial code:', phone.dialCode);
       }
     }
   }
@@ -855,7 +855,7 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
   }
 
   changeTrabContratacionTipo(contrato_tipo:any){
-    console.log(contrato_tipo);
+    //console.log(contrato_tipo);
     var trabEditContratoTipo = document.getElementById("trabContratoTipo");
     const contrato_tipos = this.trab_lista_tipos_contrato.find((tipc:any) => tipc.tipo === contrato_tipo);
     const validacion = contrato_tipo != "" && this.validator.filtroAlfaNumerico(contrato_tipo) && contrato_tipos.clave != "" && this.validator.filtroAlfaNumerico(contrato_tipos.clave);
@@ -1015,7 +1015,7 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

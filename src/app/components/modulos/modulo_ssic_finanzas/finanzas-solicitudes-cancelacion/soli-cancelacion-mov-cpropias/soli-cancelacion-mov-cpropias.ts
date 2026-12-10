@@ -72,11 +72,11 @@ export class SoliCancelacionMovCpropias implements OnInit{
       response => {
         if (response.status == 'success') {
           this.desgloseSoliCancelacionMCP = response.movimiento_relacionado;
-          console.log(this.desgloseSoliCancelacionMCP);
+          //console.log(this.desgloseSoliCancelacionMCP);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -93,8 +93,8 @@ export class SoliCancelacionMovCpropias implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelacionMCP(cancel_soli_token: any,movimiento_cp_token:any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -136,7 +136,7 @@ export class SoliCancelacionMovCpropias implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

@@ -117,11 +117,11 @@ export class CatalogoVentasMostradorComponent implements OnInit {
         this.view_true_ventas = true;
         if (response.status == 'success') {
           this.catalogoVentasTrue = response.datosVenta;
-          console.log(this.catalogoVentasTrue);
+          //console.log(this.catalogoVentasTrue);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -131,11 +131,11 @@ export class CatalogoVentasMostradorComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogoVentasDetail = response.dataVenta;
-          console.log(this.catalogoVentasDetail);
+          //console.log(this.catalogoVentasDetail);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -148,7 +148,7 @@ export class CatalogoVentasMostradorComponent implements OnInit {
       this.catalogoVentasTrue[posicion]["razon_cancelar"] = "";
       this.validator.errorInputRow(event);
     }
-    console.log(posicion+" "+this.catalogoVentasTrue[posicion]["razon_cancelar"]);
+    //console.log(posicion+" "+this.catalogoVentasTrue[posicion]["razon_cancelar"]);
   }
 
   cancelarVenta(token_ventas:any,razon_cancelar:any){
@@ -191,7 +191,7 @@ export class CatalogoVentasMostradorComponent implements OnInit {
     
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -205,11 +205,11 @@ export class CatalogoVentasMostradorComponent implements OnInit {
         this.view_cancel_ventas = true;
         if (response.status == 'success') {
           this.catalogoVentasFalse = response.datosVenta;
-          console.log(this.catalogoVentasFalse);
+          //console.log(this.catalogoVentasFalse);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

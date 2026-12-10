@@ -175,14 +175,14 @@ export class FederacionEstadosMunicipios implements OnInit {
   listadoCatalogo(){
     this.fedEstMunServ.fedEstMunCatalogoActivo().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.fed_catalogo_activo = response.federaciones;
-          console.log(this.fed_catalogo_activo);
+          //console.log(this.fed_catalogo_activo);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -190,7 +190,7 @@ export class FederacionEstadosMunicipios implements OnInit {
   detalleFedEstMun(fed_est_mun_token:string){
     this.fedEstMunServ.fedEstMunDetalle(fed_est_mun_token).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.ver_ventana_fed_detalle = true;
           this.ver_info_fed_form = true;
@@ -201,11 +201,11 @@ export class FederacionEstadosMunicipios implements OnInit {
             this.modelDetFedEstMun.fed_est_mun_rfc = fed.fed_est_mun_rfc;
             this.modelDetFedEstMun.fed_est_mun_observaciones = fed.fed_est_mun_observaciones;
           });
-          console.log(this.fed_detalle);
+          //console.log(this.fed_detalle);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -295,7 +295,7 @@ export class FederacionEstadosMunicipios implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         )
@@ -340,7 +340,7 @@ export class FederacionEstadosMunicipios implements OnInit {
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -354,14 +354,14 @@ export class FederacionEstadosMunicipios implements OnInit {
   listadoDeletedCatalogo(){
     this.fedEstMunServ.fedEstMunCatalogoEliminados().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.fed_catalogo_eliminados = response.federaciones;
-          console.log(this.fed_catalogo_eliminados);
+          //console.log(this.fed_catalogo_eliminados);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -403,7 +403,7 @@ export class FederacionEstadosMunicipios implements OnInit {
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -447,7 +447,7 @@ export class FederacionEstadosMunicipios implements OnInit {
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

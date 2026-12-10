@@ -129,12 +129,12 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
     this.monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -143,12 +143,12 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
     this.monedero.listaMonederosElectronicos().subscribe(
       response => {
          if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.arrayListMonederos = response.monedero;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -170,11 +170,11 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayPersonal = response.empleados;
-          console.log(this.arrayPersonal);
+          //console.log(this.arrayPersonal);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -183,12 +183,12 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
     this.cuentaBan.catCuentasBancariasMain('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.listaCuentasBancarias = response.cuentas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -196,13 +196,13 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   listarCajasMonedero(){
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayCajaMonedero = response.caja;
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -263,13 +263,13 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   functViewMonderoElectronico(token_cuentaMon:any){
     this.monedero.detalleMonederoElectronico(token_cuentaMon).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.verDetMonElectronico = true;
           this.verFormDetListMonedero = true;
           this.tokenCuentaMonederoRegistrado = token_cuentaMon;
           this.arrayDetListMonedero = response.monedero;
-          console.log(this.arrayDetListMonedero);
+          //console.log(this.arrayDetListMonedero);
           this.arrayDetListMonedero.forEach((row:any) => {
             this.monderoElect.plataforma_electronica = row.plataforma_electronica;
             this.infoForm.patchValue({plataforma_electronica: row.plataforma_electronica});
@@ -301,13 +301,13 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
 
   selectListaMonederoElectro(nombre:any){
-    console.log(nombre);
+    //console.log(nombre);
     var editMonElectMedioPagoElect = document.getElementById("editMonElectMedioPagoElect");
     const mondet = this.arrayDetListMonedero.find((row:any) => row.token_cuentaMon === this.tokenCuentaMonederoRegistrado);
     this.monderoElect.plataforma_electronica = nombre;
@@ -363,7 +363,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
 
   selectMonedaMonedero(code:any){
     var editMonElectMoneda = document.getElementById("editMonElectMoneda");
-    console.log(code);
+    //console.log(code);
     const mondet = this.arrayDetListMonedero.find((row:any) => row.token_cuentaMon === this.tokenCuentaMonederoRegistrado);
     const mnd = this.catalogoMonedasApi.find((row: any) => row.code === code);
     this.monderoElect.moneda = mnd.code;
@@ -416,7 +416,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
         
         const medope_dellist = this.listMediosOperacionRegistrados.filter((med:any) => med.proceso_eliminacion);
         const medope_delete = medope_dellist.length > 0;
-        console.log(medope_delete);
+        //console.log(medope_delete);
         this.cd.detectChanges();
 
         //Swal.fire(
@@ -463,7 +463,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
           this.manejoMonedero = "";
           this.referensManejoMonedero = "";
           $("#editMonElectManejoReferencia").val('');
-          console.log(this.monderoElect.opciones_adicionales);
+          //console.log(this.monderoElect.opciones_adicionales);
           this.cd.detectChanges();
         }
       }
@@ -487,7 +487,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
         if (this.listMediosOperacionNew.length == 0) {
           this.monderoElect.opciones_adicionales = [];
         }
-        console.log(this.monderoElect.opciones_adicionales);
+        //console.log(this.monderoElect.opciones_adicionales);
         Swal.fire(
           'Eliminado!',
           'Este registro se ha eliminado correctamente',
@@ -498,7 +498,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   }
 
   selectResponsableMon(nombre_completo:any){
-    console.log(nombre_completo);
+    //console.log(nombre_completo);
     var editMonElectResponsableVinculado = document.getElementById("editMonElectResponsableVinculado");
     const empleado = this.arrayPersonal.find((row:any) => row.nombre_completo === nombre_completo);
     this.monderoElect.token_responsable = empleado.token_empleado_vhum;
@@ -508,7 +508,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   }
 
   selectCajaMondElect(filtro_busqueda:any){
-    console.log(filtro_busqueda);
+    //console.log(filtro_busqueda);
     var editMonElectCajaVinculada = document.getElementById("editMonElectCajaVinculada");
     const mondet = this.arrayDetListMonedero.find((row:any) => row.token_cuentaMon === this.tokenCuentaMonederoRegistrado);
     const caja = this.arrayCajaMonedero.find((row:any) => row._filtro_busqueda === filtro_busqueda);
@@ -518,7 +518,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   }
 
   selectCuentaMondElect(filtro_busqueda:any){
-    console.log(filtro_busqueda);
+    //console.log(filtro_busqueda);
     const mondet = this.arrayDetListMonedero.find((row:any) => row.token_cuentaMon === this.tokenCuentaMonederoRegistrado);
     var editMonElectCuentaBancariaVinculada = document.getElementById("editMonElectCuentaBancariaVinculada");
     const cuent = this.listaCuentasBancarias.find((row:any) => row._filtro_busqueda === filtro_busqueda);
@@ -544,7 +544,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
 
     const medope_dellist = this.listMediosOperacionRegistrados.filter((me_d:any) => me_d.proceso_eliminacion);
     const medope_delete = medope_dellist.length > 0;
-    console.log(medope_dellist.length);
+    //console.log(medope_dellist.length);
     const validacionAdicionales = this.listMediosOperacionNew.length > 0;
     const validacionEgresos = this.monderoElect.areaEgresos != mondet.mon_egresos;
     const validacionIngresos = this.monderoElect.areaIngresos != mondet.mon_ingresos;
@@ -573,7 +573,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         this.verFormDetListMonedero = false;
-        console.log(this.monderoElect.opciones_adicionales);
+        //console.log(this.monderoElect.opciones_adicionales);
         this.monedero.updateMonederoElectronico(this.tokenCuentaMonederoRegistrado,
           this.monderoElect.plataforma_electronica,
           this.monderoElect.no_referencia,
@@ -618,7 +618,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -639,7 +639,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
       if (result.isConfirmed) {
         this.monedero.deleteMonedero(token_cuentaMon).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.listaMonederosElect();
@@ -663,7 +663,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -686,7 +686,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -705,7 +705,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
       if (result.isConfirmed) {
         this.monedero.restauraMonedero(token_cuentaMon).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.listaMonederosElect();
@@ -729,7 +729,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -750,7 +750,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
         if (result.isConfirmed) {
           this.monedero.deletePermMonedero(token_cuentaMon).subscribe(
             response => {
-              console.log(response.status);
+              //console.log(response.status);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 this.listaMonederosElect();
@@ -774,7 +774,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
               }
             },
             error =>{
-              console.log(error);
+              //console.log(error);
             }
           );
         }

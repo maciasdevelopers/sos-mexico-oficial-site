@@ -125,7 +125,7 @@ export class ContabilidadOrdenesDevengacionComponent implements OnInit, OnDestro
           });
         }
       },
-      error: (err) => console.log(err)
+      error: (err) => //console.log(err)
     });
   }
 
@@ -207,7 +207,7 @@ export class ContabilidadOrdenesDevengacionComponent implements OnInit, OnDestro
               Swal.fire({ position:'top-end', icon: 'warning', title: translate_response, showConfirmButton:false, timer: 3000 });
             }
           },
-          error: (err) => console.log(err)
+          error: (err) => //console.log(err)
         });
       }
     })

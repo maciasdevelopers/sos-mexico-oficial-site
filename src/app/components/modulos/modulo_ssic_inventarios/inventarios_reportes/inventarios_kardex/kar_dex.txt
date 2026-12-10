@@ -232,12 +232,12 @@ export class InventKardexComponent implements OnInit {
     this._productServ.detalleMercancia(this.tokenProductoLink).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.arrayProductosVig);
+          //console.log(response.arrayProductosVig);
           this.detalleMercancia = response.arrayProductosVig;
           this.arrayKardex = response.arrayProductosVig[0]['arrayKardex'];
         }
       }, 
-      error => {console.log(error);}
+      error => {//console.log(error);}
     );
   }
 

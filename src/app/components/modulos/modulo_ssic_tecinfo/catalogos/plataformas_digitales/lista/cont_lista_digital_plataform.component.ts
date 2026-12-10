@@ -89,7 +89,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -100,7 +100,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -113,7 +113,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -125,7 +125,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
     Html5Qrcode.getCameras().then(devices => {
       if (devices && devices.length) {
         cameraId = devices[0].id;
-        console.log(cameraId);
+        //console.log(cameraId);
       }
     }).catch(err => {
       // handle err
@@ -136,7 +136,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
   }
 
   scanYesDevice(decodedText:any, decodedResult:any) {
-    console.log(`Scan result: ${decodedText}`, decodedResult);
+    //console.log(`Scan result: ${decodedText}`, decodedResult);
     global.imagenUrlQrDispositivoTes = decodedText;
     Swal.fire({
       position:'center',
@@ -146,7 +146,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
       timer: 3000
     })
   }
-  onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
+  onScanError(errorMessage:any) {//console.log(`Code scan error = ${errorMessage}`);}
 
   recargaListaMonedero(){
     this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
@@ -156,7 +156,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -167,7 +167,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -175,14 +175,14 @@ export class ContListaDigitalPlataformComponent implements OnInit {
   functViewMonderoElectronico(event:any,token_cuentaMon:any){
     this.monedero.detalleMonederoElectronico(token_cuentaMon).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayDetListMonedero = response.mondero;
           
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -190,7 +190,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
   selectDetListMonElectro(event:any){
     if(event.value !=''){
       this.perfMonElect.plataforma_electronica = event.value;
-      console.log(this.perfMonElect);
+      //console.log(this.perfMonElect);
     }
   }
 
@@ -326,7 +326,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
 
   selectMonedaMonedero(event:any){
     this.txtMonedaMonedero = event.value;
-    console.log(this.txtMonedaMonedero);
+    //console.log(this.txtMonedaMonedero);
   }
 
   selectDetManejoMonedero(event:any){
@@ -407,7 +407,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
               }
             },
             error=> {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -419,14 +419,14 @@ export class ContListaDigitalPlataformComponent implements OnInit {
     if(event.value !=''){
       this.perfMonElect.token_cuentaBanc = event.value;
     }
-    console.log(this.perfMonElect);
+    //console.log(this.perfMonElect);
   }
 
   selectNewListaCaja(event:any){
     if(event.value !=''){
       this.perfMonElect.token_caja = event.value;
     }
-    console.log(this.perfMonElect);
+    //console.log(this.perfMonElect);
   }
 
   updateMonederoElectronico(){
@@ -465,7 +465,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );*/
         Swal.fire(
@@ -491,7 +491,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
       if (result.isConfirmed) {
         this.monedero.deleteMonedero(token_cuentaMon).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaMonedero();
@@ -514,7 +514,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -535,7 +535,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
       if (result.isConfirmed) {
         this.monedero.restauraMonedero(token_cuentaMon).subscribe(
           response => {
-            console.log(response.status);
+            //console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.recargaListaMonedero();
@@ -558,7 +558,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
             }
           },
           error =>{
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -579,7 +579,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
         if (result.isConfirmed) {
           this.monedero.deletePermMonedero(token_cuentaMon).subscribe(
             response => {
-              console.log(response.status);
+              //console.log(response.status);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 this.recargaListaMonedero();
@@ -602,7 +602,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
               }
             },
             error =>{
-              console.log(error);
+              //console.log(error);
             }
           );
         }

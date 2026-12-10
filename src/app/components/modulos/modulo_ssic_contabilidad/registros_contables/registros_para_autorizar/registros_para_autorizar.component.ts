@@ -72,14 +72,14 @@ export class RegistrosParaAutorizarComponent implements OnInit {
     this.view_lista_productos = false;
     this._prodService.catalogoProductosNotAutorizados().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         this.view_lista_productos = true;
         if (response.status == 'success') {
           this.listaProductos = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -120,7 +120,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {
@@ -134,14 +134,14 @@ export class RegistrosParaAutorizarComponent implements OnInit {
     this.view_lista_servicios = false;
     this._servicioServ.inventariosServiciosNotAutorizados().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         this.view_lista_servicios = true;
         if (response.status == 'success') {
           this.listaServicios = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -182,7 +182,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {
@@ -198,12 +198,12 @@ export class RegistrosParaAutorizarComponent implements OnInit {
       response => {
         this.view_lista_proveedores = true;
           if (response.status == 'success') {
-            console.log(response);
+            //console.log(response);
             this.listaProveedores = response.listado;
           }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -244,7 +244,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {
@@ -260,12 +260,12 @@ export class RegistrosParaAutorizarComponent implements OnInit {
       response => {
         this.view_lista_clientes = true;
           if (response.status == 'success') {
-            console.log(response);
+            //console.log(response);
             this.listaClientes = response.listado;
           }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -306,7 +306,7 @@ export class RegistrosParaAutorizarComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {

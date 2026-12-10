@@ -115,7 +115,7 @@ export class ClientesInfo implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -125,7 +125,7 @@ export class ClientesInfo implements OnInit{
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
-      console.log(this.AllRegFisArray);
+      //console.log(this.AllRegFisArray);
     });
   }
 
@@ -134,7 +134,7 @@ export class ClientesInfo implements OnInit{
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PfAllRegFisArray);
+      //console.log(this.PfAllRegFisArray);
     });
   }
 
@@ -143,33 +143,33 @@ export class ClientesInfo implements OnInit{
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PmAllRegFisArray);
+      //console.log(this.PmAllRegFisArray);
       //
     });
   }
   
   onContactoActualizado(): void {
-    console.log('El contacto cambió, actualizando información general...');
+    //console.log('El contacto cambió, actualizando información general...');
     this.extraerClienteData(); 
   }
   
   onFiscalesActualizado(): void {
-    console.log('Documento fiscal modificado. Refrescando datos...');
+    //console.log('Documento fiscal modificado. Refrescando datos...');
     this.extraerClienteData(); 
   }
   
   onCreditoActualizado(): void {
-    console.log('Línea de crédito modificada. Refrescando datos...');
+    //console.log('Línea de crédito modificada. Refrescando datos...');
     this.extraerClienteData(); 
   }
   
   onCobroActualizado(): void {
-    console.log('Forma de cobro preferencial modificada. Refrescando datos...');
+    //console.log('Forma de cobro preferencial modificada. Refrescando datos...');
     this.extraerClienteData(); 
   }
   
   onLocationUpdated(): void {
-    console.log('Ubicación modificada. Refrescando datos...');
+    //console.log('Ubicación modificada. Refrescando datos...');
     this.extraerClienteData(); 
   }
 
@@ -181,7 +181,7 @@ export class ClientesInfo implements OnInit{
     this._clientServ.getViewcliente(this.tokenInfoCliente).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.datosCliente);
+          //console.log(response.datosCliente);
           this.detalleClienteArray = response.datosCliente;
 
           this.detalleClienteArray.forEach((cli:any) => {
@@ -195,10 +195,10 @@ export class ClientesInfo implements OnInit{
               comienza_cobro: cli.creditos_comienza
             });
 
-            console.log(cli.nombre_cliente_edit.length);
+            //console.log(cli.nombre_cliente_edit.length);
             cli.contacto_registrado.forEach((cont:any) => {
               cont.telefonos.forEach((tels:any) => {
-                console.log(tels.telefono);
+                //console.log(tels.telefono);
                 tels.phoneForm = this.fb.group({phone: [formattedPhone, [Validators.required]]});
                 tels.phoneForm.get('phone')?.setValue(tels.telefono);
               });
@@ -214,7 +214,7 @@ export class ClientesInfo implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -333,7 +333,7 @@ export class ClientesInfo implements OnInit{
 
   //facturacion
   emitirFactAntesDespues(token_cliente:string,event:any){
-    console.log(event.checked);
+    //console.log(event.checked);
     if (event.checked == true) {
       this._clientServ.habilitaEmitirFacturaAntesCobro(token_cliente).subscribe(
         response => {
@@ -364,7 +364,7 @@ export class ClientesInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -397,7 +397,7 @@ export class ClientesInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -405,7 +405,7 @@ export class ClientesInfo implements OnInit{
   }
 
   entregaDeProdAntesDespues(token_cliente:string,event:any){
-    console.log(event.checked);
+    //console.log(event.checked);
     if (event.checked == true) {
       this._clientServ.habilitaEntregaDeProdAntesCobro(token_cliente).subscribe(
         response => {
@@ -436,7 +436,7 @@ export class ClientesInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -469,7 +469,7 @@ export class ClientesInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }

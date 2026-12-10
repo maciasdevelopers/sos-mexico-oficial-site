@@ -87,7 +87,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -100,7 +100,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -111,19 +111,19 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
 
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayCajaMonedero = response.caja;
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
 
@@ -134,7 +134,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
       const moned = this.arrayListMonederos[m];
       if(moned['plataforma_electronica'] == plataforma_electronica){
         this.monderoElect.plataforma_electronica = plataforma_electronica;
-        console.log(this.monderoElect);
+        //console.log(this.monderoElect);
       }
     }
   }
@@ -219,7 +219,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
   validaVigencia(event:any,modelDtCuenta:any){
     if (event.value != '') {
       modelDtCuenta.vigencia = event.value;
-      console.log(modelDtCuenta);
+      //console.log(modelDtCuenta);
     }
   }
 
@@ -237,7 +237,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
 
   selectMonedaMonedero(event:any){
     this.txtMonedaMonedero = event.value;
-    console.log(this.txtMonedaMonedero);
+    //console.log(this.txtMonedaMonedero);
   }
 
   validaAreaEgresos(event:any,modelDtCuenta:any){
@@ -273,7 +273,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
   selectManejoMonedero(event:any){
     if (event.value != '') {
       this.manejoMonedero = event.value;
-      console.log(this.manejoMonedero);
+      //console.log(this.manejoMonedero);
     }
   }
 
@@ -322,7 +322,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
           //this.renderer.setAttribute(this.txtReferenciaManejo.nativeElement,"value","");
           this.monderoElect.opciones_adicionales = this.arrayOptionAddMon;
           $("#txtReferenciaManejoMon").val('');
-          console.log(this.monderoElect.opciones_adicionales);
+          //console.log(this.monderoElect.opciones_adicionales);
         }
       }
     });
@@ -345,7 +345,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
         if (this.arrayOptionAddMon.length == 0) {
           this.monderoElect.opciones_adicionales = [];
         }
-        console.log(this.monderoElect.opciones_adicionales);
+        //console.log(this.monderoElect.opciones_adicionales);
         Swal.fire(
           'Eliminado!',
           'Este registro se ha eliminado correctamente',
@@ -425,7 +425,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         ):*/

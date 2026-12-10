@@ -35,7 +35,7 @@ export class PedimentosService {
 
   updatePedimentosDetalle(imagenAltaPdfevidenciapedim:any,modelPedim:pedimentoDetailAngularModelo):Observable<any>{
     const formData = new FormData();
-    console.log(imagenAltaPdfevidenciapedim);
+    //console.log(imagenAltaPdfevidenciapedim);
     formData.append('token_pedimento',modelPedim.token_pedimento);
     formData.append('fechaPedim',modelPedim.fechaPedim);
     formData.append('numeroPedim',modelPedim.numeroPedim);
@@ -45,7 +45,7 @@ export class PedimentosService {
     if (imagenAltaPdfevidenciapedim != undefined) {
       formData.append('imagenAltaPdfevidenciapedim', imagenAltaPdfevidenciapedim, imagenAltaPdfevidenciapedim.name);
     }
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_actualizaegresospedimento',formData)
     .pipe(catchError(this.handlerError));
   }
@@ -83,7 +83,7 @@ export class PedimentosService {
     if (imagenAltaPdfevidenciapedim) {
       formData.append('imagenAltaPdfevidenciapedim', imagenAltaPdfevidenciapedim, imagenAltaPdfevidenciapedim.name);
     }
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_registrapedimento',formData)
     .pipe(catchError(this.handlerError));
   }

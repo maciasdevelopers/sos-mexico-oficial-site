@@ -99,7 +99,7 @@ export class VHumReembolsosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -118,12 +118,12 @@ export class VHumReembolsosComponent implements OnInit {
         response => {
           this.reembolsos_general_bool = true;
           if (response.status == 'success') {
-            console.log(this.reembolsos_list_general);
+            //console.log(this.reembolsos_list_general);
             this.reembolsos_list_general = response.reem_lista_general;
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -137,12 +137,12 @@ export class VHumReembolsosComponent implements OnInit {
           this.reembolsos_pendientes_bool = true;
           if (response.status == 'success') {
             //console.log(response);
-            console.log(this.reembolsos_list_general);
+            //console.log(this.reembolsos_list_general);
             this.reembolsos_list_pendientes = response.reem_lista_pend;
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -159,7 +159,7 @@ export class VHumReembolsosComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -215,7 +215,7 @@ export class VHumReembolsosComponent implements OnInit {
                 timer: 3000
               })
             }
-          }, error => { console.log(error); }
+          }, error => { //console.log(error); }
         );
       }
     })

@@ -49,7 +49,7 @@ import { FinanzasGuard } from "../../../servicios/ssic_guards/finanzas-guard";
 
 
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
   //ordenes de cobro
 		{path:'ordenes_de_cobro',component:ListaOrdenesCobroComponent,canActivate:[AuthGuardService,FinanzasGuard]},

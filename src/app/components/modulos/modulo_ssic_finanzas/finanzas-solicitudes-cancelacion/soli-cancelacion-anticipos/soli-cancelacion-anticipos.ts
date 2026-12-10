@@ -71,11 +71,11 @@ export class SoliCancelacionAnticipos implements OnInit{
         if (response.status == 'success') {
           this.desglose_solicitud_cancelacion.push(canc_soli);
           this.desgloseSoliCancelacionAnticipo = response.orden_pago;
-          console.log(this.desgloseSoliCancelacionAnticipo);
+          //console.log(this.desgloseSoliCancelacionAnticipo);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -92,8 +92,8 @@ export class SoliCancelacionAnticipos implements OnInit{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_comfirm.comentarios_confirma_cancelacion);
-    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+    //console.log(canc_comfirm.comentarios_confirma_cancelacion);
+    //console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
   confirmaCancelacionAnticipo(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
@@ -136,7 +136,7 @@ export class SoliCancelacionAnticipos implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

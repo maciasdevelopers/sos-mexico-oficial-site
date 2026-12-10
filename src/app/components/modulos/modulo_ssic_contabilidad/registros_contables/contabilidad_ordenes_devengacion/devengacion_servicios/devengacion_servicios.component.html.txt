@@ -844,7 +844,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -853,14 +853,14 @@ export class ComprasProrrateosInfoComponent implements OnInit {
   monedaEmpresa(){
     this.servicioMonedas.monedaEmpresa().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.moneda_monedaOrden = response.moneda;
           this.decimales_monedaOrden = response.decimales;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -869,16 +869,16 @@ export class ComprasProrrateosInfoComponent implements OnInit {
     this._comprServ.detailProrrateos(this.tokenProrrateoCompra).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log("pror");
+          //console.log("pror");
           this.detalleProrrateo = response.datosProrrateo;
           response.datosProrrateo.forEach((prt:any) => {
             this.gastosADistribuir = prt.detcompra;
           });
-          console.log(this.detalleProrrateo);
+          //console.log(this.detalleProrrateo);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -886,13 +886,13 @@ export class ComprasProrrateosInfoComponent implements OnInit {
   prodMercanciasProcessBuyFaceProrrateos(){
     this.prodServ.prodMercanciasProcessBuyFaceProrrateos(0).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.arrayMercancias = response.listado;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -900,13 +900,13 @@ export class ComprasProrrateosInfoComponent implements OnInit {
   activoscomprasFijosGet(){
     this.actFijosServ.activoscomprasFijosGet(0).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.arrayActivosFijos = response.datosActivo;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -915,11 +915,11 @@ export class ComprasProrrateosInfoComponent implements OnInit {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
     this.prorrateo_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.prorrateo_fecha_contabilizacion);
+    //console.log(this.prorrateo_fecha_contabilizacion);
   }
 
   changeMonedaPagoSave(opcion: any) {
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     this.prorrateo_moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
@@ -939,11 +939,11 @@ export class ComprasProrrateosInfoComponent implements OnInit {
         response => {
           if (response.status == 'success') {
             this.historialProrrateo = response.datosProrrateo;
-            console.log(this.historialProrrateo);
+            //console.log(this.historialProrrateo);
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -973,13 +973,13 @@ export class ComprasProrrateosInfoComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
 
     cantProrrateo(event:any,itemGasto:any){
-      console.log(itemGasto)
+      //console.log(itemGasto)
       const validacion = event.value != '' && this.validator.filtroCosto(event.value) && event.value <= itemGasto.resta;
       itemGasto.cant_art_prorrateo = validacion ? event.value : '';
       if (validacion) {
@@ -987,7 +987,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
       } else {
         this.validator.errorInputRow(event);
       }
-      console.log(itemGasto)
+      //console.log(itemGasto)
     }
 
     enableSelectGasto(itemGasto:any):Boolean{
@@ -1117,12 +1117,12 @@ export class ComprasProrrateosInfoComponent implements OnInit {
             this.listaverticalProrrat[index]['total_prorrateo'] += resultCantProrrateo;
           }
         });
-        console.log(total_precio_unitario);
+        //console.log(total_precio_unitario);
 
         sumatoria_total_prorrat += (total_precio_unitario + acumuladoTrTotales);
         prtSel.trTotales = acumuladoTrTotales.toFixed(this.decimales_monedaOrden);
       });
-      console.log(sumatoria_total_prorrat);
+      //console.log(sumatoria_total_prorrat);
       
       this.listaverticalProrrat.forEach((gasto: any) => {
         // Convertimos la suma numérica final al formato de moneda de la empresa
@@ -1130,8 +1130,8 @@ export class ComprasProrrateosInfoComponent implements OnInit {
       });
 
       this.prorrateoTotal = sumatoria_total_prorrat;
-      console.log(this.arraySelectedProrrateos);
-      console.log(this.listaverticalProrrat);
+      //console.log(this.arraySelectedProrrateos);
+      //console.log(this.listaverticalProrrat);
     }
 
     get calculaTotalProrrateo(){
@@ -1139,7 +1139,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
       this.listaverticalProrrat.forEach((pro:any) => {
         sum_total_prorrateo += parseFloat(pro.total_prorrateo);
       });
-      console.log(sum_total_prorrateo);
+      //console.log(sum_total_prorrateo);
       return sum_total_prorrateo;
     }
 
@@ -1165,7 +1165,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
         this.arraySelectedProrrateos.splice(prt_sel_index,1);
       }
       this.recorreSelectedProrrateos();
-      console.log(this.arraySelectedProrrateos);
+      //console.log(this.arraySelectedProrrateos);
       this.calcularProrrateoPorc();
     }
 
@@ -1193,7 +1193,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
       }
 
       this.recorreSelectedProrrateos();
-      console.log(this.arraySelectedProrrateos);
+      //console.log(this.arraySelectedProrrateos);
       this.calcularProrrateoPorc();
     }
 
@@ -1312,7 +1312,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
     }
 
     btnDeleteProrrateoHorizontal(iPosition:any){
-      console.log(iPosition);
+      //console.log(iPosition);
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
         text: "¿Desea eliminar este prorrateo?",
@@ -1393,7 +1393,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           } else {

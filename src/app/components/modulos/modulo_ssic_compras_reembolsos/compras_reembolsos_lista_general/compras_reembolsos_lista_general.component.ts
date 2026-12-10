@@ -115,9 +115,9 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
   }
 
   ver_permisos_para_egresos() {
-    console.log(this.identidad);
+    //console.log(this.identidad);
     const permiso_ver_docs = this.sessionContext.privilegio_ver_docs;
-    console.log(permiso_ver_docs);
+    //console.log(permiso_ver_docs);
     const conf_egresos = this.sessionContext.empresa_data?.conf_egresos;
     conf_egresos.forEach((eegr: any) => {
       this.eegr_privilegio_ver_docs = permiso_ver_docs && eegr.bool_perm_ver_docs ? true : false;
@@ -239,7 +239,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -250,7 +250,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     const reem_soli = this.reembolsos_list_general.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
     reem_soli.comments_auth_egr_write = validacion ? event.value : "";
-    console.log(reem_soli.comments_auth_egr_write);
+    //console.log(reem_soli.comments_auth_egr_write);
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -277,7 +277,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -293,7 +293,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
   abreModalReemComprasVincular(lreem: any) {
     this.reembolsoPerfilCompraVinculacion = [];
     this.reembolsoPerfilCompraVinculacion.push(lreem);
-    console.log(this.reembolsoPerfilCompraVinculacion);
+    //console.log(this.reembolsoPerfilCompraVinculacion);
     this.folio_reembolso_main = lreem.folio_reem;
     this.folio_reembolso_solicitud = lreem.folio_solicitud;
     this.viewModalCompraVinculacion = true;
@@ -423,7 +423,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
                 timer: 3000
               })
             }
-          }, error => { console.log(error); }
+          }, error => { //console.log(error); }
         );
       }
     })
@@ -439,7 +439,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_soli.soli_cancela_vinc_comentarios = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_soli.soli_cancela_vinc_comentarios);
+    //console.log(canc_soli.soli_cancela_vinc_comentarios);
   }
 
   solicitaDesvuinculacionReembolso(reem: any, token_compras: any) {
@@ -484,7 +484,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -543,7 +543,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

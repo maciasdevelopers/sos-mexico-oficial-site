@@ -53,7 +53,7 @@ export class SupportSesionService {
     .pipe(
       tap((data) => {
         if (data.status === 'success') {
-          console.log('Sesión recuperada:', data);
+          //console.log('Sesión recuperada:', data);
           this.lenguajeSubject.next(data.lenguaje);
         }
       }),

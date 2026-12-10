@@ -248,12 +248,12 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogo_monedas_api = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -263,21 +263,21 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
-      console.log(this.AllRegFisArray);
+      //console.log(this.AllRegFisArray);
     });
 
     this._regimen.getPfRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PfAllRegFisArray);
+      //console.log(this.PfAllRegFisArray);
     });
 
     this._regimen.getPmRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PmAllRegFisArray);
+      //console.log(this.PmAllRegFisArray);
     });
   }
 
@@ -294,7 +294,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.provModelo.dipomex_cod_postal_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
             this.provModelo.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.provModelo.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -569,12 +569,12 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
           this.listandoRegimenFiscal();
         }
         if (response.status == "error") {
-          console.log(response);
+          //console.log(response);
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -634,7 +634,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
 
@@ -682,7 +682,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   }
 
   habilitar_prov_para_reembolsos(event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     this.provModelo.habilitado_para_reembolsos = event.checked ? true : false;
     event.checked ? $("#infoemail_reembolsos").removeClass("noneView") : $("#infoemail_reembolsos").addClass("noneView");
   }
@@ -782,7 +782,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     //  //return;
     //}
 
-    console.log(this.validatePersonales);
+    //console.log(this.validatePersonales);
   }
 
   //contacto
@@ -894,22 +894,22 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
 
   probarTextPhone() {
     if (this.phoneForm.valid) {
-      console.log(this.phoneForm);
+      //console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
-      console.log(this.phoneForm.value.telefono);
+      //console.log(this.phoneForm.value.telefono);
       const phone = this.phoneForm.value.telefono;
       if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
+        //console.log('Número internacional:', phone.internationalNumber);
+        //console.log('Número nacional:', phone.nationalNumber);
+        //console.log('Código de país:', phone.countryCode);
+        //console.log('Dial code:', phone.dialCode);
       }
     }
   }
 
   telefonoKeyupNumeroCont_reg(event: any) {
     const phoneNumber = this.phoneForm.get('telefono')?.value;
-    console.log(event.value);
+    //console.log(event.value);
     const validacion = event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) && this.phoneForm.valid;
     this.modeloContactoPRV.phoneContactoPhoneNumber = validacion ? phoneNumber : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1127,7 +1127,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
-      console.log(this.provModelo.typoSituacionFiscal);
+      //console.log(this.provModelo.typoSituacionFiscal);
     }
   }
 
@@ -1192,7 +1192,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     })
   }
 
-  onScanError(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanError(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   cargaDocscumplimiento(e: any) {
     for (let i = 0; i < e.target.files.length; i++) {
@@ -1279,7 +1279,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     })
   }
 
-  onScanErrorCumplim(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorCumplim(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   cargaDocsContratos(e: any) {
     for (let i = 0; i < e.target.files.length; i++) {
@@ -1366,7 +1366,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     })
   }
 
-  onScanErrorContratos(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorContratos(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   public dropped(files: NgxFileDropEntry[]) {
     this.files = files;
@@ -1376,13 +1376,13 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
           if (file.size <= 2000000 && this.validator.filtroTipoArchivo(typoElement) == true) {
             this.files_anexos.push(file);
-            console.log(this.validator.devuelveTipoArchivo(typoElement));
+            //console.log(this.validator.devuelveTipoArchivo(typoElement));
           } else {
             let mensajeError = '';
             if (file.size > 2000000) {
@@ -1410,17 +1410,17 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
   }
 
   public fileOver(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeave(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexos(posicion: any) {
@@ -1441,7 +1441,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
         if (result.isConfirmed) {
           this.files_anexos.splice(posicion, 1);
           this.files.splice(posicion, 1);
-          console.log(this.files_anexos.length);
+          //console.log(this.files_anexos.length);
         }
       }
     );
@@ -1603,7 +1603,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     })
   }
 
-  onScanErrorEstadoCuenta(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorEstadoCuenta(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   decideTipoReferenciaPago(event: any, referenciaPago: any) {
     $("#txtClabeInt").prop("checked", false);
@@ -1673,12 +1673,12 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
 
   //facturacion
   recibeFactAntesDespues(event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     this.provModelo.receptFactura = event.checked == true ? true : false;
   }
 
   recibeProdAntesDespues(event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     this.provModelo.classRecibeArtPago = event.checked == true ? true : false;
   }
 
@@ -1737,7 +1737,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
           "codigo_postal": this.provModelo.new_cod_postal_cp,
           "colonia": this.provModelo.new_cod_postal_colonia_vinculada
         });
-        console.log(this.provModelo.listnewdireccionNac);
+        //console.log(this.provModelo.listnewdireccionNac);
         this.validateUbicacion = true;
         this.validator.limpiaInputRow(document.getElementById("newDipoMexEstado"));
         this.validator.limpiaInputRow(document.getElementById("newDipoMexMunicipio"));
@@ -1772,7 +1772,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   //        "codigo_postal": this.provModelo.new_cod_postal_cp,
   //        "colonia": this.provModelo.new_cod_postal_colonia_vinculada
   //      });
-  //      console.log(this.provModelo.listnewdireccionNac);
+  //      //console.log(this.provModelo.listnewdireccionNac);
   //    }
   //  });
   //}
@@ -1917,7 +1917,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
             this.provModelo.listnewdireccionNac,
           ).subscribe(
             response => {
-              console.log(response.message);
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
@@ -1931,7 +1931,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

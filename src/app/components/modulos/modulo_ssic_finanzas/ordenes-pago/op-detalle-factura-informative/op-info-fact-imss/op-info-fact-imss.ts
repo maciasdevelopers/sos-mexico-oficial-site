@@ -77,14 +77,14 @@ export class OpDetalleFactIMSS implements OnChanges{
     const cambioFactura = changes['factura_token'];
     if (cambioFactura) {
       if (this.factura_token) {
-        console.log(this.factura_token);
+        //console.log(this.factura_token);
         this.aportaciones_de_seguridad_social_info_view = false;
         this.imssServ.desglose_aportacion_seg_social(this.factura_token).subscribe({
           next: (resp) => {
-            console.log(resp);
+            //console.log(resp);
             if (resp.status === 'success') {
               this.data_aportaciones_de_seguridad_social_detalle = resp.aportaciones;
-              console.log(this.data_aportaciones_de_seguridad_social_detalle);
+              //console.log(this.data_aportaciones_de_seguridad_social_detalle);
               this.aportaciones_de_seguridad_social_info_view = true;
               this.data_aportaciones_de_seguridad_social_detalle.forEach((imss:any) => {
                 //this.desglose_total_cuotas = imss.cuotasDesglose;

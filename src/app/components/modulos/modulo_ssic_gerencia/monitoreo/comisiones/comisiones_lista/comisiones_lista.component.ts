@@ -114,7 +114,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
   ngOnInit(): void {
     this._monedasServ.getMonedasDos().subscribe((data) => {
       this.arrayMonedas = data;
-      console.log(data);
+      //console.log(data);
     });
     this.lista_comisiones_general();
     this.lista_comisiones_no_concluidas();
@@ -148,11 +148,11 @@ export class GerenciaComisionesListaComponent implements OnInit {
         this.comi_all_view = true;
         if (response.status == 'success') {
           this.array_comisiones_all = response.comi_listado;
-          console.log(this.array_comisiones_all);
+          //console.log(this.array_comisiones_all);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -164,11 +164,11 @@ export class GerenciaComisionesListaComponent implements OnInit {
         this.comi_nconc_view = true;
         if (response.status == 'success') {
           this.array_comisiones_no_concluidas = response.comi_listado;
-          console.log(this.array_comisiones_no_concluidas);
+          //console.log(this.array_comisiones_no_concluidas);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -180,11 +180,11 @@ export class GerenciaComisionesListaComponent implements OnInit {
         this.comi_cconc_view = true;
         if (response.status == 'success') {
           this.array_comisiones_concluidas = response.comi_listado;
-          console.log(this.array_comisiones_concluidas);
+          //console.log(this.array_comisiones_concluidas);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -196,11 +196,11 @@ export class GerenciaComisionesListaComponent implements OnInit {
         this.comi_disabled_view = true;
         if (response.status == 'success') {
           this.array_comisiones_deshabilitadas = response.comi_listado;
-          console.log(this.array_comisiones_deshabilitadas);
+          //console.log(this.array_comisiones_deshabilitadas);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -220,7 +220,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
   }
 
   deshabilitarComission(token_comision: any) {
-    console.log(token_comision);
+    //console.log(token_comision);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -320,7 +320,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
     this.comi_serv.comision_detalle_update(token_comision).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
 
           if (response.comision_relaciones_num > 0) {
             Swal.fire({
@@ -353,7 +353,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -469,13 +469,13 @@ export class GerenciaComisionesListaComponent implements OnInit {
   }
 
   keyupComisionUpdate_moneda(event: any) {
-    console.log(event.value);
+    //console.log(event.value);
     if (event.value != "" && this.validator.filtroAlfaNumerico(event.value)) {
       for (let i = 0; i < this.arrayMonedas.length; i++) {
         const money = this.arrayMonedas[i];
         if (money['moneda'] == event.value) {
           this.validator.correctoInput(event, this.translate.instant("mon_name"));
-          console.log(money["token_monedas"]);
+          //console.log(money["token_monedas"]);
           this.comi_moneda_tkn = money["token_monedas"];
           this.comi_moneda_name = money["moneda"];
           this.comi_to_vali_update();
@@ -518,11 +518,11 @@ export class GerenciaComisionesListaComponent implements OnInit {
         response => {
           if (response.status == 'success') {
             this.arrayDirecciones = response.direcciones;
-            console.log(this.arrayDirecciones);
+            //console.log(this.arrayDirecciones);
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -572,18 +572,18 @@ export class GerenciaComisionesListaComponent implements OnInit {
     } else {
       this.comi_validate_to_update = false;
     }
-    console.log("this.comi_proyecto " + this.comi_proyecto);
-    console.log("this.comi_empleado_token " + this.comi_empleado_token);
-    console.log("this.comi_especificaciones " + this.comi_especificaciones);
-    console.log("this.comi_fecha_salida " + this.comi_fecha_salida);
-    console.log("this.comi_time_duracion " + this.comi_time_duracion);
-    console.log("this.comi_recibe_dinero" + this.comi_recibe_dinero);
-    console.log("this.comi_dinero_recibido " + this.comi_dinero_recibido);
-    console.log("this.comi_tiempo_respuest " + this.comi_tiempo_respuesta);
-    console.log("this.comi_califica_vhum" + this.comi_califica_vhum);
-    console.log("this.comi_ubicacion_latitud" + this.comi_ubicacion_latitud);
-    console.log("this.comi_ubicacion_longitud " + this.comi_ubicacion_longitud);
-    console.log("this.comi_validate_to_update " + this.comi_validate_to_update);
+    //console.log("this.comi_proyecto " + this.comi_proyecto);
+    //console.log("this.comi_empleado_token " + this.comi_empleado_token);
+    //console.log("this.comi_especificaciones " + this.comi_especificaciones);
+    //console.log("this.comi_fecha_salida " + this.comi_fecha_salida);
+    //console.log("this.comi_time_duracion " + this.comi_time_duracion);
+    //console.log("this.comi_recibe_dinero" + this.comi_recibe_dinero);
+    //console.log("this.comi_dinero_recibido " + this.comi_dinero_recibido);
+    //console.log("this.comi_tiempo_respuest " + this.comi_tiempo_respuesta);
+    //console.log("this.comi_califica_vhum" + this.comi_califica_vhum);
+    //console.log("this.comi_ubicacion_latitud" + this.comi_ubicacion_latitud);
+    //console.log("this.comi_ubicacion_longitud " + this.comi_ubicacion_longitud);
+    //console.log("this.comi_validate_to_update " + this.comi_validate_to_update);
   }
 
   inside_comportamiento(nodo: any) {
@@ -598,12 +598,12 @@ export class GerenciaComisionesListaComponent implements OnInit {
   listaPersonal() {
     this.trab_serv.catalogoGeneralTrabajadores().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.arrayEmpleados = response.empleados;
-          console.log(this.arrayEmpleados)
+          //console.log(this.arrayEmpleados)
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -621,7 +621,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
     let ultimo_dia = new Date(f_actual.getFullYear(), f_actual.getMonth() + 1, 0).getDate();
     //this.min_date = año+"-"+mes+"-0"+primer_dia;
     this.max_date = año + "-" + mes + "-" + ultimo_dia;
-    console.log(this.min_date + " " + this.max_date);
+    //console.log(this.min_date + " " + this.max_date);
   }
 
   keyupProyectoComision(event: any) {
@@ -719,13 +719,13 @@ export class GerenciaComisionesListaComponent implements OnInit {
   }
 
   keyupValidateMonedaComi(event: any) {
-    console.log(event.value);
+    //console.log(event.value);
     if (event.value != "" && this.validator.filtroAlfaNumerico(event.value)) {
       for (let i = 0; i < this.arrayMonedas.length; i++) {
         const money = this.arrayMonedas[i];
         if (money['moneda'] == event.value) {
           this.validator.correctoInput(event, this.translate.instant("mon_name"));
-          console.log(money["token_monedas"]);
+          //console.log(money["token_monedas"]);
           this.comi_moneda_tkn = money["token_monedas"];
           this.comi_to_validate();
           return;
@@ -784,11 +784,11 @@ export class GerenciaComisionesListaComponent implements OnInit {
         response => {
           if (response.status == 'success') {
             this.arrayDirecciones = response.direcciones;
-            console.log(this.arrayDirecciones);
+            //console.log(this.arrayDirecciones);
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -838,18 +838,18 @@ export class GerenciaComisionesListaComponent implements OnInit {
     } else {
       this.comi_validate_to_save = false;
     }
-    console.log("this.comi_proyecto " + this.comi_proyecto);
-    console.log("this.comi_empleado_token " + this.comi_empleado_token);
-    console.log("this.comi_especificaciones " + this.comi_especificaciones);
-    console.log("this.comi_fecha_salida " + this.comi_fecha_salida);
-    console.log("this.comi_time_duracion " + this.comi_time_duracion);
-    console.log("this.comi_recibe_dinero" + this.comi_recibe_dinero);
-    console.log("this.comi_dinero_recibido " + this.comi_dinero_recibido);
-    console.log("this.comi_tiempo_respuest " + this.comi_tiempo_respuesta);
-    console.log("this.comi_califica_vhum" + this.comi_califica_vhum);
-    console.log("this.comi_ubicacion_latitud" + this.comi_ubicacion_latitud);
-    console.log("this.comi_ubicacion_longitud " + this.comi_ubicacion_longitud);
-    console.log("this.comi_validate_to_save " + this.comi_validate_to_save);
+    //console.log("this.comi_proyecto " + this.comi_proyecto);
+    //console.log("this.comi_empleado_token " + this.comi_empleado_token);
+    //console.log("this.comi_especificaciones " + this.comi_especificaciones);
+    //console.log("this.comi_fecha_salida " + this.comi_fecha_salida);
+    //console.log("this.comi_time_duracion " + this.comi_time_duracion);
+    //console.log("this.comi_recibe_dinero" + this.comi_recibe_dinero);
+    //console.log("this.comi_dinero_recibido " + this.comi_dinero_recibido);
+    //console.log("this.comi_tiempo_respuest " + this.comi_tiempo_respuesta);
+    //console.log("this.comi_califica_vhum" + this.comi_califica_vhum);
+    //console.log("this.comi_ubicacion_latitud" + this.comi_ubicacion_latitud);
+    //console.log("this.comi_ubicacion_longitud " + this.comi_ubicacion_longitud);
+    //console.log("this.comi_validate_to_save " + this.comi_validate_to_save);
   }
 
   cleanFormRegistro() {

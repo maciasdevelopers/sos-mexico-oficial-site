@@ -66,7 +66,7 @@ export class ClienteInfoLocation implements OnInit{
     this.dirServ.postCodPostalDipomex(c_postal_edit).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response.cod_postal);
+          //console.log(response.cod_postal);
           response.cod_postal.forEach((postalCode:any) => {
             this.dipomex_cod_postal_estado = postalCode.estado+" ("+postalCode.estado_abreviatura+")";
             this.dipomex_cod_postal_municipio = postalCode.municipio != '---' ? postalCode.municipio : this.translate.instant("unk_nown");
@@ -94,14 +94,14 @@ export class ClienteInfoLocation implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
 
   //ubicacion nacional
   verEditUbicacion(ubicacion:any) {
-    console.log(ubicacion);
+    //console.log(ubicacion);
     ubicacion.verDireccion = !ubicacion.verDireccion ? true : false;
   }
   
@@ -116,7 +116,7 @@ export class ClienteInfoLocation implements OnInit{
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
-            console.log(response.cod_postal);
+            //console.log(response.cod_postal);
             this.dipomex_cod_postal_estado = response.cod_postal["estado"]+" ("+response.cod_postal["estado_abreviatura"]+")";
             this.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -197,7 +197,7 @@ export class ClienteInfoLocation implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -282,7 +282,7 @@ export class ClienteInfoLocation implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

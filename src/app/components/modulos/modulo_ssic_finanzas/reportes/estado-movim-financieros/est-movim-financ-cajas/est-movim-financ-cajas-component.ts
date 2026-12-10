@@ -81,20 +81,20 @@ export class EstadoMovimientosFinancierosCajasComponent implements OnInit {
   listadoCajas(){
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.catalogoCajas = response.caja;
-          console.log(this.catalogoCajas);
+          //console.log(this.catalogoCajas);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
 
   selectCaja(caja:any){
-    console.log(caja);
+    //console.log(caja);
     var estMovFinanCaja = document.getElementById("estMovFinanCaja");
     const fcaja = this.catalogoCajas.find((row: any) => row.token_caja === caja.token_caja);
     this.token_caja = typeof fcaja !== 'undefined' ? fcaja.token_caja : '';
@@ -141,7 +141,7 @@ export class EstadoMovimientosFinancierosCajasComponent implements OnInit {
   verMovimientosCaja(){
     this.mov_finan.listMovimFinanCaja(this.token_caja,this.mov_caja_periodo_inicio,this.mov_caja_periodo_fin).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           const fcaja = this.catalogoCajas.find((row: any) => row.token_caja === this.token_caja);
           this.alias_caja = fcaja.caja_folio+' '+fcaja.caja_alias;
@@ -156,7 +156,7 @@ export class EstadoMovimientosFinancierosCajasComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }

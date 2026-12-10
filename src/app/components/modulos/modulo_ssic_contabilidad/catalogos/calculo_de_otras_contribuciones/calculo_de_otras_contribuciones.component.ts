@@ -83,7 +83,7 @@ export class CalculoDeOtrasContribucionesComponent implements OnInit {
     //    }
     //  },
     //  error => {
-    //    console.log(error);
+    //    //console.log(error);
     //  }
     //);
   }

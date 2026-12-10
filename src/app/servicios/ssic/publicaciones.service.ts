@@ -28,7 +28,7 @@ export class PublicacionesService {
 
   publicacionCompleta(token_publicacion:any):Observable<any>{
     let data = {"token_publicacion":token_publicacion};
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url+'ver_publicacion_completa',data)
     .pipe(catchError(this.handlerError));
   }
@@ -36,7 +36,7 @@ export class PublicacionesService {
   //sistema_interno
   publicacion_registrar(titulo:string,resena:string,desglose:any,fuentes_de_consulta:any):Observable<any>{
     let data = {"titulo":titulo,"resena":resena,"desglose":desglose,"fuentes_de_consulta":fuentes_de_consulta};
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url+'tecnologias_info_publicaciones_registrar',data)
     .pipe(catchError(this.handlerError));
   }

@@ -83,12 +83,12 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
     this._comprServ.listaComprasDevengacionServ().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayComprasGeneral = response.compras;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -96,14 +96,14 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
   recargaEstablecimientos(){
     this.estabServ.listaEstablecimientoscomplete().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayEstablecCompras = response.listaEstablecimientos;
-          console.log(this.arrayEstablecCompras);
+          //console.log(this.arrayEstablecCompras);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -116,7 +116,7 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
           this.arrayDetalleCompra = response.compras;
           //this.rfcProveedor = response.compras[0]['rfc'];
           //console.log(response.compras[0]['validaTimerFact']);
-          console.log(this.arrayDetalleCompra);
+          //console.log(this.arrayDetalleCompra);
           this.arrayDetalleCompra.forEach((row:any) => {
             this.arrayArticulos = row.articulos;
             this.arrayArticulosRecibidos = row.articulosRecibidos;
@@ -124,7 +124,7 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -163,11 +163,11 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
         if (response.status == 'success') {
           this.rechazoReceptArray = response.arrayRechazos;
           //
-          console.log(response.arrayRechazos);
+          //console.log(response.arrayRechazos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -182,7 +182,7 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsDevengacionAnexos.push(file,droppedFile.relativePath);
           var nameFile = file.name;
           if (file.size <= 2000000 && this.validator.filtroTipoArchivo(file.type) == true) {
@@ -210,18 +210,18 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log("docsDevengacionAnexos.length "+this.docsDevengacionAnexos.length);
+    //console.log("docsDevengacionAnexos.length "+this.docsDevengacionAnexos.length);
   }
 
   public fileOverDevenFiles(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveDevenFiles(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosDevenFiles(posicion:any){
@@ -239,7 +239,7 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
         if (result.isConfirmed) {
           this.docsDevengacionAnexos.splice(posicion,1);
           this.filesDevengacion.splice(posicion,1);
-          console.log(this.docsDevengacionAnexos.length);
+          //console.log(this.docsDevengacionAnexos.length);
         }
       }
     );
@@ -291,7 +291,7 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

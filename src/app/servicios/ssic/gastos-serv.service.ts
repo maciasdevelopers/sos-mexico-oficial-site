@@ -34,21 +34,21 @@ export class GastosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_pedimento":token_pedimento});
     let params = 'json='+json;
-    console.log(json);
+    //console.log(json);
     return this._httpClient.post(this.url+'inventarios_catalogos_detalleregresospedimento',params,{headers: headers})
     .pipe(catchError(this.handlerError))
   }
 
   updateGastosDetalle(imagenAltaPdfevidenciapedim:any,modelPedim:pedimentoDetailAngularModelo):Observable<any>{
     const formData = new FormData();
-    console.log(imagenAltaPdfevidenciapedim);
+    //console.log(imagenAltaPdfevidenciapedim);
     let sos_tokens:any = sessionStorage.getItem('inside_session_code');
     formData.append('user_token',sos_tokens);
     if (imagenAltaPdfevidenciapedim != undefined) {
       formData.append('imagenAltaPdfevidenciapedim', imagenAltaPdfevidenciapedim, imagenAltaPdfevidenciapedim.name);
     }
     formData.append('arrayPedim',JSON.stringify(modelPedim));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_actualizaegresospedimento',formData)
     .pipe(catchError(this.handlerError));
   }
@@ -93,7 +93,7 @@ export class GastosService {
       formData.append('imagenAltaPdfevidenciapedim', imagenAltaPdfevidenciapedim, imagenAltaPdfevidenciapedim.name);
     }
     formData.append('arrayPedim',JSON.stringify(modelPedim));
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_registrapedimento',formData)
     .pipe(catchError(this.handlerError));
   }

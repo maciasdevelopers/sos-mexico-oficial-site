@@ -59,7 +59,7 @@ export class PerfilUsuarioPermisos implements OnInit{
     this.user_serv.user_permisos_por_empresa_logueada().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.permisos_user);
+          //console.log(response.permisos_user);
           response.permisos_user.forEach((perm:any) => {            
             this.perm_modulos = perm.listModulos;
             this.perm_gerencia = perm.conf_gerencia;
@@ -73,7 +73,7 @@ export class PerfilUsuarioPermisos implements OnInit{
             this.perm_tec_info = perm.conf_tec_info;
           });
         }
-      }, error => {console.log(error)}
+      }, error => {//console.log(error)}
     );
   }
 

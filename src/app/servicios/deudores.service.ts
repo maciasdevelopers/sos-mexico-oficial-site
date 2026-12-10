@@ -128,7 +128,7 @@ export class DeudoresService {
       "solicitud_fecha_contabilizacion":contabilizacion,
       "solicitud_observaciones":observaciones
     };
-    console.log(data);
+    //console.log(data);
     return this._httpClient.post(this.url+'finanzas_catalogos_deudores_solicitar_cancelacion_movim',data)
     .pipe(catchError(this.handlerError));
   }

@@ -160,10 +160,10 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     this.relInterna.mensajeLogisticaSeguimiento$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seguimiento_logistico") {
-          console.log(mensaje)
+          //console.log(mensaje)
           this.relInterna.logisticaSeguimientoToken$.subscribe(
             (token_logistica_seguimiento: any) => {
-              console.log(token_logistica_seguimiento);
+              //console.log(token_logistica_seguimiento);
               this.actualizar_partida(token_logistica_seguimiento);
             }
           );
@@ -177,7 +177,7 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     //token_seguimiento_transito
     this.logisticServ.actualizarLogisticaTransito(token_seguimiento_transito).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           cLog.estado_alcanzado = response.estado_alcanzado;
           cLog.fecha_real_salida = response.fecha_real_salida;
@@ -205,7 +205,7 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

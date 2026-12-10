@@ -75,7 +75,7 @@ export class FnzsIndicadoresService {
   indicadores_inpc_new(valor: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "valor": valor });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json=' + json;
     return this._httpClient.post(this.url + 'indicadores_inpc_registrar', parametros, { headers: headers })
       .pipe(catchError(this.handlerError));

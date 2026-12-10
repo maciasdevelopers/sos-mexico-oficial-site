@@ -74,13 +74,13 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
   getTiposDispositivo(){
     this.dispositivo.listaTipoDispositivo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.arrayTipoDips = response.dispositivo;
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -88,13 +88,13 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
   getrCajasMonedero(){
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.arrayCajaMonedero = response.caja;
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -107,7 +107,7 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -135,7 +135,7 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
                     }
                   },
                   error =>{
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -143,7 +143,7 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -154,7 +154,7 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -169,7 +169,7 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -178,12 +178,12 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
     this.responsable.catalogoGeneralTrabajadores().subscribe(
       response =>{
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.arrayPersonal = response.empleados;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -193,56 +193,56 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
     const validacion = event.value != "" && typeof dips !== 'undefined';
     this.dispositiv.tipo_dispositivo = validacion  ? dips.token_tipo_disp : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   validaAliasDisp(event:any){
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
     this.dispositiv.alias_dispositivo = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   validaSerie(event:any){
     const validacion = event.value != '' && this.validator.filtroCuenta(event.value) == true; 
     this.dispositiv.serie = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   validaVigencia(event:any){
     const validacion = event.value != '' && this.validator.filtroFechaMesAño(event.value) == true; 
     this.dispositiv.vigencia = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectCajaDisp(token_caja:any){
     const cuent = this.arrayCajaMonedero.find((row:any) => row.token_caja === token_caja);
     const validacion = token_caja != "" && typeof cuent !== 'undefined';
     this.dispositiv.token_caja = validacion ? cuent.token_caja : '';
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectCuentaDisp(token_cuenta:any){
     const cuent = this.listaCuentasBancarias.find((row:any) => row.token_cuenta === token_cuenta);
     const validacion = token_cuenta != "" && typeof cuent !== 'undefined';
     this.dispositiv.token_cuentaBanc = validacion ? cuent.token_cuenta : '';
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectMonederoDisp(token_cuentaMon:any){
     const cuent = this.arrayMonederoElectro.find((row:any) => row.token_cuentaMon === token_cuentaMon);
     const validacion = token_cuentaMon != "" && typeof cuent !== 'undefined';
     this.dispositiv.token_monElect = validacion ? cuent.token_cuentaMon : '';
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   selectResponsDisp(token_empleado_vhum:any){
     const pers = this.arrayPersonal.find((row:any) => row.token_empleado_vhum === token_empleado_vhum);
     const validacion = token_empleado_vhum != "" && typeof pers !== 'undefined';
     this.dispositiv.token_responsable = validacion ? pers.token_empleado_vhum : '';
-    console.log(this.dispositiv);
+    //console.log(this.dispositiv);
   }
 
   get validaDispRegistro():boolean{
@@ -295,7 +295,7 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         )

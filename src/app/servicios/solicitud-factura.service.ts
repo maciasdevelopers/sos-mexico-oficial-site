@@ -43,7 +43,7 @@ export class SolicitudFacturaService {
   listSolicitudFactura():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'list_solicitud_cfdi',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -52,7 +52,7 @@ export class SolicitudFacturaService {
   detalleSolicitudFactura(token_cfdi:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cfdi":token_cfdi});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'detalle_solicitud_cfdi',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -62,7 +62,7 @@ export class SolicitudFacturaService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
       "token_solicitud_cfdi":token_solicitud,"token_documento":token_documento});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'detalle_solicitud_cfdi',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -77,7 +77,7 @@ export class SolicitudFacturaService {
       "razon_social_dir_fiscal":razon_social_dir_fiscal,"dipomex_cod_postal_estado":dipomex_cod_postal_estado,"dipomex_cod_postal_municipio":dipomex_cod_postal_municipio,"dipomex_cod_postal_cp":dipomex_cod_postal_cp,
       "dipomex_cod_postal_colonia_vinculada":dipomex_cod_postal_colonia_vinculada,"razon_social_email":razon_social_email,"razon_social_telefono_dial":razon_social_telefono_dial,"razon_social_telefono_number":razon_social_telefono_number,
       "razon_social_telefono_all":razon_social_telefono_all});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'registra_solicitud_factura_venta_mostrador',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -86,7 +86,7 @@ export class SolicitudFacturaService {
 
   saveSolicitudFactura(docsAnexos:any,client_tkn_soli:any,rfc_soli:any,emp_soli:any,email_referencia:any,
     fact_pagada:any,tentativa_pago:any,mes_de_venta:any,importe_venta:any,listXmlSoli:any):Observable<any>{
-    console.log(docsAnexos);
+    //console.log(docsAnexos);
     let json = JSON.stringify({
       "user_token":sessionStorage.getItem('inside_session_code'),
       "client_tkn_soli":client_tkn_soli,
@@ -99,7 +99,7 @@ export class SolicitudFacturaService {
       "soliCfdiImporteVenta":importe_venta,
       "soliCfdiXmlSoli":listXmlSoli
     });
-    console.log(json);
+    //console.log(json);
     /*let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+"r_solicitud_cfdi",parametros, {headers: headers})
@@ -110,7 +110,7 @@ export class SolicitudFacturaService {
       formData.append("docsAnexos[]", docsAnexos[i]);
     }
     formData.append('solicitud',json);
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'registro_solicitud_cfdi',formData).pipe(
       catchError(this.handlerError)
     );
@@ -120,7 +120,7 @@ export class SolicitudFacturaService {
     clave_motivo_cancelacion:any,motivo_cancelacion:any,client_tkn_soli:any,rfc_soli:any,
     emp_soli:any,email_referencia:any,fact_pagada:any,tentativa_pago:any,
     mes_de_venta:any,importe_venta:any,listXmlSoli:any):Observable<any>{
-    console.log(docsAnexos);
+    //console.log(docsAnexos);
     let json = JSON.stringify({
       "user_token":sessionStorage.getItem('inside_session_code'),
       "token_cfdi":token_cfdi,
@@ -138,7 +138,7 @@ export class SolicitudFacturaService {
       "soliCfdiImporteVenta":importe_venta,
       "soliCfdiXmlSoli":listXmlSoli
     });
-    console.log(json);
+    //console.log(json);
     /*let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+"r_solicitud_cfdi",parametros, {headers: headers})
@@ -149,7 +149,7 @@ export class SolicitudFacturaService {
       formData.append("docsAnexos[]", docsAnexos[i]);
     }
     formData.append('solicitud',json);
-    console.log(formData);
+    //console.log(formData);
     return this._httpClient.post(this.url+'cancelar_solicitud_cfdi',formData).pipe(
       catchError(this.handlerError)
     );

@@ -82,7 +82,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
     this.relInterna.mensajeFNZSSoliCancelacion$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_fnzs_soli_cancelacion") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.solicitudes_cancelacion.length === 0) this.ver_solicitudes_cancelacion('hoy');
         }
       }
@@ -217,7 +217,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

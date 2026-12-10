@@ -59,7 +59,7 @@ export class PuntoVentaService {
 
       "punto_venta_observaciones":observaciones
     };
-    console.log(JSON.stringify(data))
+    //console.log(JSON.stringify(data))
     return this.httpcliente.post(this.url+'finanzas_catalogos_puntodeventa_registrar',data)
     .pipe(catchError(this.handlerError));
   }
@@ -128,7 +128,7 @@ export class PuntoVentaService {
 
       "punto_venta_observaciones":observaciones
     };
-    console.log(data);
+    //console.log(data);
     return this.httpcliente.post(this.url+'finanzas_catalogos_puntodeventa_actualizar',data)
     .pipe(catchError(this.handlerError))
   }

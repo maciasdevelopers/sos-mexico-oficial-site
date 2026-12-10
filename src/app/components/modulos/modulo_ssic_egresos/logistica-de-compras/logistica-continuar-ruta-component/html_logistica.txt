@@ -1539,7 +1539,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       response => {
         if (response.status == 'success') {
           this.listaCFDICartaPorteUUID = response.cartas_porte;
-          console.log(this.listaCFDICartaPorteUUID);
+          //console.log(this.listaCFDICartaPorteUUID);
         }
       }
     )
@@ -1590,8 +1590,8 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
         this.transito_puntos_productos.push(prod);
       });
       //lUbi.forEach((uni_sel:any) => {
-      //  console.log(uni_sel);
-      //  console.log(uni_sel.articulos);
+      //  //console.log(uni_sel);
+      //  //console.log(uni_sel.articulos);
       //});
       this.view_form_inicio_logistica = true;
     } else {
@@ -1808,15 +1808,15 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
 
   probarTextPhone(idx:any){
     if (this.phoneForm[idx].valid) {
-      console.log(this.phoneForm);
+      //console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
       //console.log(this.phoneForm[idx].value.telefono);
       const phone = this.phoneForm[idx].value.telefono;
       //if (phone) {
-      //  console.log('Número internacional:', phone.internationalNumber);
-      //  console.log('Número nacional:', phone.nationalNumber);
-      //  console.log('Código de país:', phone.countryCode);
-      //  console.log('Dial code:', phone.dialCode);
+      //  //console.log('Número internacional:', phone.internationalNumber);
+      //  //console.log('Número nacional:', phone.nationalNumber);
+      //  //console.log('Código de país:', phone.countryCode);
+      //  //console.log('Dial code:', phone.dialCode);
       //}
     }
   }
@@ -1882,7 +1882,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
           if (response.status == 'success') {
             transporte.carta_porte_relacionada = validacion ? cPorte.cfdi_comprobante_registrado_carta_porte_id_ccp : '';
             transporte.dataCFDIComplemento_carta_porte_obj = response.carta_porte;
-            console.log(transporte.dataCFDIComplemento_carta_porte_obj);
+            //console.log(transporte.dataCFDIComplemento_carta_porte_obj);
           }
         }
       );
@@ -1938,7 +1938,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   
     // Obtener la lista actual de tokens de artículos que SÍ están seleccionados
     const tokensSeleccionados = (transporte.articulos_seleccionados || []).map((art: any) => art.token_detcompra);
-    console.log(tokensSeleccionados)
+    //console.log(tokensSeleccionados)
   
     // 1. Recorremos los pa_quetes y filtramos los artículos para conservar solo los que siguen seleccionados
     transporte.paquetes_nuevos.forEach((pkg: any) => {
@@ -2034,17 +2034,17 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
     cBuy.new_sku = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(transporte.articulos_seleccionados);
+    //console.log(transporte.articulos_seleccionados);
   }
 
   articulo_gs1_declara_tipo(clave:any,cBuy:any,transporte:any,selectIndex:any) {
-    console.log('articuloGs1tipos_'+selectIndex);
+    //console.log('articuloGs1tipos_'+selectIndex);
     var articuloGs1tipos = document.getElementById('articuloGs1tipos_'+selectIndex);
     let dcperiod = this.code_gs1_llaves_tipos.find((row:any) => clave != '' && row.clave === clave);
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     cBuy.new_tipo_llave_gs1 = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(articuloGs1tipos) : this.validator.errorSelectBrowser(articuloGs1tipos);
-    console.log(transporte.articulos_seleccionados);
+    //console.log(transporte.articulos_seleccionados);
   }
   
   obtenerPlaceholder(tipoLlave: string): string {
@@ -2156,7 +2156,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
             this.anexosTransitoNames.push({ "typoElement": typoElement, "nameFile": nameFile });
             this.anexosTransitoDocs.push(file);
 
-            console.log(`Archivo aceptado: ${nameFile}`);
+            //console.log(`Archivo aceptado: ${nameFile}`);
           } else {
             // 4. Manejo de errores específico
             let mensajeError = '';
@@ -2184,11 +2184,11 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   }
 
   public fileOverTransito(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveTransito(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosTransito(posicion: number) {

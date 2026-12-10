@@ -151,7 +151,7 @@ export class OpAcreeRegMovim implements OnInit{
     this.acreedServ.verDetalleAcreedorPagos(this.tokenAcreedor).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.acreeDetalleData = response.acreedor;
           this.acreeDetalleData.forEach((acr: any) => {
             this.acree_pagos_lista_for_movimientos = acr.pagos_acreedor_list;
@@ -159,7 +159,7 @@ export class OpAcreeRegMovim implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -167,14 +167,14 @@ export class OpAcreeRegMovim implements OnInit{
   showCajasRegistradas() {
     this._cajServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           //this.listaCajasRegistradas = response.caja.filter((caj:any) => caj.saldofloat > 0);
           this.listaCajasRegistradas = response.caja;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -187,7 +187,7 @@ export class OpAcreeRegMovim implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -195,13 +195,13 @@ export class OpAcreeRegMovim implements OnInit{
   getMonederosElectronicos() {
     this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response => {
-        console.log(response)
+        //console.log(response)
         if (response.status == 'success') {
           this.listaCuentasMonederoElectronico = response.monedero;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -211,7 +211,7 @@ export class OpAcreeRegMovim implements OnInit{
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -226,14 +226,14 @@ export class OpAcreeRegMovim implements OnInit{
   }
 
   keyup_acree_pago_moneda(opcion: any) {
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("acreedorMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     this.acree_pago_moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
     this.acree_pago_moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : 0;
     this.acree_pago_tipo_cambio = typeof mnd !== 'undefined' && this.acree_pago_moneda_code == this.emp_moneda_code ? 1.00 : 0;
     typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(selectedMonedaCode) : this.validator.errorSelectBrowser(selectedMonedaCode);
-    console.log(this.acree_pago_moneda_code + " " + this.acree_pago_moneda_decimales);
+    //console.log(this.acree_pago_moneda_code + " " + this.acree_pago_moneda_decimales);
   }
 
   keyup_acree_tipo_cambio(event: any) {
@@ -292,12 +292,12 @@ export class OpAcreeRegMovim implements OnInit{
     this.deudorServ.verDetalleDeudorPagos(token_cat_deudores).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.deudorDetalleForCompensacion = response.deudor;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -315,7 +315,7 @@ export class OpAcreeRegMovim implements OnInit{
     caja.select_for_pagos = validacion ? event.checked : false;
     //caja.monto_aplicar = validacion && caja.saldofloat < this.ordenes_pago_adeudo() ? caja.saldofloat : 0;
     caja.monto_aplicar = validacion ? caja.saldofloat : 0;
-    console.log(caja);
+    //console.log(caja);
     this.aumenta_importe_acree();
   }
 
@@ -325,7 +325,7 @@ export class OpAcreeRegMovim implements OnInit{
     caja_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumenta_importe_acree() : null;
-    console.log(caja_list);
+    //console.log(caja_list);
   }
 
   select_acree_cuenta(event: any, token_cuenta: any) {
@@ -334,7 +334,7 @@ export class OpAcreeRegMovim implements OnInit{
     cuent.select_for_pagos = validacion ? event.checked : false;
     //cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
     cuent.monto_aplicar = validacion ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumenta_importe_acree();
   }
 
@@ -361,7 +361,7 @@ export class OpAcreeRegMovim implements OnInit{
                     }
                   },
                   error => {
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -369,7 +369,7 @@ export class OpAcreeRegMovim implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -380,7 +380,7 @@ export class OpAcreeRegMovim implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -401,7 +401,7 @@ export class OpAcreeRegMovim implements OnInit{
     cuent.select_for_pagos = validacion ? event.checked : false;
     //cuent.monto_aplicar = validacion && cuent.saldofloat < this.ordenes_pago_adeudo() ? cuent.saldofloat : 0;
     cuent.monto_aplicar = validacion ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumenta_importe_acree();
   }
 
@@ -453,7 +453,7 @@ export class OpAcreeRegMovim implements OnInit{
     }
 
     this.pay_acree_importe = suma_order_importe + parseFloat(this.pay_importe.toString());
-    console.log(this.pay_acree_importe);
+    //console.log(this.pay_acree_importe);
     if (this.acree_pagos_lista_for_movimientos.length == 1) {
       let ord = this.acree_pagos_lista_for_movimientos[0];
       ord.importe_por_pagar = this.pay_acree_importe > ord.importe_restante ? ord.importe_restante : this.pay_acree_importe;
@@ -499,11 +499,11 @@ export class OpAcreeRegMovim implements OnInit{
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsArcPayAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.arcPayAnexosNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -539,18 +539,18 @@ export class OpAcreeRegMovim implements OnInit{
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsArcPayAnexos.length);
+    //console.log(this.docsArcPayAnexos.length);
   }
 
   public fileOverAcr(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveAcr(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosAcr(posicion: any) {
@@ -569,7 +569,7 @@ export class OpAcreeRegMovim implements OnInit{
           this.filespayArc.splice(posicion, 1);
           this.docsArcPayAnexos.splice(posicion, 1);
           this.arcPayAnexosNames.splice(posicion, 1);
-          console.log(this.docsArcPayAnexos.length);
+          //console.log(this.docsArcPayAnexos.length);
         }
       }
     );
@@ -599,7 +599,7 @@ export class OpAcreeRegMovim implements OnInit{
     this.acree_pago_moneda_decimales = 0;
     this.validator.limpiaInputRow(document.getElementById("acreedorMonedaCode"));
     this.monedas_acree_pago = null;
-    console.log("selectedMonedaCode");
+    //console.log("selectedMonedaCode");
     this.acree_pago_tipo_cambio = 1.00;
     this.acree_forma_pago_selected = null;
     this.acree_tipo_mov_selected = null;

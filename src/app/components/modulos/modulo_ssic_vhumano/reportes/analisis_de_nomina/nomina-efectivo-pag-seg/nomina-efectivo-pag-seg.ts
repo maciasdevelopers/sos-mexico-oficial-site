@@ -73,15 +73,15 @@ export class NominaEfectivoPagSeg implements OnInit{
     //token_nominas_periodos: any, nomina_efectivo_ord_pago_token: any
     this.nominaServ.nominaEfectivoSeguimientoOrdenPago(nomina.token_nominas_periodos, nomina.nomina_efectivo_ord_pago_token).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.nomina_efectivo_seguimiento_pagos = response.seguimiento_orden_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
           this.nomina_efectivo_pagos_historial = response.pagos_realizados;
-          console.log(this.nomina_efectivo_seguimiento_pagos);
+          //console.log(this.nomina_efectivo_seguimiento_pagos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }

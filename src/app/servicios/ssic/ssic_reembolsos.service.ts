@@ -29,7 +29,7 @@ export class SSICReembolsosService {
   list_reembolsos_egr_pendientes() :Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._http.post(this.url+'egresos_reembolsos_lista_pendientes',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -76,7 +76,7 @@ export class SSICReembolsosService {
       "fecha_contabilizacion":fecha_contabilizacion,
       "observaciones":observaciones
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._http.post(this.url+'egresos_reembolsos_auth_pagar_a_acreedor',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -121,7 +121,7 @@ export class SSICReembolsosService {
   list_reembolsos_vh() :Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._http.post(this.url+'valor_humano_reembolsos_lista',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -130,7 +130,7 @@ export class SSICReembolsosService {
   reembolso_vh_detalle(token_reem:any) :Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_reem":token_reem});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._http.post(this.url+'valor_humano_reembolsos_detalle',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));
@@ -140,7 +140,7 @@ export class SSICReembolsosService {
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
       "tokenReembolso":token_reem,"tkn_solicitud":tkn_solicitud,"autorizacion":autorizacion,"observaciones":observaciones});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._http.post(this.url+'valor_humano_reembolsos_auth',parametros, {headers: headers})
     .pipe(catchError(this.handlerError));

@@ -19,7 +19,7 @@ import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
 import { TecInfoGuard } from "../../../servicios/ssic_guards/tec-info-guard";
   
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
 	//{path:'',component: ListaProdIngresosComponent,canActivate:[AuthGuardService,TecInfoGuard]},
   //{path:'devices_alta',component: TECIAltaDeviceComponent,canActivate:[AuthGuardService,TecInfoGuard]},

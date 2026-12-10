@@ -10,7 +10,7 @@ import { CotizacionesProveedoresRegistrarComponent } from './cotizaciones_provee
 // importacion de componentes
 
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
   {path:'proveedores_catalogo',component: CotizacionesProveedoresListadoComponent,canActivate:[AuthGuardService]},
   {path:'proveedores_registro',component: CotizacionesProveedoresRegistrarComponent,canActivate:[AuthGuardService]},

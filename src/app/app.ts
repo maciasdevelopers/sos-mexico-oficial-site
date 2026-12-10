@@ -98,9 +98,9 @@ export class App implements OnInit {
         const currentTimestamp = Math.floor(Date.now() / 1000);
         // Si el usuario se ha movido o interactuado en los últimos 10 minutos, lanzamos el heartbeat
         if ((lastActividad + 600) >= currentTimestamp) {
-          console.log('💓 Enviando heartbeat automático de sesión contable para recargar tokens...');
+          //console.log('💓 Enviando heartbeat automático de sesión contable para recargar tokens...');
           this.sessionContext.recargarSesionHeartbeat().subscribe({
-            next: () => console.log('💓 Heartbeat de sesión completado de forma transparente.'),
+            next: () => //console.log('💓 Heartbeat de sesión completado de forma transparente.'),
             error: (err) => console.error('Error en heartbeat de sesión:', err)
           });
         }
@@ -144,13 +144,13 @@ export class App implements OnInit {
 
   getRamdonNotificaciones(){
     this.afMessaging.messages.subscribe((message: any) => {
-      console.log('Message received:', message.notification);
+      //console.log('Message received:', message.notification);
     
       const notification = message.notification;
       if (notification) {
         const notif_title = notification.title || 'SOS-México informa:';
         const notif_body = notification.body || 'Sin mensaje disponible.';
-        console.log(notif_body);
+        //console.log(notif_body);
         // Mostrar notificación con PrimeNG
         this.primeAlerts.add({ severity: 'info', summary: notif_title, detail:notif_body,sticky: true,key:'toastNotificacionesUser'});
       } else {
@@ -166,7 +166,7 @@ export class App implements OnInit {
         if (notif_pendientes == 1) {
           for (let i = 0; i < notif_pendientes; i++) {
             const element = data[i];
-            console.log(element);
+            //console.log(element);
             this.primeAlerts.add({ severity: 'info', summary: 'SOS-México informa: ', detail:element,sticky: true,key:'toastNotificacionesUser'})
           }
         } else if (notif_pendientes > 1) {

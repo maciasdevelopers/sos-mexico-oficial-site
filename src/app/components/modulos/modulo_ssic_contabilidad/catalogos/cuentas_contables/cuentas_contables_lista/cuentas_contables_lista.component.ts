@@ -66,12 +66,12 @@ export class CuentasContablesListaComponent implements OnInit {
     this.c_contable_serv.catalogoCuentaContable().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.list_cuentas_contables_general = response.cuentas_contables;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -103,12 +103,12 @@ export class CuentasContablesListaComponent implements OnInit {
   }
 
   infoCuentaDetalle(cuenta: any) {
-    console.log("Editando cuenta:", cuenta);
+    //console.log("Editando cuenta:", cuenta);
     // aquí puedes cargar la cuenta al formulario
   }
 
   eliminarCuenta(cuenta: any) {
-    console.log("Eliminando cuenta:", cuenta);
+    //console.log("Eliminando cuenta:", cuenta);
     // aquí podrías lanzar un diálogo de confirmación
   }
 

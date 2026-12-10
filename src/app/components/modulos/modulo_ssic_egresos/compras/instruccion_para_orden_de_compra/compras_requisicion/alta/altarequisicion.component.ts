@@ -119,7 +119,7 @@ export class AltaRequisicionComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
 
@@ -128,7 +128,7 @@ export class AltaRequisicionComponent implements OnInit {
         if (response.status == 'success') {
           this.arrayListaCaract = response.requisiciones;
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     )
 
     this._medidasCat.getApiUniMedCatalogo().subscribe(
@@ -136,11 +136,11 @@ export class AltaRequisicionComponent implements OnInit {
         if (response.status == 'success') {
           //console.log(response.listMedidas);
           this.arrayCompUMedida = response.unidades_medida;
-          console.log(this.arrayCompUMedida);
+          //console.log(this.arrayCompUMedida);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -432,7 +432,7 @@ export class AltaRequisicionComponent implements OnInit {
         requi_necesidad_caracteristicas.push({ "clave": row["clave"], "valorFront": row["valorFront"], "valorBack": row["valorBack"] });
       }
 
-      console.log(requi_necesidad_caracteristicas);
+      //console.log(requi_necesidad_caracteristicas);
       var requi_marca_front = "";
       if (this.validaReqMarca != "" && this.validator.filtroAlfaNumerico(this.validaReqMarca) == true) {
         requi_marca_front = this.validaReqMarca;
@@ -458,9 +458,9 @@ export class AltaRequisicionComponent implements OnInit {
       });
 
       var index_final = this.requisicionesModelo.lista_articulos.length;
-      console.log("index_inicial " + index_inicial + " index_final " + index_final);
+      //console.log("index_inicial " + index_inicial + " index_final " + index_final);
 
-      console.log(this.requisicionesModelo.lista_articulos);
+      //console.log(this.requisicionesModelo.lista_articulos);
       this.validaReqTipo = "";
       this.validator.limpiaSelect(selectTipoReq);
       this.validaReqNecesidad = "";
@@ -497,14 +497,14 @@ export class AltaRequisicionComponent implements OnInit {
   }
 
   seleccionaPartidaReq(index_lista_req: any) {
-    console.log(index_lista_req);
+    //console.log(index_lista_req);
     this.requisicion_selected = [];
     for (let i = 0; i < this.requisicionesModelo.lista_articulos.length; i++) {
       const row = this.requisicionesModelo.lista_articulos[i];
-      console.log(row["index_lista_req"]);
+      //console.log(row["index_lista_req"]);
       if (row["index_lista_req"] == index_lista_req) {
         this.requisicion_selected.push(row);
-        console.log(this.requisicion_selected);
+        //console.log(this.requisicion_selected);
         this.partidaForReq();
       }
     }
@@ -584,7 +584,7 @@ export class AltaRequisicionComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -596,9 +596,9 @@ export class AltaRequisicionComponent implements OnInit {
     this._reqService.detalleRequisicion(token_requisicion).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.detalle_requisicion = response.desglose_true;
-          console.log(this.detalle_requisicion);
+          //console.log(this.detalle_requisicion);
         }
         if (response.status == 'error') {
           let translate_response = this.translate.instant(response.message);
@@ -612,7 +612,7 @@ export class AltaRequisicionComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -631,7 +631,7 @@ export class AltaRequisicionComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.filesPartidaAnexos.push(file,droppedFile.relativePath);
           var nameFile = file.name;
           if (file.size <= 2000000 && this.validator.filtroTipoArchivo(file.type) == true) {
@@ -661,17 +661,17 @@ export class AltaRequisicionComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
   }
 
   public fileOverPartida(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeavePartida(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosPartida(posicion: any) {
@@ -690,7 +690,7 @@ export class AltaRequisicionComponent implements OnInit {
           this.filesPartidaByList.splice(posicion, 1);
           this.filesPartidaAnexos.splice(posicion, 1);
           this.filesPartidaNames.splice(posicion, 1);
-          console.log(this.filesPartidaAnexos.length);
+          //console.log(this.filesPartidaAnexos.length);
         }
       }
     );
@@ -762,12 +762,12 @@ export class AltaRequisicionComponent implements OnInit {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.informesModelo.informe_evidencias_files.push(file,droppedFile.relativePath);
           this.requisicionesModelo.requisicion_documento.push(file);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           //typoElement != 'application/msword' &&
           //typoElement != 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' &&
@@ -864,17 +864,17 @@ export class AltaRequisicionComponent implements OnInit {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
   }
 
   public fileOver(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeave(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteEvidencias(posicion: any) {
@@ -892,7 +892,7 @@ export class AltaRequisicionComponent implements OnInit {
         if (result.isConfirmed) {
           this.requisicionesModelo.requisicion_documento.splice(posicion, 1);
           this.filesPartidaAltaWithDocs.splice(posicion, 1);
-          console.log(this.requisicionesModelo.requisicion_documento.length);
+          //console.log(this.requisicionesModelo.requisicion_documento.length);
         }
       }
     );

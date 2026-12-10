@@ -55,12 +55,12 @@ export class AdminUsuariosRegistro implements OnInit{
   listando_catalogo_general_emp() {
     this.emp_serv.listaEmpresasAll().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.catalogo_general_empresas = response.companies;
-          console.log(this.catalogo_general_empresas);
+          //console.log(this.catalogo_general_empresas);
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -87,32 +87,32 @@ export class AdminUsuariosRegistro implements OnInit{
   }
 
   establecerPermisoCrear(event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     this.user_permiso_crear = event.checked ? true : false;
   }
   
   establecerPermisoEditar(event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     this.user_permiso_editar = event.checked ? true : false;
   }
   
   establecerPermisoConsultar(event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     this.user_permiso_consultar = event.checked ? true : false;
   }
   
   establecerPermisoCancelar(event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     this.user_permiso_cancelar = event.checked ? true : false;
   }
 
   establecerPermisoEliminar(event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     this.user_permiso_eliminar = event.checked ? true : false;
   }
   
   establecerPermisoVerDocumentos(event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     this.user_permiso_ver_documentos = event.checked ? true : false;
   }
   
@@ -172,8 +172,8 @@ export class AdminUsuariosRegistro implements OnInit{
         const email_encriptado = this.sessionManager.creadentialEncryptCode(this.new_user_email);
         const codigo_acceso = this.generaAccesoCode();
         const user_password = this.generaPassword();
-        console.log(codigo_acceso+" "+this.access_code_real);
-        console.log(user_password+" "+this.password_real);
+        //console.log(codigo_acceso+" "+this.access_code_real);
+        //console.log(user_password+" "+this.password_real);
 
         this.users.registrar_usuario_nuevo(
           this.new_user_nombre_completo, 
@@ -202,7 +202,7 @@ export class AdminUsuariosRegistro implements OnInit{
                   timer: 3000
                 })
               }, 1000);
-              console.log(response.token_user_new);
+              //console.log(response.token_user_new);
               this.enviaCredencialesUsuario();
               //this.listando_catalogo_de_usuarios();
               //var token_user_new = response.token_user_new;
@@ -210,7 +210,7 @@ export class AdminUsuariosRegistro implements OnInit{
               //  response => {
               //    if (response.status == 'success') {
               //    }
-              //  }, error => { console.log(error); }
+              //  }, error => { //console.log(error); }
               //);
               //window.location.reload();
             }
@@ -223,7 +223,7 @@ export class AdminUsuariosRegistro implements OnInit{
                 timer: 3000
               })
             }
-          }, error => { console.log(error); }
+          }, error => { //console.log(error); }
         );
       }
     });
@@ -251,7 +251,7 @@ export class AdminUsuariosRegistro implements OnInit{
     //emailjs.send(user['email'],contenidoHtml,parametros,'')
     emailjs.send('service_dejznyj', 'template_v1nh0fl', parametros, 'H1Nl6vkZbsBm1MtNF')
     .then((response) => {
-      console.log("success", response.status, response.text);
+      //console.log("success", response.status, response.text);
       Swal.fire({
         position: 'center',
         icon: 'success',
@@ -263,7 +263,7 @@ export class AdminUsuariosRegistro implements OnInit{
         window.location.reload();
       }, 3000);
     }, (err) => {
-      console.log("falla", err);
+      //console.log("falla", err);
       Swal.fire({
         position: 'top-end',
         icon: 'warning',

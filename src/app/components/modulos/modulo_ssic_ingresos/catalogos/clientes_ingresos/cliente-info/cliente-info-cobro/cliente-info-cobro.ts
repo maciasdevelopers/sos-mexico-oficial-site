@@ -75,7 +75,7 @@ export class ClienteInfoCobro implements OnInit{
   listFormaCobro(){
     this._fpago.getformapago().subscribe((data:InterfPagoForma[]) => {
       this.listaFormasCobroIn = data;
-      console.log(this.listaFormasCobroIn);
+      //console.log(this.listaFormasCobroIn);
     })
   }
 
@@ -149,7 +149,7 @@ export class ClienteInfoCobro implements OnInit{
     Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
   }
 
-  onScanErrorEstadoCuenta(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  onScanErrorEstadoCuenta(errorMessage: any) { //console.log(`Code scan error = ${errorMessage}`); }
 
   decideTipoReferenciaPago(event: any, referenciaPago: any,clientInfo:any) {
     $("#txtClabeInt").prop("checked", false);
@@ -283,7 +283,7 @@ export class ClienteInfoCobro implements OnInit{
           this.modeloFormasCobro.docEstadoCuenta
         ).subscribe(
           response => {
-            console.log(response.message);
+            //console.log(response.message);
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               setTimeout(function(){

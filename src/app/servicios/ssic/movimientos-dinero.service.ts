@@ -38,7 +38,7 @@ export class MovimientosDineroService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cuenta":token_cuenta,"tipo_de_poliza":tipo_de_poliza,
       "forma_operacion":forma_operacion,"fecha_movimiento":fecha_movimiento,"origen_destino_movimiento":origen_destino_movimiento,"token_cliente":token_cliente,
       "token_proveedor":token_proveedor,"token_empleado":token_empleado,"cfdi_data":cfdi_data,"saldo_ajuste":saldo_ajuste});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'finanzas_catalogos_registra_ajuste_cuenta_sin_auth',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)

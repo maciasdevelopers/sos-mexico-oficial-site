@@ -130,14 +130,14 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
   descarga_centros_de_trabajo() {
     this.ctraserv.catalogoGeneralCentrosTrabajo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.catalogo_centros_trabajo = response.cent_trab;
-          console.log(this.catalogo_centros_trabajo);
+          //console.log(this.catalogo_centros_trabajo);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -147,11 +147,11 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
     if (typeof ctrab !== 'undefined') {
       this.ctraserv.detalleCentroTrabajo(centrotrab_uuid).subscribe(
         response => {
-          console.log(response.status);
+          //console.log(response.status);
           if (response.status == 'success') {
             this.viewFormulario = true;
             this.centro_trabajo_detalle = response.cent_trab;
-            console.log(this.centro_trabajo_detalle);
+            //console.log(this.centro_trabajo_detalle);
             this.centro_trabajo_detalle.forEach((ctr: any) => {
               this.centTrabModel.centrotrab_fecha_contabilizacion = ctr.fecha_contabilizacion;
               this.centTrabModel.centrotrab_descripcion = ctr.descripcion;
@@ -182,7 +182,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -192,20 +192,20 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
 
   descarga_riesgo_actividades() {
     this.actividades_riesgo_divisiones = this.imssRiesgAct.getDivisiones();
-    console.log(this.actividades_riesgo_divisiones);
+    //console.log(this.actividades_riesgo_divisiones);
   }
 
   descarga_establecimientos() {
     this.estabServ.listaEstablecimientosNoTrabCentros().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.catalogo_establecimientos = response.establecimientos;
-          console.log(this.catalogo_establecimientos);
+          //console.log(this.catalogo_establecimientos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -219,7 +219,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
 
   changeCenTrabActRiesDivision(division_nombre: any) {
     var cenTrabActRiesDiv = document.getElementById("cenTrabActRiesDiv");
-    console.log(division_nombre);
+    //console.log(division_nombre);
     const riesdiv = this.actividades_riesgo_divisiones.find((row: any) => row.division_nombre === division_nombre);
     this.centTrabModel.riesgo_division = riesdiv.division_id;
     this.centTrabModel.riesgo_grupo = "---";
@@ -236,12 +236,12 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
 
   descarga_riesgo_grupos(division_id: string) {
     this.actividades_riesgo_grupos = this.imssRiesgAct.getGruposPorDivision(division_id);
-    console.log(this.actividades_riesgo_grupos);
+    //console.log(this.actividades_riesgo_grupos);
   }
 
   changeCenTrabActRiesGrupos(grupo: any) {
     var cenTrabActRiesGrupo = document.getElementById("cenTrabActRiesGrupo");
-    console.log(grupo);
+    //console.log(grupo);
     const riesgrupo = this.actividades_riesgo_grupos.find((row: any) => row.label === grupo);
     this.centTrabModel.riesgo_grupo = riesgrupo.grupo;
     this.centTrabModel.riesgo_fraccion = "---";
@@ -255,17 +255,17 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
 
   descarga_riesgo_fracciones(grupo_key: string) {
     this.actividades_riesgo_fracciones = this.imssRiesgAct.getActividadesPorGrupo(this.centTrabModel.riesgo_division, grupo_key);
-    console.log(this.actividades_riesgo_fracciones);
+    //console.log(this.actividades_riesgo_fracciones);
   }
 
   descarga_riesgo_fraccionesGR(grupo_key: string) {
     this.actividades_riesgo_fracciones = this.imssRiesgAct.getActividadesPorGrupoGR(this.centTrabModel.riesgo_division, grupo_key);
-    console.log(this.actividades_riesgo_fracciones);
+    //console.log(this.actividades_riesgo_fracciones);
   }
 
   changeCenTrabActRiesFracciones(actividad: any) {
     var cenTrabActRiesFraccion = document.getElementById("cenTrabActRiesFraccion");
-    console.log(actividad);
+    //console.log(actividad);
     const riesfracc = this.actividades_riesgo_fracciones.find((row: any) => row.actividad === actividad);
     this.centTrabModel.riesgo_fraccion = riesfracc.fraccion;
     this.centTrabModel.riesgo_clave = riesfracc.clave;
@@ -361,7 +361,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -371,14 +371,14 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
   descarga_centros_de_trabajo_activos() {
     this.ctraserv.catalogoCentrosTrabajoActivos().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.centros_trabajo_aactivos_ = response.cent_trab;
-          console.log(this.centros_trabajo_aactivos_);
+          //console.log(this.centros_trabajo_aactivos_);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -431,7 +431,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -498,7 +498,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -508,14 +508,14 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
   descarga_centros_de_trabajo_inactivos() {
     this.ctraserv.catalogoCentrosTrabajoInactivos().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.inactivos_centros_trabajo = response.cent_trab;
-          console.log(this.inactivos_centros_trabajo);
+          //console.log(this.inactivos_centros_trabajo);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -559,7 +559,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -569,14 +569,14 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
   descarga_centros_de_trabajo_eliminados() {
     this.ctraserv.catalogoCentrosTrabajoEliminados().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.deleted_centros_trabajo = response.cent_trab;
-          console.log(this.deleted_centros_trabajo);
+          //console.log(this.deleted_centros_trabajo);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -620,7 +620,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -666,7 +666,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

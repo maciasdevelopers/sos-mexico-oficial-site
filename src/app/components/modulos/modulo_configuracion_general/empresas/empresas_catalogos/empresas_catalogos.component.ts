@@ -68,26 +68,26 @@ export class ConfigGralEmpresasComponent implements OnInit {
   lista_general_empresas() {
     this.emp_serv.listaEmpresasAll().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
-          console.log(response.companies);
+          //console.log(response.companies);
           this.catalogo_general_empresas = response.companies;
-          console.log(this.catalogo_general_empresas);
+          //console.log(this.catalogo_general_empresas);
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
   lista_deleted_empresas() {
     this.emp_serv.listaEmpresasAll().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
-          console.log(response.companies);
+          //console.log(response.companies);
           this.catalogo_empresas_eliminadas = response.companies;
-          console.log(this.catalogo_empresas_eliminadas);
+          //console.log(this.catalogo_empresas_eliminadas);
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -98,7 +98,7 @@ export class ConfigGralEmpresasComponent implements OnInit {
   ver_empresa_data(empresa_token: string) {
     this.emp_serv.empresaDetalleInfo(empresa_token).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.ver_empresa_info = true;
           this.empresa_detail_info = response.empresaInfo;
@@ -106,7 +106,7 @@ export class ConfigGralEmpresasComponent implements OnInit {
             this.empresa_detail_folio = emp.company_name;
           });
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -124,7 +124,7 @@ export class ConfigGralEmpresasComponent implements OnInit {
       if (result.isConfirmed) {
         this.emp_serv.vincularEmpresaUsuario(empresa_token, usuario_token).subscribe(
           response => {
-            console.log(response);
+            //console.log(response);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               Swal.fire({
@@ -145,7 +145,7 @@ export class ConfigGralEmpresasComponent implements OnInit {
                 timer: 3000
               })
             }
-          }, error => { console.log(error); }
+          }, error => { //console.log(error); }
         );
       }
     });

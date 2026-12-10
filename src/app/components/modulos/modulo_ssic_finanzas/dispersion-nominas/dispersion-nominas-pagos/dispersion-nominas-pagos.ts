@@ -92,7 +92,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
     this.relInterna.mensajeOrdDisperSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_pagos_done") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.list_pagos_done_general.length === 0) this.lista_nomina_pagos_realizados('hoy');
         }
       }
@@ -215,7 +215,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
     this.ordenPago.desgloseNominaPagoRealizado(token_pagos).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.pago_desglose_ver = true;
           this.pago_desglose_info = response.pagos_realizados;
           this.pago_desglose_info.forEach((pay:any) => {
@@ -234,7 +234,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
           })
         }
       },
-      error => { console.log(error); }
+      error => { //console.log(error); }
     );
   }
 
@@ -250,7 +250,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    //console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
@@ -311,7 +311,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
                 })
               }
             },
-            error => { console.log(error); }
+            error => { //console.log(error); }
           );
         }
       });

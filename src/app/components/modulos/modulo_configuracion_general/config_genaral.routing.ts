@@ -9,7 +9,7 @@ import { ConfigGralEmpresasComponent } from "./empresas/empresas_catalogos/empre
 import { ConfigGralUsuariosComponent } from "./usuarios/catalogo-usuarios/catalogo-usuarios";
   
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
 	{path:'empresas',component: ConfigGralEmpresasComponent,canActivate:[AuthGuardService, AdminGuardService]},
   {path:'usuarios',component: ConfigGralUsuariosComponent,canActivate:[AuthGuardService, AdminGuardService]},

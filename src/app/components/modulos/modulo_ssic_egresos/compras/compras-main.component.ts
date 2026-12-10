@@ -140,7 +140,7 @@ export class ComprasMainComponent implements OnInit{
   onMenuItemClick(opcion: string) {
     //$('#modalComprasProrrateos').modal('show');
     this.seccion_compras = opcion;
-    console.log(opcion);
+    //console.log(opcion);
   }
 
   menuSeleccionado(seccion:any) {

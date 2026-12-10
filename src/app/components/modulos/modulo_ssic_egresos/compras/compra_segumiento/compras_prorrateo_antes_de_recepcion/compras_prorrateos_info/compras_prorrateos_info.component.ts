@@ -528,7 +528,7 @@ export class ComprasProrrateosInfoComponent implements OnInit, OnDestroy {
 
 gastoFiscalManual(event: any, detalle: any) {
   const valorInput = parseFloat(event.value);
-  console.log(valorInput);
+  //console.log(valorInput);
   
   if (detalle) {
     // Validamos que sea un número válido y que no sea negativo
@@ -543,8 +543,8 @@ gastoFiscalManual(event: any, detalle: any) {
       this.validator.errorInputRow(event);
       detalle.is_fiscal_manual = false;
     }
-    console.log(detalle);
-    console.log(this.arraySelectedProrrateos);
+    //console.log(detalle);
+    //console.log(this.arraySelectedProrrateos);
     
     // Forzamos el recálculo global de las sumatorias horizantales y verticales
     this.calcularProrrateoPorc();

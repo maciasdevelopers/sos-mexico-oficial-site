@@ -161,7 +161,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
       response => {
         if (response.status == 'success') {
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -229,7 +229,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
         if (response.status == 'success') {
           this.CFDIRelacionadosListCompras = response.compras_vinculadas;
           this.CFDIRelacionadosListPartidas = response.partidas;
-          console.log(this.CFDIRelacionadosListPartidas);
+          //console.log(this.CFDIRelacionadosListPartidas);
         }
       }
     )
@@ -258,7 +258,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
   obtenComplemento(nodo_complemento:any) {
     nodo_complemento.forEach((child: any) => {
       const raiz_complemento: any = child.children();
-      console.log(raiz_complemento)
+      //console.log(raiz_complemento)
       const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
       nodo_timbre_fiscal.forEach((rChild: any) => {
         this.dataCFDIComplemento_obj = {
@@ -395,7 +395,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
 
       this.cfdiServ.validaEstadoCFDIDescuentos(this.dataCFDI_complemento_UUID, this.dataCFDI_emisor_rfc, this.dataCFDI_receptor_Rfc, total).subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           const valida_resp_estado = response.status == 'success' && response.estado == 'Vigente' && this.dataCFDI_comprobante_TipoComprobante == "E";
           if (!valida_resp_estado) {
             this.disparaErrorLocal(objeto,xml_input, 'Faltan datos para validar el CFDI en el SAT.');
@@ -414,7 +414,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
           this.resultXml = 'validoXml';
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     } catch (error: any) {
@@ -453,8 +453,8 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     this.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
     const moneda_CFDI = this.catalogo_monedas_api.find((row: any) => row.code === this.dataCFDI_comprobante_Moneda);
     this.dataCFDI_comprobante_MoneDecimales = moneda_CFDI.decimales;
-    console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
-    console.log(this.dataCFDI_comprobante_obj);
+    //console.log("dataCFDI_comprobante_MoneDecimales " + this.dataCFDI_comprobante_MoneDecimales);
+    //console.log(this.dataCFDI_comprobante_obj);
 
     const nodo_cfdi_relacionados = childNodes.getNodesByName("cfdi:CfdiRelacionados");
     this.obtenCfdiRelacionados(nodo_cfdi_relacionados);
@@ -484,7 +484,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
         impuestos.children().forEach((tipo: any) => {
           let iNodo_name = tipo.name();
           const nodes_impuestos = tipo.children();
-          console.log(iNodo_name);
+          //console.log(iNodo_name);
           nodes_impuestos.forEach((impItem: any) => {
             const row_imp = {
               id: (iNodo_name === "cfdi:Retenciones" ? list_retenciones : list_traslados).length + 1,
@@ -497,7 +497,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
               impuesto_relacion_nombre: "",
             };
             if (tipo.name() === "cfdi:Retenciones") {
-              console.log("retenciones item");
+              //console.log("retenciones item");
               list_retenciones.push(row_imp);
               total_retenciones += parseFloat(row_imp.Importe);
             } else {
@@ -509,9 +509,9 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
         });
       }
 
-      console.log("total_retenciones: "+total_retenciones )
+      //console.log("total_retenciones: "+total_retenciones )
       if (total_retenciones == 0) {
-        console.log("retenciones data importes");
+        //console.log("retenciones data importes");
         list_retenciones.forEach((calc_reten:any) => {
           total_retenciones += calc_reten.Importe;
         });
@@ -561,7 +561,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
         partida_homologada_nombre: "",
       }
     });
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
 
     this.calcularTotalesGenerales();
 
@@ -570,7 +570,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
       this.dataCFDI_impuestos_retenidos_total = parseFloat(child.getAttribute('TotalImpuestosRetenidos') || 0);
       this.dataCFDI_impuestos_trasladados_total = parseFloat(child.getAttribute('TotalImpuestosTrasladados') || 0);
       const raiz_impuestos: any = child.children();
-      console.log(raiz_impuestos);
+      //console.log(raiz_impuestos);
 
       this.dataCFDI_impuestos_retenidos_lista = [];
       raiz_impuestos.forEach((rChild: any) => {
@@ -590,7 +590,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
           } else if (iNodo_name == "cfdi:Traslados") {
             this.dataCFDI_impuestos_trasladados_lista.push(row_impuesto);
           }
-          console.log(rtChild.getAttribute("Base"));
+          //console.log(rtChild.getAttribute("Base"));
         });
       });
     });
@@ -626,7 +626,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
 
   seleccionaArticuloGralCompra(row_cfdi_concept: any, lgProd: any) {
     if (this.dataCFDI_emisor_rfc != lgProd.proveedor_rfc) {
-      console.log("error");
+      //console.log("error");
       this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: "El RFC del proveedor vinculado a la compra no coincide con el RfC del emisor de este documento CFDI" });
       return;
     }
@@ -641,7 +641,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     row_cfdi_concept.partida_guardar_identificador = '';
     row_cfdi_concept.partida_homologada_info = [];
     row_cfdi_concept.partida_homologada_view = false;
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
   }
 
   guardaArticuloCompraXML(row_cfdi_concept: any) {
@@ -655,7 +655,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     row_cfdi_concept.partida_guardar_tkn = '';
     row_cfdi_concept.partida_guardar_identificador = '';
     this.functionValidaXmlContentArticulos(row_cfdi_concept);
-    console.log(this.dataCFDI_conceptos);
+    //console.log(this.dataCFDI_conceptos);
   }
 
   //Retenciones
@@ -721,7 +721,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
   functionValidaXmlContentArticulos(row_cfdi_concept: any) {
     try {
       var result_validacion: any = row_cfdi_concept.partida_homologada_token != '';
-      console.log(result_validacion);
+      //console.log(result_validacion);
       this.selectvalidatexmlArticulos = result_validacion;
     } catch (error: any) {
       this.selectvalidatexmlArticulos = false;
@@ -794,7 +794,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
             this.anexosDescuentoNames.push({ "typoElement": typoElement, "nameFile": nameFile });
             this.anexosDescuentoDocs.push(file);
 
-            console.log(`Archivo aceptado: ${nameFile}`);
+            //console.log(`Archivo aceptado: ${nameFile}`);
           } else {
             // 4. Manejo de errores específico
             let mensajeError = '';
@@ -822,11 +822,11 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
   }
 
   public fileOverDescuento(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveDescuento(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosDescuento(posicion: number) {
@@ -936,7 +936,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

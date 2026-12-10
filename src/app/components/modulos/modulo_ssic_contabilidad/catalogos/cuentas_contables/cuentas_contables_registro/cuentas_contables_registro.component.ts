@@ -94,12 +94,12 @@ export class CuentasContablesRegistroComponent implements OnInit {
     this.c_contable_serv.catalogoCuentaNivelUno().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.listaRubrosNivelUno = response.nivel_uno;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -116,7 +116,7 @@ export class CuentasContablesRegistroComponent implements OnInit {
   }
 
   onSeleccionarRubroPadre(rubroPadre: ContCuentaContableCatalogo): void {
-    console.log(rubroPadre);
+    //console.log(rubroPadre);
     if (!rubroPadre) return;
     this.modelPadre.nivel_uno_token = rubroPadre.token_cuenta_contable;
     

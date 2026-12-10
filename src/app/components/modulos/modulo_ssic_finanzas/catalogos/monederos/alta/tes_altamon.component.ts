@@ -94,12 +94,12 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
     this.monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -108,12 +108,12 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
     this.monedero.listaMonederosElectronicos().subscribe(
       response => {
          if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.arrayListMonederos = response.monedero;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -123,11 +123,11 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arrayPersonal = response.empleados;
-          console.log(this.arrayPersonal);
+          //console.log(this.arrayPersonal);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -140,7 +140,7 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -148,13 +148,13 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
   listarCajasMonedero(){
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.arrayCajaMonedero = response.caja;
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -215,7 +215,7 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
   }
 
   selectMonedaMonedero(opcion:any){
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogoMonedasApi.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     const validar = opcion._filtro_busqueda != '' && this.validator.filtroAlfaNumerico(opcion._filtro_busqueda) && typeof mnd !== 'undefined';
@@ -276,7 +276,7 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
           this.manejoMonedero = "";
           this.referensManejoMonedero = "";
           $("#txtReferenciaManejoMon").val('');
-          console.log(this.monderoElect.opciones_adicionales);
+          //console.log(this.monderoElect.opciones_adicionales);
           this.cd.detectChanges();
         }
       }
@@ -300,7 +300,7 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
         if (this.arrayOptionAddMon.length == 0) {
           this.monderoElect.opciones_adicionales = [];
         }
-        console.log(this.monderoElect.opciones_adicionales);
+        //console.log(this.monderoElect.opciones_adicionales);
         Swal.fire(
           'Eliminado!',
           'Este registro se ha eliminado correctamente',
@@ -311,7 +311,7 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
   }
 
   selectResponsableMon(opcion:any){
-    console.log(opcion.token_empleado_vhum);
+    //console.log(opcion.token_empleado_vhum);
     var selectedPersonalResponsable = document.getElementById("selectedPersonalResponsable");
     const empleado = this.arrayPersonal.find((row:any) => row.token_empleado_vhum === opcion.token_empleado_vhum);
     const validacion = opcion.token_empleado_vhum != '' && this.validator.filtroAlfaNumerico(empleado.nombre_completo) == true && typeof empleado !== 'undefined'; 
@@ -391,7 +391,7 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
 
           }
         )

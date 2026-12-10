@@ -105,11 +105,11 @@ export class DeclaracionesRegistroComponent {
       response => {
         if (response.status == 'success') {
           this.impuestos_list_declaracion = response.impuestos;
-          console.log(this.impuestos_list_declaracion);
+          //console.log(this.impuestos_list_declaracion);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -121,7 +121,7 @@ export class DeclaracionesRegistroComponent {
   }
 
   changeTipoDeclaracion(opcion: any) {
-    console.log(opcion);
+    //console.log(opcion);
     var declaTipo = document.getElementById("declaTipo");
     const tdec = this.tipos_declaracion.find((row: any) => row.tipo === opcion.tipo);
     const validacion = opcion.tipo != '' && typeof tdec !== 'undefined';
@@ -130,7 +130,7 @@ export class DeclaracionesRegistroComponent {
   }
 
   changePeriodicidad(opcion: any) {
-    console.log(opcion);
+    //console.log(opcion);
     var declaPeriodicidad = document.getElementById("declaPeriodicidad");
     let nper = this.tipos_periodicidad.find((row: any) => row.periodicidad === opcion.periodicidad);
     const validacion = opcion.periodicidad != '' && typeof nper !== 'undefined';
@@ -139,7 +139,7 @@ export class DeclaracionesRegistroComponent {
   }
 
   selectEjercicio() {
-    console.log(this.ejercicio.getFullYear());
+    //console.log(this.ejercicio.getFullYear());
     var declaEjercicio = document.getElementById("declaEjercicio");
     const validacion = this.ejercicio.getFullYear() && this.validator.filtroNum(this.ejercicio.getFullYear());
     this.modelDeclaraciones.ejercicio = validacion ? this.ejercicio.getFullYear() : '';
@@ -148,7 +148,7 @@ export class DeclaracionesRegistroComponent {
       this.min_ejercicio = new Date(parseInt(this.modelDeclaraciones.ejercicio), 0, 1);
       this.max_ejercicio = new Date(parseInt(this.modelDeclaraciones.ejercicio), 11, 31);
     }
-    console.log(this.modelDeclaraciones);
+    //console.log(this.modelDeclaraciones);
   }
 
   selectEjercicioPeriodo() {
@@ -188,7 +188,7 @@ export class DeclaracionesRegistroComponent {
       this.modelDeclaraciones.periodo_fin = '';
       this.validator.errorInputRow(declaPeriodo);
     }
-    console.log(this.modelDeclaraciones);
+    //console.log(this.modelDeclaraciones);
   }
 
   select_fecha_presentacion(event: any) {
@@ -198,7 +198,7 @@ export class DeclaracionesRegistroComponent {
   }
 
   changeMedioPresentacion(opcion: any) {
-    console.log(opcion);
+    //console.log(opcion);
     var declaMedioPresent = document.getElementById("declaMedioPresent");
     let med_present = this.medios_presentacion.find((row: any) => row.valor === opcion.valor);
     const validacion = opcion.valor != '' && typeof med_present !== 'undefined';
@@ -232,7 +232,7 @@ export class DeclaracionesRegistroComponent {
 
   /* ================= DESGLOSE ================= */
   changeDesgPayConcepto(token_catalogo_impuesto: any) {
-    console.log(token_catalogo_impuesto);
+    //console.log(token_catalogo_impuesto);
     var desgPayConcepto = document.getElementById("desgPayConcepto");
     let impList = this.impuestos_list_declaracion.find((row: any) => row.token_catalogo_impuesto === token_catalogo_impuesto);
     const validacion = token_catalogo_impuesto != '' && typeof impList !== 'undefined';
@@ -376,7 +376,7 @@ export class DeclaracionesRegistroComponent {
   }
 
   roundToCents(n: number): number {
-    console.log(n);
+    //console.log(n);
     return Math.round((n + Number.EPSILON) * 100) / 100;
   }
 
@@ -394,7 +394,7 @@ export class DeclaracionesRegistroComponent {
       (result) => {
         if (result.isConfirmed) {
           this.modelDeclaraciones.declaraciones_lista_pagar.splice(posicion, 1);
-          console.log(this.modelDeclaraciones.declaraciones_lista_pagar.length);
+          //console.log(this.modelDeclaraciones.declaraciones_lista_pagar.length);
           //this.recalcularNewTotales();
           this.cd.detectChanges();
         }
@@ -418,11 +418,11 @@ export class DeclaracionesRegistroComponent {
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsDeclaracionAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement + " " + nameFile)
+          //console.log(typoElement + " " + nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.DeclaracionAnexosNames.push({ "typoElement": typoElement, "nameFile": nameFile });
@@ -458,18 +458,18 @@ export class DeclaracionesRegistroComponent {
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsDeclaracionAnexos.length);
+    //console.log(this.docsDeclaracionAnexos.length);
   }
 
   public fileOverDeclaracion(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveDeclaracion(event: any) {
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosDeclaracion(posicion: any) {
@@ -488,7 +488,7 @@ export class DeclaracionesRegistroComponent {
           this.filesDeclaracion.splice(posicion, 1);
           this.docsDeclaracionAnexos.splice(posicion, 1);
           this.DeclaracionAnexosNames.splice(posicion, 1);
-          console.log(this.docsDeclaracionAnexos.length);
+          //console.log(this.docsDeclaracionAnexos.length);
         }
       }
     );

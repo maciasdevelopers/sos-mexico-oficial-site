@@ -182,14 +182,14 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     this.loadPageServ.comienza_contador_carga();
     this._pais.getListaPais().subscribe((data:InterfPais[]) => {
       this.arraYpais = data;
-      console.log(this.arraYpais);
+      //console.log(this.arraYpais);
     });
 
     this._regimen.getAllRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
-      console.log(this.AllRegFisArray);
+      //console.log(this.AllRegFisArray);
       //
     });
 
@@ -197,7 +197,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PfAllRegFisArray);
+      //console.log(this.PfAllRegFisArray);
       //
     });
 
@@ -205,7 +205,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PmAllRegFisArray);
+      //console.log(this.PmAllRegFisArray);
       //
     });
     this.listarMonedAS();
@@ -243,7 +243,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
         this.dirServ.postCodPostalDipomex(event.value).subscribe(
           response => {
             if (response.status == "success") {
-              console.log(response.cod_postal);
+              //console.log(response.cod_postal);
               this.dipomex_cod_postal_estado = response.cod_postal["estado"]+" ("+response.cod_postal["estado_abreviatura"]+")";
               this.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
               this.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -629,7 +629,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
       } else {
         frc_novacio = this.provModelo.rfc_generico;
       }
-      console.log(frc_novacio);
+      //console.log(frc_novacio);
       var cdna1ProvFis = frc_novacio.substring(0,4);
       var cdna2ProvFis = frc_novacio.substring(4,10);
       var cdna3ProvFis = frc_novacio.substring(10,13);
@@ -1324,7 +1324,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
           }
         }
       }
-      console.log(this.validatePersonales);
+      //console.log(this.validatePersonales);
       this.activaFunctionRegistro();
     }
 
@@ -1399,7 +1399,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
       var contPersEmail:any = document.getElementById("contPersProvEmail");
       if (this.txtMailPersonalProvv_reg != '' && this.validator.filtroCorreo(this.txtMailPersonalProvv_reg) == true) {
         this.contPersMailList.push(this.txtMailPersonalProvv_reg);
-        console.log(this.contPersMailList);
+        //console.log(this.contPersMailList);
         this.txtMailPersonalProvv_reg = '';
         this.validator.limpiaInputRow(contPersEmail);
         this.validaMailTelContacto();
@@ -1485,7 +1485,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
         } else {
           this.validator.errorInputRow(txtExtension_reg);
         }
-        console.log(this.contPersTelefonoList);
+        //console.log(this.contPersTelefonoList);
       } else {
         this.validaMailTelContacto();
         //M.toast({html: "Complete los campos vacios", classes: 'rounded'});
@@ -1647,7 +1647,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
       this.contPersMailList = [];
       this.contPersTelefonoList = [];
       //
-      console.log(this.listaContactoPersonal);
+      //console.log(this.listaContactoPersonal);
       this.activaFunctionRegistro();
     }
 
@@ -1708,7 +1708,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
             //M.toast({html: "Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png", classes: 'rounded'});
           }
         }
-        console.log(this.typoSituacionFiscal);
+        //console.log(this.typoSituacionFiscal);
       }
       this.activaFunctionRegistro();
     }
@@ -1774,13 +1774,13 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
         if (droppedFile.fileEntry.isFile) {
           const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
           fileEntry.file((file: File) => {
-            console.log(droppedFile.fileEntry, file);
+            //console.log(droppedFile.fileEntry, file);
             var typoElement = file.type;
             var nameFile = file.name;
-            console.log(typoElement + " " + nameFile)
+            //console.log(typoElement + " " + nameFile)
             if (file.size <= 2000000 && this.validator.filtroTipoArchivo(typoElement) == true) {
               this.files_anexos.push(file);
-              console.log(this.validator.devuelveTipoArchivo(typoElement));
+              //console.log(this.validator.devuelveTipoArchivo(typoElement));
             } else {
               let mensajeError = '';
               if (file.size > 2000000) {
@@ -1805,17 +1805,17 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
         } else {
           // It was a directory (empty directories are added, otherwise only files)
           const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-          console.log(droppedFile.relativePath, fileEntry);
+          //console.log(droppedFile.relativePath, fileEntry);
         }
       }
     }
 
     public fileOver(event: any) {
-      console.log(event);
+      //console.log(event);
     }
   
     public fileLeave(event: any) {
-      console.log(event);
+      //console.log(event);
     }
   
     deleteAnexos(posicion: any) {
@@ -1833,7 +1833,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
           if (result.isConfirmed) {
             this.files_anexos.splice(posicion, 1);
             this.files.splice(posicion, 1);
-            console.log(this.files_anexos.length);
+            //console.log(this.files_anexos.length);
           }
         }
       );
@@ -1896,21 +1896,21 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     listarMonedAS(){
       this._monedasServ.getMonedasDos().subscribe((data) => {
         this.arrayMonedas = data;
-        console.log(data);
+        //console.log(data);
         ////
       });
     }
 
     monedaChange(event:any){
-      console.log(event.value);
+      //console.log(event.value);
       if(event.value != "" && this.validator.filtroAlfaNumerico(event.value)){
         for (let i = 0; i < this.arrayMonedas.length; i++) {
           const money = this.arrayMonedas[i];
           if (money['moneda'] == event.value) {
-            console.log(money["token_monedas"]);
+            //console.log(money["token_monedas"]);
             this.token_monedaOrden = money['token_monedas'];
             this.decimales_monedaOrden = money['decimales'];
-            console.log(this.decimales_monedaOrden);
+            //console.log(this.decimales_monedaOrden);
             this.validator.correctoInputRow(event);
             return;
           } else {
@@ -2052,7 +2052,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
             //M.toast({html: "Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png", classes: 'rounded'});
           }
         }
-        console.log(this.htmlEstadoCuenta);
+        //console.log(this.htmlEstadoCuenta);
       }
       this.activaFunctionRegistro();
     }
@@ -2161,7 +2161,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
 
   //facturacion
     recibeFactAntesDespues(event:any){
-      console.log(event.checked);
+      //console.log(event.checked);
       if (event.checked == true) {
         this.receptFactura = true;
       } else {
@@ -2171,7 +2171,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     }
 
   recibeProdAntesDespues(event:any){
-    console.log(event.checked);
+    //console.log(event.checked);
     if (event.checked == true) {
       this.classRecibeArtPago = false;
     } else {
@@ -2413,7 +2413,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
               this.listnewdireccionNac,
             ).subscribe(
               response => {
-                console.log(response.message);
+                //console.log(response.message);
                 let translate_response = this.translate.instant(response.message);
                 if (response.status == "success") {
                   setTimeout(function(){

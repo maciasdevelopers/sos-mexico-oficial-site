@@ -41,7 +41,7 @@ export class BienvenidoComponent implements OnInit{
     
     const timer = setInterval(() => {
       this.progreso += incremento;
-      console.log(this.progreso)
+      //console.log(this.progreso)
       this.cd.detectChanges();
       if (this.progreso >= 100) {
         this.progreso = 100;

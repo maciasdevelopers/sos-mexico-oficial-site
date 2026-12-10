@@ -162,7 +162,7 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
   }
 
   solicita_auth_producto(token_cat_productos:any){
-    console.log(token_cat_productos);
+    //console.log(token_cat_productos);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -197,7 +197,7 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
                 timer: 3000
               })
             }
-          }, error => {console.log(error);}
+          }, error => {//console.log(error);}
         );
       }
     });
@@ -241,7 +241,7 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

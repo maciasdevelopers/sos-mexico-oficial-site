@@ -125,7 +125,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
         this.loading_gral = false;
         if (response.status === 'success') {
           this.catalogo_gral_cfdi_list = response.lista_cfdis;
-          console.log(this.catalogo_gral_cfdi_list);
+          //console.log(this.catalogo_gral_cfdi_list);
           this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
         } else {
           this.catalogo_gral_cfdi_list = []; // O manejar mensaje de "sin datos"
@@ -180,7 +180,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
         this.loading_concil = false;
         if (response.status === 'success') {
           this.catalogo_cfdi_concil_list = response.lista_cfdis;
-          console.log(this.catalogo_cfdi_concil_list);
+          //console.log(this.catalogo_cfdi_concil_list);
           this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
         } else {
           this.catalogo_cfdi_concil_list = []; // O manejar mensaje de "sin datos"
@@ -235,7 +235,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
         this.loading_concil = false;
         if (response.status === 'success') {
           this.catalogo_cfdi_diferencia_list = response.lista_cfdis;
-          console.log(this.catalogo_cfdi_diferencia_list);
+          //console.log(this.catalogo_cfdi_diferencia_list);
           this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
         } else {
           this.catalogo_cfdi_diferencia_list = []; // O manejar mensaje de "sin datos"
@@ -290,7 +290,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
         this.loading_concil = false;
         if (response.status === 'success') {
           this.conciliaciones_list = response.lista_concil;
-          console.log(this.conciliaciones_list);
+          //console.log(this.conciliaciones_list);
           this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
         } else {
           this.conciliaciones_list = []; // O manejar mensaje de "sin datos"
@@ -472,7 +472,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
         this.loading_concil = false;
         if (response.status === 'success') {
           this.catalogo_cfdi_sin_concil_list = response.lista_cfdis;
-          console.log(this.catalogo_cfdi_sin_concil_list);
+          //console.log(this.catalogo_cfdi_sin_concil_list);
           this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
         } else {
           this.catalogo_cfdi_sin_concil_list = []; // O manejar mensaje de "sin datos"
@@ -496,7 +496,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }

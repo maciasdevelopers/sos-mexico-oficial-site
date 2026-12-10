@@ -73,18 +73,18 @@ export class RegistroFamActivosDiferidosComponent implements OnInit {
   }
 
   activoCategoria(event:any){
-    console.log(event.value)
+    //console.log(event.value)
     let validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
     this.modeloActIntangible.categoria = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modeloActIntangible.categoria);
+    //console.log(this.modeloActIntangible.categoria);
   }
 
   catCuentaContable(event:any){
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
     this.modeloActIntangible.categoriaCuentaContable = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modeloActIntangible);
+    //console.log(this.modeloActIntangible);
   }
 
   amortizacionContablePeriodo(clave:any){
@@ -93,7 +93,7 @@ export class RegistroFamActivosDiferidosComponent implements OnInit {
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     this.modeloActIntangible.amortizacionContablePeriodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(new_actf_depcont_periodo) : this.validator.errorSelectBrowser(new_actf_depcont_periodo);
-    console.log(this.modeloActIntangible);
+    //console.log(this.modeloActIntangible);
   }
 
   amortizacionContableTiempoEjecucion(event:any){
@@ -121,7 +121,7 @@ export class RegistroFamActivosDiferidosComponent implements OnInit {
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     this.modeloActIntangible.amortizacionFiscalPeriodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(new_actf_depfiscal_periodo) : this.validator.errorSelectBrowser(new_actf_depfiscal_periodo);
-    console.log(this.modeloActIntangible);
+    //console.log(this.modeloActIntangible);
   }
 
   amortizacionFiscalTiempoEjecucion(event:any){
@@ -207,7 +207,7 @@ export class RegistroFamActivosDiferidosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

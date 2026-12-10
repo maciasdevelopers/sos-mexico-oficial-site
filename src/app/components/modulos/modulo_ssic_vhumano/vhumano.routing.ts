@@ -18,7 +18,7 @@ import { VHReportesAsimiladosAnalisisComponent } from './reportes/analisis_de_as
 import { VHumanoSolicitudesCancelacion } from "./vhumano-solicitudes-cancelacion/vhumano_cancel_solicitudes/vhumano-solicitudes-cancelacion";
 import { VhumanoGuard } from "../../../servicios/ssic_guards/vhumano-guard";
 
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
   //Registros vinculados con valor humano
 	  {path:'aportaciones_e_isn',component: AportacionesEIsnComponent,canActivate:[AuthGuardService,VhumanoGuard]},

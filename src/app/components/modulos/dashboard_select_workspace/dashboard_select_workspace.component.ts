@@ -73,7 +73,7 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
             this.router.navigate(['/plataformas/ssic/tecnologias_de_la_informacion/empresas']);
           }
         }
-      }, error => { console.log(error); }
+      }, error => { //console.log(error); }
     );
   }
 
@@ -90,7 +90,7 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
   seleccionarEmpresaEspacioTrabajo(empresa_token: any) {
     this.sessionContext.selectEmpresaVinc(empresa_token).subscribe({
       next: (context) => {
-        console.log(context);
+        //console.log(context);
         // Guardar token nuevo
         localStorage.setItem('user_code', context.large_token_access);
         sessionStorage.setItem('inside_session_code', context.large_token_access);

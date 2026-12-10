@@ -29,7 +29,7 @@ export class CatSatServService {
   catSatProdServClave(clave:string): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"clave":clave});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'catalogo_prodservsatClave',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)

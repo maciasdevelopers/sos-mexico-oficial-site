@@ -29,7 +29,7 @@ export class FedEstMunService {
 		  "fed_est_mun_rfc": modelFedEstMun.fed_est_mun_rfc,
 		  "fed_est_mun_observaciones": modelFedEstMun.fed_est_mun_observaciones
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'finanzas_catalogos_fed_est_mun_registro',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -39,7 +39,7 @@ export class FedEstMunService {
   fedEstMunCatalogoActivo(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'finanzas_catalogos_fed_est_mun_catalogo_activo',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -49,7 +49,7 @@ export class FedEstMunService {
   fedEstMunDetalle(fed_est_mun_token:string): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"fed_est_mun_token":fed_est_mun_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'finanzas_catalogos_fed_est_mun_detalle',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -66,7 +66,7 @@ export class FedEstMunService {
 		  "fed_est_mun_rfc": modelDetFedEstMun.fed_est_mun_rfc,
 		  "fed_est_mun_observaciones": modelDetFedEstMun.fed_est_mun_observaciones
     });
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'finanzas_catalogos_fed_est_mun_update',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -76,7 +76,7 @@ export class FedEstMunService {
   fedEstMunDelete(fed_est_mun_token:string): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"fed_est_mun_token":fed_est_mun_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'finanzas_catalogos_fed_est_mun_eliminar',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -86,7 +86,7 @@ export class FedEstMunService {
   fedEstMunCatalogoEliminados(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'finanzas_catalogos_fed_est_mun_catalogo_eliminados',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -96,7 +96,7 @@ export class FedEstMunService {
   fedEstMunRestaurar(fed_est_mun_token:string): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"fed_est_mun_token":fed_est_mun_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'finanzas_catalogos_fed_est_mun_restaurar',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -106,7 +106,7 @@ export class FedEstMunService {
   fedEstMunPermDelete(fed_est_mun_token:string): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"fed_est_mun_token":fed_est_mun_token});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'finanzas_catalogos_fed_est_mun_perm_delete',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)

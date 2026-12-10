@@ -70,7 +70,7 @@ export class ListaRequisicionComponent implements OnInit {
 
   ngOnInit(): void {
     const url_serv = this.router.url;
-    console.log(url_serv);
+    //console.log(url_serv);
     this.url_activa = this.router.url;
     this.listarRequisicionesDone();
     this.customers = [{
@@ -150,13 +150,13 @@ export class ListaRequisicionComponent implements OnInit {
       response => {
         this.vistaRequisiciones = true;
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.listaRequisiciones = response.requisiciones;
-          console.log(this.listaRequisiciones);
+          //console.log(this.listaRequisiciones);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -169,7 +169,7 @@ export class ListaRequisicionComponent implements OnInit {
         this._reqService.detalleRequisicion(token_requisicion).subscribe(
           response => {
             if (response.status == 'success') {
-              console.log(response);
+              //console.log(response);
               row["abierto"] = true;
               row["valida_autorizar"] = false;
               row["desglose_true"] = response.desglose_true;
@@ -188,7 +188,7 @@ export class ListaRequisicionComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       } else {
@@ -199,11 +199,11 @@ export class ListaRequisicionComponent implements OnInit {
   
   openModalDetail(requisicion:any){
     this.requisicionModal.push(requisicion);
-    console.log(requisicion);
-    console.log(this.requisicionModal);
+    //console.log(requisicion);
+    //console.log(this.requisicionModal);
     for (let i = 0; i < this.requisicionModal.length; i++) {
       const req = this.requisicionModal[i];
-      console.log(req["desglose_true"]);
+      //console.log(req["desglose_true"]);
       if (req["abierto"] == true) {
         //for (let c = 0; c < this.identi_dad["company"].length; c++) {
         //  const emp = this.identi_dad["company"][c];
@@ -216,7 +216,7 @@ export class ListaRequisicionComponent implements OnInit {
     for (let i = 0; i < this.listaRequisiciones.length; i++) {
       const row = this.listaRequisiciones[i];
       if (row["requisicion_token"] == token_requisicion) {
-        console.log("requisicion_token "+row["requisicion_token"]);
+        //console.log("requisicion_token "+row["requisicion_token"]);
         row["abierto"] = false;
       }
     }
@@ -227,7 +227,7 @@ export class ListaRequisicionComponent implements OnInit {
   }
 
   eliminarRequisicionDetalle(token_requisicion:any,token_detalle_requisicion:any){
-    console.log("token_requisicion: "+token_requisicion+" token_detalle_requisicion: "+token_detalle_requisicion);
+    //console.log("token_requisicion: "+token_requisicion+" token_detalle_requisicion: "+token_detalle_requisicion);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -266,7 +266,7 @@ export class ListaRequisicionComponent implements OnInit {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }
@@ -275,7 +275,7 @@ export class ListaRequisicionComponent implements OnInit {
   }
   
   requiAuthToCotizarAll(requisicion_token:any,decision:any){
-    console.log(this.listaRequisiciones);
+    //console.log(this.listaRequisiciones);
     for (let a = 0; a < this.listaRequisiciones.length; a++) {
       const requi = this.listaRequisiciones[a];
       if (requi["requisicion_token"] == requisicion_token) {
@@ -296,12 +296,12 @@ export class ListaRequisicionComponent implements OnInit {
         }
       }
     }
-    console.log(this.count_requi_auth_cotizar);
+    //console.log(this.count_requi_auth_cotizar);
     //valida_autorizar
   }
   
   requiAuthCantidad(event:any,valor:any,requisicion_token:any,token_detalle_requisicion:any){
-    console.log(this.listaRequisiciones);
+    //console.log(this.listaRequisiciones);
     for (let a = 0; a < this.listaRequisiciones.length; a++) {
       const requi = this.listaRequisiciones[a];
       if (requi["requisicion_token"] == requisicion_token) {
@@ -320,7 +320,7 @@ export class ListaRequisicionComponent implements OnInit {
         }
       }
     }
-    console.log(this.count_requi_auth_cotizar);
+    //console.log(this.count_requi_auth_cotizar);
   }
   
   onKeyPressNumbers(e:KeyboardEvent) {
@@ -336,7 +336,7 @@ export class ListaRequisicionComponent implements OnInit {
   }
   
   requiAuthToCotizarTrue(requisicion_token:any,token_detalle_requisicion:any,event:any){
-    console.log(this.listaRequisiciones);
+    //console.log(this.listaRequisiciones);
     for (let a = 0; a < this.listaRequisiciones.length; a++) {
       const requi = this.listaRequisiciones[a];
       if (requi["requisicion_token"] == requisicion_token) {
@@ -349,18 +349,18 @@ export class ListaRequisicionComponent implements OnInit {
             } else {
               desglose["char_requi_autorizacion"] = "N";
             }
-            console.log(desglose["char_requi_autorizacion"]);
+            //console.log(desglose["char_requi_autorizacion"]);
             this.requiAuthAnalizis(requisicion_token);
           }
         }
       }
     }
-    console.log(this.count_requi_auth_cotizar);
+    //console.log(this.count_requi_auth_cotizar);
     //valida_autorizar
   }
   
   requiAuthToCotizarFalse(requisicion_token:any,token_detalle_requisicion:any,event:any){
-    console.log(this.listaRequisiciones);
+    //console.log(this.listaRequisiciones);
     for (let a = 0; a < this.listaRequisiciones.length; a++) {
       const requi = this.listaRequisiciones[a];
       if (requi["requisicion_token"] == requisicion_token) {
@@ -374,18 +374,18 @@ export class ListaRequisicionComponent implements OnInit {
               desglose["char_requi_autorizacion"] = "N";
               desglose["requi_coments_rechazo_bool"] = true;
             }
-            console.log(desglose["char_requi_autorizacion"]);
+            //console.log(desglose["char_requi_autorizacion"]);
             this.requiAuthAnalizis(requisicion_token);
           }
         }
       }
     }
-    console.log(this.count_requi_auth_cotizar);
+    //console.log(this.count_requi_auth_cotizar);
     //valida_autorizar
   }
 
   keyupObservaRequi(requisicion_token:any,token_detalle_requisicion:any,event:any){
-    console.log(this.listaRequisiciones);
+    //console.log(this.listaRequisiciones);
     for (let a = 0; a < this.listaRequisiciones.length; a++) {
       const requi = this.listaRequisiciones[a];
       if (requi["requisicion_token"] == requisicion_token) {
@@ -404,11 +404,11 @@ export class ListaRequisicionComponent implements OnInit {
         }
       }
     }
-    console.log(this.count_requi_auth_cotizar);
+    //console.log(this.count_requi_auth_cotizar);
   }
   
   keyupObservaRequiAllRechazo(requisicion_token:any,event:any){
-    console.log(this.listaRequisiciones);
+    //console.log(this.listaRequisiciones);
     for (let a = 0; a < this.listaRequisiciones.length; a++) {
       const requi = this.listaRequisiciones[a];
       if (requi["requisicion_token"] == requisicion_token) {
@@ -422,11 +422,11 @@ export class ListaRequisicionComponent implements OnInit {
         this.requiAuthAnalizis(requisicion_token);
       }
     }
-    console.log(this.count_requi_auth_cotizar);
+    //console.log(this.count_requi_auth_cotizar);
   }
   
   requiAuthAnalizis(requisicion_token:any){
-    console.log(this.listaRequisiciones);
+    //console.log(this.listaRequisiciones);
     for (let a = 0; a < this.listaRequisiciones.length; a++) {
       const requi = this.listaRequisiciones[a];
       if (requi["requisicion_token"] == requisicion_token) {
@@ -435,12 +435,12 @@ export class ListaRequisicionComponent implements OnInit {
           (row.char_requi_autorizacion == "D" && requi["coments_rechazo_text"] == "" && row.requi_autorizacion_coments_write == "") || 
           (row.char_requi_autorizacion == "A" && row.requi_cantidad_autorizada != row.requi_cantidad && row.requi_autorizacion_coments_write == "")
         ));
-        console.log(someAuth+" "+someComents);
+        //console.log(someAuth+" "+someComents);
         requi["valida_autorizar"] = someAuth == true && someComents == false ? true : false;
         //requi["valida_autorizar"] = someAuth == false ? true : false;
       }
     }
-    console.log(this.count_requi_auth_cotizar);
+    //console.log(this.count_requi_auth_cotizar);
     //valida_autorizar
   }
   
@@ -491,7 +491,7 @@ export class ListaRequisicionComponent implements OnInit {
                         }
                       },
                       error => {
-                        console.log(error);
+                        //console.log(error);
                       }
                     );
                   }
@@ -525,7 +525,7 @@ export class ListaRequisicionComponent implements OnInit {
                 }
               },
               error => {
-                console.log(error);
+                //console.log(error);
               }
             );
           } 
@@ -576,7 +576,7 @@ export class ListaRequisicionComponent implements OnInit {
                   }
                 },
                 error => {
-                  console.log(error);
+                  //console.log(error);
                 }
               );
             }

@@ -258,7 +258,7 @@ export class ValidatorServService {
     } else if (typoElement == "image/png") {
       typo_documento = "png";
     }
-    console.log(typo_documento);
+    //console.log(typo_documento);
     return typo_documento;
   }
 
@@ -622,7 +622,7 @@ export class ValidatorServService {
 //validaciones numericas
     soloNumeros(e:any){
         var key = e.charCode;
-        console.log(key);
+        //console.log(key);
         return key >= 48 && key <= 57;
     };
 
@@ -646,7 +646,7 @@ export class ValidatorServService {
 
   key_press_alfa(e:KeyboardEvent) {
     const caracter = String.fromCharCode(e.charCode);
-    console.log(caracter);
+    //console.log(caracter);
     if (this.filtroAlfaNumerico(caracter) == false) {
       e.preventDefault();
     }

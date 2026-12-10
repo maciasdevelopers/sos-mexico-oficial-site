@@ -122,7 +122,7 @@ export class ProveedorInfo implements OnInit{
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
-      console.log(this.AllRegFisArray);
+      //console.log(this.AllRegFisArray);
     });
   }
 
@@ -131,7 +131,7 @@ export class ProveedorInfo implements OnInit{
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PfAllRegFisArray);
+      //console.log(this.PfAllRegFisArray);
     });
   }
 
@@ -140,33 +140,33 @@ export class ProveedorInfo implements OnInit{
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
-      console.log(this.PmAllRegFisArray);
+      //console.log(this.PmAllRegFisArray);
       //
     });
   }
 
   onContactoActualizado(): void {
-    console.log('El contacto cambió, actualizando información general...');
+    //console.log('El contacto cambió, actualizando información general...');
     this.verDetalleProveedor(); 
   }
   
   onFiscalesActualizado(): void {
-    console.log('Documento fiscal modificado. Refrescando datos...');
+    //console.log('Documento fiscal modificado. Refrescando datos...');
     this.verDetalleProveedor(); 
   }
   
   onCreditoActualizado(): void {
-    console.log('Línea de crédito modificada. Refrescando datos...');
+    //console.log('Línea de crédito modificada. Refrescando datos...');
     this.verDetalleProveedor(); 
   }
   
   onPagoActualizado(): void {
-    console.log('Forma de pago preferencial modificada. Refrescando datos...');
+    //console.log('Forma de pago preferencial modificada. Refrescando datos...');
     this.verDetalleProveedor(); 
   }
   
   onLocationUpdated(): void {
-    console.log('Ubicación modificada. Refrescando datos...');
+    //console.log('Ubicación modificada. Refrescando datos...');
     this.verDetalleProveedor(); 
   }
 
@@ -177,7 +177,7 @@ export class ProveedorInfo implements OnInit{
     this.proveedorServ.verDetalleProveedor(this.tokenInfoProveedor).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.provDetalleData = response.proveedor;
           this.provDetalleData.forEach((prv: any) => {
             this.decision_para_reembolsos = prv.habilitado_para_reembolsos;
@@ -191,7 +191,7 @@ export class ProveedorInfo implements OnInit{
 
             prv.contacto_registrado.forEach((cont:any) => {
               cont.telefonos.forEach((tels:any) => {
-                console.log(tels.telefono);
+                //console.log(tels.telefono);
                 tels.phoneForm = this.fb.group({phone: [formattedPhone, [Validators.required]]});
                 tels.phoneForm.get('phone')?.setValue(tels.telefono);
               });
@@ -207,7 +207,7 @@ export class ProveedorInfo implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -216,7 +216,7 @@ export class ProveedorInfo implements OnInit{
     this.proveedorServ.listarSaldosProveedor(this.tokenInfoProveedor).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
+          //console.log(response);
           this.provDetalleSaldoTotalAFavor = response.saldo_total;
           this.provDetalleSaldoAFavor = response.saldos_registrados;
         }
@@ -228,7 +228,7 @@ export class ProveedorInfo implements OnInit{
     this.proveedorServ.listarAnticiposProveedor(this.tokenInfoProveedor).subscribe(
       response => {
         if (response.status == "success") {
-          console.log(response);
+          //console.log(response);
           this.provDetalleAnticipoTotal = response.anticipo_total;
           this.provDetalleAnticipo = response.anticipos_registrados;
         }
@@ -278,7 +278,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -311,7 +311,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -325,7 +325,7 @@ export class ProveedorInfo implements OnInit{
   }
 
   validaNewRfcProv(event: any) {
-    console.log(event.value.length);
+    //console.log(event.value.length);
     let prvIndex = this.provDetalleData[0];
     prvIndex["rfc_prov_edit"] = event.value;
     if (prvIndex["subClasificacionSimple"] == "PF") {
@@ -378,7 +378,7 @@ export class ProveedorInfo implements OnInit{
     var selRegimenFiscal = document.getElementById("selRegimenFiscal");
     const regfis = this.AllRegFisArray.find((row:any) => row.token_regimen_fiscal === token_regimen_fiscal);
     prvDet.regimen_fiscal_token_edit = regfis.token_regimen_fiscal;
-    console.log(prvDet)
+    //console.log(prvDet)
 
     const validacion = token_regimen_fiscal != "" && this.validator.filtroAlfaNumerico(regfis?.regimen) && typeof regfis !== 'undefined' && prvDet.regimen_fiscal_token_edit != prvDet.regimen_fiscal_token;
     validacion ? this.validator.correctoSelectBrowser(selRegimenFiscal) : this.validator.errorSelectBrowser(selRegimenFiscal);
@@ -456,7 +456,7 @@ export class ProveedorInfo implements OnInit{
 
   //facturacion
   recibeFactAntesDespues(token_cat_proveedores: any, event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     if (event.checked == true) {
       this.proveedorServ.habilitaEmitirFacturaAntesPago(token_cat_proveedores).subscribe(
         response => {
@@ -487,7 +487,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -520,7 +520,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -528,7 +528,7 @@ export class ProveedorInfo implements OnInit{
   }
 
   recibeProdAntesDespues(token_cat_proveedores: any, event: any) {
-    console.log(event.checked);
+    //console.log(event.checked);
     if (event.checked == true) {
       this.proveedorServ.habilitaEntregaDeProdAntesPago(token_cat_proveedores).subscribe(
         response => {
@@ -559,7 +559,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     } else {
@@ -592,7 +592,7 @@ export class ProveedorInfo implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }

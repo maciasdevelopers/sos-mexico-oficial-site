@@ -41,13 +41,13 @@ export class AutenticadorInterceptor implements HttpInterceptor {
           const refreshedToken = event.headers.get('X-Refreshed-Token');
 
           if (refreshedMoriah) {
-            console.log('Token de contexto de empresa refrescado automáticamente');
+            //console.log('Token de contexto de empresa refrescado automáticamente');
             sessionStorage.setItem('moriah_key', refreshedMoriah);
             localStorage.setItem('moriah_key', refreshedMoriah);
           }
 
           if (refreshedToken) {
-            console.log('Token de usuario refrescado automáticamente');
+            //console.log('Token de usuario refrescado automáticamente');
             sessionStorage.setItem('inside_session_code', refreshedToken);
             localStorage.setItem('user_code', refreshedToken);
           }
@@ -68,7 +68,7 @@ export class AutenticadorInterceptor implements HttpInterceptor {
 
         // Manejo de error 401 (No autorizado / Sesión expirada)
         if (error.status === 401) {
-          console.log('Error de sesión en: ' + req.url);
+          //console.log('Error de sesión en: ' + req.url);
 
           // Si falla una ruta pública de login/recuperación, se propaga el error sin alert global
           if (esRutaPublicaAuth) {
@@ -101,7 +101,7 @@ export class AutenticadorInterceptor implements HttpInterceptor {
           mensajeCuerpo = error.error.message;
         }
 
-        console.log('Error: ' + mensajeCuerpo);
+        //console.log('Error: ' + mensajeCuerpo);
         this.primeAlerts.add({ severity: 'error', summary: 'Atención', detail: mensajeCuerpo });
 
         return throwError(() => error);

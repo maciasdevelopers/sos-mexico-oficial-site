@@ -115,15 +115,15 @@ export class DeudoresListaComponent implements OnInit{
   getRegimenesFiscales(){
     this._regimen.getAllRegimenFiscal().subscribe((data) => {
       this.AllRegFisArray = data.status == 'success' ? data.listRegFisc : [];
-      data.status == 'success' ? console.log(this.AllRegFisArray) : null;
+      data.status == 'success' ? //console.log(this.AllRegFisArray) : null;
     });
     this._regimen.getPfRegimenFiscal().subscribe((data) => {
       this.PfAllRegFisArray = data.status == 'success' ? data.listRegFisc : [];
-      data.status == 'success' ? console.log(this.PfAllRegFisArray) : null;
+      data.status == 'success' ? //console.log(this.PfAllRegFisArray) : null;
     });
     this._regimen.getPmRegimenFiscal().subscribe((data) => {
       this.PmAllRegFisArray = data.status == 'success' ? data.listRegFisc : [];
-      data.status == 'success' ? console.log(this.PmAllRegFisArray) : null;
+      data.status == 'success' ? //console.log(this.PmAllRegFisArray) : null;
     });
   }
 
@@ -134,10 +134,10 @@ export class DeudoresListaComponent implements OnInit{
         this.listaRelationsTrab = this.listaRelationsNombres.filter((row:any) => row.people_relacionado_tipo === "TRAB");
         this.listaRelationsProv = this.listaRelationsNombres.filter((row:any) => row.people_relacionado_tipo === "PROV");
         this.listaRelationsAcr = this.listaRelationsNombres.filter((row:any) => row.people_relacionado_tipo === "ACREE");
-        response.status == 'success' ? console.log(this.listaRelationsNombres) : null;
+        response.status == 'success' ? //console.log(this.listaRelationsNombres) : null;
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -343,10 +343,10 @@ export class DeudoresListaComponent implements OnInit{
     this.deudorServ.verDetalleDeudorGenerales(token_cat_deudores).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.deudorDetalleData = response.deudor;
           this.deudorDetalleData.forEach((row:any) => {
-            console.log(row.habilita_reembolsos);
+            //console.log(row.habilita_reembolsos);
             this.formDeudor.get('tipoDeudor')?.setValue(row.tipo);
             this.formDeudor.get('subtipoDeudor')?.setValue(row.subtipo);
             this.formDeudor.get('rfc')?.setValue(row.rfc_ddr);
@@ -361,7 +361,7 @@ export class DeudoresListaComponent implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -387,7 +387,7 @@ export class DeudoresListaComponent implements OnInit{
   }
 
   tipoSeleccionado(tipo: string, subtipo: string) {
-    console.log(tipo);
+    //console.log(tipo);
     this.formDeudor.patchValue({ tipoDeudor: tipo, subtipoDeudor: subtipo });
   }
 
@@ -647,7 +647,7 @@ export class DeudoresListaComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -659,12 +659,12 @@ export class DeudoresListaComponent implements OnInit{
     this.deudorServ.deudoresEliminados().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.arrayCatdeuDeleted = response.deudores;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -710,7 +710,7 @@ export class DeudoresListaComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -758,7 +758,7 @@ export class DeudoresListaComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

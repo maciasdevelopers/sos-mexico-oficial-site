@@ -83,7 +83,7 @@ export class OpDeudorList {
     this.relInterna.mensajeOrdPagoSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_deudores") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.list_deudores_general.length === 0) this.ver_lista_deudores('hoy');
         }
       }
@@ -103,7 +103,7 @@ export class OpDeudorList {
   getRespuestaDeudores() {
     this.relInterna.mensajeListaDeudores$.subscribe(
       (mensaje: any) => {
-        console.log(mensaje)
+        //console.log(mensaje)
         if (mensaje == "listar_deudores") {
           this.lista_deudores();
         }
@@ -179,7 +179,7 @@ export class OpDeudorList {
   }
 
   onMovDeudorRegistrado(): void {
-    console.log('Movimiento registrado, actualizando información general...');
+    //console.log('Movimiento registrado, actualizando información general...');
     this.deuWindowDesgloseDeudaVer = true;
     this.deuTokenDesgloseDeuda = this.deuTokenRegistroMov;
 

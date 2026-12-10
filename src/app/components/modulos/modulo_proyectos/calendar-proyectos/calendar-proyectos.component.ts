@@ -136,18 +136,18 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
     this.listen();
     this.permisos_settings();
     this.token_leader_proy_cal = this.identidad.user_token;//tokenUsuario
-    console.log(this.token_leader_proy_cal);
+    //console.log(this.token_leader_proy_cal);
     //console.log(this.informesModelo.informe_evidencias_files);
 
     this._persServ.catalogoGeneralTrabajadores().subscribe(
       response => {
         if (response.status == 'success') {
           this.arrayEmpleados = response.empleados;
-          console.log(this.arrayEmpleados);
+          //console.log(this.arrayEmpleados);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
     this.listaCalendarProyectos();
@@ -174,28 +174,28 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         if (response.status == 'success') {
           this.boolean_permiso_proyectos = response.permisos_proyectos;
           this.boolean_permiso_tareas = response.permisos_tareas;
-          console.log(this.boolean_permiso_tareas);
+          //console.log(this.boolean_permiso_tareas);
           this.boolean_permiso_informes = response.permisos_informes;
           this.boolean_permiso_eliminar = response.permisos_eliminar;
           this.boolean_permiso_ver_docs = response.permisos_ver_docs;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
 
   //fullcalendar
     listaCalendarProyectos(){
-      console.log("calendar");
+      //console.log("calendar");
       if (this.visitcalendar == false) {
         this.arrayEventosProy.length = 0;
         this._proyServ.calendar_proyectos().subscribe(
           response => {
             if (response.status == 'success') {
               this.arrayEventosProy = response.calendar_proyectos;
-              console.log(this.arrayEventosProy);
+              //console.log(this.arrayEventosProy);
               this.visitcalendar = true;
               this.calendarOptions = {
                 plugins: [
@@ -240,7 +240,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -252,7 +252,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         response => {
             if (response.status == 'success') {
               this.arrayEventosProy = response.calendar_proyectos;
-              console.log(this.arrayEventosProy);
+              //console.log(this.arrayEventosProy);
               this.calendarOptions = {
                 initialView: 'dayGridMonth',
                 events: this.arrayEventosProy,
@@ -267,7 +267,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -282,7 +282,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         response => {
             if (response.status == 'success') {
               this.arrayEventosProy = response.calendar_proyectos;
-              console.log(this.arrayEventosProy);
+              //console.log(this.arrayEventosProy);
 
               this.calendarOptions = {
                 initialView: 'dayGridMonth',
@@ -292,7 +292,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -307,7 +307,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         response => {
             if (response.status == 'success') {
               this.arrayEventosProy = response.calendar_proyectos;
-              console.log(this.arrayEventosProy);
+              //console.log(this.arrayEventosProy);
 
               this.calendarOptions = {
                 initialView: 'dayGridMonth',
@@ -317,7 +317,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -333,7 +333,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         }
       }
 
-      console.log(this.token_leader_proy_cal);
+      //console.log(this.token_leader_proy_cal);
       this.listaEventosAllPorProyPersFunct();
     }
 
@@ -346,7 +346,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         response => {
             if (response.status == 'success') {
               this.arrayEventosProy = response.calendar_proyectos;
-              console.log(this.arrayEventosProy);
+              //console.log(this.arrayEventosProy);
 
               this.calendarOptions = {
                 initialView: 'dayGridMonth',
@@ -356,7 +356,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -370,7 +370,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         response => {
             if (response.status == 'success') {
               this.arrayEventosProy = response.calendar_proyectos;
-              console.log(this.arrayEventosProy);
+              //console.log(this.arrayEventosProy);
 
               this.calendarOptions = {
                 initialView: 'dayGridMonth',
@@ -380,7 +380,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -394,7 +394,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
         response => {
             if (response.status == 'success') {
               this.arrayEventosProy = response.calendar_proyectos;
-              console.log(this.arrayEventosProy);
+              //console.log(this.arrayEventosProy);
 
               this.calendarOptions = {
                 initialView: 'dayGridMonth',
@@ -404,7 +404,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
             }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }

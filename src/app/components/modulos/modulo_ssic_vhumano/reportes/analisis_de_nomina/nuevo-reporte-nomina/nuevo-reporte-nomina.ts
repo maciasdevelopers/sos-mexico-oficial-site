@@ -173,7 +173,7 @@ export class NuevoReporteNomina implements OnInit{
   
   borrarBorrador() {
     this.indexEd.clear('borrador_nomina').subscribe(() => {
-      console.log("Store `borrador_nomina` limpiada por completo");
+      //console.log("Store `borrador_nomina` limpiada por completo");
     });
   }
   
@@ -188,15 +188,15 @@ export class NuevoReporteNomina implements OnInit{
   cargarBorrador() {
     this.indexEd.getByKey('borrador_nomina', 1).subscribe((data: any) => {
       if (data) {
-        console.log(data);
+        //console.log(data);
         const cont = data.contenido; // ← ya es un objeto
-        console.log(cont.numero_nomina);
+        //console.log(cont.numero_nomina);
         this.numero_de_nomina = cont.numero_nomina;
         this.nomina_fecha_contabilizacion = cont.fecha_contabilizacion;
         this.nomina_observacion = cont.observacion;
         this.modelNomina.registro_patronal = cont.registro_patronal;
         this.lista_nomina_reportada = cont.nomina_reportada;
-        console.log('Borrador cargado:', this.lista_nomina_reportada);
+        //console.log('Borrador cargado:', this.lista_nomina_reportada);
         this.calculaNominaTotales();
         setTimeout(() => {
           this.newNominaNumero.nativeElement.value = cont.numero_nomina;
@@ -214,7 +214,7 @@ export class NuevoReporteNomina implements OnInit{
         });
         this.cd.detectChanges();
       } else {
-        console.log('No existe borrador guardado');
+        //console.log('No existe borrador guardado');
       }
     });
   }
@@ -224,7 +224,7 @@ export class NuevoReporteNomina implements OnInit{
       response => {
         if(response.status == 'success'){
           this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
+          //console.log(this.catalogo_monedas_api);
         }
       }
     )
@@ -233,14 +233,14 @@ export class NuevoReporteNomina implements OnInit{
   descarga_centros_de_trabajo() {
     this.ctraserv.catalogoGeneralCentrosTrabajo().subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           this.catalogo_registros_patronales = response.cent_trab;
-          console.log(this.catalogo_registros_patronales);
+          //console.log(this.catalogo_registros_patronales);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -255,7 +255,7 @@ export class NuevoReporteNomina implements OnInit{
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
     this.nomina_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.nomina_fecha_contabilizacion);
+    //console.log(this.nomina_fecha_contabilizacion);
   }
   
   formateoFechaExcel(valor: any){
@@ -285,7 +285,7 @@ export class NuevoReporteNomina implements OnInit{
     const workbook = new ExcelJS.Workbook();
     const arrayBuffer = await file.arrayBuffer();
     await workbook.xlsx.load(arrayBuffer);
-    console.log(workbook.worksheets.map(s => s.name));
+    //console.log(workbook.worksheets.map(s => s.name));
     //const worksheet:any = workbook.getWorksheet('PlantillaNomina'); // tu hoja
     const worksheet:any = workbook.worksheets[0];
     const START_ROW = 2;
@@ -297,7 +297,7 @@ export class NuevoReporteNomina implements OnInit{
     //  // Encontrar el primer valor útil (ignorando el índice 0)
     //  const valor = values.find((v:any, idx:any) => idx > 0 && v && v.toString().trim() !== "");
     //
-    //  console.log("Fila", i, ":", valor);
+    //  //console.log("Fila", i, ":", valor);
     //  
     //  switch (i) {
     //    case 4:
@@ -315,61 +315,61 @@ export class NuevoReporteNomina implements OnInit{
       if (rowNumber < START_ROW) return; // saltar encabezados y basura previa
       const data = row.values; // row.values[1] = col 1
       if (!data[1] || data[1] === "") return;
-      console.log(data);
+      //console.log(data);
       this.llena_tabla_desde_excel(data,objeto);
     });
   }
 
   llena_tabla_desde_excel(data:any,objeto:any){
-    console.log(data[1]+" CLAVE");	
-    console.log(data[2]+" REGISTRO PATRONAL DEL IMSS");
-    console.log(data[3]+" NOMBRE DEL TRABAJADOR");
-    console.log(data[4]+" PERIODICIDAD");
-    console.log(data[5]+" PERIODO DE PAGO (INICIO)");
-    console.log(data[6]+" PERIODO DE PAGO (FIN)");
-    console.log(data[7]+" MONEDA");
-    console.log(data[8]+" NSS");
-    console.log(data[9]+" RFC");
-    console.log(data[10]+" CURP");
-    console.log(data[11]+" FECHA DE ALTA");
-    console.log(data[12]+" DEPARTAMENTO");
-    console.log(data[13]+" PUESTO");
-    console.log(data[14]+" TIPO DE SALARIO");
-    console.log(data[15]+" SALARIO DIARIO");
-    console.log(data[16]+" SDI");
-    console.log(data[17]+" DÍAS TRABAJADOS");
-    console.log(data[18]+" FALTAS");
-    console.log(data[19]+" SUELDO");
-    console.log(data[20]+" HORAS EXTRAS DOBLES");
-    console.log(data[21]+" AGUINALDO");
-    console.log(data[22]+" HORAS EXTRAS TRIPLES");
-    console.log(data[23]+" VACACIONES");
-    console.log(data[24]+" PRIMA VACACIONAL");
-    console.log(data[25]+" REPARTO DE UTILIDADES");
-    console.log(data[26]+" DESPENSA*");
-    console.log(data[27]+" PREMIOS DE ASISTENCIA");
-    console.log(data[28]+" PREMIOS DE PUNTUALIDAD");
-    console.log(data[29]+" PRIMA DOMINICAL");
-    console.log(data[30]+" BNO EXTRA X COMISION OTRO EDO");
-    console.log(data[31]+" INDEMNIZACION");
-    console.log(data[32]+" PRIMA DE ANTIGUEDAD");
-    console.log(data[33]+" ISR AJUSTADO POR SUBSIDIO");
-    console.log(data[34]+" ISR");
-    console.log(data[35]+" IMSS");
-    console.log(data[36]+" CREDITO FONACOT");
-    console.log(data[37]+" CREDITO INFONAVIT");
-    console.log(data[38]+" SUBSIDIO PARA EL EMPLEO");
-    console.log(data[39]+" SUBS. PARA EL EMPLEO APLICADO");
-    console.log(data[40]+" OTRAS PERCEPCIONES");
-    console.log(data[41]+" TOTAL PERCEPCIONES");
-    console.log(data[42]+" OTRAS DEDUCCIONES");
-    console.log(data[43]+" TOTAL DEDUCCIONES");
-    console.log(data[44]+" TOTAL EFECTIVO");
-    console.log(data[45]+" TOTAL EN ESPECIE");
-    console.log(data[46]+" NETO PAGADO");
-    console.log(data[47]+" SALARIO POR HORA");
-    console.log(data[48]+" HORAS POR DIA");
-    console.log(data[49]+" JORNADA");
+    //console.log(data[1]+" CLAVE");	
+    //console.log(data[2]+" REGISTRO PATRONAL DEL IMSS");
+    //console.log(data[3]+" NOMBRE DEL TRABAJADOR");
+    //console.log(data[4]+" PERIODICIDAD");
+    //console.log(data[5]+" PERIODO DE PAGO (INICIO)");
+    //console.log(data[6]+" PERIODO DE PAGO (FIN)");
+    //console.log(data[7]+" MONEDA");
+    //console.log(data[8]+" NSS");
+    //console.log(data[9]+" RFC");
+    //console.log(data[10]+" CURP");
+    //console.log(data[11]+" FECHA DE ALTA");
+    //console.log(data[12]+" DEPARTAMENTO");
+    //console.log(data[13]+" PUESTO");
+    //console.log(data[14]+" TIPO DE SALARIO");
+    //console.log(data[15]+" SALARIO DIARIO");
+    //console.log(data[16]+" SDI");
+    //console.log(data[17]+" DÍAS TRABAJADOS");
+    //console.log(data[18]+" FALTAS");
+    //console.log(data[19]+" SUELDO");
+    //console.log(data[20]+" HORAS EXTRAS DOBLES");
+    //console.log(data[21]+" AGUINALDO");
+    //console.log(data[22]+" HORAS EXTRAS TRIPLES");
+    //console.log(data[23]+" VACACIONES");
+    //console.log(data[24]+" PRIMA VACACIONAL");
+    //console.log(data[25]+" REPARTO DE UTILIDADES");
+    //console.log(data[26]+" DESPENSA*");
+    //console.log(data[27]+" PREMIOS DE ASISTENCIA");
+    //console.log(data[28]+" PREMIOS DE PUNTUALIDAD");
+    //console.log(data[29]+" PRIMA DOMINICAL");
+    //console.log(data[30]+" BNO EXTRA X COMISION OTRO EDO");
+    //console.log(data[31]+" INDEMNIZACION");
+    //console.log(data[32]+" PRIMA DE ANTIGUEDAD");
+    //console.log(data[33]+" ISR AJUSTADO POR SUBSIDIO");
+    //console.log(data[34]+" ISR");
+    //console.log(data[35]+" IMSS");
+    //console.log(data[36]+" CREDITO FONACOT");
+    //console.log(data[37]+" CREDITO INFONAVIT");
+    //console.log(data[38]+" SUBSIDIO PARA EL EMPLEO");
+    //console.log(data[39]+" SUBS. PARA EL EMPLEO APLICADO");
+    //console.log(data[40]+" OTRAS PERCEPCIONES");
+    //console.log(data[41]+" TOTAL PERCEPCIONES");
+    //console.log(data[42]+" OTRAS DEDUCCIONES");
+    //console.log(data[43]+" TOTAL DEDUCCIONES");
+    //console.log(data[44]+" TOTAL EFECTIVO");
+    //console.log(data[45]+" TOTAL EN ESPECIE");
+    //console.log(data[46]+" NETO PAGADO");
+    //console.log(data[47]+" SALARIO POR HORA");
+    //console.log(data[48]+" HORAS POR DIA");
+    //console.log(data[49]+" JORNADA");
 
 
     const vNominaRPImss = data[2] != '' && this.validator.filtroAlfaNumerico(data[2]);
@@ -492,7 +492,7 @@ export class NuevoReporteNomina implements OnInit{
             this.cd.detectChanges();
             this.limpiaNominaEmpleado();
             this.calculaNominaTotales();
-            console.log("Empleado agregado a nómina:", this.lista_nomina_reportada);
+            //console.log("Empleado agregado a nómina:", this.lista_nomina_reportada);
             this.validator.correctoInputRow(objeto);
           } else {
             this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_could_not_get_worker_info') });
@@ -535,17 +535,17 @@ export class NuevoReporteNomina implements OnInit{
           if (this.list_nomina_empleados.length < response.list_empleados) {
             this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_employees_do_not_meet_payroll_requirements') });
           }
-          console.log(this.list_nomina_empleados);
+          //console.log(this.list_nomina_empleados);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
 
   changeEmpleadoNomina(opcion:any){
-    console.log(opcion);
+    //console.log(opcion);
     var new_nomina_empleado = document.getElementById("new_nomina_empleado");
     let trab = this.list_nomina_empleados.find((row:any) => opcion.token_empleado_vhum != '' && row.token_empleado_vhum === opcion.token_empleado_vhum);
     this.modelNomina.trabajador_token = typeof trab !== 'undefined' ? trab.token_empleado_vhum : '';
@@ -753,7 +753,7 @@ export class NuevoReporteNomina implements OnInit{
     parseFloat(this.modelNomina.premios_de_asistencia.toString()) + parseFloat(this.modelNomina.premios_de_puntualidad.toString()) + parseFloat(this.modelNomina.prima_dominical.toString()) + 
     parseFloat(this.modelNomina.bno_extra_x_comision_otro_edo.toString()) + parseFloat(this.modelNomina.indemnizacion.toString()) + parseFloat(this.modelNomina.prima_de_antiguedad.toString()) + 
     parseFloat(this.modelNomina.otras_percepciones.toString());
-    console.log(calculo);
+    //console.log(calculo);
 
     this.modelNomina.total_percepciones = Number(numeral(calculo).format('0,0.'+'0'.repeat(this.modelNomina.moneda_decimales)));
     $("#new_nomina_total_percepciones").val(this.modelNomina.total_percepciones);
@@ -821,7 +821,7 @@ export class NuevoReporteNomina implements OnInit{
       parseFloat(this.modelNomina.credito_fonacot.toString()) + parseFloat(this.modelNomina.credito_infonavit.toString()) + parseFloat(this.modelNomina.subsidio_empleo.toString()) + 
       parseFloat(this.modelNomina.otras_deducciones.toString());
       //parseFloat(this.modelNomina.subsidio_empleo_aplicado.toString()) + parseFloat(this.modelNomina.otras_deducciones.toString());
-    console.log(calculo);
+    //console.log(calculo);
 
     this.modelNomina.total_deducciones = Number(numeral(calculo).format('0,0.'+'0'.repeat(this.modelNomina.moneda_decimales)));
     $("#new_nomina_total_deducciones").val(this.modelNomina.total_deducciones);
@@ -1054,7 +1054,7 @@ export class NuevoReporteNomina implements OnInit{
     this.validator.limpiaInputRow(document.getElementById("new_nomina_salario_por_hora"));
     this.validator.limpiaInputRow(document.getElementById("new_nomina_horas_por_dia"));
     this.modelNomina = new nominaModelo(this.modelNomina.registro_patronal,'','','','','','',2,'','','0.00','0.00',0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0,'');//,0.00
-    console.log(this.modelNomina);
+    //console.log(this.modelNomina);
 
     //this.validator.limpiaInputRow(document.getElementById("new_nomina_rpimss"));
     //this.nomina_registro_patronal = null;
@@ -1158,7 +1158,7 @@ export class NuevoReporteNomina implements OnInit{
               });
               this.limpiaNominaEmpleado();
               this.calculaNominaTotales();
-              console.log("Empleado agregado a nómina:", this.lista_nomina_reportada);
+              //console.log("Empleado agregado a nómina:", this.lista_nomina_reportada);
               
             } else {
               this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_could_not_get_worker_info') });
@@ -1177,17 +1177,17 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesglosePeriodoInicio(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroFecha(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_periodo_inicio = validacion ? valor : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(lNomRep);
+    //console.log(lNomRep);
   }
 
   keyupNominaDesglosePeriodoFin(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroFecha(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_periodo_fin = validacion ? valor : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1196,7 +1196,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseSalarioDiario(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_salario_diario = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1205,7 +1205,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseSalarioIntegrado(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_salario_integrado = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1214,7 +1214,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseDiasTrabajados(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_dias_trabajados = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1223,7 +1223,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseFaltas(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_faltas = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1232,7 +1232,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseSueldo(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_sueldo = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1241,7 +1241,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseHoraExtrasDobles(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_horas_extras_dobles = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1250,7 +1250,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseAguinaldo(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_aguinaldo = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1259,7 +1259,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseHorasExtrasTriples(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_horas_extras_triples = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1268,7 +1268,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseVacaciones(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_vacaciones = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1277,7 +1277,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesglosePrimaVacacional(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_prima_vacacional = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1286,7 +1286,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseRepartoDeUtilidades(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_reparto_de_utilidades = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1295,7 +1295,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseDespensa(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_despensa = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1304,7 +1304,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesglosePremiosDeAsistencia(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_premios_de_asistencia = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1313,7 +1313,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesglosePremiosDePuntualidad(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_premios_de_puntualidad = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1322,7 +1322,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesglosePrimaDominical(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_prima_dominical = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1331,7 +1331,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseBnoExtraXComisionOtroDdo(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_bno_extra_x_comision_otro_edo = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1340,7 +1340,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseIndemnizacion(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_indemnizacion = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1349,7 +1349,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesglosePrimaDeAntiguedad(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_prima_de_antiguedad = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1358,7 +1358,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseOtrasPercepciones(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_otras_percepciones = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1367,7 +1367,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseOtrosPagos(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_otros_pagos = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1376,7 +1376,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseTotalPercepciones(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_total_percepciones = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1385,7 +1385,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseIsrAjustadoXSubsidio(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_isr_ajustado_por_subsidio = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1394,7 +1394,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseTotalIsr(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_total_isr = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1403,7 +1403,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseTotalImss(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_total_imss = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1412,7 +1412,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseCreditoFonacot(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_credito_fonacot = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1421,7 +1421,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseCreditoInfonavit(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_credito_infonavit = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1430,7 +1430,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseSubsidioEmpleo(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_subsidio_empleo = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1439,7 +1439,7 @@ export class NuevoReporteNomina implements OnInit{
   /*keyupNominaDesgloseSubsidioEmpleoAplicado(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_subsidio_empleo_aplicado = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1448,7 +1448,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseOtrasDeducciones(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_otras_deducciones = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1457,7 +1457,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseTotalDeducciones(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_total_deducciones = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1466,7 +1466,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseTotalEfectivo(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_total_efectivo = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1475,7 +1475,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseTotalEspecie(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_total_en_especie = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1484,7 +1484,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseNetoPagado(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_neto_pagado = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1493,7 +1493,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseHorasXDia(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_horas_por_dia = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1502,7 +1502,7 @@ export class NuevoReporteNomina implements OnInit{
   keyupNominaDesgloseSalarioXHora(event:any,nomina_empleado_token:any){
     const lNomRep = this.lista_nomina_reportada.find((row:any) => row.nomina_empleado_token === nomina_empleado_token);
     const valor = event.innerText.trim();
-    console.log(valor);
+    //console.log(valor);
     const validacion = valor != "" && this.validator.filtroNum(valor) && typeof lNomRep !== 'undefined';
     lNomRep.nomina_salario_por_hora = validacion ? valor : 0.00;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -1662,7 +1662,7 @@ export class NuevoReporteNomina implements OnInit{
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        console.log(this.modelNomina.registro_patronal);
+        //console.log(this.modelNomina.registro_patronal);
         const data_to_save = {
           numero_nomina:this.numero_de_nomina,
           fecha_contabilizacion:this.nomina_fecha_contabilizacion,
@@ -1675,14 +1675,14 @@ export class NuevoReporteNomina implements OnInit{
         this.indexEd.getByKey('borrador_nomina',id).subscribe((registro:any) => {
           if (registro) {
             this.indexEd.update('borrador_nomina', { id, contenido: data_to_save }).subscribe(() => {
-              console.log("Actualizado correctamente");
+              //console.log("Actualizado correctamente");
               window.location.reload();
               this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('payroll_draft_updated') });
             });
           } else {
             this.viewNewNominaFormulario = false;
             this.indexEd.add('borrador_nomina', { id, contenido: data_to_save }).subscribe(() => {
-              console.log("Guardado por primera vez");
+              //console.log("Guardado por primera vez");
               window.location.reload();
               this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('payroll_draft_registered') });
             });
@@ -1748,7 +1748,7 @@ export class NuevoReporteNomina implements OnInit{
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

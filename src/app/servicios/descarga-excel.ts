@@ -432,7 +432,7 @@ export class DescargaExcel {
     //generar documento
     const buffer = await work_book.xlsx.writeBuffer();
     fs.saveAs(new Blob([buffer]), 'plantilla_nomina.xlsx');
-    console.log("Columnas con formato:", work_sheet.columns.length);
+    //console.log("Columnas con formato:", work_sheet.columns.length);
   }
   
 }

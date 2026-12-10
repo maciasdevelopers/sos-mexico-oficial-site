@@ -109,7 +109,7 @@ export class OpAnticiposListAutorizar implements OnInit{
         response => {
           if(response.status == 'success'){
             this.catalogo_monedas_api = response.monedas;
-            console.log(this.catalogo_monedas_api);
+            //console.log(this.catalogo_monedas_api);
           }
         }
       )
@@ -118,13 +118,13 @@ export class OpAnticiposListAutorizar implements OnInit{
     getCajasRegistradas(){
       this._cajServ.verListaCajas('all_partidas','','').subscribe(
         response => {
-          console.log(response);
+          //console.log(response);
           if (response.status == 'success') {
             this.listaCajasRegistradas = response.caja;
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -137,7 +137,7 @@ export class OpAnticiposListAutorizar implements OnInit{
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       )
     }
@@ -145,13 +145,13 @@ export class OpAnticiposListAutorizar implements OnInit{
     getMonederosElectronicos(){
       this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
         response =>{
-          console.log(response)
+          //console.log(response)
           if (response.status == 'success') {
             this.listaCuentasMonederoElectronico = response.monedero;
           }
         },
         error => {
-          console.log(error);
+          //console.log(error);
         }
       );
     }
@@ -212,7 +212,7 @@ export class OpAnticiposListAutorizar implements OnInit{
     if (this.listaCuentasMonederoElectronico.length === 0) this.getMonederosElectronicos();
 
     this.info_anticipo_auth = [];
-    console.log("autorizar "+ant.anticipo_folio);
+    //console.log("autorizar "+ant.anticipo_folio);
     ant.visible_for_autorizar = true;
     this.info_anticipo_auth.push(ant);
   }
@@ -224,7 +224,7 @@ export class OpAnticiposListAutorizar implements OnInit{
   }
 
   anticipo_autorizacion_moneda(ant:any,opcion:any){
-    console.log(opcion._filtro_busqueda);
+    //console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedAntMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     ant.anticipo_procesos_moneda = typeof mnd !== 'undefined' ? mnd.code : '';
@@ -236,7 +236,7 @@ export class OpAnticiposListAutorizar implements OnInit{
 
   anticipo_autorizacion_importe(ant:any,event:any){
     if (!ant) return;
-    console.log(ant);
+    //console.log(ant);
 
     const valorIngresado = Number(event.value);
     const valorReferencia = Number(ant.anticipo_cantidad_anticipo);
@@ -276,7 +276,7 @@ export class OpAnticiposListAutorizar implements OnInit{
     const validacion = token_caja != "" && typeof caja !== 'undefined';
     caja.select_for_pagos = validacion ? event.checked : false;
     caja.monto_aplicar = validacion && caja.saldofloat < ant.anticipo_monto_real ? caja.saldofloat : 0;
-    console.log(caja);
+    //console.log(caja);
     this.aumenta_importe_acree();
   }
 
@@ -286,7 +286,7 @@ export class OpAnticiposListAutorizar implements OnInit{
     caja_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumenta_importe_acree() : null;
-    console.log(caja_list);
+    //console.log(caja_list);
   }
 
   select_anticipo_autorizacion_cuenta(ant:any,event:any,token_cuenta:any){
@@ -294,7 +294,7 @@ export class OpAnticiposListAutorizar implements OnInit{
     const validacion = token_cuenta != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
     cuent.monto_aplicar = validacion && cuent.saldofloat < ant.anticipo_monto_real ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumenta_importe_acree();
   }
 
@@ -321,7 +321,7 @@ export class OpAnticiposListAutorizar implements OnInit{
                     }
                   },
                   error =>{
-                    console.log(error);
+                    //console.log(error);
                   }
                 );
               }
@@ -329,7 +329,7 @@ export class OpAnticiposListAutorizar implements OnInit{
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
     } else {
@@ -340,7 +340,7 @@ export class OpAnticiposListAutorizar implements OnInit{
           }
         },
         error =>{
-          console.log(error);
+          //console.log(error);
         }
       );
       return;
@@ -353,7 +353,7 @@ export class OpAnticiposListAutorizar implements OnInit{
     cuent_list.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumenta_importe_acree() : null;
-    console.log(cuent_list);
+    //console.log(cuent_list);
   }
 
   select_anticipo_autorizacion_electronico(ant:any,event:any,token_cuentaMon:any){
@@ -361,7 +361,7 @@ export class OpAnticiposListAutorizar implements OnInit{
     const validacion = token_cuentaMon != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
     cuent.monto_aplicar = validacion && cuent.saldofloat < ant.anticipo_monto_real ? cuent.saldofloat : 0;
-    console.log(cuent);
+    //console.log(cuent);
     this.aumenta_importe_acree();
   }
 
@@ -371,7 +371,7 @@ export class OpAnticiposListAutorizar implements OnInit{
     moned.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     validacion ? this.aumenta_importe_acree() : null;
-    console.log(moned);
+    //console.log(moned);
   }
 
   aumenta_importe_acree(){
@@ -383,7 +383,7 @@ export class OpAnticiposListAutorizar implements OnInit{
     });
 
     const cuent_list = this.listaCuentasBancarias.filter((row:any) => row.select_for_pagos === true);
-    console.log(cuent_list.length);
+    //console.log(cuent_list.length);
     cuent_list.forEach((account:any) => {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
       suma_order_importe += aplicar;
@@ -412,11 +412,11 @@ export class OpAnticiposListAutorizar implements OnInit{
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsAnticipoAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement+" "+nameFile)
+          //console.log(typoElement+" "+nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.docsAnticipoAnexosNames.push({"typoElement":typoElement,"nameFile":nameFile});
@@ -452,18 +452,18 @@ export class OpAnticiposListAutorizar implements OnInit{
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsAnticipoAnexos.length);
+    //console.log(this.docsAnticipoAnexos.length);
   }
 
   public fileOverDocsAnticipo(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveDocsAnticipo(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosDocsAnticipo(posicion:any){
@@ -482,7 +482,7 @@ export class OpAnticiposListAutorizar implements OnInit{
           this.filesAnticipo.splice(posicion,1);
           this.docsAnticipoAnexos.splice(posicion,1);
           this.docsAnticipoAnexosNames.splice(posicion,1);
-          console.log(this.docsAnticipoAnexos.length);
+          //console.log(this.docsAnticipoAnexos.length);
         }
       }
     );
@@ -582,7 +582,7 @@ export class OpAnticiposListAutorizar implements OnInit{
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         }

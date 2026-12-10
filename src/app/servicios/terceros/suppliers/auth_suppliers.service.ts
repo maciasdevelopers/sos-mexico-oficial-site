@@ -11,7 +11,7 @@ export class SuppliersGuardService implements CanActivate {
   ) {}
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | Promise<boolean>{
-    console.log(sessionStorage.length);
+    //console.log(sessionStorage.length);
     if (sessionStorage.length == 1) {
       return true;
     } else {

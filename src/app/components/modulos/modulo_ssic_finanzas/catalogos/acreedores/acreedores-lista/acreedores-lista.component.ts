@@ -129,15 +129,15 @@ export class AcreedoresListaComponent implements OnInit{
   getRegimenesFiscales(){
     this._regimen.getAllRegimenFiscal().subscribe((data) => {
       this.AllRegFisArray = data.status == 'success' ? data.listRegFisc : [];
-      data.status == 'success' ? console.log(this.AllRegFisArray) : null;
+      data.status == 'success' ? //console.log(this.AllRegFisArray) : null;
     });
     this._regimen.getPfRegimenFiscal().subscribe((data) => {
       this.PfAllRegFisArray = data.status == 'success' ? data.listRegFisc : [];
-      data.status == 'success' ? console.log(this.PfAllRegFisArray) : null;
+      data.status == 'success' ? //console.log(this.PfAllRegFisArray) : null;
     });
     this._regimen.getPmRegimenFiscal().subscribe((data) => {
       this.PmAllRegFisArray = data.status == 'success' ? data.listRegFisc : [];
-      data.status == 'success' ? console.log(this.PmAllRegFisArray) : null;
+      data.status == 'success' ? //console.log(this.PmAllRegFisArray) : null;
     });
   }
 
@@ -148,10 +148,10 @@ export class AcreedoresListaComponent implements OnInit{
         this.listaRelationsTrab = this.listaRelationsNombres.filter((row:any) => row.people_relacionado_tipo === "TRAB");
         this.listaRelationsProv = this.listaRelationsNombres.filter((row:any) => row.people_relacionado_tipo === "PROV");
         this.listaRelationsDeu = this.listaRelationsNombres.filter((row:any) => row.people_relacionado_tipo === "DEU");
-        response.status == 'success' ? console.log(this.listaRelationsNombres) : null;
+        response.status == 'success' ? //console.log(this.listaRelationsNombres) : null;
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -213,7 +213,7 @@ export class AcreedoresListaComponent implements OnInit{
 
   private procesarRespuestaAcree(response: any) {
     if (response.status === 'success') {
-      console.log(response);
+      //console.log(response);
       response.acreedores.sort((a:any,b:any) => a.acr_titular.localeCompare(b.acr_titular));
       this.list_acreedores_general = response.acreedores;
       this.cd.detectChanges();
@@ -355,10 +355,10 @@ export class AcreedoresListaComponent implements OnInit{
     this.acreedServ.verDetalleAcreedorGenerales(token_cat_acreedores).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           this.acreeDetalleData = response.acreedor;
           this.acreeDetalleData.forEach((row:any) => {
-            console.log(row.habilita_reembolsos);
+            //console.log(row.habilita_reembolsos);
             //this.formAcreedor.get('tipoAcree')?.setValue(row.tipo);
             this.acreeModelo.tipoAcree = row.tipo;
             //this.formAcreedor.get('subtipoAcree')?.setValue(row.subtipo);
@@ -395,7 +395,7 @@ export class AcreedoresListaComponent implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -736,7 +736,7 @@ export class AcreedoresListaComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -751,7 +751,7 @@ export class AcreedoresListaComponent implements OnInit{
     this.acreedServ.acredoresEliminados().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           response.acreedores.sort((a:any,b:any) => a.acr_titular.localeCompare(b.acr_titular));
           this.arrayCatacreeDeleted = response.acreedores;
           //arrayCatacreeDeleted:any = [];
@@ -759,7 +759,7 @@ export class AcreedoresListaComponent implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -805,7 +805,7 @@ export class AcreedoresListaComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }
@@ -853,7 +853,7 @@ export class AcreedoresListaComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

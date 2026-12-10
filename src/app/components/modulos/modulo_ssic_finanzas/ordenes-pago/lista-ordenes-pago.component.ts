@@ -124,7 +124,7 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
   //graficas
   graficaGeneralOrdPayChange(event: any) {
     this.activeTabIndex = event.index;
-    console.log(this.activeTabIndex)
+    //console.log(this.activeTabIndex)
     if (this.activeTabIndex === 0 && !this.chart) { // Índice de la pestaña que contiene el canvas
       this.grafica_general_ord_pay();
     }

@@ -15,7 +15,7 @@ import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
 import { GerenciaGuard } from "../../../servicios/ssic_guards/gerencia-guard";
 
 //console.log(sessionStorage.length);//sessionStorage.length
-console.log(localStorage.length);
+//console.log(localStorage.length);
 const sosRutas: Routes = [
 	//{path:'',component: ListaProdIngresosComponent,canActivate:[AuthGuardService,GerenciaGuard]},
   {path:'comisiones_catalogo',component: GerenciaComisionesListaComponent,canActivate:[AuthGuardService,GerenciaGuard]},

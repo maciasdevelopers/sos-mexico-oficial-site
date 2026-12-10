@@ -159,7 +159,7 @@ export class ComprasProgramadas implements OnInit, OnDestroy {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

@@ -51,7 +51,7 @@ export class DataTableService {
   cargaDatatable(tabla:any){
     var translate_buscar = this.translate.instant("bus_car");
     $(document).ready(function(e:any){
-      console.log(DataTable.isDataTable(tabla));
+      //console.log(DataTable.isDataTable(tabla));
       if (DataTable.isDataTable(tabla) == false) {
         new DataTable(tabla).destroy();
         //new DataTable(tabla,{paging: false,destroy: true,scrollX: true});
@@ -97,7 +97,7 @@ export class DataTableService {
   cargaDatatableScroll(tabla:any){
     var translate_buscar = this.translate.instant("bus_car");
     $(document).ready(function(e:any){
-      console.log(DataTable.isDataTable(tabla));
+      //console.log(DataTable.isDataTable(tabla));
       if (DataTable.isDataTable(tabla) == false) {
         new DataTable(tabla).destroy();
         //new DataTable(tabla,{paging: false,destroy: true,scrollX: true});
@@ -143,7 +143,7 @@ export class DataTableService {
   cargaDatatable_5(tabla:any){
     var translate_buscar = this.translate.instant("bus_car");
     $(document).ready(function(e:any){
-      console.log(DataTable.isDataTable(tabla));
+      //console.log(DataTable.isDataTable(tabla));
       if (DataTable.isDataTable(tabla) == false) {
         new DataTable(tabla).destroy();
         //new DataTable(tabla,{paging: false,destroy: true,scrollX: true});

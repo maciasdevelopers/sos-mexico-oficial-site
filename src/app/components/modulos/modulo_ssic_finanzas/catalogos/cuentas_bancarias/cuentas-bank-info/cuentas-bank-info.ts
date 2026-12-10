@@ -92,12 +92,12 @@ export class CuentasBankInfo implements OnInit{
     this.bancos.getApiListaBancos().subscribe(
       response => {
          if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.catalogoBancos = response.catalogo;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -106,12 +106,12 @@ export class CuentasBankInfo implements OnInit{
     this.monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -140,10 +140,10 @@ export class CuentasBankInfo implements OnInit{
     this.cuentaBan.detalleCuentaBancaria(this.tokenCuentaRegistrada).subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.cuenta);
+          //console.log(response.cuenta);
           this.infoCuentaRegistrada = response.cuenta;
           this.infoCuentaRegistrada.forEach((row:any) => {
-            console.log(row.contrato);
+            //console.log(row.contrato);
             
             this.cuentaBanc.banco_clave = row.banco_clave;
             this.cuentaBanc.banco_nombre_comercial = row.banco_nombre_comercial;
@@ -174,13 +174,13 @@ export class CuentasBankInfo implements OnInit{
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
 
   selectListaBanco(clave:any,account:any){
-    console.log(clave);
+    //console.log(clave);
     var editBancoCuenta = document.getElementById("editBancoCuenta");
     const bank = this.catalogoBancos.find((row:any) => row.clave === clave);
     this.cuentaBanc.banco_clave = bank.clave;
@@ -194,7 +194,7 @@ export class CuentasBankInfo implements OnInit{
     this.cuentaBanc.contrato = event.value;
     const validacion = event.value != '' && this.validator.filtroNum(event.value) == true && typeof account !== 'undefined' && this.cuentaBanc.contrato != account.contrato;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cuentaBanc.contrato);
+    //console.log(this.cuentaBanc.contrato);
   }
 
   verContrato(account:any){
@@ -239,7 +239,7 @@ export class CuentasBankInfo implements OnInit{
 
   keyupValidateMonedaApi(code:any,account:any){
     var editMonedaCuenta = document.getElementById("editMonedaCuenta");
-    console.log(code);
+    //console.log(code);
     const mnd = this.catalogoMonedasApi.find((row: any) => row.code === code);
     this.cuentaBanc.moneda_code = mnd.code;
     this.cuentaBanc.moneda_decimales = mnd.decimales;
@@ -456,7 +456,7 @@ export class CuentasBankInfo implements OnInit{
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

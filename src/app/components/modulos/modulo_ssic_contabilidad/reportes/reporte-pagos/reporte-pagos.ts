@@ -83,7 +83,7 @@ export class ReportePagos implements OnInit {
 
   private procesarRespuestaAcree(response: any) {
     if (response.status === 'success') {
-      console.log(response);
+      //console.log(response);
       this.reporteContabilidadPagos = response.reporte_general;
       this.cd.detectChanges();
     } else {

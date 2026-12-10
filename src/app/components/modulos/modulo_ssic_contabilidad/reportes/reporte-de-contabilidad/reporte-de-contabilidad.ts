@@ -233,7 +233,7 @@ export class ReporteDeContabilidad implements OnInit{
 
   private procesarRespuestaAcree(response: any) {
     if (response.status === 'success') {
-      console.log(response);
+      //console.log(response);
       this.reporteContabilidadComprasCFDI = response.reporte_general;
       this.cd.detectChanges();
     } else {

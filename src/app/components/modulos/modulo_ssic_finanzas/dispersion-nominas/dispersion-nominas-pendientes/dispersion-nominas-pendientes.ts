@@ -87,7 +87,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     this.relInterna.mensajeOrdDisperSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_pendientes") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.ordenes_disper_pendientes.length === 0) this.lista_dispersion_pend('hoy');
         }
       }
@@ -245,7 +245,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
               }
             },
             error => {
-              console.log(error);
+              //console.log(error);
             }
           );
         } else {
@@ -272,7 +272,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
   }
 
   recarga_orden_pago(disp_ord_item:any) {
-    console.log(disp_ord_item);
+    //console.log(disp_ord_item);
 
     this.ordenes_disper_pendientes = this.ordenes_disper_pendientes.filter(
       (row: any) => row.token_ordenPago !== disp_ord_item.token_ordenPago

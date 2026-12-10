@@ -198,7 +198,7 @@ export class AltaVentasMostradorComponent implements OnInit {
       if (event.key === 'Enter') {
         //si detecta entrada, guarada el código y reinicia el buffer
         this.scanner_codigo = this.scanner_buffer;
-        console.log('código verificado: ',this.scanner_codigo);
+        //console.log('código verificado: ',this.scanner_codigo);
         this.prodInventariosBusquedaByCode(this.scanner_codigo);
         this.scanner_buffer = '';
       } else {
@@ -237,11 +237,11 @@ export class AltaVentasMostradorComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaClientes = response.clientes;
-          console.log(this.listaClientes);
+          //console.log(this.listaClientes);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -251,11 +251,11 @@ export class AltaVentasMostradorComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listaPuntoVenta = response.catalogo;
-          console.log(this.listaPuntoVenta);
+          //console.log(this.listaPuntoVenta);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -264,12 +264,12 @@ export class AltaVentasMostradorComponent implements OnInit {
     this.monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.monedas);
+          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -278,12 +278,12 @@ export class AltaVentasMostradorComponent implements OnInit {
     this.fpagoServ.getApiFormaPago().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.forma_pago);
+          //console.log(response.forma_pago);
           this.catalogoFormaPagoApi = response.forma_pago;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -292,12 +292,12 @@ export class AltaVentasMostradorComponent implements OnInit {
     this.bancos.getApiListaBancos().subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response.catalogo);
+          //console.log(response.catalogo);
           this.catalogoBancosApi = response.catalogo;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -307,33 +307,33 @@ export class AltaVentasMostradorComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.arraylistInternaArticulos = response.listaArticulos;
-          console.log(this.arraylistInternaArticulos);
+          //console.log(this.arraylistInternaArticulos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
 
   buscaArticulos(event: any){
     this.viewListaArticulos = false;
-    console.log('event.value:', event.value);
-    console.log('arraylistInternaArticulos:', this.arraylistInternaArticulos);
+    //console.log('event.value:', event.value);
+    //console.log('arraylistInternaArticulos:', this.arraylistInternaArticulos);
     if (event.value != "" && this.validator.filtroAlfaNumerico(event.value)) {
       this.validator.correctoInputRow(event);
       const listaFiltrada = this.arraylistInternaArticulos.filter((art:any) => art.concepto.toLowerCase().includes(event.value.toLowerCase())).map((row:any) => row);
       this.arraylistArticulos = [];
       if (listaFiltrada.length > 0) {  
         this.viewListaArticulos = true;      
-        console.log(listaFiltrada);
+        //console.log(listaFiltrada);
         this.arraylistArticulos = listaFiltrada;
         ////$('#tablaArticulosListadoPVenta').DataTable().destroy();
         //if (DataTable.isDataTable('#tablaArticulosListadoPVenta')) {
-        //  console.log("isData table");
+        //  //console.log("isData table");
         //  this.reloadData();
         //} else {
-        //  console.log("notData table");
+        //  //console.log("notData table");
         //}
         //this.dataTableServ.destruyeDatatable("#tablaArticulosListadoPVenta");
       }
@@ -343,16 +343,16 @@ export class AltaVentasMostradorComponent implements OnInit {
   }
 
   prodInventariosBusquedaByCode(scanner_codigo:any){
-    console.log("scanner_codigo: "+scanner_codigo)
+    //console.log("scanner_codigo: "+scanner_codigo)
     this._ventServ.moduloMostradorArticulosBusquedaByCode(scanner_codigo).subscribe(
       response => {
         if (response.status == 'success') {
           this.arraylistArticulos = response.listaArticulos;
-          console.log(this.arraylistInternaArticulos);
+          //console.log(this.arraylistInternaArticulos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -366,11 +366,11 @@ export class AltaVentasMostradorComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.listEsquemasImpuestos = response.esquemas;
-          console.log(this.listEsquemasImpuestos);
+          //console.log(this.listEsquemasImpuestos);
         }
       }, 
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -433,13 +433,13 @@ export class AltaVentasMostradorComponent implements OnInit {
   }
 
   keyupValidateMonedaApi(event:any){
-    console.log(event.value);
+    //console.log(event.value);
     if(event.value != "" && this.validator.filtroAlfaNumerico(event.value)){
       for (let i = 0; i < this.catalogoMonedasApi.length; i++) {
         const money = this.catalogoMonedasApi[i];
         if (money['langEN'] == event.value) {
           this.validator.correctoInputRow(event);
-          console.log(money["code"]);
+          //console.log(money["code"]);
           this.cnvr_venta_moneda_codigo = money["code"];
           this.cnvr_venta_moneda_nombre = money['langEN'];
           this.cnvr_venta_moneda_decimales_string = "";
@@ -482,7 +482,7 @@ export class AltaVentasMostradorComponent implements OnInit {
   }
 
   convierteDecimalesACadena(decimales:any){
-    console.log(decimales);
+    //console.log(decimales);
     for (let i = 0; i < decimales; i++) {
       this.cnvr_venta_moneda_decimales_string = this.cnvr_venta_moneda_decimales_string+"0";
     }
@@ -515,7 +515,7 @@ export class AltaVentasMostradorComponent implements OnInit {
 
   ventaPrecioBase(contador_posicion:any,event:any){
     const index_pos = this.arraylistArticulos.map((item:any) => item.contador_posicion).indexOf(contador_posicion);
-    console.log(index_pos);
+    //console.log(index_pos);
     if (this.arraylistArticulos[index_pos]["precioBase"] != "" && this.validator.filtroNum(this.arraylistArticulos[index_pos]["precioBase"]) == true) {
       this.validator.correctoInputRow(event);
     } else {
@@ -526,7 +526,7 @@ export class AltaVentasMostradorComponent implements OnInit {
 
   ventaCantidad(contador_posicion:any,event:any){
     const index_pos = this.arraylistArticulos.map((item:any) => item.contador_posicion).indexOf(contador_posicion);
-    console.log(index_pos);
+    //console.log(index_pos);
     if (event.value != "" && this.validator.filtroNum(event.value) == true) {
       this.arraylistArticulos[index_pos]["dataCantidad"] = event.value;
       this.validator.correctoInputRow(event);
@@ -539,7 +539,7 @@ export class AltaVentasMostradorComponent implements OnInit {
 
   ventaDescuentos(contador_posicion:any,event:any){
     const index_pos = this.arraylistArticulos.map((item:any) => item.contador_posicion).indexOf(contador_posicion);
-    console.log(index_pos);
+    //console.log(index_pos);
     if (event.value != "" && this.validator.filtroNum(event.value) == true) {
       this.arraylistArticulos[index_pos]["descuento_aplicado"] = event.value;
       this.arraylistArticulos[index_pos]["descuento_aplicadoFormat"] = numeral(event.value).format('$0,0.'+this.mx_venta_moneda_decimales_string);
@@ -554,7 +554,7 @@ export class AltaVentasMostradorComponent implements OnInit {
 
   ventaSeleccionEsquemaImpuestos(contador_posicion:any,event:any){
     const index_pos = this.arraylistArticulos.map((item:any) => item.contador_posicion).indexOf(contador_posicion);
-    console.log(index_pos);
+    //console.log(index_pos);
     if (event.value != "") {
       for (let i = 0; i < this.listEsquemasImpuestos.length; i++) {
         const esq = this.listEsquemasImpuestos[i];
@@ -580,11 +580,11 @@ export class AltaVentasMostradorComponent implements OnInit {
   }
 
   validacionPartida(index_pos:any){
-    console.log(index_pos);
+    //console.log(index_pos);
     if (this.arraylistArticulos[index_pos]["precioBase"] != "" && this.validator.filtroNum(this.arraylistArticulos[index_pos]["precioBase"]) == true) {
       this.arraylistArticulos[index_pos]["precioBaseFormat"] = numeral(this.arraylistArticulos[index_pos]["precioBase"]).format('$0,0.'+this.mx_venta_moneda_decimales_string);
       var precioInicial:any = parseFloat(this.arraylistArticulos[index_pos]["precioBase"]) * parseFloat(this.arraylistArticulos[index_pos]["dataCantidad"]);
-      console.log(precioInicial);
+      //console.log(precioInicial);
       var precioSubtotal:any = parseFloat(precioInicial) - parseFloat(this.arraylistArticulos[index_pos]["descuento_aplicado"]);
       this.arraylistArticulos[index_pos]["subtotalAfterDescuentos"] = numeral(precioSubtotal).format('0.'+this.mx_venta_moneda_decimales_string);
       this.arraylistArticulos[index_pos]["subtotalAfterDescuentosFormat"] = numeral(precioSubtotal).format('$0,0.'+this.mx_venta_moneda_decimales_string);
@@ -633,8 +633,8 @@ export class AltaVentasMostradorComponent implements OnInit {
           this.arraylistArticulos[index_pos]["totalRetenidosFormat"] = numeral(parseFloat(suma_retenciones)).format('$0,0.'+this.mx_venta_moneda_decimales_string);
         }
       }
-      console.log(this.arraylistArticulos[index_pos]["totalTrasladados"]);
-      console.log(this.arraylistArticulos[index_pos]["totalRetenidos"]);
+      //console.log(this.arraylistArticulos[index_pos]["totalTrasladados"]);
+      //console.log(this.arraylistArticulos[index_pos]["totalRetenidos"]);
       var importeTotal:any = parseFloat(precioSubtotal) + parseFloat(this.arraylistArticulos[index_pos]["totalTrasladados"]) - parseFloat(this.arraylistArticulos[index_pos]["totalRetenidos"]);
       this.arraylistArticulos[index_pos]["importePartida"] = numeral(importeTotal).format('0.'+this.mx_venta_moneda_decimales_string);
       this.arraylistArticulos[index_pos]["importePartidaFormat"] = numeral(importeTotal).format('$0,0.'+this.mx_venta_moneda_decimales_string);
@@ -703,7 +703,7 @@ export class AltaVentasMostradorComponent implements OnInit {
     this.mx_venta_retenciones = numeral(this.lista_articulos_seleccionados.reduce((acumulado:any,actual:any) => parseFloat(acumulado) + parseFloat(actual.totalRetenidos),0)).format('$0,0.'+this.mx_venta_moneda_decimales_string);
     this.mx_venta_importe_total = numeral(this.lista_articulos_seleccionados.reduce((acumulado:any,actual:any) => parseFloat(acumulado) + parseFloat(actual.importePartida),0)).format('$0,0.'+this.mx_venta_moneda_decimales_string);
     this.mx_venta_importe_string = toWords.convert(this.lista_articulos_seleccionados.reduce((acumulado:any,actual:any) => parseFloat(acumulado) + parseFloat(actual.importePartida),0));
-    console.log(this.mx_venta_importe_string);
+    //console.log(this.mx_venta_importe_string);
   }
 
   conversorImportes(){
@@ -713,7 +713,7 @@ export class AltaVentasMostradorComponent implements OnInit {
     this.cnvr_venta_retenciones = numeral(parseFloat(this.lista_articulos_seleccionados.reduce((acumulado:any,actual:any) => parseFloat(acumulado) + parseFloat(actual.totalRetenidos),0)) / this.cnvr_venta_tipo_cambio_simple).format('$0,0.'+this.cnvr_venta_moneda_decimales_string);
     this.cnvr_venta_importe_total = numeral(parseFloat(this.lista_articulos_seleccionados.reduce((acumulado:any,actual:any) => parseFloat(acumulado) + parseFloat(actual.importePartida),0)) / this.cnvr_venta_tipo_cambio_simple).format('$0,0.'+this.cnvr_venta_moneda_decimales_string);
     this.cnvr_venta_importe_string = toIngles.convert(parseFloat(this.lista_articulos_seleccionados.reduce((acumulado:any,actual:any) => parseFloat(acumulado) + parseFloat(actual.importePartida),0)) / this.cnvr_venta_tipo_cambio_simple);
-    console.log(this.cnvr_venta_importe_string);
+    //console.log(this.cnvr_venta_importe_string);
   }
 
   abreModalVentas(modal_ident:any){
@@ -732,15 +732,15 @@ export class AltaVentasMostradorComponent implements OnInit {
       this.passwo_acceso_venta_impreso += alfabetoPass.charAt(Math.floor(Math.random() * alfabetoPass.length));
       this.passwo_acceso_venta_cifrado = this.encryptor.imperialEncrypt(this.passwo_acceso_venta_impreso);
     }
-    console.log(this.codigo_acceso_venta_impreso+" "+this.codigo_acceso_venta_cifrado);
+    //console.log(this.codigo_acceso_venta_impreso+" "+this.codigo_acceso_venta_cifrado);
     this.verificar();
   }
 
   verificar(){
     if (this.encryptor.imperialEncrypt("cjIgpM8XzE") == "U2FsdGVkX1/1PEMqK1iU0WPjae1ltVkH1r9ZJthYET8=") {
-      console.log("trueValid");
+      //console.log("trueValid");
     } else {
-      console.log("faldseValid");
+      //console.log("faldseValid");
     }
   }
 
@@ -834,7 +834,7 @@ export class AltaVentasMostradorComponent implements OnInit {
   }
 
   keyupMonedaCobroVenta(event:any){
-    console.log(event.value);
+    //console.log(event.value);
     if(event.value != "" && this.validator.filtroAlfaNumerico(event.value)){
       for (let i = 0; i < this.catalogoMonedasApi.length; i++) {
         const money = this.catalogoMonedasApi[i];
@@ -873,20 +873,20 @@ export class AltaVentasMostradorComponent implements OnInit {
     var cambio_mxn = '0.00';
     var cambio_convert = '0.00';
     if (this.venta_cobro_moneda_code == "MXN") {
-      console.log(this.mx_venta_importe_total+" "+this.venta_cobro_importe_simple);
+      //console.log(this.mx_venta_importe_total+" "+this.venta_cobro_importe_simple);
       cambio_mxn = numeral(parseFloat(this.venta_cobro_importe_simple.toString().replace(/[\$,]/g, '')) - parseFloat(this.mx_venta_importe_total.toString().replace(/[\$,]/g, ''))).format('$0,0.'+this.mx_venta_moneda_decimales_string);
-      console.log(cambio_mxn)
+      //console.log(cambio_mxn)
 
       cambio_convert = numeral((parseFloat(this.venta_cobro_importe_simple.toString().replace(/[\$,]/g, '')) / this.cnvr_venta_tipo_cambio_simple) - parseFloat(this.cnvr_venta_importe_total.toString().replace(/[\$,]/g, ''))).format('$0,0.'+this.cnvr_venta_moneda_decimales_string);
-      console.log(cambio_convert)
+      //console.log(cambio_convert)
       this.relacion_importe_cambio = parseFloat(this.venta_cobro_importe_simple.toString()) > parseFloat(this.mx_venta_importe_total.toString().replace(/[\$,]/g, '')) ? true : false;
     } else {
-      console.log(this.cnvr_venta_importe_total+" "+this.venta_cobro_importe_simple);
+      //console.log(this.cnvr_venta_importe_total+" "+this.venta_cobro_importe_simple);
       cambio_convert = numeral(parseFloat(this.venta_cobro_importe_simple.toString().replace(/[\$,]/g, '')) - parseFloat(this.cnvr_venta_importe_total.toString().replace(/[\$,]/g, ''))).format('$0,0.'+this.cnvr_venta_moneda_decimales_string);
-      console.log(cambio_convert)
+      //console.log(cambio_convert)
 
       cambio_mxn = numeral((parseFloat(this.venta_cobro_importe_simple.toString().replace(/[\$,]/g, '')) * this.cnvr_venta_tipo_cambio_simple) - parseFloat(this.mx_venta_importe_total.toString().replace(/[\$,]/g, ''))).format('$0,0.'+this.mx_venta_moneda_decimales_string);
-      console.log(cambio_mxn)
+      //console.log(cambio_mxn)
       this.relacion_importe_cambio = parseFloat(this.venta_cobro_importe_simple.toString()) > parseFloat(this.cnvr_venta_importe_total.toString().replace(/[\$,]/g, '')) ? true : false;
     }
 
@@ -946,7 +946,7 @@ export class AltaVentasMostradorComponent implements OnInit {
             if (response.status == 'success') {
               this.folio_venta_generada = response.folio_vent;
               this.progressBarRegistro = false;
-              console.log(response.folio_vent);
+              //console.log(response.folio_vent);
               form.reset();
               setTimeout(() => {
                 Swal.fire({
@@ -974,7 +974,7 @@ export class AltaVentasMostradorComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       }

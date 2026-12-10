@@ -33,7 +33,7 @@ async function publishApk() {
 
   await fs.mkdir(downloadDirectory, { recursive: true });
   await fs.copyFile(apkPath, downloadPath);
-  console.log(`APK listo para publicar: ${downloadPath}`);
+  //console.log(`APK listo para publicar: ${downloadPath}`);
 }
 
 publishApk().catch(error => {

@@ -142,11 +142,11 @@ export class DeclaracionesListaComponent implements OnInit{
       response => {
         if (response.status == 'success') {
           this.impuestos_list_declaracion = response.impuestos;
-          console.log(this.impuestos_list_declaracion);
+          //console.log(this.impuestos_list_declaracion);
         }
       }, 
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -196,7 +196,7 @@ export class DeclaracionesListaComponent implements OnInit{
 
   private procesarRespuestaAcree(response: any) {
     if (response.status === 'success') {
-      console.log(response);
+      //console.log(response);
       this.listaDeclaracionesRegistradas = response.declaraciones;
       this.cd.detectChanges();
     } else {
@@ -243,7 +243,7 @@ export class DeclaracionesListaComponent implements OnInit{
     this.decfed_detalle_folio = "";
     this.decla_serv.detalleDeclaracionImpFed(declaracion_token).subscribe(
       response =>{
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           if (this.impuestos_list_declaracion.length === 0) {
             this.catalogoImpuestosDeclaracion();
@@ -309,7 +309,7 @@ export class DeclaracionesListaComponent implements OnInit{
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -336,9 +336,9 @@ export class DeclaracionesListaComponent implements OnInit{
     const ultimo_dia_mes = new Date(y_fin, m_fin, 0).getDate();
     mes_periodo_fin.setDate(ultimo_dia_mes);
 
-    console.log("Inicio:", mes_periodo_inicio, "Fin:", mes_periodo_fin);
+    //console.log("Inicio:", mes_periodo_inicio, "Fin:", mes_periodo_fin);
     this.infoDecForm.patchValue({periodo: [mes_periodo_inicio, mes_periodo_fin]});
-    console.log(this.infoDecForm.get('periodo')?.value);
+    //console.log(this.infoDecForm.get('periodo')?.value);
   }
 
   pathMediosPresentacion(){
@@ -388,7 +388,7 @@ export class DeclaracionesListaComponent implements OnInit{
   }
 
   roundToCents(n: number): number {
-    console.log(n);
+    //console.log(n);
     return Math.round((n + Number.EPSILON) * 100) / 100;
   }
 
@@ -411,7 +411,7 @@ export class DeclaracionesListaComponent implements OnInit{
 
   changePeriodicidad(opcion:any,declaracion_token:string){
     const dec_det = this.detalleDeclaracionImpFed.find((row:any) => row.declaracion_token === declaracion_token);
-    console.log(opcion);
+    //console.log(opcion);
     var declaPeriodicidad = document.getElementById("declaPeriodicidad");
     let nper = this.tipos_periodicidad.find((row:any) => row.periodicidad === opcion.periodicidad);
     this.modelDeclaraciones.periodicidad = nper.periodicidad;
@@ -422,7 +422,7 @@ export class DeclaracionesListaComponent implements OnInit{
   selectEjercicio(declaracion_token:string){
     const dec_det = this.detalleDeclaracionImpFed.find((row:any) => row.declaracion_token === declaracion_token);
     var declaEjercicio = document.getElementById("declaEjercicio");
-    console.log(this.infoDecForm.get('ejercicio')?.value);
+    //console.log(this.infoDecForm.get('ejercicio')?.value);
     const ejercicio = this.infoDecForm.get('ejercicio')?.value.getFullYear(); 
     this.modelDeclaraciones.ejercicio = ejercicio;
     const validacion = ejercicio && this.validator.filtroNum(ejercicio) && typeof dec_det !== 'undefined' && this.modelDeclaraciones.ejercicio != dec_det.declaracion_ejercicio;
@@ -431,7 +431,7 @@ export class DeclaracionesListaComponent implements OnInit{
       this.min_ejercicio = new Date(parseInt(this.modelDeclaraciones.ejercicio), 0, 1);
       this.max_ejercicio = new Date(parseInt(this.modelDeclaraciones.ejercicio), 11, 31);
     }
-    console.log(this.modelDeclaraciones);
+    //console.log(this.modelDeclaraciones);
   }
 
   selectEjercicioPeriodo(declaracion_token:string){
@@ -458,7 +458,7 @@ export class DeclaracionesListaComponent implements OnInit{
     } else {
       this.validator.errorInputRow(declaPeriodo);
     }
-    console.log(this.modelDeclaraciones);
+    //console.log(this.modelDeclaraciones);
   }
 
   select_fecha_presentacion(event:any,declaracion_token:string){
@@ -470,7 +470,7 @@ export class DeclaracionesListaComponent implements OnInit{
 
   changeMedioPresentacion(opcion:any,declaracion_token:string){
     const dec_det = this.detalleDeclaracionImpFed.find((row:any) => row.declaracion_token === declaracion_token);
-    console.log(opcion);
+    //console.log(opcion);
     var declaMedioPresent = document.getElementById("declaMedioPresent");
     let med_present = this.medios_presentacion.find((row:any) => row.valor === opcion.valor);
     this.modelDeclaraciones.medio_presentacion = med_present.valor;
@@ -522,7 +522,7 @@ export class DeclaracionesListaComponent implements OnInit{
         if (result.isConfirmed) {
           let dec_des = this.modelDeclaraciones.declaraciones_lista_registrada.find((row:any) => row.dec_desglose_token === dec_desglose_token);
           dec_des.proceso_eliminacion = dec_des.proceso_eliminacion ? false : true;
-          console.log(this.modelDeclaraciones.declaraciones_lista_registrada);
+          //console.log(this.modelDeclaraciones.declaraciones_lista_registrada);
           this.cd.detectChanges();
         }
       }
@@ -530,7 +530,7 @@ export class DeclaracionesListaComponent implements OnInit{
   }
 
   changeDesgPayConcepto(token_catalogo_impuesto:any){
-    console.log(token_catalogo_impuesto);
+    //console.log(token_catalogo_impuesto);
     var desgPayConcepto = document.getElementById("desgPayConcepto");
     let impList = this.impuestos_list_declaracion.find((row:any) => row.token_catalogo_impuesto === token_catalogo_impuesto);
     const validacion = token_catalogo_impuesto != '' && typeof impList !== 'undefined';
@@ -679,7 +679,7 @@ export class DeclaracionesListaComponent implements OnInit{
       (result) => {
         if (result.isConfirmed) {
           this.modelDeclaraciones.declaraciones_lista_pagar.splice(posicion,1);
-          console.log(this.modelDeclaraciones.declaraciones_lista_pagar.length);
+          //console.log(this.modelDeclaraciones.declaraciones_lista_pagar.length);
           this.cd.detectChanges();
         }
       }
@@ -708,7 +708,7 @@ export class DeclaracionesListaComponent implements OnInit{
         if (result.isConfirmed) {
           let dec_anex = this.modelDeclaraciones.anexos_registrados.find((row:any) => row.token_documento === token_documento);
           dec_anex.eliminacion_proceso = dec_anex.eliminacion_proceso ? false : true;
-          console.log(this.modelDeclaraciones.anexos_registrados);
+          //console.log(this.modelDeclaraciones.anexos_registrados);
           this.cd.detectChanges();
         }
       }
@@ -725,11 +725,11 @@ export class DeclaracionesListaComponent implements OnInit{
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
-          console.log(droppedFile.fileEntry, file);
+          //console.log(droppedFile.fileEntry, file);
           //this.docsDeclaracionAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
-          console.log(typoElement+" "+nameFile)
+          //console.log(typoElement+" "+nameFile)
 
           if (file.size <= 2000000 && (typoElement == 'application/pdf' || typoElement == 'text/xml' || typoElement == 'image/jpeg' || typoElement == 'image/jpg' || typoElement == 'image/png')) {
             this.DeclaracionAnexosNames.push({"typoElement":typoElement,"nameFile":nameFile});
@@ -765,18 +765,18 @@ export class DeclaracionesListaComponent implements OnInit{
       } else {
         // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
-        console.log(droppedFile.relativePath, fileEntry);
+        //console.log(droppedFile.relativePath, fileEntry);
       }
     }
-    console.log(this.docsDeclaracionAnexos.length);
+    //console.log(this.docsDeclaracionAnexos.length);
   }
 
   public fileOverDeclaracion(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   public fileLeaveDeclaracion(event:any){
-    console.log(event);
+    //console.log(event);
   }
 
   deleteAnexosDeclaracion(posicion:any){
@@ -795,7 +795,7 @@ export class DeclaracionesListaComponent implements OnInit{
           this.filesDeclaracion.splice(posicion,1);
           this.docsDeclaracionAnexos.splice(posicion,1);
           this.DeclaracionAnexosNames.splice(posicion,1);
-          console.log(this.docsDeclaracionAnexos.length);
+          //console.log(this.docsDeclaracionAnexos.length);
         }
       }
     );
@@ -905,7 +905,7 @@ export class DeclaracionesListaComponent implements OnInit{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -916,17 +916,17 @@ export class DeclaracionesListaComponent implements OnInit{
     this.ver_decfed_seguimiento_pagos = true;
     this.decla_serv.declaracionImpFedSeguimientoOrdPago(declaracion_token,dec_ord_pago_token).subscribe(
       response => {
-        console.log(response.status);
+        //console.log(response.status);
         if (response.status == 'success') {
           const rep = this.listaDeclaracionesRegistradas.find((row:any) => row.declaracion_token === declaracion_token);
           this.decfed_detalle_folio = typeof rep !== 'undefined' ? rep.declaracion_folio : '';          
           this.decfed_seguimiento_pagos = response.seguimiento_orden_pago.map((lPay:any) => ({...lPay,autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth')}));
           this.decfed_pagos_historial = response.pagos_realizados;
-          console.log(this.decfed_seguimiento_pagos);
+          //console.log(this.decfed_seguimiento_pagos);
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     )
   }
@@ -968,7 +968,7 @@ export class DeclaracionesListaComponent implements OnInit{
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -983,12 +983,12 @@ export class DeclaracionesListaComponent implements OnInit{
     this.decla_serv.catDeclaracionesDeleted().subscribe(
       response =>{
         if (response.status == 'success') {
-          console.log(response);
+          //console.log(response);
           this.listaDeclaracionesEliminadas = response.declaraciones;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -1030,7 +1030,7 @@ export class DeclaracionesListaComponent implements OnInit{
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }
@@ -1074,7 +1074,7 @@ export class DeclaracionesListaComponent implements OnInit{
             }
           },
           error=> {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

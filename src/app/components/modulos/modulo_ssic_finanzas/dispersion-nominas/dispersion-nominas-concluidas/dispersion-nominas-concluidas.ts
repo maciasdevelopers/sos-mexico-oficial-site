@@ -90,7 +90,7 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
     this.relInterna.mensajeOrdDisperSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_concluidas") {
-          console.log(mensaje);
+          //console.log(mensaje);
           if (this.ordenes_disper_concluidas.length === 0) this.lista_dispersion_concluidas('hoy');
         }
       }
@@ -208,7 +208,7 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
           })
         }
       },
-      error => {console.log(error);}
+      error => {//console.log(error);}
     );
   }
 
@@ -229,7 +229,7 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
           })
         }
       },
-      error => {console.log(error);}
+      error => {//console.log(error);}
     );
   }
 

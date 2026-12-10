@@ -76,10 +76,10 @@ export class OpDetalleFactReembolso implements OnChanges{
     const cambioFactura = changes['factura_token'];
     if (cambioFactura) {      
       if (this.factura_token) {
-        console.log(this.factura_token);
+        //console.log(this.factura_token);
         this.reem_serv.op_reembolso_detalle(this.factura_token).subscribe({
           next: (resp) => {
-            console.log(resp);
+            //console.log(resp);
             if (resp.status === 'success') {
               this.data_reembolso_detalle = resp.reem_det;
               this.reembolso_info_view = true;
@@ -121,7 +121,7 @@ export class OpDetalleFactReembolso implements OnChanges{
               for (let c = 0; c < soli["anexos"].length; c++) {
                 const doc = soli["anexos"][c];
                 if (doc["token_docs"] == event.value) {
-                  console.log(doc["ext_doc"])
+                  //console.log(doc["ext_doc"])
                   this.html_type_documento = doc["ext_doc"];
                   if (doc["ext_doc"] == "pdf" || doc["ext_doc"] == "jpg" || doc["ext_doc"] == "png") {
                     this.html_view_documento = this.sanitizer.bypassSecurityTrustHtml(doc["html"]);
@@ -178,7 +178,7 @@ export class OpDetalleFactReembolso implements OnChanges{
                 timer: 3000
               })
             }
-          }, error => { console.log(error); }
+          }, error => { //console.log(error); }
         );
       }
     })

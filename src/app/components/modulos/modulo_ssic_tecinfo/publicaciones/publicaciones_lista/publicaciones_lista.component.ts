@@ -76,14 +76,14 @@ export class PublicacionesListaComponent implements OnInit {
   listadoPublicaciones(){
     this.newService.publicacionesCatalogo().subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.lista_publicaciones = response.arrayPublicaciones;
-          console.log(this.lista_publicaciones);
+          //console.log(this.lista_publicaciones);
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -91,10 +91,10 @@ export class PublicacionesListaComponent implements OnInit {
   desglosePublicacion(pub:any){
     this.newService.detallePublicacion(pub.token_publicacion).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           this.publicacion_completa = response.publicacion;
-          console.log(this.publicacion_completa);
+          //console.log(this.publicacion_completa);
           this.publicacion_completa.forEach((dPub:any) => {
             this.newsModel.titulo = dPub.encabezado;
             this.newsModel.resena = dPub.resena_contenido;
@@ -106,7 +106,7 @@ export class PublicacionesListaComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -133,7 +133,7 @@ export class PublicacionesListaComponent implements OnInit {
     } else {
       this.validator.errorInputRow(event);
     }
-    console.log(this.newsModel);
+    //console.log(this.newsModel);
   }
 
   ////////////////////////////////////////////////////////////////////////////////////
@@ -181,7 +181,7 @@ export class PublicacionesListaComponent implements OnInit {
             "subtitulo":this.subtitulo_text,
             "parrafo":this.parrafo_text 
           });
-          console.log(this.newsModel.desglose);
+          //console.log(this.newsModel.desglose);
           this.subtitulo_text = "";
           this.parrafo_text = "";
           this.cd.detectChanges();
@@ -273,7 +273,7 @@ export class PublicacionesListaComponent implements OnInit {
             this.newsModel.fuentes_de_consulta
           ).subscribe(
             response => {
-              console.log(response.message);
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 setTimeout(function () {

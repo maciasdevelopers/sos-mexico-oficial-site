@@ -166,7 +166,7 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
     this.loading = false;
     if (response.status === 'success') {
       this.desglose_solicitud = response.descuento_desglose;
-      console.log(this.desglose_solicitud);
+      //console.log(this.desglose_solicitud);
       this.resultXml = 'validoXml';
       
       response.descuento_desglose.forEach((row: any) => {
@@ -332,7 +332,7 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     this.procesos_descuento_solicitud_observ = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.procesos_descuento_solicitud_observ);
+    //console.log(this.procesos_descuento_solicitud_observ);
   }
 
   get enableBtnAprovDesc(): Boolean {
@@ -385,7 +385,7 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         );
       }

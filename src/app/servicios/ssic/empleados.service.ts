@@ -24,7 +24,7 @@ export class EmpleadosService {
   catalogoAreasEmp(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'lista_areas_sos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -45,7 +45,7 @@ export class EmpleadosService {
   valorHumanoTrabajadoresDetalle(token_empleado_vhum:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_trabajadores_detalle',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -54,7 +54,7 @@ export class EmpleadosService {
 
   altaTrabajador(token_empleado_vhum:any):Observable<any>{
     let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_alta_trabajador',parametros, {headers: headers}).pipe(
@@ -64,7 +64,7 @@ export class EmpleadosService {
 
   bajaTrabajador(token_empleado_vhum:any,baja_motivo:any,fecha_contabilizacion:any):Observable<any>{
     let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum,"baja_motivo":baja_motivo,"fecha_contabilizacion":fecha_contabilizacion});
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_baja_trabajador',parametros, {headers: headers}).pipe(
@@ -75,7 +75,7 @@ export class EmpleadosService {
   catalogoTrabajadoresActivos(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_activos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -85,7 +85,7 @@ export class EmpleadosService {
   catalogoTrabajadoresInactivos(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_inactivos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -95,7 +95,7 @@ export class EmpleadosService {
   catalogoTrabajadoresEliminados(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_eliminados',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -105,7 +105,7 @@ export class EmpleadosService {
   valorHumanoTrabajadorEliminar(token_empleado_vhum:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_trabajadores_eliminar',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -115,7 +115,7 @@ export class EmpleadosService {
   valorHumanoTrabajadorRestaurar(token_empleado_vhum:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_trabajadores_restaurar',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -125,7 +125,7 @@ export class EmpleadosService {
   valorHumanoTrabajadorDeletePermanente(token_empleado_vhum:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_trabajadores_eliminacion_permanente',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -135,7 +135,7 @@ export class EmpleadosService {
   valorHumanoTrabajadoresInfoNominas(token_empleado_vhum:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_trabajadores_info_para_nominas',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -145,7 +145,7 @@ export class EmpleadosService {
   valorHumanoTrabajadoresInfoNominasByNSS(trabajador_nss:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"trabajador_nss":trabajador_nss});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_trabajadores_info_para_nominas_by_nss',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -208,7 +208,7 @@ export class EmpleadosService {
       "entra_en_vigor":entra_en_vigor,
       "observacion":observacion
     });
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_actualizatrabajador',parametros, {headers: headers}).pipe(
@@ -219,7 +219,7 @@ export class EmpleadosService {
   listaResponsables(token_establecimiento:string): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_establecimiento":token_establecimiento});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'inventarios_catalogos_establecimientoresponsables',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -229,7 +229,7 @@ export class EmpleadosService {
   listaResponsablesMonedero(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
+    //console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'listapersgeneral',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
@@ -285,7 +285,7 @@ export class EmpleadosService {
       "nomina_salario_diario":trabajador.nomina_salario_diario,
       "nomina_salario_integrado":trabajador.nomina_salario_integrado,
     });
-    console.log(cuenta);
+    //console.log(cuenta);
     let parametros = 'json='+encodeURIComponent(cuenta);
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     return this.httpcliente.post(this.url+'valor_humano_catalogos_registratrabajador',parametros, {headers: headers}).pipe(

@@ -95,13 +95,13 @@ export class EstadoMovimientosFinancierosProveedorComponent implements OnInit {
     this.provServ.catalogoProveedoresGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
-          console.log(response)
+          //console.log(response)
           response.proveedores.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
           this.catalogoProveedores = response.proveedores;
         }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -153,7 +153,7 @@ export class EstadoMovimientosFinancierosProveedorComponent implements OnInit {
   verMovimientosProveedor(){
     this.mov_finan.listMovimFinanProveedor(this.token_proveedor,this.mov_prov_periodo_inicio,this.mov_prov_periodo_fin).subscribe(
       response => {
-        console.log(response);
+        //console.log(response);
         if (response.status == 'success') {
           const prv = this.catalogoProveedores.find((row: any) => row.token_cat_proveedores === this.token_proveedor);
           this.name_proveedor = prv.nombre_comercial;
@@ -168,7 +168,7 @@ export class EstadoMovimientosFinancierosProveedorComponent implements OnInit {
         }
       },
       error =>{
-        console.log(error);
+        //console.log(error);
       }
     )
   }

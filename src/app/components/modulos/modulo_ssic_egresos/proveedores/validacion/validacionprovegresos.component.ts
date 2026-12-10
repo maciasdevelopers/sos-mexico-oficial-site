@@ -94,12 +94,12 @@ export class ValidacionProvEgresosComponent implements OnInit {
       response => {
         this.prov_view = true;
           if (response.status == 'success') {
-            console.log(response);
+            //console.log(response);
             this.list_proveedores_out = response.listado;
           }
       },
       error => {
-        console.log(error);
+        //console.log(error);
       }
     );
   }
@@ -140,7 +140,7 @@ export class ValidacionProvEgresosComponent implements OnInit {
             }
           },
           error => {
-            console.log(error);
+            //console.log(error);
           }
         )
       } else {
