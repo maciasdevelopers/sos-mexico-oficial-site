@@ -13,124 +13,124 @@
           <h6 class="title">Rfc/idTax</h6>
           <h6 class="content">{{clientInfo.identificador+" "}}<i class="fa-solid fa-pen-to-square fa-beat"></i></h6>
         </div>
-  
-        <div class="col-12 row" style="padding:0!important;">
-          <div class="col-12 col-sm-12 col-md-11 col-lg-11 col-xl-11 col-xxl-11 row" style="padding: 0;" *ngIf="clientInfo.clasificacion == 'nacional'">
-            <div class="input-group rfcMayus col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
-              <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
-              <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [attr.value]="clientInfo.nombre_cliente" (keyup)="validaNewNombreClient($event.target, clientInfo);">
-            </div>
-            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
-              <div class="input-group rfcMayus">
-                <label class="activeInput">{{clientInfo.subClasificacionSimple == 'PF' ? 'Escriba su rfc con Homoclave (13 caracteres)' :'Escriba su rfc con Homoclave (12 caracteres)'}}</label>
-                <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off"
-                  [attr.value]="clientInfo.rfc_client"
-                  [attr.data-length]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
-                  [attr.maxlength]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
-                  placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcClient($event.target, clientInfo);">
-              </div>
-            </div>
-          </div>
-  
-          <div class="col-12 col-sm-12 col-md-11 col-lg-11 col-xl-11 col-xxl-11 row" style="padding: 0;" *ngIf="clientInfo.tipoClient == 'extranjero'">
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus" style="padding-left: 0;">
-              <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
-              <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreClient($event.target, clientInfo);">
-            </div>
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
-              <div class="input-group rfcMayus">
-                <label class="activeInput">{{clientInfo.subClasificacionSimple == 'PF' ? 'Escriba su rfc con Homoclave (13 caracteres)' :'Escriba su rfc con Homoclave (12 caracteres)'}}</label>
-                <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off"
-                  [attr.value]="clientInfo.rfc_client"
-                  [attr.data-length]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
-                  [attr.maxlength]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
-                  placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcClient($event.target, clientInfo);">
-              </div>
-            </div>
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
-              <label for="first_name" class="activeInput">Escriba Tax ID del cliente</label>
-              <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_rfcClientMx"
-                type="text" minlength="9" maxlength="40" autocomplete="off"
-                (keyup)="validaNewTaxIdClient($event.target, clientInfo);">
-            </div>
-          </div>
-  
-          <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-            <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial{{clientInfo.nombre_comercial == "---" ? " Este cliente no cuenta con nombre comercial" : " "+clientInfo.nombre_comercial}}</label>
-            <input class="validate" name="txtNomComercialPF" type="text" [attr.value]="clientInfo.nombre_comercial != '---' ? clientInfo.nombre_comercial : ''" 
-              (keyup)="keyupComercialName($event.target, clientInfo);" id="txtnomCom_regPF">
-          </div>
-          <div class="input-group input-field-website col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-            <label for="txtsitWeb_reg" class="activeInput" id="lblSitioWeb">Sitio web{{clientInfo.sitio_web == "---" ? " Este cliente no tiene un sitio web" : " "+clientInfo.sitio_web}}</label>
-            <input class="validate" name="txtSitioWebPF" type="text" [attr.value]="clientInfo.sitio_web != '---' ? clientInfo.sitio_web : ''"
-              (change)="changeSitioWeb($event.target, clientInfo);" id="txtsitWebPF_reg">
-          </div>
-          
-          <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
-            <label for="selListaPrecios" class="active activeInput obligatorios">{{'list_prec' | translate}}{{" "+clientInfo.lista_precios_nombre+" "}}<span class="obligatorio">* Obligatorio</span></label>
-            <p-select [options]="catalogo_listas_precios" formControlName="lista_de_precios" id="selListaPrecios" name="selListaPrecios" optionLabel="lp_nombre" [filter]="true" filterBy="lp_nombre" optionValue="token_lista_precios" 
-              appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectListaPrecios($event.value,clientInfo);">
-              <ng-template #selectedItem let-selListPrec>
-                <div class="flex items-center gap-2">
-                  <div>{{selListPrec.lp_nombre}}</div>
-                </div>
-              </ng-template>
-              <ng-template let-precList #item>
-                <div class="flex items-center gap-2">
-                  <div>{{precList.lp_nombre}}</div>
-                </div>
-              </ng-template>
-            </p-select>
-          </div>
 
-          <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
-            <label for="selRegimenFiscal" class="active activeInput obligatorios">R&eacute;gimen fiscal{{" "+clientInfo.regimen_fiscal_descripcion+" "}}<span class="obligatorio">* Obligatorio</span></label>
-            @switch (clientInfo.subClasificacionSimple) {
-              @case ('PF') {
-                <p-select [options]="PfAllRegFisArray" formControlName="regimen_fiscal" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
-                  appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value,clientInfo);">
-                  <ng-template #selectedItem let-selRegFis>
-                    <div class="flex items-center gap-2">
-                      <div>{{selRegFis.regimen}}</div>
-                    </div>
-                  </ng-template>
-                  <ng-template let-ltrfis #item>
-                    <div class="flex items-center gap-2">
-                      <div>{{ltrfis.regimen}}</div>
-                    </div>
-                  </ng-template>
-                </p-select>
-              }
-              @case ('PM') {
-                <p-select [options]="PmAllRegFisArray" formControlName="regimen_fiscal" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
-                  appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value,clientInfo);">
-                  <ng-template #selectedItem let-selRegFis>
-                    <div class="flex items-center gap-2">
-                      <div>{{selRegFis.regimen}}</div>
-                    </div>
-                  </ng-template>
-                  <ng-template let-ltrfis #item>
-                    <div class="flex items-center gap-2">
-                      <div>{{ltrfis.regimen}}</div>
-                    </div>
-                  </ng-template>
-                </p-select>
-              }
-              @default {
-                <div></div>
-              }
+        @if (clientInfo.clasificacion == 'nacional') {
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group rfcMayus">
+            <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
+            <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [attr.value]="clientInfo.nombre_cliente" (keyup)="validaNewNombreClient($event.target, clientInfo);">
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group rfcMayus">
+            <label class="activeInput">{{clientInfo.subClasificacionSimple == 'PF' ? 'Escriba su rfc con Homoclave (13 caracteres)' :'Escriba su rfc con Homoclave (12 caracteres)'}}</label>
+            <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off"
+              [attr.value]="clientInfo.rfc_client"
+              [attr.data-length]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
+              [attr.maxlength]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
+              placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcClient($event.target, clientInfo);">
+          </div>
+        } @else {
+          <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
+            <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
+            <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreClient($event.target, clientInfo);">
+          </div>
+          <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
+            <label class="activeInput">{{clientInfo.subClasificacionSimple == 'PF' ? 'Escriba su rfc con Homoclave (13 caracteres)' :'Escriba su rfc con Homoclave (12 caracteres)'}}</label>
+            <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off"
+              [attr.value]="clientInfo.rfc_client"
+              [attr.data-length]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
+              [attr.maxlength]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
+              placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcClient($event.target, clientInfo);">
+          </div>
+          <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
+            <label for="first_name" class="activeInput">Escriba Tax ID del cliente</label>
+            <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_rfcClientMx"
+              type="text" minlength="9" maxlength="40" autocomplete="off"
+              (keyup)="validaNewTaxIdClient($event.target, clientInfo);">
+          </div>
+        }
+
+        <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+          <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial{{clientInfo.nombre_comercial == "---" ? " Este cliente no cuenta con nombre comercial" : " "+clientInfo.nombre_comercial}}</label>
+          <input class="validate" name="txtNomComercialPF" type="text" [attr.value]="clientInfo.nombre_comercial != '---' ? clientInfo.nombre_comercial : ''" 
+            (keyup)="keyupComercialName($event.target, clientInfo);" id="txtnomCom_regPF">
+        </div>
+        <div class="input-group input-field-website col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+          <label for="txtsitWeb_reg" class="activeInput" id="lblSitioWeb">Sitio web{{clientInfo.sitio_web == "---" ? " Este cliente no tiene un sitio web" : " "+clientInfo.sitio_web}}</label>
+          <input class="validate" name="txtSitioWebPF" type="text" [attr.value]="clientInfo.sitio_web != '---' ? clientInfo.sitio_web : ''"
+            (change)="changeSitioWeb($event.target, clientInfo);" id="txtsitWebPF_reg">
+        </div>
+        
+        <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
+          <label for="selListaPrecios" class="active activeInput obligatorios">{{'list_prec' | translate}}{{" "+clientInfo.lista_precios_nombre+" "}}<span class="obligatorio">* Obligatorio</span></label>
+          <p-select [options]="catalogo_listas_precios" formControlName="lista_de_precios" id="selListaPrecios" name="selListaPrecios" optionLabel="lp_nombre" [filter]="true" filterBy="lp_nombre" optionValue="token_lista_precios" 
+            appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectListaPrecios($event.value,clientInfo);">
+            <ng-template #selectedItem let-selListPrec>
+              <div class="flex items-center gap-2">
+                <div>{{selListPrec.lp_nombre}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-precList #item>
+              <div class="flex items-center gap-2">
+                <div>{{precList.lp_nombre}}</div>
+              </div>
+            </ng-template>
+          </p-select>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
+          <label for="selRegimenFiscal" class="active activeInput obligatorios">R&eacute;gimen fiscal{{" "+clientInfo.regimen_fiscal_descripcion+" "}}<span class="obligatorio">* Obligatorio</span></label>
+          @switch (clientInfo.subClasificacionSimple) {
+            @case ('PF') {
+              <p-select [options]="PfAllRegFisArray" formControlName="regimen_fiscal" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
+                appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value,clientInfo);">
+                <ng-template #selectedItem let-selRegFis>
+                  <div class="flex items-center gap-2">
+                    <div>{{selRegFis.regimen}}</div>
+                  </div>
+                </ng-template>
+                <ng-template let-ltrfis #item>
+                  <div class="flex items-center gap-2">
+                    <div>{{ltrfis.regimen}}</div>
+                  </div>
+                </ng-template>
+              </p-select>
             }
-          </div>
-  
-          <div class="col-12 row" style="display: flex;margin-top: 3px;margin-bottom: 3px;justify-content: end;">
-            <a class="btn btn_extend text-bg-success rounded-3"
-              [ngClass]="validaGeneralesCliente(clientInfo) ? 'disabled' : ''"
-              [attr.disabled]="validaGeneralesCliente(clientInfo) ? true : null"
-              [attr.aria-disabled]="validaGeneralesCliente(clientInfo) ? true : null" (click)="!validaGeneralesCliente(clientInfo) && guardaNew_DataCliente(clientInfo);">
-              <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-            </a>
-          </div>
-  
+            @case ('PM') {
+              <p-select [options]="PmAllRegFisArray" formControlName="regimen_fiscal" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
+                appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value,clientInfo);">
+                <ng-template #selectedItem let-selRegFis>
+                  <div class="flex items-center gap-2">
+                    <div>{{selRegFis.regimen}}</div>
+                  </div>
+                </ng-template>
+                <ng-template let-ltrfis #item>
+                  <div class="flex items-center gap-2">
+                    <div>{{ltrfis.regimen}}</div>
+                  </div>
+                </ng-template>
+              </p-select>
+            }
+            @default {
+              <div></div>
+            }
+          }
+        </div>
+        <div class="col-12"></div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 field_header field_header_column">
+          <h6 class="title">Cuenta contable (Cliente)</h6>
+          <h6 class="content">{{clientInfo.cuenta_contable_client_numeracion}}</h6>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 field_header field_header_column">
+          <h6 class="title">Cuenta contable (Anticipos)</h6>
+          <h6 class="content">{{clientInfo.cuenta_contable_anticipos_client_numeracion}}</h6>
+        </div>
+        
+        <div class="col-12 row" style="display: flex;margin-top: 3px;margin-bottom: 3px;justify-content: end;">
+          <a class="btn btn_extend text-bg-success rounded-3"
+            [ngClass]="validaGeneralesCliente(clientInfo) ? 'disabled' : ''"
+            [attr.disabled]="validaGeneralesCliente(clientInfo) ? true : null"
+            [attr.aria-disabled]="validaGeneralesCliente(clientInfo) ? true : null" (click)="!validaGeneralesCliente(clientInfo) && guardaNew_DataCliente(clientInfo);">
+            <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+          </a>
         </div>
       </div>
     </div>

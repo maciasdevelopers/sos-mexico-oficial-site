@@ -181,8 +181,7 @@ export class ProveedoresService {
     nombre:any,
     nombre_comercial:any,
     sitio_web:any,
-    regimen_fiscal:any,
-    cuenta_contable:any
+    regimen_fiscal:any
   ):Observable<any>{
     let data = {
       "token_cat_proveedores":token_cat_proveedores,
@@ -193,8 +192,7 @@ export class ProveedoresService {
       "nombre":nombre,
       "nombre_comercial":nombre_comercial,
       "sitio_web":sitio_web,
-      "regimen_fiscal":regimen_fiscal,
-      "cuenta_contable":cuenta_contable
+      "regimen_fiscal":regimen_fiscal
     };
     //console.log(data);
     return this.httpClient.post(this.url+'egresos_catalogos_proveedor_update_generales',data)

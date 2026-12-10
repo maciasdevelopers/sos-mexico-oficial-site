@@ -359,13 +359,6 @@ export class ProveedorInfo implements OnInit{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupValidateCuentaContable(event: any) {
-    let prvIndex = this.provDetalleData[0];
-    prvIndex["cuenta_contable_edit"] = event.value;
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value != prvIndex["cuenta_contable"];
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
-
   //changeRegimenFiscal(event: any) {
   //  let prvIndex = this.provDetalleData[0];
   //  const rfisc = this.AllRegFisArray.find((row: any) => row.tokenfiscalRegimenServ_fiscal === event.value);
@@ -392,12 +385,11 @@ export class ProveedorInfo implements OnInit{
     const valid_prv_nombre_comercial = prvIndex["nombre_comercial_edit"] == '' || prvIndex["nombre_comercial_edit"] == prvIndex["nombre_comercial"];
     const valid_prv_sitio_web = prvIndex["sitio_web_edit"] == '' || prvIndex["sitio_web_edit"] == prvIndex["sitio_web"];
     const valid_prvfiscalRegimenServ_fiscal = prvIndex["regimen_fiscal_token_edit"] == '' || prvIndex["regimen_fiscal_token_edit"] == prvIndex["regimen_fiscal_token"];
-    const valid_prv_ccontable = prvIndex["cuenta_contable_edit"] == '' || prvIndex["cuenta_contable_edit"] == prvIndex["cuenta_contable"];
 
-    return (valid_prv_name && valid_prv_frc && valid_prv_id_tax && valid_prv_nombre_comercial && valid_prv_sitio_web && valid_prvfiscalRegimenServ_fiscal && valid_prv_ccontable);
+    return (valid_prv_name && valid_prv_frc && valid_prv_id_tax && valid_prv_nombre_comercial && valid_prv_sitio_web && valid_prvfiscalRegimenServ_fiscal);
   }
 
-  guardaNew_DataPrv(token_cat_proveedores: any, clasificacion: any, subClasificacion: any, rfc_prov: any, tax_id_prov: any, nombre_proveedor_edit: any, nombre_comercial_edit: any, sitio_web_edit: any, regimen_fiscal_token_edit: any, cuenta_contable_edit: any) {
+  guardaNew_DataPrv(token_cat_proveedores: any, clasificacion: any, subClasificacion: any, rfc_prov: any, tax_id_prov: any, nombre_proveedor_edit: any, nombre_comercial_edit: any, sitio_web_edit: any, regimen_fiscal_token_edit: any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -418,8 +410,7 @@ export class ProveedorInfo implements OnInit{
           nombre_proveedor_edit,
           nombre_comercial_edit,
           sitio_web_edit,
-          regimen_fiscal_token_edit,
-          cuenta_contable_edit
+          regimen_fiscal_token_edit
         ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);

@@ -137,9 +137,13 @@
                 }
               }
             </div>
-            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
-              <label for="cuentaContableProd" class="activeInput">Cuenta contable</label>
-              <input id="cuentaContableProd" class="validate" name="cuentaContableProd" type="text" [attr.value]="prVd.cuenta_contable != '' ? prVd.cuenta_contable : ''" (keyup)="keyupValidateCuentaContable($event.target);">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column">
+              <h6 class="title">Cuenta contable (Proveedor)</h6>
+              <h6 class="content">{{prVd.cuenta_contable_prov_numeracion}}</h6>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column">
+              <h6 class="title">Cuenta contable (Anticipos)</h6>
+              <h6 class="content">{{prVd.cuenta_contable_anticipos_numeracion}}</h6>
             </div>
   
             <div class="col-12 row" style="display: flex;justify-content: end;">
@@ -148,7 +152,7 @@
                 [attr.disabled]="validaGeneralesPrv() ? true : null"
                 [attr.aria-disabled]="validaGeneralesPrv() ? true : null"
                 (click)="!validaGeneralesPrv() && guardaNew_DataPrv(prVd.token_proveedor,prVd.clasificacion,prVd.subClasificacionSimple,prVd.rfc_prov_edit,prVd.tax_id_prov,prVd.nombre_proveedor_edit,
-                  prVd.nombre_comercial_edit,prVd.sitio_web_edit,prVd.regimen_fiscal_token_edit,prVd.cuenta_contable_edit);">
+                  prVd.nombre_comercial_edit,prVd.sitio_web_edit,prVd.regimen_fiscal_token_edit);">
                 <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
               </a>
             </div>
