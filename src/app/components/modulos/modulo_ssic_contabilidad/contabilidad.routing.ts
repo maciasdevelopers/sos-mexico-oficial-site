@@ -50,7 +50,7 @@ const sosRutas: Routes = [
     {path:'devengacion_de_servicios',component:ContabilidadOrdenesDevengacionComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'asientos_contables_registro',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'asientos_contables_registro/:token_asiento',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
-    {path:'asientos_contables_consulta/:token_asiento',component:AsientosContablesConsultaComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
+    //{path:'asientos_contables_consulta/:token_asiento',component:AsientosContablesConsultaComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'asientos_contables_configuracion',component:AsientosContablesConfiguracionComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'ejecucion_de_depreciaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
     {path:'ejecucion_de_amortizaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 

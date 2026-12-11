@@ -164,3 +164,13 @@ p {
 .card .row.mb-3:last-child {
   margin-bottom: 0;
 }
+
+.tipo_debe {
+  color: #146c43 !important;
+  font-weight: bold;
+}
+
+.tipo_haber {
+  color: #5c0e0e !important;
+  font-weight: bold;
+}

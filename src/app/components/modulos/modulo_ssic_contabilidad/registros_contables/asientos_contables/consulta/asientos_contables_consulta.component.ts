@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import Swal from 'sweetalert2';
 import {
@@ -10,7 +10,7 @@ import {
 } from '../../../../../../servicios/ssic/asientos-contables.service';
 
 @Component({
-  selector: 'app-asientos-contables-consulta',
+  selector: 'contab_asientos_contables_consulta',
   templateUrl: './asientos_contables_consulta.component.html',
   standalone: false,
   styleUrls: [
@@ -49,17 +49,20 @@ export class AsientosContablesConsultaComponent implements OnInit {
 
   constructor(
     private readonly asientosService: AsientosContablesService,
-    private readonly route: ActivatedRoute,
     private readonly router: Router
   ) {}
 
-  ngOnInit(): void {
-    this.tokenAsiento = this.route.snapshot.paramMap.get('token_asiento');
-    if (!this.tokenAsiento) {
+  @Input() set desglose_info_asiento(valor: string){
+    if (valor) {
+      this.tokenAsiento = valor;
+      this.cargarAsiento(this.tokenAsiento);
+    } else {
       this.errorMensaje = 'No se indicó el asiento que se desea consultar.';
       return;
     }
-    this.cargarAsiento(this.tokenAsiento);
+  }
+
+  ngOnInit(): void {
   }
 
   get diferencia(): number {
@@ -86,6 +89,10 @@ export class AsientosContablesConsultaComponent implements OnInit {
       default:
         return 'info';
     }
+  }
+
+  getClassTipo(tipo: TipoMovimientoAsiento): string {
+    return tipo === 'DEBE' ? 'tipo_debe' : 'tipo_haber';
   }
 
   getSeverityTipo(tipo: TipoMovimientoAsiento): string {
@@ -116,10 +123,6 @@ export class AsientosContablesConsultaComponent implements OnInit {
         });
       }
     });
-  }
-
-  regresar(): void {
-    this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables']);
   }
 
   imprimir(): void {

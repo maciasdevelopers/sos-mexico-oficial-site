@@ -80,6 +80,7 @@
                       <th pResizableColumn pSortableColumn="rfc_client">rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
                       <th pResizableColumn pSortableColumn="tax_id_client">idTax&nbsp;<p-sortIcon field="tax_id_client" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable_anticipos">Cuenta contable de anticipos &nbsp;<p-sortIcon field="cuenta_contable_anticipos" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
                       <th class="ultimo"></th>
                     </tr>
@@ -99,6 +100,7 @@
                       <td>{{clientGen.rfc_client}}</td>
                       <td>{{clientGen.tax_id_client}}</td>
                       <td>{{clientGen.cuenta_contable}}</td>
+                      <td>{{clientGen.cuenta_contable_anticipos}}</td>
                       <td class="ultimo">
                         @if (clientGen.autorizado) {
                           <a class="btn btn_extend text-bg-success rounded-3">
@@ -126,7 +128,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="11" class="text-center py-4">
+                      <td colspan="12" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}
@@ -183,6 +185,7 @@
                       <th pResizableColumn pSortableColumn="rfc_generico">rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
                       <th pResizableColumn pSortableColumn="rfc_client">rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable_anticipos">Cuenta contable de anticipos &nbsp;<p-sortIcon field="cuenta_contable_anticipos" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
                       <th class="ultimo"></th>
                     </tr>
@@ -200,6 +203,7 @@
                       <td>{{clientMx.rfc_generico}}</td>
                       <td>{{clientMx.rfc_client}}</td>
                       <td>{{clientMx.cuenta_contable}}</td>
+                      <td>{{clientMx.cuenta_contable_anticipos}}</td>
                       <td class="ultimo">
                         @if (clientMx.autorizado) {
                           <a class="btn btn_extend text-bg-success rounded-3">
@@ -227,7 +231,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="9" class="text-center py-4">
+                      <td colspan="10" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}
@@ -286,6 +290,7 @@
                       <th pResizableColumn pSortableColumn="rfc_client">rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
                       <th pResizableColumn pSortableColumn="tax_id_client">idTax&nbsp;<p-sortIcon field="tax_id_client" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable_anticipos">Cuenta contable de anticipos &nbsp;<p-sortIcon field="cuenta_contable_anticipos" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
                       <th class="ultimo"></th>
                     </tr>
@@ -305,6 +310,7 @@
                       <td>{{clientExt.rfc_client}}</td>
                       <td>{{clientExt.tax_id_client}}</td>
                       <td>{{clientExt.cuenta_contable}}</td>
+                      <td>{{clientExt.cuenta_contable_anticipos}}</td>
                       <td class="ultimo">
                         @if (clientExt.autorizado) {
                           <a class="btn btn_extend text-bg-success rounded-3">
@@ -332,7 +338,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="11" class="text-center py-4">
+                      <td colspan="12" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}

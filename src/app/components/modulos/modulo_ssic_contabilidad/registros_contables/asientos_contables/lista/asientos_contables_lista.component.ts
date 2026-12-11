@@ -56,6 +56,10 @@ export class AsientosContablesListaComponent implements OnInit {
 
   contVerVentanaRegistro:boolean = false;
   contVerVentanaConfiguracion:boolean = false;
+  
+  contVerVentanaDetalleAsiento:boolean = false;
+  detalleAsientoToken:string = "";
+  detalleAsientoFolio:string = "";
 
   constructor(
     private readonly asientosService: AsientosContablesService,
@@ -129,8 +133,11 @@ export class AsientosContablesListaComponent implements OnInit {
     this.buscarAsientos(1, this.rows);
   }
 
-  verDetalle(token_asiento: string): void {
-    this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables_consulta', token_asiento]);
+  verDetalle(asiento: any): void {
+    this.contVerVentanaDetalleAsiento = true;
+    this.detalleAsientoToken = asiento.token_asiento;
+    this.detalleAsientoFolio = asiento.folio;
+    //this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables_consulta', token_asiento]);
   }
 
   configurarReglas(): void {
