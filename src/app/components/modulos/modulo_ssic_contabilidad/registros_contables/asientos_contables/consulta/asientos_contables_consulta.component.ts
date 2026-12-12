@@ -78,12 +78,25 @@ export class AsientosContablesConsultaComponent implements OnInit {
     return this.asiento?.movimientos || [];
   }
 
+  getClassEstado(estado: EstadoAsiento): string {
+    switch (estado) {
+      case 'BORRADOR':
+        return 'content_warning';
+      case 'AUTORIZADO':
+        return 'content_success';//content_success
+      case 'CANCELADO':
+        return 'content_danger';
+      default:
+        return 'content_info';
+    }
+  }
+
   getSeverityEstado(estado: EstadoAsiento): string {
     switch (estado) {
       case 'BORRADOR':
         return 'warn';
       case 'AUTORIZADO':
-        return 'success';
+        return 'success';//success
       case 'CANCELADO':
         return 'danger';
       default:

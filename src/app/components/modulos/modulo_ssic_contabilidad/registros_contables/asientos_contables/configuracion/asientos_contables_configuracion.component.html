@@ -1,40 +1,112 @@
-<h4>Reglas de contabilización automática</h4>
+<div class="col-12 field_header">
+  <h6 class="title">Reglas de contabilizaci&oacute;n autom&aacute;tica</h6>
+</div>
 
-<p *ngIf="errorMensaje" class="col-12 alert alert-danger" role="alert">
-  {{ errorMensaje }}
-</p>
+@if (errorMensaje) {
+  <p class="col-12 alert alert-danger" role="alert">
+    {{ errorMensaje }}
+  </p>
+}
 
 <div class="col-12 row">
-  <div class="col-12 col-md-4 input-group">
-    <label for="eventoAsiento" class="activeInput">Evento</label>
-    <p-select inputId="eventoAsiento" name="evento" [options]="eventos"
-      [(ngModel)]="evento" optionLabel="label" optionValue="value"
-      (ngModelChange)="cambiarEvento()" placeholder="Seleccione evento"></p-select>
+  <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 input-group">
+    <label for="eventoAsientoContable" class="activeInput">Evento</label>
+    <!--<p-select inputId="eventoAsientoContable" name="eventoAsientoContable" [options]="eventos" optionLabel="label" optionValue="value"
+      (ngChange)="cambiarEvento($event.value);" placeholder="Seleccione evento"
+    ></p-select>-->
+    <p-select 
+      id="eventoAsientoContable" 
+      name="eventoAsientoContable" 
+      [options]="eventos" 
+      optionLabel="label" 
+      optionValue="value" 
+      [filter]="true"
+      [showClear]="true" 
+      [placeholder]="'opt_select' | translate" 
+      class="w-full md:w-56" 
+      (onChange)="cambiarEvento($event.value);">
+      <ng-template let-eventoClicked #selectedItem>
+        <div class="flex items-center gap-2"><div>{{eventoClicked.label}}</div></div>
+      </ng-template>
+      <ng-template let-eventoList #item>
+        <div class="flex items-center gap-2"><div>{{eventoList.label}}</div></div>
+      </ng-template>
+    </p-select>
   </div>
-  <div class="col-12 col-md-3 input-group">
-    <label for="claveRegla" class="activeInput">Clave contable</label>
-    <p-select inputId="claveRegla" name="clave_regla" [options]="clavesDisponibles"
-      [(ngModel)]="clave_regla" optionLabel="label" optionValue="value"
-      placeholder="Seleccione clave"></p-select>
+  <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 input-group">
+    <label for="claveReglaAsientoContable" class="activeInput">Clave contable</label><!--[(ngModel)]="config_asiento_clave_regla"-->
+    <p-select 
+      id="claveReglaAsientoContable" 
+      name="clave_regla" 
+      [options]="clavesDisponibles"
+      optionLabel="label" 
+      optionValue="value" 
+      [filter]="true"
+      [showClear]="true" 
+      [placeholder]="'opt_select' | translate" 
+      class="w-full md:w-56" 
+      (onChange)="cambiarClaveContable($event.value);">
+      <ng-template let-claveClicked #selectedItem>
+        <div class="flex items-center gap-2"><div>{{claveClicked.label}}</div></div>
+      </ng-template>
+      <ng-template let-claveList #item>
+        <div class="flex items-center gap-2"><div>{{claveList.label}}</div></div>
+      </ng-template>
+    </p-select>
   </div>
-  <div class="col-12 col-md-3 input-group">
-    <label for="cuentaRegla" class="activeInput">Cuenta afectable</label>
-    <p-select inputId="cuentaRegla" name="cuenta_token" [options]="cuentas"
-      [(ngModel)]="cuenta_token" optionLabel="label" optionValue="token_cuenta_contable"
-      [filter]="true" filterBy="label" placeholder="Seleccione cuenta"></p-select>
+  <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 input-group">
+    <label for="cuentaReglaAsientoContable" class="activeInput">Cuenta afectable</label><!--[(ngModel)]="config_asiento_cuenta_token"-->
+    <p-select 
+      id="cuentaReglaAsientoContable" 
+      name="cuenta_token" 
+      [options]="cuentas_contables"
+      optionLabel="label" 
+      optionValue="token_cuenta_contable" 
+      [filter]="true"
+      [showClear]="true" 
+      [placeholder]="'opt_select' | translate" 
+      class="w-full md:w-56" 
+      (onChange)="cambiarCuentaAfectable($event.value);">
+      <ng-template let-cuentaClicked #selectedItem>
+        <div class="flex items-center gap-2"><div>{{cuentaClicked.label}}</div></div>
+      </ng-template>
+      <ng-template let-cuentaList #item>
+        <div class="flex items-center gap-2"><div>{{cuentaList.label}}</div></div>
+      </ng-template>
+    </p-select>
   </div>
-  <div class="col-12 col-md-2 input-group">
-    <label for="ladoRegla" class="activeInput">Lado</label>
-    <p-select inputId="ladoRegla" name="lado"
-      [options]="[{label: 'Debe', value: 'DEBE'}, {label: 'Haber', value: 'HABER'}]"
-      [(ngModel)]="lado" optionLabel="label" optionValue="value"></p-select>
+  <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 input-group">
+    <label for="ladoReglaAsientoContable" class="activeInput">Lado</label>
+    <p-select 
+      id="ladoReglaAsientoContable" 
+      name="lado"
+      [options]="[{label: 'Debe', value: 'debe'}, {label: 'Haber', value: 'haber'}]"
+      optionLabel="label" 
+      optionValue="value" 
+      [filter]="true"
+      [showClear]="true" 
+      [placeholder]="'opt_select' | translate" 
+      class="w-full md:w-56" 
+      (onChange)="configuracionLado($event.value);">
+      <ng-template let-ladoClicked #selectedItem>
+        <div class="flex items-center gap-2"><div>{{ladoClicked.label}}</div></div>
+      </ng-template>
+      <ng-template let-ladoList #item>
+        <div class="flex items-center gap-2"><div>{{ladoList.label}}</div></div>
+      </ng-template>
+    </p-select>
   </div>
-  <div class="col-12 d-flex align-items-center gap-2 mb-3">
-    <input id="reglaActiva" name="activo" type="checkbox" [(ngModel)]="activo">
-    <label for="reglaActiva">Regla activa</label>
-    <button pButton type="button" label="Guardar regla" icon="pi pi-save"
-      class="p-button-success" [disabled]="saving || loading"
-      (click)="guardarRegla()"></button>
+  <div class="col-12 form-check form-switch form-check-reverse switch_primario" style="justify-content: flex-start !important;padding-left: 10px !important;">
+    <input class="form-check-input" type="checkbox" [(ngModel)]="configRContModelo.config_asiento_activo">
+    <label class="form-check-label" for="flexSwitchCheckReverse">Mantener esta regla activa</label>
+  </div>
+
+  <div class="col-12" style="display: flex !important;justify-content: end!important;">
+    <button pButton type="button" class="btn btn_extend text-bg-success rounded-3" label="Guardar regla" icon="pi pi-save" [disabled]="saving || loading" 
+      [ngClass]="!validarRegistroConfig ? 'disabled' : ''"
+      [attr.disabled]="!validarRegistroConfig ? true : null"
+      [attr.aria-disabled]="!validarRegistroConfig ? true : null"
+      (click)="validarRegistroConfig && guardarRegla()"></button>
   </div>
 </div>
 

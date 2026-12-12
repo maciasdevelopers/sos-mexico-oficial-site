@@ -92,7 +92,7 @@ export interface ReglaContable {
   evento: string;
   clave_regla: string;
   cuenta_token: string;
-  lado: TipoMovimientoAsiento;
+  lado: string;//TipoMovimientoAsiento
   activo: boolean;
 }
 
@@ -198,6 +198,7 @@ export class AsientosContablesService {
   }
 
   guardarReglaContable(regla: ReglaContable): Observable<ApiResponse> {
+    console.log(regla);
     return this.http.post<ApiResponse>(
       this.url + 'contabilidad_asientos_configuracion_guarda',
       regla

@@ -22,9 +22,14 @@ div.field_header_column{
 div.field_header h6{
   font-size: 0.85rem;
   text-align: left;
+  text-transform: none;
   color: #374151 !important;
   white-space: break-spaces !important;
   font-family: Ubuntu, FontAwesome!important;
+}
+
+div.field_header_mayus h6{
+  text-transform: uppercase!important;
 }
 
 /*div.field_header h6.title{width: max-content;margin: 0!important;margin-right: 3px!important;font-weight: bold!important;}*/
@@ -50,6 +55,46 @@ div.field_header h6.content{
   font-weight: 500;
   color: #1F2937 !important;
   overflow-wrap: anywhere;
+}
+
+div.field_header h6.content_warning{
+  width: max-content;
+  margin: 0!important;
+
+  font-weight: 500;
+  color: #732900 !important;
+  overflow-wrap: anywhere;
+  font-weight: bold!important;
+}
+
+div.field_header h6.content_success{
+  width: max-content;
+  margin: 0!important;
+
+  font-weight: 500;
+  color: #146c43 !important;
+  overflow-wrap: anywhere;
+  font-weight: bold!important;
+}
+
+div.field_header h6.content_danger{
+  width: max-content;
+  margin: 0!important;
+
+  font-weight: 500;
+  color: #5c0e0e !important;
+  overflow-wrap: anywhere;
+  font-weight: bold!important;
+}
+
+div.field_header h6.content_info{
+  width: max-content;
+  margin: 0!important;
+
+  font-weight: 500;
+  color: #010F4E !important;
+  overflow-wrap: anywhere;
+  font-weight: bold!important;
 }
 
 div.field_header_column h6.content{padding-left: 3px!important;}

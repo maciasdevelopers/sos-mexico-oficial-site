@@ -114,6 +114,11 @@
   </div>
 </div>
 
+<p-dialog header="Configurar automatizaci&oacute;n" [(visible)]="contVerVentanaConfiguracion" [modal]="true" [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <cont_asientos_contables_configuracion></cont_asientos_contables_configuracion>
+</p-dialog>
+
 <p-dialog header="Nuevo asiento contable" [(visible)]="contVerVentanaRegistro" [modal]="true" [style]="{ width: '50rem' }"
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   <cont_asientos_contables_registro ></cont_asientos_contables_registro>
@@ -124,9 +129,4 @@
   @if (contVerVentanaDetalleAsiento) {
     <contab_asientos_contables_consulta [desglose_info_asiento]="detalleAsientoToken"></contab_asientos_contables_consulta>
   }
-</p-dialog>
-
-<p-dialog header="Configurar automatizaci&oacute;n" [(visible)]="contVerVentanaConfiguracion" [modal]="true" [style]="{ width: '50rem' }"
-  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <cont_asientos_contables_configuracion></cont_asientos_contables_configuracion>
 </p-dialog>

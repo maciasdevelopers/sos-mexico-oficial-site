@@ -479,6 +479,7 @@ div.p-panel-content-container div.p-panel-content{
 div.p-dialog-mask{
   background-color: rgba(0, 0, 0, 0.3);    
   z-index: 1000!important;
+  z-index: 1101!important;
 }
 
 p-dialog.window_login div.p-dialog-mask{
