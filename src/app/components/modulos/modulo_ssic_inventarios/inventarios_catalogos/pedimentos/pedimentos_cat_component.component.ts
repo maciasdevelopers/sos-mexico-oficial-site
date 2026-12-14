@@ -64,10 +64,10 @@ export class ListaPedimentoEgresosComponent implements OnInit {
 
   constructor(
     private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
-    public validator:ValidatorServService,
-    public pedimServ:PedimentosService,
-    private translate:TranslateService) {
+    private validator:ValidatorServService,
+    private pedimServ:PedimentosService,
+    private translate:TranslateService
+  ) {
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.modelPedim = new pedimentoAngularModelo('','','','','');
       this.modelDetailPedim = new pedimentoDetailAngularModelo('','','','','',[]);

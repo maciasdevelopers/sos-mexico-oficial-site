@@ -2,8 +2,6 @@ import { ChangeDetectorRef, Component, Input, OnChanges, SimpleChanges } from '@
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
-import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 import { ImssService } from '../../../../../../servicios/ssic/imss-service';
 import { aportacionesIMSSModelo } from '../../../../../../modelos/aportacionesIMSSModelo';
 
@@ -61,8 +59,6 @@ export class OpDetalleFactIMSS implements OnChanges{
   constructor(
     private imssServ:ImssService,
     private translate: TranslateService,
-    private sanitizer: DomSanitizer,
-    private userServ: UsuariosService,
     private sentinela: SentinelArkManager,
     private cdRef: ChangeDetectorRef
   ) {

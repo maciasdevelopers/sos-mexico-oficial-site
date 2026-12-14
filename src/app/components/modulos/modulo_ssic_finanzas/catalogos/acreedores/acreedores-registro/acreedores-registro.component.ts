@@ -5,9 +5,6 @@ import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
 import { AcreedoresService } from '../../../../../../servicios/acreedores.service';
-import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
-import emailjs from '@emailjs/browser';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
 
@@ -73,13 +70,10 @@ export class AcreedoresRegistroComponent implements OnInit{
 
   constructor(
     private translate:TranslateService,
-    public validator:ValidatorServService,
-    public acreedServ:AcreedoresService,
-    private _persServ:EmpleadosService,
-    private encryptor:ServEncryptService,
+    private validator:ValidatorServService,
+    private acreedServ:AcreedoresService,
     private relInterna:ComunicacionInternaService,
-    private _regimen:RegimenFiscalService,
-    private fb: FormBuilder
+    private _regimen:RegimenFiscalService
   ){
     this.acreeModelo = new acreedoresModelo("","","","","","","",false,"","","","","","","");
   }

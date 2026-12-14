@@ -7,7 +7,6 @@ import { InterfPais } from '../../../../../../interfaces/interf-pais';
 import { PaisService } from '../../../../../../servicios/ssic/pais.service';
 
 import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma';
 import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
@@ -17,9 +16,7 @@ import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browse
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
-import { InterfMetodoPago } from '../../../../../../interfaces/interf-metodo-pago';
 import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
-import numeral from 'numeral';
 
 import { FormGroup, FormControl, Validators, FormBuilder, NgForm } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
@@ -126,7 +123,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   constructor(
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private dirServ: DireccionesService,
     private _pais: PaisService,
     private _monedasServ: MonedasService,
     private _fpago: FormaPagoService,
@@ -135,7 +131,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     private _regimen: RegimenFiscalService,
     private relInterna: ComunicacionInternaService,
     private fb: FormBuilder,
-    private confirmationService: ConfirmationService,
     private cd: ChangeDetectorRef,
     private messageService: MessageService
   ) {

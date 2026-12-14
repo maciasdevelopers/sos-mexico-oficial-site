@@ -1,9 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { MonedasService } from '../../../../../servicios/monedas.service';
 import { MessageService } from 'primeng/api';
 import numeral from 'numeral';
 
@@ -60,10 +58,9 @@ export class ReclasificacionDesglose {
   constructor(
     public _comprServ: ComprasServService,
     private translate: TranslateService,
-    private relInterna: ComunicacionInternaService,
     public validator: ValidatorServService,
-    private _monedasServ: MonedasService,
-    private primeAlerts: MessageService) {
+    private primeAlerts: MessageService
+  ) {
   }
 
   @Input() set compra_seguimiento_reclasificar(value: string) {

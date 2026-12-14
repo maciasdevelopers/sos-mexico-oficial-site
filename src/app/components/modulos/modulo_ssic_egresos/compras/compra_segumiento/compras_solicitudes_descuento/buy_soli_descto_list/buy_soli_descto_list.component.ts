@@ -2,10 +2,6 @@ import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
 import { ComprasServService } from '../../../../../../../servicios/ssic/compras-serv.service';
-import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../../../servicios/descarga-excel';
-import { FormBuilder } from '@angular/forms';
 
 @Component({
   selector: 'app_interno_egresos_compras_descuentos_solicitudes',
@@ -53,11 +49,7 @@ export class ComprasSolicitudesDeDescuentoComponent implements OnInit, OnDestroy
   constructor(
     private validator:ValidatorServService,
     private _comprServ: ComprasServService,
-    private translate:TranslateService,
-    private relInterna:ComunicacionInternaService,
-    private servXlsx:DescargaExcel,
-    private cd: ChangeDetectorRef, 
-    private fb: FormBuilder
+    private cd: ChangeDetectorRef
   ) {
   }
 

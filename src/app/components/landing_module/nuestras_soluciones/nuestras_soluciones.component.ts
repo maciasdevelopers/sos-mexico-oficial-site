@@ -31,7 +31,7 @@ export class NuestrasSolucionesComponent implements OnInit {
 
   	constructor(
       private renderer:Renderer2,
-      public ServSolucionesService: ServSolucionesService,
+      private ServSolucionesService: ServSolucionesService,
     ) { }
 
   	ngOnInit(): void {

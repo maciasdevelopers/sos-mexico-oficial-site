@@ -5,7 +5,6 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { FormBuilder } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { InterfPagoForma } from '../../../../../../../interfaces/interf-pago-forma';
 import Swal from 'sweetalert2';
@@ -60,7 +59,6 @@ export class ClienteInfoCobro implements OnInit{
     private translate:TranslateService,
     private _clientServ: ClientesService,
     private validator: ValidatorServService,
-    private fb: FormBuilder,
     private cd: ChangeDetectorRef,
     private messageService: MessageService
   ) {

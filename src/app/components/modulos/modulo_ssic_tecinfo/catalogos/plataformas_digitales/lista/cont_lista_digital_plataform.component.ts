@@ -58,12 +58,12 @@ export class ContListaDigitalPlataformComponent implements OnInit {
 
   constructor(
     private monedasServ:MonedasService,
-    private renderer:Renderer2,
     private responsable:EmpleadosService,
     private monedero:MonederoElectService,
     private validator:ValidatorServService,
     private translate:TranslateService,
-    private encryptor:ServEncryptService) {
+    private encryptor:ServEncryptService
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.perfMonElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');;
     this.txtMonedaMonedero = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';

@@ -1,8 +1,5 @@
 import { Component, OnInit, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID, ChangeDetectorRef, effect } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { Chart } from 'chart.js/auto';
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
-import { SessionContextService } from '../../../../servicios/session-context';
 
 interface SeccionOrdenCobro {
   id: string;
@@ -46,10 +43,9 @@ interface SeccionOrdenCobro {
 export class ListaOrdenesCobroComponent {
 
   constructor(
-    private translate: TranslateService,
-    private sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef) {
+    private cd: ChangeDetectorRef
+  ) {
   }
 
   readonly secciones: [SeccionOrdenCobro, ...SeccionOrdenCobro[]] = [

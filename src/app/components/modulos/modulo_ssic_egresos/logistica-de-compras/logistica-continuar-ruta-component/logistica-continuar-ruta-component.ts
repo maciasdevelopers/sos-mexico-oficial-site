@@ -1,10 +1,8 @@
 import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
 import { LogisticaService } from '../../../../../servicios/ssic/logistica-service';
 import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { logisticaCompraModelo } from '../../../../../modelos/logistica/logisticaCompraModelo';
 import Swal from 'sweetalert2';
 import { NgxFileDropEntry, FileSystemFileEntry } from 'ngx-file-drop';
@@ -12,8 +10,6 @@ import { ConnectableObservable, Subscription } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
-import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
-import { MonedasService } from '../../../../../servicios/monedas.service';
 
 export interface ArticuloAsignado {
   id_transb_art: number;
@@ -157,15 +153,11 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   constructor(
     private logisticaService: LogisticaService,
     private validator: ValidatorServService,
-    private _comprServ: ComprasServService,
     private translate: TranslateService,
     private relInterna: ComunicacionInternaService,
-    private servXlsx: DescargaExcel,
+    private fb: FormBuilder,
     private cd: ChangeDetectorRef,
-    private primeAlerts: MessageService,
-    private _monedasServ: MonedasService,
-    private cfdiServ: CFDIService,
-    private fb: FormBuilder
+    private primeAlerts: MessageService
   ) {
     this.phoneForm[0] = this.fb.group({
       telefono: ['', [Validators.required]]

@@ -48,7 +48,7 @@ export class OpDetalleFactAnticipo implements OnChanges{
     private prov_serv: ProveedoresService,
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
-    private cdRef: ChangeDetectorRef
+    private cd: ChangeDetectorRef
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
   }

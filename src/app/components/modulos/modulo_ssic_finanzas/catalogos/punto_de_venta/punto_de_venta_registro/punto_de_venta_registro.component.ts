@@ -9,7 +9,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
 
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
 import { Subject, takeUntil } from 'rxjs';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
@@ -82,8 +81,6 @@ export class PuntoVentaRegistroComponent implements OnInit {
   private destruir$ = new Subject<void>();
 
   constructor(
-    private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
     private relInterna:ComunicacionInternaService,
     private estabServ:EstablecimientosService,
     private employServ:EmpleadosService,
@@ -91,7 +88,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
     private cuentaBan:CuentbancService,
     private monedero:MonederoElectService,
     private deviceService:DispositivosServService,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     public encryptor:ServEncryptService,
     private translate:TranslateService,
     public pvserv:PuntoVentaService,

@@ -3,9 +3,6 @@ import { DeclaracionesService } from '../../../../../../servicios/ssic/declaraci
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import Swal from 'sweetalert2';
-import { SessionContextService } from '../../../../../../servicios/session-context';
-import { DomSanitizer } from '@angular/platform-browser';
-import numeral from 'numeral';
 import { declaracionesModelo } from '../../../../../../modelos/declaraciones/declaracionesModelo';
 
 @Component({
@@ -53,8 +50,6 @@ export class OpDetalleFactImpFed implements OnChanges{
   constructor(
     private decla_serv:DeclaracionesService,
     private translate: TranslateService,
-    private sanitizer: DomSanitizer,
-    private sessionContext: SessionContextService,
     private sentinela: SentinelArkManager,
     private cdRef: ChangeDetectorRef
   ) {

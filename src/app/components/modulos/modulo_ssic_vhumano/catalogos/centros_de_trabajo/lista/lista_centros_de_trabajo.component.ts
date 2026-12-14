@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { CentrosTrabajoService } from '../../../../../../servicios/ssic/centros-trabajo-service';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { centroTrabajoModelo } from '../../../../../../modelos/centroTrabajoModelo';
@@ -75,13 +74,11 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
     private ctraserv: CentrosTrabajoService,
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private dirServ: DireccionesService,
     private servXlsx: DescargaExcel,
     private primeAlerts: MessageService,
     private relInterna: ComunicacionInternaService,
     private estabServ: EstablecimientosService,
     private imssRiesgAct: CatalogoActividadesRiesgoIMSS,
-    private confirmationService: ConfirmationService,
     private fb: FormBuilder
   ) {
     this.cTrabBajaModel = new ctraBajaModelo('', '', '');

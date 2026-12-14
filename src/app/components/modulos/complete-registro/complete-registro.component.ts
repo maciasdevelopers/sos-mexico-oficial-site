@@ -1,6 +1,5 @@
 import { Component,OnInit,ViewChild,ElementRef,Renderer2} from '@angular/core';
-import { EmpresasServService } from '../../../servicios/ssic/empresas-serv.service'; 
-import { TranslateService } from '@ngx-translate/core';
+import { EmpresasServService } from '../../../servicios/ssic/empresas-serv.service';
 
 @Component({
   selector: 'app-complete-registro',
@@ -11,9 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class CompleteRegistroComponent implements OnInit {
   arrayEmpresa:any = [];
   constructor(
-    private renderer:Renderer2,
-    public empService:EmpresasServService,
-    private translate:TranslateService
+    private empService:EmpresasServService,
   ) {
   }
 

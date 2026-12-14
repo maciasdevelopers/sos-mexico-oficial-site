@@ -1,12 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { Usuarios } from '../../../../modelos/Usuarios';
-import { global } from '../../../../servicios/global_ssic';
-import { TranslateService } from '@ngx-translate/core';
-import { ServNavSuperiorService } from '../../../../servicios/ssic/serv-nav-superior.service';
-import { Router } from '@angular/router';
-//import { getMessaging, getToken, onMessage } from "firebase/messaging";
-//const messaging = getMessaging();
 import { Subject, takeUntil } from 'rxjs';
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
 
@@ -49,9 +43,6 @@ export class DispersionNominasComponent implements OnInit {
   private destruir$ = new Subject<void>();
 
   constructor(
-    private translate: TranslateService,
-    private navSupServ: ServNavSuperiorService,
-    private routerr: Router,
     private relInterna: ComunicacionInternaService,
     private sentinela: SentinelArkManager
   ) {

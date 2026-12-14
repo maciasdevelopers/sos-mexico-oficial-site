@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, input, NgZone, OnInit, output } from '@angular/core';
+import { ChangeDetectorRef, Component, input, output } from '@angular/core';
 import { provDocFiscalModelo } from '../../../../../../modelos/proveedores/provDocFiscalModelo';
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
@@ -53,8 +53,6 @@ export class ProveedorInfoDocFiscales {
   public viewConstanciaContratos: boolean = false;
 
   constructor(
-    //private renderer: Renderer2,
-    private ngZone: NgZone,
     private sanitizer:DomSanitizer,
     private translate:TranslateService,
     private proveedorServ: ProveedoresService,

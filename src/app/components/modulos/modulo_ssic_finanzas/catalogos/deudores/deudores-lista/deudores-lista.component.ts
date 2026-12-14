@@ -84,10 +84,8 @@ export class DeudoresListaComponent implements OnInit{
 
   constructor(
     private translate:TranslateService,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     public deudorServ:DeudoresService,
-    private _persServ:EmpleadosService,
-    private encryptor:ServEncryptService,
     private relInterna:ComunicacionInternaService,
     private servXlsx:DescargaExcel,
     private _regimen:RegimenFiscalService,

@@ -62,8 +62,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
     private sentinela: SentinelArkManager,
     private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef, 
-    private primeAlerts: MessageService
+    private cd: ChangeDetectorRef
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();

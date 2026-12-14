@@ -71,8 +71,8 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
   private destruir$ = new Subject<void>();
 
   constructor(
-    public validator: ValidatorServService,
-    public actFijo: ActFijosService,
+    private validator: ValidatorServService,
+    private actFijo: ActFijosService,
     private servXlsx: DescargaExcel,
     private translate: TranslateService,
     private cd: ChangeDetectorRef

@@ -64,7 +64,7 @@ export class EstadoMovimientosFinancierosDeudorComponent implements OnInit {
 
   constructor(
     private sentinela: SentinelArkManager,
-    public deudorServ:DeudoresService,
+    private deudorServ:DeudoresService,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private servXlsx: DescargaExcel,

@@ -75,7 +75,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   private destruir$ = new Subject<void>();
 
   constructor(
-    public reem_serv: SSICReembolsosService,
+    private reem_serv: SSICReembolsosService,
     private validator: ValidatorServService,
     private translate: TranslateService,
     private relInterna: ComunicacionInternaService,

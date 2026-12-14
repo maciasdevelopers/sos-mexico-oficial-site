@@ -1,6 +1,5 @@
 import { Component, input, output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder } from '@angular/forms';
-import { DireccionesService } from '../../../../../../../servicios/ssic/direcciones.service';
 import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
@@ -51,19 +50,9 @@ export class ClienteInfoContactos {
   contactoActualizado = output<void>();
 
   constructor(
-    //private renderer: Renderer2,
-    //private dirServ:DireccionesService,
-    //private _pais:PaisService,
-    //private _servicioServ:ServiciosService,
-    //private monedasServ: MonedasService,
-    //private _fpago: FormaPagoService,
-    //private sanitizer:DomSanitizer,
     private translate:TranslateService,
     private _clientServ: ClientesService,
     private validator: ValidatorServService,
-    //private _monedasServ: MonedasService,
-    //private _regimen:RegimenFiscalService,
-    private fb: FormBuilder,
     private messageService: MessageService
   ) {
     this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);

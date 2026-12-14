@@ -25,7 +25,9 @@ export class AppsComplementariasComponent implements OnInit, OnDestroy {
   locationError: string | null = null;
   selectedFile: File | null = null;
 
-  constructor(private relojService: RelojChecadorService) { }
+  constructor(
+    private relojService: RelojChecadorService
+  ) { }
 
   ngOnInit(): void {
     this.startClock();

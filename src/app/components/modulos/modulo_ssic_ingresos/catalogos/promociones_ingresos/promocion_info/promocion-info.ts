@@ -69,7 +69,6 @@ export class PromocionInfo {
 
   constructor(
     private fb: FormBuilder,
-    private renderer: Renderer2,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _promoServ: PromocionesService

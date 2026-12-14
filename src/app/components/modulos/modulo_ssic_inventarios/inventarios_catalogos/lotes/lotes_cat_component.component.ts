@@ -64,10 +64,10 @@ export class CatalogoLoteInventComponent implements OnInit {
 
   constructor(
     private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
-    public validator:ValidatorServService,
-    public loteServ:LotesServService,
-    private translate:TranslateService) {
+    private validator:ValidatorServService,
+    private loteServ:LotesServService,
+    private translate:TranslateService
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelLote = new loteAngularModelo('','','','');
     this.modelLoteDetail = new loteDetailAngularModelo('','','','',[]);

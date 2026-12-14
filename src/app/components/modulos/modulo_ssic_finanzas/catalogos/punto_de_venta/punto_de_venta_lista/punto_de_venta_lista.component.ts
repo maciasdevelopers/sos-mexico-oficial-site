@@ -2,9 +2,7 @@ import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Render
 import { PuntoVentaService } from '../../../../../../servicios/punto-venta.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import Swal from 'sweetalert2';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Table } from 'primeng/table';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
@@ -58,14 +56,11 @@ export class PuntoVentaListaComponent implements OnInit {
   @ViewChild('listpVentaTable') table_pv!: Table;
 
   constructor(
-    private monedasServ:MonedasService,
-    private renderer:Renderer2,
     private pvserv:PuntoVentaService,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private servXlsx:DescargaExcel,
     private relInterna:ComunicacionInternaService,
-    private encryptor:ServEncryptService,
     private cd: ChangeDetectorRef
   ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");

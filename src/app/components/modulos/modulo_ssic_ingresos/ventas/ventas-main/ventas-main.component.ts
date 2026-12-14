@@ -1,16 +1,4 @@
 import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@angular/core';
-import { MonedasService } from '../../../../../servicios/monedas.service';
-import { VentasServService } from '../../../../../servicios/ssic/ventas-serv.service';
-import { Usuarios } from '../../../../../modelos/Usuarios';
-import { DomSanitizer } from '@angular/platform-browser';
-import { UbicacionServService } from '../../../../../servicios/ssic/ubicacion-serv.service';
-import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ClientesService } from '../../../../../servicios/ssic/clientes.service';
-import { BancosServService } from '../../../../../servicios/ssic/bancos-serv.service';
-import { MonederoElectService } from '../../../../../servicios/ssic/monedero-elect.service';
-import { TranslateService } from '@ngx-translate/core';
-//import * as JSpdf from 'jspdf';
 
 @Component({
   selector: 'app-ventas-main',
@@ -42,23 +30,10 @@ import { TranslateService } from '@ngx-translate/core';
     './ventas-main.component.css'],
 })
 export class VentasMainComponent implements OnInit {
-  public usuario: Usuarios;
   seccion_ventas:string = 'app_interno_egresos_ventas_lista';
   menu_barra_superior:any = [];
 
-  constructor(
-    private renderer:Renderer2,
-    private sanitizer:DomSanitizer,
-    private monedasServ:MonedasService,
-    private _ventServ: VentasServService,
-    private ubicaServ: UbicacionServService,
-    private _cajServ: CajaServService,
-    private bancos:BancosServService,
-    private monedero:MonederoElectService,
-    private validator:ValidatorServService,
-    private translate:TranslateService,
-    public _clientServ: ClientesService) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+  constructor() {
   }
   ngOnInit(): void {
     this.listarBarraMenu();

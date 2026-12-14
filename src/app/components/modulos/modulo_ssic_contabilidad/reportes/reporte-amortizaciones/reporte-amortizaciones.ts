@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 
 @Component({
   selector: 'app-reporte-amortizaciones',
@@ -30,7 +29,6 @@ export class ReporteAmortizaciones implements OnInit {
   searchFields: string[] = ['folio', 'concepto'];
 
   constructor(
-    public validator: ValidatorServService,
     private servXlsx: DescargaExcel
   ) {}
 

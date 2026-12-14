@@ -1,7 +1,6 @@
 //import { Component, OnInit } from '@angular/core';
 import { ChangeDetectorRef, Component,OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import { DescuentosService } from '../../../../../../servicios/ssic/descuentos.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
@@ -59,7 +58,6 @@ export class ListaDescuentosIngresosComponent implements OnInit {
   constructor(
     private _descServ: DescuentosService,
     private validator:ValidatorServService,
-    private encryptor:ServEncryptService,
     private translate:TranslateService,
     private cd: ChangeDetectorRef
   ) {

@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { CatSatServService } from '../../../../servicios/ssic/cat-sat-serv.service';
 import { ActFijosService } from '../../../../servicios/ssic/act-fijos.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
@@ -57,9 +56,8 @@ export class RegistroFamActivosFijosComponent implements OnInit{
   public view_form_reg_act_fijo:boolean = true;
 
   constructor(
-    public validator:ValidatorServService,
-    public _catSat: CatSatServService,
-    public _actFijo: ActFijosService,
+    private validator:ValidatorServService,
+    private _actFijo: ActFijosService,
     private primeAlerts: MessageService,
     private translate:TranslateService
   ){

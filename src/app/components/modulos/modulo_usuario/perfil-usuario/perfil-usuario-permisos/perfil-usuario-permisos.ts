@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
@@ -43,7 +42,6 @@ export class PerfilUsuarioPermisos implements OnInit{
   public popUpReject: string = "";
 
   constructor(
-    private validator: ValidatorServService,
     private translate: TranslateService,
     private primeAlerts: MessageService,
     private confirmationService: ConfirmationService,

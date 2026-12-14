@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { subscribe } from 'diagnostics_channel';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';

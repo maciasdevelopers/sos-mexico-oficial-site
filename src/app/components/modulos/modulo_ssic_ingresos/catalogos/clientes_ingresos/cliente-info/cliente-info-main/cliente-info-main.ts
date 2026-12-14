@@ -9,7 +9,6 @@ import { PhoneNumberUtil, PhoneNumberFormat } from 'google-libphonenumber';
 import Swal from 'sweetalert2';
 import { InterfUmedida } from '../../../../../../../interfaces/interf-umedida';
 import { InterfPais } from '../../../../../../../interfaces/interf-pais';
-import { MessageService } from 'primeng/api';
 import { ListaPreciosServiceService } from '../../../../../../../servicios/ssic/lista-precios-service.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
@@ -80,9 +79,7 @@ export class ClientesInfo implements OnInit{
     private validator: ValidatorServService,
     private _regimen:RegimenFiscalService,
     private fb: FormBuilder,
-    private precServ:ListaPreciosServiceService,
-    private cd: ChangeDetectorRef,
-    private messageService: MessageService
+    private precServ:ListaPreciosServiceService
   ) {
     this.formInsideData = this.fb.group({
       phone: ['', [Validators.required]],

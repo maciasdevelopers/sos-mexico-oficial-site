@@ -21,8 +21,8 @@ export class ProductosCategoriasComponent implements OnInit {
   constructor(
     private _clasifServ:ClasificacionService, 
     private validator:ValidatorServService,
-    private translate:TranslateService,
-    private messageService: MessageService){
+    private translate:TranslateService
+  ){
   }
 
   ngOnInit(): void {

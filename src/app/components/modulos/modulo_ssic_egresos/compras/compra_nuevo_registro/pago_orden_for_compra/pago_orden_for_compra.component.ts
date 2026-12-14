@@ -107,8 +107,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     private sessionContext: SessionContextService,
     private sentinela: SentinelArkManager,
     private provSer: ProveedoresService,
-    private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef
+    private relInterna: ComunicacionInternaService
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();

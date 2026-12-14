@@ -41,7 +41,7 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
     private sessionContext: SessionContextService,
     private empService: EmpresasServService,
     private userRoleService: UserRoleService,
-    public router: Router
+    private router: Router
   ) {}
 
   ngOnInit(): void {

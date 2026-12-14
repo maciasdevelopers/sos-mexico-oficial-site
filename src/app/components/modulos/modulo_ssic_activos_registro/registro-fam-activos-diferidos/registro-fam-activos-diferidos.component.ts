@@ -1,12 +1,8 @@
 import { NgForm,ReactiveFormsModule } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { CatSatServService } from '../../../../servicios/ssic/cat-sat-serv.service';
 import { ActIntangiblesService } from '../../../../servicios/ssic/act-intangibles.service';
 import { activoIntangibleAngularModelo } from '../../../../modelos/activoIntangibleAngularModelo';
-import { ProveedoresService } from '../../../../servicios/proveedores.service';
-import { CFDIService } from '../../../../servicios/xml/cfdi.service';
-import { ServEncryptService } from '../../../../servicios/ssic/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
@@ -44,13 +40,9 @@ export class RegistroFamActivosDiferidosComponent implements OnInit {
   amortizacion_periodos:any = [];
 
   constructor(
-    public validator:ValidatorServService,
-    public encryptor:ServEncryptService,
-    public _catSat: CatSatServService,
-    public _intanServ:ActIntangiblesService,
-    public _usoCFDI:CFDIService,
-    private translate:TranslateService,
-    public _provServ: ProveedoresService
+    private validator:ValidatorServService,
+    private _intanServ:ActIntangiblesService,
+    private translate:TranslateService
   ) {
     this.modeloActIntangible = new activoIntangibleAngularModelo('','','','','','','','','','','');
   }

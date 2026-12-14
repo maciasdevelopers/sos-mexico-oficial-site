@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FedEstMunService } from '../../../../../servicios/ssic/fed-est-mun-service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { FormBuilder, NgForm } from '@angular/forms';
@@ -61,10 +60,9 @@ export class FederacionEstadosMunicipios implements OnInit {
   constructor(
     private fedEstMunServ:FedEstMunService,
     private validator:ValidatorServService,
-    private relInterna:ComunicacionInternaService,
     private translate:TranslateService,
-    private servXlsx:DescargaExcel,
-    private fb: FormBuilder) {
+    private servXlsx:DescargaExcel
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelFedEstMun = new estadosMunicipiosModelo('','','','');
     this.modelDetFedEstMun = new estadosMunicipiosModelo('','','','');

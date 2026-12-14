@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
-import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
 import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
@@ -7,7 +6,6 @@ import { MonederoElectService } from '../../../../../servicios/ssic/monedero-ele
 import { MonedasService } from '../../../../../servicios/monedas.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { SessionContextService } from '../../../../../servicios/session-context';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
@@ -101,7 +99,6 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
   public filespayOrder: NgxFileDropEntry[] = [];
 
   constructor(
-    private ordenDisper: NominaDispersionService,
     private ordenPago: OrdenPagoService,
     private _cajServ: CajaServService,
     private cuentaBan: CuentbancService,
@@ -109,7 +106,6 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
     private _monedasServ: MonedasService,
     private validator: ValidatorServService,
     private translate: TranslateService,
-    private sentinela: SentinelArkManager,
     private sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef

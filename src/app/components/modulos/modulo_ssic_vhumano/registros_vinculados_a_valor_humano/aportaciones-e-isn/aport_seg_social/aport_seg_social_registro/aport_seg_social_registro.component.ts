@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { DireccionesService } from '../../../../../../../servicios/ssic/direcciones.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
 import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
 import { FormBuilder, NgForm } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import Swal from 'sweetalert2';
-import { NominaService } from '../../../../../../../servicios/ssic/nomina-service';
 import { CentrosTrabajoService } from '../../../../../../../servicios/ssic/centros-trabajo-service';
 import { aportacionesIMSSModelo } from '../../../../../../../modelos/aportacionesIMSSModelo';
 import { ImssService } from '../../../../../../../servicios/ssic/imss-service';
@@ -64,14 +62,11 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
   public filesAporSSOCIAL: NgxFileDropEntry[] = [];
 
   constructor(
-    private dirServ:DireccionesService,
     private translate:TranslateService,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
-    private nominaServ:NominaService,
     private imssServ:ImssService,
-    private ctraserv:CentrosTrabajoService,
-    private fb: FormBuilder
+    private ctraserv:CentrosTrabajoService
   ) { 
     this.modelIMSSAport = new aportacionesIMSSModelo('','','','','','','','','','','','','','0','0','0','0','');
   }

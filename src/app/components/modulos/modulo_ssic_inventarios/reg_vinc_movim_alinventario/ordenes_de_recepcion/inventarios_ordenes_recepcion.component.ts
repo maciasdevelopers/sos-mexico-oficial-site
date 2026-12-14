@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { DireccionesService } from '../../../../../servicios/ssic/direcciones.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
@@ -64,7 +63,6 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
 
   constructor(
     private recepcionServ: OrdenesRecepcionService,
-    private _almService:DireccionesService,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private actFijo: ActFijosService,

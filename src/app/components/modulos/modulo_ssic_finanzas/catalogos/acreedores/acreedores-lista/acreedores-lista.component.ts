@@ -5,14 +5,9 @@ import { AcreedoresService } from '../../../../../../servicios/acreedores.servic
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { acreedoresModelo } from '../../../../../../modelos/acreedoresModelo';
 import Swal from 'sweetalert2';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
-import emailjs from '@emailjs/browser';
-import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { Table } from 'primeng/table';
-import { Workbook } from "exceljs";
-import * as fs from "file-saver";
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
 
@@ -100,10 +95,8 @@ export class AcreedoresListaComponent implements OnInit{
 
   constructor(
     private translate:TranslateService,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     public acreedServ:AcreedoresService,
-    private encryptor:ServEncryptService,
-    private _persServ:EmpleadosService,
     private relInterna:ComunicacionInternaService,
     private servXlsx:DescargaExcel,
     private _regimen:RegimenFiscalService,

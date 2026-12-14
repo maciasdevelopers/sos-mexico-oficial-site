@@ -29,7 +29,7 @@ export class PerfilUsuarioEmpresas implements OnInit{
 
   constructor(
     private cd: ChangeDetectorRef,
-    public sessionContext: SessionContextService,
+    private sessionContext: SessionContextService,
     private empService: EmpresasServService
   ) {
   }

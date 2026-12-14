@@ -5,7 +5,6 @@ import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
 import '../../../../../../assets/js/zxcvbn.js';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { PaisService } from '../../../../../servicios/ssic/pais.service';
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
 import { CargaPaginaService } from '../../../../../servicios/carga-pagina.service';
 import { SessionContextService } from '../../../../../servicios/session-context';
@@ -75,9 +74,8 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     private validator:ValidatorServService,
     private sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
-    public _pais:PaisService,
     private loadPageServ: CargaPaginaService,
-    public proveedorServ: ProveedoresService,
+    private proveedorServ: ProveedoresService,
     private cd: ChangeDetectorRef
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();

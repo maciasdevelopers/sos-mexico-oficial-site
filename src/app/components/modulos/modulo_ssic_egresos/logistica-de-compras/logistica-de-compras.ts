@@ -1,16 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { Usuarios } from '../../../../modelos/Usuarios';
-import { Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { OrdenesProduccionService } from '../../../../servicios/logistica/ordenes-produccion.service';
-import { DomSanitizer } from '@angular/platform-browser';
-import Swal from 'sweetalert2';
-import { ComprasServService } from '../../../../servicios/ssic/compras-serv.service';
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../servicios/descarga-excel';
-import { FormBuilder } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
 import { LogisticaService } from '../../../../servicios/ssic/logistica-service';
 
@@ -64,13 +54,9 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
 
   constructor(
     private validator:ValidatorServService,
-    private _comprServ: ComprasServService,
     private logisticServ: LogisticaService,
-    private translate:TranslateService,
     private relInterna:ComunicacionInternaService,
-    private servXlsx:DescargaExcel,
-    private cd: ChangeDetectorRef, 
-    private fb: FormBuilder
+    private cd: ChangeDetectorRef
   ) {
   }
 

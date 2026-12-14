@@ -3,18 +3,14 @@ import { nominaModelo } from '../../../../../../modelos/nominas/nominaModelo';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
 import { NominaService } from '../../../../../../servicios/ssic/nomina-service';
-import { response } from 'express';
 import { CentrosTrabajoService } from '../../../../../../servicios/ssic/centros-trabajo-service';
 import { nominaTotalesModelo } from '../../../../../../modelos/nominas/nominaTotalesModelo';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
 import numeral from 'numeral';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import * as ExcelJS from 'exceljs';
 import { NgxIndexedDBService } from 'ngx-indexed-db';
 
@@ -84,13 +80,9 @@ export class NuevoReporteNomina implements OnInit{
     private validator:ValidatorServService,
     private trab_serv:EmpleadosService,
     private nominaServ:NominaService,
-    private dirServ:DireccionesService,
     private primeAlerts: MessageService,
-    private _regimen:RegimenFiscalService,
     private relInterna:ComunicacionInternaService,
     private _monedasServ: MonedasService,
-    private servXlsx:DescargaExcel,
-    private confirmationService: ConfirmationService,
     private cd: ChangeDetectorRef, 
     private indexEd: NgxIndexedDBService
   ){

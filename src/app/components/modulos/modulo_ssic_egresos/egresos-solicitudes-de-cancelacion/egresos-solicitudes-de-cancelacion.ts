@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
-import { DescargaExcel } from '../../../../servicios/descarga-excel';
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
 import { Usuarios } from '../../../../modelos/Usuarios';
 import { EgresosCancelacionesService } from '../../../../servicios/ssic/egresos-cancelaciones-service';
@@ -57,7 +56,6 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
     private validator: ValidatorServService,
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
-    private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");

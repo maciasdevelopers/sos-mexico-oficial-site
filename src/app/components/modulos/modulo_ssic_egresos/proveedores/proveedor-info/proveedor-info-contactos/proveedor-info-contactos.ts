@@ -69,46 +69,12 @@ export class ProveedorInfoContactos {
   public viewTelefonoContModal: boolean = false;
 
   //contacto
-  //nuevoRegistro = { apellidoPaterno: '', apellidoMaterno: '', nombres: '', area: '', cargo: '' };
-  //nuevo_contacto_form: any = [{ "paterno": "", "materno": "", "nombre": "", "area": "", "cargo": "", "emails": "", "telefonos": "" }];
-
-  //public personal_contacto_paterno: string = "";
-  //public personal_contacto_materno: string = "";
-  //public personal_contacto_nombres: string = "";
-  //public personal_contacto_area: string = "";
-  //public personal_contacto_cargo: string = "";
-  //personal_contacto_email_lista: any = [];
-
-  //public provContactoRegistNewPhoneEtiqueta: string = "";
-  //public provContactoRegistNewPhoneNumero: string = "";
-  //public provContactoRegistNewPhoneExtension: string = "";
-  //personal_contacto_telefono_lista: any = [];
-
-  //nuevoContactoPhone: string = "";
-  //nuevoContactoEmails: string = "";
-
-  //contactoSeleccionadoPhone: string = "";
-  //contactoSeleccionadoEmails: string = "";
-  //separateDialCode = false;
-  ////CountryISO = CountryISO.Mexico;
-  ////preferredCountries: CountryISO[] = [CountryISO.Mexico, CountryISO.UnitedStates];
-  ////formInsideData: FormGroup;
-  //public view_bool_deleted_catalogos: boolean = false;
-  //catClientEliminados: any = [];
-  //public txtEtiquetaPersonal: string = "";
-  //public txtPhonePersonalAll: string = "";
-  //public txtPhoneExtPersonal: string = "";
-  //public txtMailPersonalClient_reg: string = "";
-  //existingPhoneNumber: string = '+1234567890';
-
   contactoProvActualizado = output<void>();
 
   constructor(
     private validator: ValidatorServService,
     private proveedorServ: ProveedoresService,
-    private translate: TranslateService,
-    private fb: FormBuilder,
-    private cd: ChangeDetectorRef
+    private translate: TranslateService
   ) {
     this.modeloContactoProv = new provDatosContactoModelo('','','','','','',[],'','','',[]);
   }

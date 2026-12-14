@@ -70,7 +70,7 @@ export class DeudoresRegistroComponent implements OnInit{
 
   constructor(
     private translate:TranslateService,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     public deudorServ:DeudoresService,
     private _persServ:EmpleadosService,
     private encryptor:ServEncryptService,

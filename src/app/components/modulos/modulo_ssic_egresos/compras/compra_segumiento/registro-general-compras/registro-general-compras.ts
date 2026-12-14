@@ -70,8 +70,7 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
     private translate:TranslateService,
     private relInterna:ComunicacionInternaService,
     private servXlsx:DescargaExcel,
-    private cd: ChangeDetectorRef, 
-    private fb: FormBuilder
+    private cd: ChangeDetectorRef
   ) {
     this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
   }

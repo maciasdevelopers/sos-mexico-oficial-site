@@ -1,11 +1,8 @@
 import { ChangeDetectorRef, Component, input, OnInit, output } from '@angular/core';
 import { DireccionesService } from '../../../../../../../servicios/ssic/direcciones.service';
-import { PaisService } from '../../../../../../../servicios/ssic/pais.service';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
 import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
 import { TranslateService } from '@ngx-translate/core';
-import { FormBuilder } from '@angular/forms';
-import { MessageService } from 'primeng/api';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -43,9 +40,7 @@ export class ClienteInfoLocation implements OnInit{
     private translate:TranslateService,
     private _clientServ: ClientesService,
     private validator: ValidatorServService,
-    private fb: FormBuilder,
-    private cd: ChangeDetectorRef,
-    private messageService: MessageService
+    private cd: ChangeDetectorRef
   ) {
   }
 

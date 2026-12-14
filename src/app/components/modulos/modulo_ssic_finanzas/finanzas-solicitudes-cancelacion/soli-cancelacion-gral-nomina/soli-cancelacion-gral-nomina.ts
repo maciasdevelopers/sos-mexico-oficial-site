@@ -1,8 +1,6 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
 import { FNZSSoliCancelacionService } from '../../../../../servicios/ssic/finanzas/fnzssoli-cancelacion-service';
@@ -48,9 +46,8 @@ export class SoliCancelacionGralNomina implements OnInit{
     private fnzsSoliCanServ: FNZSSoliCancelacionService,
     private validator: ValidatorServService,
     private translate: TranslateService,
-    private sentinela: SentinelArkManager,
-    private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef) {
+    private relInterna: ComunicacionInternaService
+  ) {
   }
 
   @Input() set SoliCancelacion(value: string) {

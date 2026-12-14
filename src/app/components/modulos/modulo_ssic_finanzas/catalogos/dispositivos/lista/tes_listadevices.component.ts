@@ -71,7 +71,8 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     private relInterna:ComunicacionInternaService,
     private encryptor:ServEncryptService,
     private cd: ChangeDetectorRef,
-    private translate:TranslateService) {
+    private translate:TranslateService
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.dispositiv = new dispositivosAngularModelo('','','','','','','','');
   }

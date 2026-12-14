@@ -9,7 +9,6 @@ import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manage
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { MessageService } from 'primeng/api';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 
 @Component({
@@ -66,8 +65,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     private sentinela: SentinelArkManager,
     private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef, 
-    private primeAlerts: MessageService
+    private cd: ChangeDetectorRef
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();

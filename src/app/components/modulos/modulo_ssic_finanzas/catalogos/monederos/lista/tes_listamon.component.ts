@@ -79,7 +79,6 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
 
   constructor(
     private monedasServ:MonedasService,
-    private renderer:Renderer2,
     private responsable:EmpleadosService,
     private monedero:MonederoElectService,
     private validator:ValidatorServService,
@@ -90,7 +89,8 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
     private servXlsx:DescargaExcel,
     private encryptor:ServEncryptService,
     private cd: ChangeDetectorRef,
-    private fb: FormBuilder) {
+    private fb: FormBuilder
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.monderoElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');;
     this.infoForm = this.fb.group({

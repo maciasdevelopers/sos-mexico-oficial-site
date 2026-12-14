@@ -49,7 +49,7 @@ export class ReporteDeContabilidad implements OnInit{
   constructor(
     private reportes_cont_serv:ContabilidadReportesService,
     private sentinela: SentinelArkManager,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     private translate:TranslateService,
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef,

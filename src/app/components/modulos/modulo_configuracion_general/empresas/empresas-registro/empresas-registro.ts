@@ -95,10 +95,10 @@ export class ConfigGralEmpresasRegistroComponent implements OnInit{
   @ViewChild('frmAddEmp') formAddEmp!: NgForm;
   public decisionEditNombre:boolean = false;
   constructor(
-    public validator:ValidatorServService,
-    public emp_serv:EmpresasServService,
+    private validator:ValidatorServService,
+    private emp_serv:EmpresasServService,
     private translate:TranslateService,
-    public _pais:PaisService,
+    private _pais:PaisService,
     private _regimen:RegimenFiscalService
     ) { 
       this.empModelo = new empRfcTipoModelo("","","","","","","","","");

@@ -7,7 +7,6 @@ import { PaisService } from "../../../../../../../servicios/ssic/pais.service";
 import { MonedasService } from "../../../../../../../servicios/monedas.service";
 import { InterfPagoForma } from "../../../../../../../interfaces/interf-pago-forma";
 import { FormaPagoService } from "../../../../../../../servicios/ssic/forma-pago.service";
-import { MetodoPagoServService } from "../../../../../../../servicios/ssic/metodo-pago-serv.service";
 import { ValidatorServService } from "../../../../../../../servicios/validator-serv.service";
 import { TranslateService } from "@ngx-translate/core";
 import { clienteModelo } from "../../../../../../../modelos/clientes/clienteModelo";
@@ -113,18 +112,15 @@ export class AltaClienteExtComponent implements OnInit {
   @ViewChild('popOverPhone') popOverPhone!: Popover;
 
   constructor(
-    public renderer: Renderer2,
-    public _fcobro: FormaPagoService,
-    public _metPago: MetodoPagoServService,
+    private _fcobro: FormaPagoService,
     private translate: TranslateService,
     private validator: ValidatorServService,
     private _client: ClientesService,
-    public _pais: PaisService,
-    public _monedasServ: MonedasService,
+    private _pais: PaisService,
+    private _monedasServ: MonedasService,
     private _regimen: RegimenFiscalService,
     private sanitizer: DomSanitizer,
     private fb: FormBuilder,
-    private confirmationService: ConfirmationService,
     private precServ:ListaPreciosServiceService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef,

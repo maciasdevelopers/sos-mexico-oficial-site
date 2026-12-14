@@ -1,7 +1,6 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, HostListener, AfterViewInit, ViewEncapsulation, Input } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 import { SsicComisionesService } from '../../../../../../servicios/ssic/ssic-comisiones.service';
 
@@ -39,10 +38,10 @@ export class GerenciaComisionesDetalleComponent implements OnInit {
   arrayComisionDetalle: any = [];
   public folio_comision: string = "";
   options = {};
+  
   constructor(
     private sentinela: SentinelArkManager,
     private comi_serv: SsicComisionesService,
-    private translate: TranslateService,
     private act_rute: ActivatedRoute
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();

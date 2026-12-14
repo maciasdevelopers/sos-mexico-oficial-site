@@ -5,13 +5,9 @@ import { ValidatorServService } from '../../../../../servicios/validator-serv.se
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { NominaService } from '../../../../../servicios/ssic/nomina-service';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
-import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
 import { MonedasService } from '../../../../../servicios/monedas.service';
 import Swal from 'sweetalert2';
-import { nominaTotalesModelo } from '../../../../../modelos/nominas/nominaTotalesModelo';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
-import { SessionContextService } from '../../../../../servicios/session-context';
 import { Subject, takeUntil } from 'rxjs';
 import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCancelacionModelo';
 import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
@@ -71,27 +67,6 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
 
   //Factura CFDI (XML)
 
-  //public resultXml: string = '';
-  //correcto
-  //cfdi:Comprobante
-  //dataCFDI_comprobante:any = [];
-  //dataCFDIRelacionados:any = [];
-  //cfdi:Comprobante//cfdi:Emisor
-  //public dataCFDI_emisor_Rfc: string = '';
-  //dataCFDIEmisor:any = [];
-  //cfdi:Comprobante//cfdi:Receptor
-  //public dataCFDI_receptor_Rfc: string = '';
-  //dataCFDIReceptor:any = [];
-  //cfdi:Comprobante//cfdi:Conceptos
-  //dataCFDI_conceptos:any = [];
-  //cfdi:Comprobante//cfdi:nomina
-  //dataCFDI_nomina:any = [];
-  //cfdi:Comprobante//cfdi:Complemento
-  //dataCFDIComplemento:any = [];
-
-  //public dataCFDI_complemento_UUID: string = '';
-  //public dataCFDI_complemento_SelloCFD: string = '';
-
   public nomina_window_cancelacion:boolean = false;
   public viewNewCancelacionForm:boolean = false;
   public modelSoliCancelacion: solicitudCancelacionModelo;
@@ -99,13 +74,10 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
   constructor(
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private primeAlerts: MessageService,
     private relInterna: ComunicacionInternaService,
     private nominaServ: NominaService,
     private sentinela: SentinelArkManager,
-    private cfdiServ: CFDIService,
     private vhumCancelServ: VhumanoCancelacionesService,
-    private sessionContext: SessionContextService,
     private _monedasServ: MonedasService,
     private cd: ChangeDetectorRef,
     private servXlsx: DescargaExcel

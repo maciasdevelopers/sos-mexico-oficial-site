@@ -3,8 +3,6 @@ import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { ProductosService } from '../../../../../servicios/ssic/productos.service';
 import { ActFijosService } from '../../../../../servicios/ssic/act-fijos.service';
-import { TranslateService } from '@ngx-translate/core';
-import { MessageService } from 'primeng/api';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
@@ -60,8 +58,6 @@ export class InventKardexComponent implements OnInit, OnDestroy {
   constructor(
     private validator:ValidatorServService,
     private actFijo: ActFijosService,
-    private translate: TranslateService,
-    private primeAlerts: MessageService,
     private productoServ: ProductosService,
     private cd: ChangeDetectorRef
   ) { 

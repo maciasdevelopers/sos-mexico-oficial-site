@@ -87,7 +87,7 @@ export class DeclaracionesListaComponent implements OnInit{
     private fb: FormBuilder,
     private decla_serv:DeclaracionesService,
     private sentinela: SentinelArkManager,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     private _catImp: ImpuestosServService,
     private translate:TranslateService,
     private servXlsx: DescargaExcel,

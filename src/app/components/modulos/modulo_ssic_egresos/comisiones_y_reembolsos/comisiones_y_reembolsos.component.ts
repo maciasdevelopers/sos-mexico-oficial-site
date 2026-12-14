@@ -1,14 +1,9 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input} from "@angular/core";
-import { TranslateService } from '@ngx-translate/core';
 import '../../../../../assets/js/zxcvbn.js';
-// To use Html5Qrcode (more info below)
-//<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { SentinelArkManager } from "../../../../servicios/sentinel-ark-manager.js";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
 import { ComunicacionInternaService } from "../../../../servicios/comunicacion-interna.service.js";
-declare var zxcvbn:any;
-//import { getMessaging, getToken, onMessage } from "firebase/messaging";
-//const messaging = getMessaging();  
+
 @Component({
   selector: 'app_comisiones_y_reembolsos',
   templateUrl: './comisiones_y_reembolsos.component.html',
@@ -44,7 +39,6 @@ export class ComisionesYReembolsosComponent implements OnInit {
   public identidad: any;
 
   constructor(
-    private translate:TranslateService,
     private relInterna: ComunicacionInternaService,
     private sentinela: SentinelArkManager
   ) {

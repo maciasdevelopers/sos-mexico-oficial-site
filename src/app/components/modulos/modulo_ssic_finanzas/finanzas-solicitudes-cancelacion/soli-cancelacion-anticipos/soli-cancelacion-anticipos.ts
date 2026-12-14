@@ -47,8 +47,8 @@ export class SoliCancelacionAnticipos implements OnInit{
     private fnzsSoliCanServ: FNZSSoliCancelacionService,
     private validator: ValidatorServService,
     private translate: TranslateService,
-    private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef) {
+    private relInterna: ComunicacionInternaService
+  ) {
   }
 
   @Input() set SoliCancelacion(value: string) {

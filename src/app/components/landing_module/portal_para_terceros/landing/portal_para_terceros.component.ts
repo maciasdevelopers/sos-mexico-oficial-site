@@ -1,15 +1,11 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input} from "@angular/core";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
-import { ValidatorServService } from "../../../../servicios/validator-serv.service";
-import { UniMedServService } from "../../../../servicios/uni-med-serv.service";
 import { InterfPais } from "../../../../interfaces/interf-pais.js";
 import { PaisService } from "../../../../servicios/ssic/pais.service";
-import { TranslateService } from '@ngx-translate/core';
 import { MonedasService } from "../../../../servicios/monedas.service";
 import { InterfPagoForma } from "../../../../interfaces/interf-pago-forma";
 import { FormaPagoService } from "../../../../servicios/ssic/forma-pago.service";
 import { passwordsAngularModelo } from "../../../../modelos/passwordsAngularModelo";
-import { ServEncryptService } from "../../../../servicios/ssic/serv-encrypt.service";
 import "../../../../../assets/js/zxcvbn.js";
 
 @Component({
@@ -130,14 +126,12 @@ export class PortalParaTercerosComponent implements OnInit {
   arraYpais: InterfPais[] = [];
   arrayMonedas:any = [];
   arraYFormaPago: InterfPagoForma[] = [];
+  
   constructor(
-    public validator:ValidatorServService,
-    public _medidasCat:UniMedServService,
-    public _pais:PaisService,
-    public _monedasServ: MonedasService,
-    public _fpago: FormaPagoService,
-    private translate:TranslateService,
-    public encryptor:ServEncryptService) {
+    private _pais:PaisService,
+    private _monedasServ: MonedasService,
+    private _fpago: FormaPagoService
+  ) {
     this.token_firebase_web = "";
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.contras = new passwordsAngularModelo("","","");

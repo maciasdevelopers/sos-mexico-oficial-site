@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Render
 import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
 import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
 import { cuentasModelo } from '../../../../../../modelos/cuentasModelo';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
 import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
@@ -95,20 +94,19 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
 
   constructor(
     public monedasServ:MonedasService,
-    private renderer:Renderer2,
     public cuentaBan:CuentbancService,
     public bancos:BancosServService,
     public cajaServ:CajaServService,
-    private dirServ:DireccionesService,
     public responsable:EmpleadosService,
     public monedero:MonederoElectService,
     public dispositivo:DispositivosServService,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
     private translate:TranslateService,
     private cd: ChangeDetectorRef,
     private primeAlerts: MessageService,
-    public encryptor:ServEncryptService) {
+    public encryptor:ServEncryptService
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.cuentaBanc = new cuentasModelo('','','','','','','','','','','','',false,false,false,'');
     this.txtMonedaCuenta = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';

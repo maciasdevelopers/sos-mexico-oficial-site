@@ -1,19 +1,14 @@
 import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
-import { cuentasModelo } from '../../../../../../modelos/cuentasModelo';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import Swal from 'sweetalert2';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-//<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { Table } from 'primeng/table';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'fnzs_cuentas_bancarias_catalogo',
@@ -61,15 +56,12 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   @ViewChild('listCuentBanc') table_cbank!: Table;
   
   constructor(
-    private bancos:BancosServService,
-    private monedasServ:MonedasService,
     private cuentaBan:CuentbancService,
     private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
     private translate:TranslateService,
     private servXlsx:DescargaExcel,
     private encryptor:ServEncryptService,
-    private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");

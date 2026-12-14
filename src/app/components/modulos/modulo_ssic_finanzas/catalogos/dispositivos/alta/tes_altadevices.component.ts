@@ -4,7 +4,6 @@ import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.ser
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import Swal from 'sweetalert2';
 import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
 import { DispositivosServService } from '../../../../../../servicios/ssic/dispositivos-serv.service';
@@ -57,8 +56,8 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
     private dispositivo:DispositivosServService,
     private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
-    private translate:TranslateService,
-    private encryptor:ServEncryptService) {
+    private translate:TranslateService
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.dispositiv = new dispositivosAngularModelo('','','','','','','','');
   }

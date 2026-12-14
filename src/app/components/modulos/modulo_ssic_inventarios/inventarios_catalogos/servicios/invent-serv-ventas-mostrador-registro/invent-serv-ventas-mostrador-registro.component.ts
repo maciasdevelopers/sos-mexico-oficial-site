@@ -1,18 +1,13 @@
-import { NgForm,ReactiveFormsModule } from '@angular/forms';
-import { FormControl,FormGroup,Validators } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { ClasificacionService } from '../../../../../../servicios/ssic/clasificacion.service';
-import { CatSatServService } from '../../../../../../servicios/ssic/cat-sat-serv.service';
 import { UniMedServService } from '../../../../../../servicios/uni-med-serv.service';
 import { ServiciosService } from '../../../../../../servicios/ssic/servicios.service';
 import { servicioAngularModelo } from '../../../../../../modelos/servicioAngularModelo';
 import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 
@@ -49,7 +44,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/comunica
 })
 
 export class InventServVentasMostradorRegistroComponent implements OnInit {
-  public usuario: Usuarios;
+  private usuario: Usuarios;
   catalogoMonedasApi:any = [];
 
   public modelServ: servicioAngularModelo;
@@ -71,18 +66,14 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
   @ViewChild('buscaClaveSat') buscaClaveSat: ElementRef = {} as ElementRef;
 
   constructor(
-    private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
-    public validator:ValidatorServService,
-    public encryptor:ServEncryptService,
-    public _catSat: CatSatServService,
-    public _clasifServ: ClasificacionService,
-    public _servicioServ:ServiciosService,
-    public uni_med:UniMedServService,
+    private validator:ValidatorServService,
+    private _clasifServ: ClasificacionService,
+    private _servicioServ:ServiciosService,
+    private uni_med:UniMedServService,
     private relInterna: ComunicacionInternaService,
     private translate:TranslateService,
     private _monedasServ: MonedasService,
-    public _provServ: ProveedoresService) {
+    private _provServ: ProveedoresService) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
     this.validateServ = false;

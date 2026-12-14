@@ -54,7 +54,6 @@ export class AltaDescuentosIngresosComponent implements OnInit {
   @ViewChild('buscaClaveSat') buscaClaveSat: ElementRef = {} as ElementRef;
 
   constructor(
-    private renderer: Renderer2,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _descServ: DescuentosService) {

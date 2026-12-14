@@ -4,9 +4,7 @@ import { NgxFileDropEntry } from 'ngx-file-drop';
 import { AcreedoresService } from '../../../../../../servicios/acreedores.service';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
 import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
 import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
@@ -15,8 +13,6 @@ import { DeudoresService } from '../../../../../../servicios/deudores.service';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
 import { OrdenPagoService } from '../../../../../../servicios/ssic/orden-pago.service';
-import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { SessionContextService } from '../../../../../../servicios/session-context';
 
 @Component({
@@ -112,7 +108,6 @@ export class OpAcreeRegMovim implements OnInit{
     private relInterna: ComunicacionInternaService,
     private validator: ValidatorServService,
     private translate: TranslateService,
-    private sentinela: SentinelArkManager,
     private _cajServ: CajaServService,
     private cuentaBan: CuentbancService,
     private monedero: MonederoElectService,
@@ -120,7 +115,6 @@ export class OpAcreeRegMovim implements OnInit{
     private sessionContext: SessionContextService,
     private deudorServ: DeudoresService,
     private ordenPago: OrdenPagoService,
-    private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
   }

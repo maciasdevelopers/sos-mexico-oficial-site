@@ -10,10 +10,6 @@ import numeral from 'numeral';
 import { TranslateService } from '@ngx-translate/core';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { Subject } from 'rxjs';
-import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
-import { solicitudCancelacionModelo } from '../../../../../../modelos/solicitudCancelacionModelo';
 
 @Component({
   selector: 'finanzas_op_anticipos_list_autorizar',
@@ -80,7 +76,6 @@ export class OpAnticiposListAutorizar implements OnInit{
     private cuentaBan:CuentbancService,
     private monedero:MonederoElectService,
     private translate:TranslateService,
-    private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ){
   }

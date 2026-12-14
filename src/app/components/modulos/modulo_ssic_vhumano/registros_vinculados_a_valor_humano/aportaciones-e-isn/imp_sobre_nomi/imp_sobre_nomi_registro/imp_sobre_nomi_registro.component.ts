@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { DireccionesService } from '../../../../../../../servicios/ssic/direcciones.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
 import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
@@ -55,14 +54,13 @@ export class IsnRegistroComponent implements OnInit {
   public ImpNominaAnexosNames: any = [];
   public docsImpNominaAnexos: any[] = [];
   public filesImpNomina: NgxFileDropEntry[] = [];
+
   constructor(
-    private dirServ: DireccionesService,
     private translate: TranslateService,
     public validator: ValidatorServService,
     private relInterna: ComunicacionInternaService,
     private nominaServ: NominaService,
-    private fedEstMunServ: FedEstMunService,
-    private fb: FormBuilder
+    private fedEstMunServ: FedEstMunService
   ) {
     this.modelNominaImp = new nominaImpuestoModelo('', '', '', '', '', '', '', '', '', '', '', 2, 0, 0, 0, 0, 0, 0, '0.00', 0, 0, 0, 0, 0, 0, 0, 0, '');
   }

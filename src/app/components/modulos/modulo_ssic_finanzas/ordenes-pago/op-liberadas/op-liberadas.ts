@@ -67,58 +67,6 @@ export class OpLiberadas implements OnInit, OnDestroy {
 
   private destruir$ = new Subject<void>();
 
-  ////anticipos proveedor  
-  //ordenes_pago_anticipo_total: number = 0;
-  //search_prv_saldos_a_favor: any = [];
-  //public aplica_anticipo_a_proveedor: string = "No";
-  //proveedorAnticipos: any = [];
-  //proveedorAnticipoTotal: number = 0;
-  //proveedorAnticipoTotalFormat: string = "";
-  //proveedorAnticipoaplicado: number = 0;
-  //proveedorAnticipoRestanteFormat: string = "";
-
-  ////lista cajas registradas
-  //search_cajas_registradas: any = [];
-  //listaCajasRegistradas: any = [];
-  ////lista cuentas bancarias
-  //search_cuentas_bancarias: any = [];
-  //listaCuentasBancarias: any = [];
-  ////monederos
-  //search_cuentas_monedero_electronico: any = [];
-  //listaCuentasMonederoElectronico: any = [];
-  ////monedas
-  //catalogo_monedas_api: any = [];
-  //monedas_acree_pago = null;
-  //public emp_moneda_code: string = "";
-  //public emp_moneda_decimales: string = "";
-  //public pay_order_moneda_code: string = "";
-  //public pay_order_moneda_decimales: number = 0;
-
-
-  ////toggle rows
-  //expandedRowsOrdenesLib: { [s: string]: boolean } = {};
-  ////pago masivo
-  //pay_order_moneda_opcion = null;
-  //ordenes_pago_listaProceso_prv_saldos_a_favor: any = [];
-  //public pay_order_fecha_contabilizacion: string = "";
-  //public pay_order_importe: number = 0;
-  //public pay_importe: number = 0;
-  //public pay_order_tipo_cambio: number = 1.00;
-  //public pay_order_forma_pago: string = "";
-  //public pay_order_observacion: string = "";
-  //public ordPayAnexosNames: any = [];
-  //public docsOrdPayAnexos: any[] = [];
-  //public filespayOrder: NgxFileDropEntry[] = [];
-
-  ////old data
-  //public orden_pago_simple_form: boolean = false;
-  //ordenes_pago_listaProceso_prv_token: string = "";
-  //ordenes_pago_listaProceso_prv_name: string = "";
-
-  ////nomina seleccionada 
-  //public orden_pago_nomina_efectivo_form: boolean = false;
-  //public orden_pago_nomina_especie_form: boolean = false;
-
   @ViewChild('formAddPagoNuevo') formAddPagoNuevo!: NgForm;
   @ViewChild('formRegistroPagoNominaEF') formRegistroPagoNominaEF!: NgForm;
   @ViewChild('formRegistroPagoESNomina') formRegistroPagoESNomina!: NgForm;
@@ -130,7 +78,8 @@ export class OpLiberadas implements OnInit, OnDestroy {
     private sentinela: SentinelArkManager,
     private relInterna: ComunicacionInternaService,
     private servXlsx: DescargaExcel,
-    private cd: ChangeDetectorRef) {
+    private cd: ChangeDetectorRef
+  ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
@@ -141,22 +90,12 @@ export class OpLiberadas implements OnInit, OnDestroy {
     this.getRespuestaPagoRealizado();
     this.getRespuestaDeudoresMovimientos();
     this.getRespuestaOrdSeccionModule();
-    //this.emp_moneda_code = this.sessionContext.empresa_data?.e_moneda_code;
-    //this.emp_moneda_decimales = this.sessionContext.empresa_data?.e_moneda_decimales;
-    //console.log(this.emp_moneda_code + " " + this.emp_moneda_decimales);
 
     this.searchPagoLiberadas = ['id', 'token_ordenPago', 'folio_ordenPago', 'fecha_contabilizacion_doc_anterior', 'fecha_contabilizacion_orden_pago', 'fecha_registro', 'orden_bloqueada', 'autorizacion_pay', 'autorizacion_pay_text',
       'fecha_autorizacion_pay', 'factura_relacionada_typo', 'factura_relacionada_token', 'factura_relacionada_string', 'orden_emisor_emp', 'orden_emisor_personal_token', 'orden_emisor_personal_folio', 'orden_emisor_personal_nombre',
       'orden_emisor_personal_nombre_comercial', 'importe_total_inicial_simple', 'orden_moneda_inicial_name', 'importe_total_inicial', 'importe_autorizado_inicial_simple', 'orden_moneda_inicial_autorizada_tkn',
       'orden_moneda_inicial_autorizada_name', 'importe_autorizado_inicial_format', 'importe_autorizado_final_simple', 'importe_autorizado_final', 'orden_moneda_final_autorizada_name', 'importe_restante', 'importe_restante_format',
       'importe_por_pagar', 'debe_simple', 'debe_format', 'pago_anticipado', 'status_pago', 'status_pago_date', 'empresa', 'comprador', 'open_inside', 'detail_orden', 'autorizacion_proceso', 'lista_pagos_realizados'];
-
-    /*this.search_cajas_registradas = ['caja_folio', 'caja_alias', 'establecimiento', 'salDoCaja', 'select_for_pagos', 'token_caja'];
-    this.search_cuentas_bancarias = ['select_for_pagos', 'folio_cuenta', 'banco_clave', 'banco_nombre_comercial', 'token_cuenta', 'cuenta_bancaria', 'cuenta_view', 'cuenta_time', 'saldo_cuenta_format'];
-    this.search_cuentas_monedero_electronico = ['select_for_pagos', 'token_cuentaMon', 'folio_cuenta', 'monedero', 'cuenta_frontend', 'saldo_cuenta_format'];
-    this.search_prv_saldos_a_favor = ['select_for_pagos', 'fecha_de_registro', 'fecha_aplicacion', 'monto_real_format', 'tipo_cambio'];
-    this.searchPagolistaProceso = ['id', 'folio_ordenPago', 'orden_emisor_personal_nombre', 'orden_emisor_emp', 'factura_relacionada_string', 'importe_total_inicial', 'importe_autorizado_inicial_format',
-      'importe_autorizado_final', 'importe_restante_format'];*/
   }
 
   apagarVentanaGeneralPagos(){

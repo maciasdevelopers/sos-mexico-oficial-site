@@ -1,22 +1,13 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
 import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
-import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma';
 import { InterfUmedida } from '../../../../../../interfaces/interf-umedida';
 import { InterfPais } from '../../../../../../interfaces/interf-pais';
 import Swal from 'sweetalert2';
-import numeral from 'numeral';
-import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
-import { global } from '../../../../../../servicios/global_ssic';
 import { PhoneNumberFormat, PhoneNumberUtil } from 'google-libphonenumber';
 
 @Component({
@@ -79,14 +70,9 @@ export class ProveedorInfo implements OnInit{
 
   constructor(
     private validator: ValidatorServService,
-    private dirServ: DireccionesService,
-    private monedasServ: MonedasService,
-    private formaPagoServ: FormaPagoService,
-    private sanitizer: DomSanitizer,
     private proveedorServ: ProveedoresService,
     private translate: TranslateService,
     private fiscalRegimenServ: RegimenFiscalService,
-    private relInterna: ComunicacionInternaService,
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {

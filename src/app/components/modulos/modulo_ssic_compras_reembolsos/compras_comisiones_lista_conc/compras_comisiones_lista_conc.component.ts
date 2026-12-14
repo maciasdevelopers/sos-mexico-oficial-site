@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
 import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { SsicComisionesService } from '../../../../servicios/ssic/ssic-comisiones.service';
-import { EmpresasServService } from '../../../../servicios/ssic/empresas-serv.service';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
 import { DireccionesService } from "../../../../servicios/ssic/direcciones.service";
 import { MonedasService } from "../../../../servicios/monedas.service";
@@ -109,8 +108,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
 
   constructor(
     private sentinela:SentinelArkManager,
-    public empServ: EmpresasServService,
-    public comi_serv: SsicComisionesService,
+    private comi_serv: SsicComisionesService,
     private translate:TranslateService,
     private validator:ValidatorServService,
     private dirServ:DireccionesService,

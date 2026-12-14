@@ -55,7 +55,7 @@ export class CompraDevolucionSolicitudComponent implements OnInit{
   constructor(
     public _comprServ: ComprasServService,
     private translate:TranslateService,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     public _almService:DireccionesService,
     private estabServ:EstablecimientosService,
   ){}

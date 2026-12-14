@@ -55,7 +55,6 @@ export class AltaPromocionesIngresosComponent implements OnInit {
     { tipo_desc_view: 'Periodo Determinado',  tipo_desc_db: "pDeterminado" },
   ];
   constructor(
-    private renderer: Renderer2,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _promoServ: PromocionesService

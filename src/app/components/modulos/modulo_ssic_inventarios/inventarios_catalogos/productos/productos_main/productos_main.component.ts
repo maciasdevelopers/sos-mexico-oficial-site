@@ -3,7 +3,6 @@ import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ProductosService } from '../../../../../../servicios/ssic/productos.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 //import * as XLSX from "xlsx";
 import { productoAngularModelo } from '../../../../../../modelos/productoAngularModelo';
@@ -110,7 +109,6 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   private destruir$ = new Subject<void>();
 
   constructor(
-    private sanitizer:DomSanitizer,
     private translate:TranslateService,
     private productoServ: ProductosService,
     private relInterna:ComunicacionInternaService,
@@ -120,8 +118,8 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     private validator:ValidatorServService,
     private _medidasCat:UniMedServService,
     private servXlsx:DescargaExcel,
-    private cd: ChangeDetectorRef,
-    private renderer: Renderer2) {
+    private cd: ChangeDetectorRef
+  ) {
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.modelProd = new productoAngularModelo('','','','','','','','','',0,0,'','','','','','','',false,false,false,'',0,'','','','',[]);
   }

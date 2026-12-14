@@ -57,7 +57,6 @@ export class ListaGastoEgresosComponent implements OnInit {
 
   constructor(
     private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
     private validator:ValidatorServService,
     private gastoServ:GastosService,
     private translate:TranslateService) {

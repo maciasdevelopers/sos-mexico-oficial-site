@@ -1,16 +1,4 @@
 import { Component, OnInit, ViewChild, ElementRef, Renderer2} from '@angular/core';
-import { global } from "../../../../../../servicios/global_ssic"; 
-import { InterfMonedas } from '../../../../../../interfaces/interf-monedas';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { VentasServService } from '../../../../../../servicios/ssic/ventas-serv.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { UbicacionServService } from '../../../../../../servicios/ssic/ubicacion-serv.service';
-import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service'; 
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service'; 
-import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
-import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
-import numeral from 'numeral';
-import Swal from 'sweetalert2';
 
 @Component({
   selector: 'ingresos_ventas_lista_general',
@@ -39,15 +27,7 @@ import Swal from 'sweetalert2';
 })
 export class ListaGeneralVentasIngresosComponent implements OnInit {
 
-  constructor(private renderer:Renderer2,
-    public monedasServ:MonedasService,
-    public _ventServ: VentasServService,
-    public ubicaServ: UbicacionServService,
-    public _cajServ: CajaServService,
-    public bancos:BancosServService,
-    public validator:ValidatorServService,
-    public _clientServ: ClientesService
-  ) {
+  constructor() {
   }
 
   ngOnInit(): void {

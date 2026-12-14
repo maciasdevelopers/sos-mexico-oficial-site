@@ -4,7 +4,6 @@ import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.ser
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import Swal from 'sweetalert2';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
@@ -63,7 +62,6 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
 
   constructor(
     private monedasServ:MonedasService,
-    private renderer:Renderer2,
     private cuentaBan:CuentbancService,
     private cajaServ:CajaServService,
     private responsable:EmpleadosService,
@@ -71,8 +69,8 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
     private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
     private translate:TranslateService,
-    private cd: ChangeDetectorRef,
-    private encryptor:ServEncryptService) {
+    private cd: ChangeDetectorRef
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.monderoElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');
     this.txtMonedaMonedero = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';

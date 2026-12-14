@@ -2,10 +2,8 @@ import { NgForm,ReactiveFormsModule } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { LotesServService } from '../../../../../servicios/ssic/lotes-serv.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { UniMedServService, UnidadMedida } from '../../../../../servicios/uni-med-serv.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
@@ -61,11 +59,8 @@ export class UnidadesMedidaComponent implements OnInit {
   public new_u_medida_sat_vinculo:string = "";
 
   constructor(
-    private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
-    public validator:ValidatorServService,
-    public loteServ:LotesServService,
-    public uni_med:UniMedServService,
+    private validator:ValidatorServService,
+    private uni_med:UniMedServService,
     private translate:TranslateService) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }

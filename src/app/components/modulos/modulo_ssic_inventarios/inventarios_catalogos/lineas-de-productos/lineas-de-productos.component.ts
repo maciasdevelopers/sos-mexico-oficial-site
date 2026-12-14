@@ -1,11 +1,6 @@
 import { NgForm,ReactiveFormsModule } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { LotesServService } from '../../../../../servicios/ssic/lotes-serv.service';
-import { TranslateService } from '@ngx-translate/core';
-import { DomSanitizer } from '@angular/platform-browser';
-//<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
   selector: 'app-lineas-de-productos',
@@ -44,12 +39,7 @@ export class LineasDeProductosComponent implements OnInit {
   @ViewChild('formRegistroLote') formLoteReg!: NgForm;
   public usuario: Usuarios;
 
-  constructor(
-    private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
-    public validator:ValidatorServService,
-    public loteServ:LotesServService,
-    private translate:TranslateService) {
+  constructor() {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 

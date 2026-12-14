@@ -42,7 +42,10 @@ export class InventServVentasMostradorListaComponent implements OnInit {
   buscarServTrueMostrador:any;
   listaServTrueMostrador:any = [];
 
-  constructor(private translate:TranslateService,private relInterna:ComunicacionInternaService,public _servicioServ:ServiciosService) {
+  constructor(
+    private translate:TranslateService,
+    private relInterna:ComunicacionInternaService,
+    private _servicioServ:ServiciosService) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 

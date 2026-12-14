@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { centroTrabajoModelo } from '../../../../../../modelos/centroTrabajoModelo';
@@ -59,10 +58,8 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
     private ctraserv: CentrosTrabajoService,
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private dirServ: DireccionesService,
     private primeAlerts: MessageService,
     private relInterna: ComunicacionInternaService,
-    private confirmationService: ConfirmationService,
     private imssRiesgAct: CatalogoActividadesRiesgoIMSS,
     private estabServ: EstablecimientosService,
   ) {

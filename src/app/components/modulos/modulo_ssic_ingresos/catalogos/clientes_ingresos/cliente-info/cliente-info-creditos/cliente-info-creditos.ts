@@ -4,7 +4,6 @@ import { MonedasService } from '../../../../../../../servicios/monedas.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { MessageService } from 'primeng/api';
 import { FormGroup } from '@angular/forms';
 
 @Component({
@@ -42,8 +41,7 @@ export class ClienteInfoCreditos implements OnInit{
     private _clientServ: ClientesService,
     private validator: ValidatorServService,
     private _monedasServ: MonedasService,
-    private cd: ChangeDetectorRef,
-    private messageService: MessageService
+    private cd: ChangeDetectorRef
   ) {
   }
 

@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { descuentosAngularModelo } from '../../../../../../modelos/descuentosAngularModelo';
 import { DescuentosService } from '../../../../../../servicios/ssic/descuentos.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
 import { InterfServicios } from '../../../../../../interfaces/intef-servicios';
 import Swal from 'sweetalert2';
@@ -78,7 +77,6 @@ export class DescuentoInfo implements OnInit{
     private fb: FormBuilder,
     private _descServ: DescuentosService,
     private validator:ValidatorServService,
-    private encryptor:ServEncryptService,
     private translate:TranslateService,
     private cd: ChangeDetectorRef
   ) {

@@ -42,7 +42,7 @@ export class PerfilEmpresaComponent implements OnInit {
   empresa_detail_info: any = [];
 
   constructor(
-    public emp_serv: EmpresasServService,
+    private emp_serv: EmpresasServService,
     private sentinela: SentinelArkManager,
     private sessionContext: SessionContextService,
     private translate: TranslateService,

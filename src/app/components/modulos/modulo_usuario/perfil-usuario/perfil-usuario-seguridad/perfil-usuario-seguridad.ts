@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
@@ -57,14 +56,10 @@ export class PerfilUsuarioSeguridad implements OnInit{
 
   constructor(
     private validator: ValidatorServService,
-    private encryptor: ServEncryptService,
     private sentinela: SentinelArkManager,
-    //private routerr: Router,
     private translate: TranslateService,
     private primeAlerts: MessageService,
-    private confirmationService: ConfirmationService,
-    //private relInterna: ComunicacionInternaService,
-    //private mensajes: NotificacionesService
+    private confirmationService: ConfirmationService
   ) {
     this.contras = new passwordsAngularModelo('', '', '');
     //this.contras = new passwordsAngularModelo('', '', '');

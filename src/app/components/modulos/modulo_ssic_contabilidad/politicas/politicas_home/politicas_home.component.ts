@@ -1,7 +1,5 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input } from "@angular/core";
 import { Usuarios } from "../../../../../modelos/Usuarios";
-import { FormaPagoService } from "../../../../../servicios/ssic/forma-pago.service";
-import { MetodoPagoServService } from "../../../../../servicios/ssic/metodo-pago-serv.service";
 
 @Component({
   selector: 'contab_seccion_polit_home',
@@ -34,11 +32,7 @@ export class ContabilidadPoliticasHomeComponent implements OnInit {
   options = {};
   public usuario: Usuarios;
 
-  constructor(
-    public renderer: Renderer2,
-    public _fpago: FormaPagoService,
-    public _metPago: MetodoPagoServService
-  ) {
+  constructor() {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 

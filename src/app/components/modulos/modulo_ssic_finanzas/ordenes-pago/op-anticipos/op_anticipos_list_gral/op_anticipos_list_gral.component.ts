@@ -1,14 +1,8 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
 import Swal from 'sweetalert2';
-import numeral from 'numeral';
 import { TranslateService } from '@ngx-translate/core';
-import { NgxFileDropEntry } from 'ngx-file-drop';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { Subject } from 'rxjs';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
@@ -70,10 +64,6 @@ export class OpAnticiposListGralComponent implements OnInit{
     private provSer:ProveedoresService,
     private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
-    private _cajServ: CajaServService,
-    private _monedasServ: MonedasService,
-    private cuentaBan:CuentbancService,
-    private monedero:MonederoElectService,
     private translate:TranslateService,
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef

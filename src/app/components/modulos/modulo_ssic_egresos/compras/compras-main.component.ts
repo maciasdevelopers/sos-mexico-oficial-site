@@ -40,7 +40,10 @@ export class ComprasMainComponent implements OnInit{
   seccion_compras:string = 'registro_general_compras';
   menu_barra_superior:any = [];
 
-  constructor(private relInterna: ComunicacionInternaService,private translate:TranslateService){}
+  constructor(
+    private relInterna: ComunicacionInternaService,
+    private translate:TranslateService
+  ){}
 
   ngOnInit(): void {
     this.listarBarraMenu();

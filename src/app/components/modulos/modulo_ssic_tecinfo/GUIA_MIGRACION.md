@@ -123,7 +123,7 @@ import { TeciSoporteService } from './sectores/soporte/services/teci-soporte.ser
 **ANTES:**
 ```typescript
 constructor(
-  public emp_serv: EmpresasServService,
+  private emp_serv: EmpresasServService,
   private users: UsuariosService,
   private translate: TranslateService,
 ) { }

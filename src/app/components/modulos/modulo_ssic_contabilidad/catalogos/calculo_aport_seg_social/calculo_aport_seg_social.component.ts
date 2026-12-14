@@ -1,22 +1,6 @@
 //import { Component, OnInit } from '@angular/core';
 import { Component,OnInit, Input, ElementRef, Renderer2, ViewChild } from '@angular/core';
-import { global } from '../../../../../servicios/global_ssic'; 
-import { InterfServicios } from '../../../../../interfaces/intef-servicios';
-import { ServiciosService } from '../../../../../servicios/ssic/servicios.service';
-import { InterfMonedas } from '../../../../../interfaces/interf-monedas';
-import { MonedasService } from '../../../../../servicios/monedas.service';
-import { InterfUmedida } from '../../../../../interfaces/interf-umedida';
-import { UniMedServService } from '../../../../../servicios/uni-med-serv.service';
-import { InterfDescuentos } from '../../../../../interfaces/descuentos';
-import { DescuentosService } from '../../../../../servicios/ssic/descuentos.service';
-import { IntefPromociones } from '../../../../../interfaces/intef-promociones';
-import { PromocionesService } from '../../../../../servicios/ssic/promociones.service';
-import { CatSatServService } from '../../../../../servicios/ssic/cat-sat-serv.service';
-import { ImpuestosServService } from '../../../../../servicios/ssic/impuestos-serv.service';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { InterfPagoForma } from '../../../../../interfaces/interf-pago-forma';
-import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
-import { ClientesService } from '../../../../../servicios/ssic/clientes.service';
 
 @Component({
   selector: 'contabilidad_calculo_aport_seg_social',
@@ -63,20 +47,9 @@ export class CalculoAportacionesSegSocialComponent implements OnInit {
 
   @ViewChild('buscaClaveSat') buscaClaveSat: ElementRef = {} as ElementRef;
 
-  constructor(
-    public renderer: Renderer2, 
-    public _servicioServ:ServiciosService,
-    public monedasServ: MonedasService,
-    public _medidasServ: UniMedServService,
-    public _descServ: DescuentosService,
-    public _promoServ: PromocionesService,
-    public _catSat: CatSatServService,
-    public _fpago: FormaPagoService,
-    public _catImp: ImpuestosServService,
-    public _clientServ: ClientesService
-  ) {
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-    }
+  constructor() {
+    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+  }
 
   ngOnInit(): void {
     //$('.tooltipped').tooltip();

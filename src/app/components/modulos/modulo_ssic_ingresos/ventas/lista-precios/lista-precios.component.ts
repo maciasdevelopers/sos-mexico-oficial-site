@@ -1,8 +1,5 @@
 import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef } from '@angular/core';
 import { ListaPreciosServiceService } from '../../../../../servicios/ssic/lista-precios-service.service';
-import { ProductosService } from '../../../../../servicios/ssic/productos.service';
-import { ServiciosService } from '../../../../../servicios/ssic/servicios.service';
-import { ActivatedRoute } from '@angular/router';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { ImpuestosServService } from '../../../../../servicios/ssic/impuestos-serv.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -64,15 +61,13 @@ export class ListaPreciosComponent implements OnInit {
   @ViewChild('popOverImpuestos') popOverImpuestos!: Popover;
 
   constructor(
-    private router:ActivatedRoute,
     private _monedasServ: MonedasService,
     private precServ:ListaPreciosServiceService,
-    private _prodService:ProductosService,
     private validator:ValidatorServService,
     private _catImp: ImpuestosServService,
     private translate:TranslateService,
-    private cd: ChangeDetectorRef,
-    private _servicioServ:ServiciosService) {
+    private cd: ChangeDetectorRef
+  ) {
   }
 
   ngOnInit(): void {

@@ -64,7 +64,7 @@ export class EstadoMovimientosFinancierosAcreeComponent {
 
   constructor(
     private sentinela: SentinelArkManager,
-    public acreedServ:AcreedoresService,
+    private acreedServ:AcreedoresService,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private servXlsx: DescargaExcel,

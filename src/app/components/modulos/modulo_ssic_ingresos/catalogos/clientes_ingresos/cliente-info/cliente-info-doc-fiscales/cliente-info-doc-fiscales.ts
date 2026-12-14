@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, input, NgZone, output } from '@angular/core';
 import Swal from 'sweetalert2';
 import { clientesDocFiscalModelo } from '../../../../../../../modelos/clientes/clientesDocFiscalModelo';
-import { NgxFileDropEntry } from 'ngx-file-drop';
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
 import { global } from '../../../../../../../servicios/global_ssic';
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browser';
@@ -31,8 +30,6 @@ export class ClienteInfoDocFiscales {
   public viewConstanciaContratos: boolean = false;
 
   constructor(
-    //private renderer: Renderer2,
-    private ngZone: NgZone,
     private sanitizer:DomSanitizer,
     private translate:TranslateService,
     private _clientServ: ClientesService,

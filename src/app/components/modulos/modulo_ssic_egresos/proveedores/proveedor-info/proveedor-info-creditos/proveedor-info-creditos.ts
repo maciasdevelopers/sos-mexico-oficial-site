@@ -64,9 +64,7 @@ export class ProveedorInfoCreditos implements OnInit{
     private validator: ValidatorServService,
     private monedasServ: MonedasService,
     private proveedorServ: ProveedoresService,
-    private translate: TranslateService,
-    private fb: FormBuilder,
-    private cd: ChangeDetectorRef
+    private translate: TranslateService
   ) {
   }
 

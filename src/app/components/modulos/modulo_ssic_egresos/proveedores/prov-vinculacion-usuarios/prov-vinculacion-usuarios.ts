@@ -3,8 +3,6 @@ import { ValidatorServService } from '../../../../../servicios/validator-serv.se
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
 import emailjs from '@emailjs/browser';
 
@@ -41,12 +39,11 @@ export class ProvVinculacionUsuarios implements OnInit{
   list_proveedores_vincular:any = [];
 
   constructor(
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     public _provServ: ProveedoresService,
     private translate:TranslateService,
-    public encryptor:ServEncryptService,
-    private servXlsx:DescargaExcel,
-    private relInterna:ComunicacionInternaService) {
+    public encryptor:ServEncryptService
+  ) {
   }
 
   ngOnInit(): void {

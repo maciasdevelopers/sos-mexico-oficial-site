@@ -2,13 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import { SsicComisionesService } from '../../../../../../servicios/ssic/ssic-comisiones.service';
-import { EmpresasServService } from '../../../../../../servicios/ssic/empresas-serv.service';
-import { TranslateService } from '@ngx-translate/core';
 declare var zxcvbn: any;
 import '../../../../../../../assets/js/zxcvbn.js';
-// To use Html5Qrcode (more info below)
-//<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
-import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
 
 @Component({
   selector: 'app-comisiones',
@@ -51,9 +46,7 @@ export class GerenciaComisionesReaperturaComponent implements OnInit {
 
   constructor(
     private sentinela: SentinelArkManager,
-    public empServ: EmpresasServService,
-    public comi_serv: SsicComisionesService,
-    private translate: TranslateService
+    private comi_serv: SsicComisionesService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");

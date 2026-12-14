@@ -1,14 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { SoporteServiceService } from '../../../../../servicios/ssic/soporte-service.service';
-import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
-import { PaisService } from '../../../../../servicios/ssic/pais.service';
-import { InterfPais } from "../../../../../interfaces/interf-pais";
-import { TranslateService } from '@ngx-translate/core';
-import Swal from 'sweetalert2';
-import { RegimenFiscalService } from '../../../../../servicios/regimen-fiscal.service';
 
 @Component({
   selector: 'app-soporte',
@@ -42,16 +32,8 @@ import { RegimenFiscalService } from '../../../../../servicios/regimen-fiscal.se
   ]
 })
 export class SoporteComponent implements OnInit {
-  constructor(
-    private soporteServ:SoporteServiceService,
-    private trab_serv:EmpleadosService,
-    private encryptor:ServEncryptService,
-    public validator:ValidatorServService,
-    public emp_serv:EmpresasServService,
-    private translate:TranslateService,
-    public _pais:PaisService,
-    private _regimen:RegimenFiscalService
-    ) { }
+  
+  constructor() {}
 
   ngOnInit(): void {
   }

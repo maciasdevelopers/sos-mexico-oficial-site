@@ -1,20 +1,9 @@
 import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { ComprasServService } from '../../../../../../../servicios/ssic/compras-serv.service';
-import { ProductosService } from '../../../../../../../servicios/ssic/productos.service';
-import { ActFijosService } from '../../../../../../../servicios/ssic/act-fijos.service';
-import { ActIntangiblesService } from '../../../../../../../servicios/ssic/act-intangibles.service';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { MonedasService } from '../../../../../../../servicios/monedas.service';
-import { TranslateService } from '@ngx-translate/core';
-import { prorrateoModelo } from '../../../../../../../modelos/prorrateoModelo';
-import numeral from 'numeral';
-
-import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
 import { Subject, takeUntil } from 'rxjs';
-import { DescargaExcel } from '../../../../../../../servicios/descarga-excel';
-import { EstablecimientosService } from '../../../../../../../servicios/establecimientos';
-import { FormBuilder } from '@angular/forms';
+
 @Component({
   selector: 'app_egresos_compras_lista_prorratean',
   templateUrl: './compras_lista_prorratean.component.html',
@@ -61,12 +50,8 @@ export class ComprasListaProrrateanComponent implements OnInit, OnDestroy {
   constructor(
     private validator:ValidatorServService,
     private _comprServ: ComprasServService,
-    private translate:TranslateService,
     private relInterna:ComunicacionInternaService,
-    private servXlsx:DescargaExcel,
-    private estabServ:EstablecimientosService,
-    private cd: ChangeDetectorRef, 
-    private fb: FormBuilder
+    private cd: ChangeDetectorRef
   ) {
   }
 

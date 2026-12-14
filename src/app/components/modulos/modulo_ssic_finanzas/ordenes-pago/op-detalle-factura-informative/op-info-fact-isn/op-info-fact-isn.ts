@@ -49,7 +49,6 @@ export class OpDetalleFactISN implements OnChanges{
   constructor(
     private nominaServ: NominaService,
     private translate: TranslateService,
-    private sanitizer: DomSanitizer,
     private sentinela: SentinelArkManager,
     private cdRef: ChangeDetectorRef
   ) {

@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { TranslateService } from '@ngx-translate/core';
 import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
 
 @Component({
@@ -42,10 +40,6 @@ export class PerfilUsuarioComponent implements OnInit {
   datos_usuario:any = [];
 
   constructor(
-    private validator: ValidatorServService,
-    private translate: TranslateService,
-    private primeAlerts: MessageService,
-    private confirmationService: ConfirmationService,
     private user_serv: UsuariosService
   ) {
   }

@@ -66,8 +66,8 @@ export class RegistroUsuarios implements OnInit{
 
   constructor(
     private encryptor: ServEncryptService,
-    public validator: ValidatorServService,
-    public emp_serv: EmpresasServService,
+    private validator: ValidatorServService,
+    private emp_serv: EmpresasServService,
     private translate: TranslateService,
     private users:UsuariosService
   ) { }

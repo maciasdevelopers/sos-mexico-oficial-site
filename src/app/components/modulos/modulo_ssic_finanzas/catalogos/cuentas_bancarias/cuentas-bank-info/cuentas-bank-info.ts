@@ -8,7 +8,6 @@ import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.ser
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 
 @Component({
   selector: 'fnzs_cuentas_bancarias_info',
@@ -61,13 +60,10 @@ export class CuentasBankInfo implements OnInit{
     private bancos:BancosServService,
     private monedasServ:MonedasService,
     private cuentaBan:CuentbancService,
-    private renderer:Renderer2,
     private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
     private translate:TranslateService,
-    private encryptor:ServEncryptService,
-    private fb: FormBuilder,
-    private cd: ChangeDetectorRef
+    private fb: FormBuilder
   ) {
       this.cuentaBanc = new cuentasModelo('','','','','','','','','','','','',false,false,false,'');
       this.formCuentaBank = this.fb.group({

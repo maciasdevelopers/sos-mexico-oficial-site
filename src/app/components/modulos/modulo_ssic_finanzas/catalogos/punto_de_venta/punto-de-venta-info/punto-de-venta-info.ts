@@ -86,7 +86,7 @@ export class PuntoDeVentaInfo implements OnInit {
     private cuentaBan:CuentbancService,
     private monedero:MonederoElectService,
     private deviceService:DispositivosServService,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     private translate:TranslateService,
     public pvserv:PuntoVentaService,
     private cd: ChangeDetectorRef

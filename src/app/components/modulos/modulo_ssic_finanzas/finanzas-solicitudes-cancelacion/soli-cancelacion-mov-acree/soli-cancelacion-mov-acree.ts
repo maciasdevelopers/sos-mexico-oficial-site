@@ -49,7 +49,8 @@ export class SoliCancelacionMovAcree implements OnInit{
     private validator: ValidatorServService,
     private translate: TranslateService,
     private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef) {
+    private cd: ChangeDetectorRef
+  ) {
   }
 
   @Input() set SoliCancelacion(value: string) {

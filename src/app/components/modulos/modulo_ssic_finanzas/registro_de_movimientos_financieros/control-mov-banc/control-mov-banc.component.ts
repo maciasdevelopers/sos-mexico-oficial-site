@@ -7,7 +7,6 @@ import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.servi
 import { MetodoPagoServService } from '../../../../../servicios/ssic/metodo-pago-serv.service';
 import { InterfMetodoPago } from '../../../../../interfaces/interf-metodo-pago';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import Swal from 'sweetalert2';
 import { MonedasService } from '../../../../../servicios/monedas.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
@@ -105,7 +104,6 @@ export class ControlMovBancComponent implements OnInit {
     private sessionContext: SessionContextService,
     private validator:ValidatorServService,
     private translate:TranslateService,
-    private encryptor:ServEncryptService,
     private _client:ClientesService,
     private _prov:ProveedoresService,
     private _persServ:EmpleadosService,

@@ -1,24 +1,12 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { global } from '../../../../../servicios/global_ssic';
-import { InterfUmedida } from '../../../../../interfaces/interf-umedida';
 import { UniMedServService } from '../../../../../servicios/uni-med-serv.service';
-import { InterfPais } from '../../../../../interfaces/interf-pais';
 import { PaisService } from '../../../../../servicios/ssic/pais.service';
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
-import { DireccionesService } from '../../../../../servicios/ssic/direcciones.service';
-import { InterfMonedas } from '../../../../../interfaces/interf-monedas';
 import { MonedasService } from '../../../../../servicios/monedas.service';
-import { InterfPagoForma } from '../../../../../interfaces/interf-pago-forma';
 import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
-import numeral from 'numeral';
-import { QRCodeComponent } from 'angularx-qrcode';
-// To use Html5Qrcode (more info below)
-//<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
@@ -59,18 +47,16 @@ export class ValidacionProvEgresosComponent implements OnInit {
   list_proveedores_out:any = [];
 
   constructor(
-    private renderer:Renderer2,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     public _medidasCat:UniMedServService,
-    private dirServ:DireccionesService,
     public _pais:PaisService,
     public _monedasServ: MonedasService,
     public _fpago: FormaPagoService,
-    private sanitizer:DomSanitizer,
     public _provServ: ProveedoresService,
     private relInterna: ComunicacionInternaService,
     private translate:TranslateService,
-    public encryptor:ServEncryptService) {
+    public encryptor:ServEncryptService
+  ) {
   }
 
   ngOnInit(): void {

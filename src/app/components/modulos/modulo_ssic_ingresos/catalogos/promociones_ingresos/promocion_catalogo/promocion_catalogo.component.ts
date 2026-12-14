@@ -1,13 +1,8 @@
 import { ChangeDetectorRef, Component,OnInit, Renderer2 } from '@angular/core';
-import { InterfServicios } from '../../../../../../interfaces/intef-servicios';
 import Swal from 'sweetalert2';
-import { IntefPromociones } from '../../../../../../interfaces/intef-promociones';
 import { PromocionesService } from '../../../../../../servicios/ssic/promociones.service';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { promocionesAngularModelo } from '../../../../../../modelos/promocionesAngularModelo';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -60,11 +55,8 @@ export class ListaPromocionesIngresosComponent implements OnInit {
   public windowPromocionesDeleted:boolean = false;
 
   constructor(
-    private renderer: Renderer2,
     private _promoServ: PromocionesService,
     private validator:ValidatorServService,
-    private sentinela:SentinelArkManager,
-    private encryptor:ServEncryptService,
     private translate:TranslateService,
     private cd: ChangeDetectorRef
   ) {

@@ -33,7 +33,7 @@ export class ReporteNominas implements OnInit {
 
   constructor(
     private reportes_cont_serv:ContabilidadReportesService,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ) {}

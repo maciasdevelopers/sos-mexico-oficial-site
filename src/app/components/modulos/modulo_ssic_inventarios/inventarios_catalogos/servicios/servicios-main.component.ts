@@ -79,13 +79,13 @@ export class InventServiciosMainComponent implements OnInit {
   constructor(
     private translate:TranslateService,
     private _servicioServ:ServiciosService,
-    public _clasifServ: ClasificacionService,
-    public validator:ValidatorServService,
-    public uni_med:UniMedServService,
-    public _monedasServ: MonedasService,
+    private _clasifServ: ClasificacionService,
+    private validator:ValidatorServService,
+    private uni_med:UniMedServService,
+    private _monedasServ: MonedasService,
     private relInterna:ComunicacionInternaService,
     private servXlsx:DescargaExcel,
-    public _provServ: ProveedoresService,
+    private _provServ: ProveedoresService,
     private fb: FormBuilder) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.servicioModelo = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');

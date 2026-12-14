@@ -10,12 +10,8 @@ import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.serv
 import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
 import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import numeral from 'numeral';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { AcreedoresService } from '../../../../../../servicios/acreedores.service';
 import { SessionContextService } from '../../../../../../servicios/session-context';
 
@@ -108,8 +104,6 @@ export class OpDeudorRegmovim {
     private monedero: MonederoElectService,
     private _monedasServ: MonedasService,
     private sessionContext: SessionContextService,
-    private sentinela: SentinelArkManager,
-    private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
   }

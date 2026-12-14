@@ -5,7 +5,6 @@ import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.se
 import { DomSanitizer } from '@angular/platform-browser';
 import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
-import { FormBuilder } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
 import Swal from 'sweetalert2';
@@ -67,7 +66,6 @@ export class ProveedorInfoPago {
     private sanitizer: DomSanitizer,
     private proveedorServ: ProveedoresService,
     private translate: TranslateService,
-    private fb: FormBuilder,
     private cd: ChangeDetectorRef,
     private messageService: MessageService
   ) {

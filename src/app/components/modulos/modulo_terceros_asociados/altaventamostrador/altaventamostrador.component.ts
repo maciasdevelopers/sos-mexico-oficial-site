@@ -2,13 +2,9 @@ import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@ang
 import { MonedasService } from '../../../../servicios/monedas.service';
 import { VentasServService } from '../../../../servicios/ssic/ventas-serv.service';
 import { Usuarios } from '../../../../modelos/Usuarios';
-import { DomSanitizer } from '@angular/platform-browser';
-import { UbicacionServService } from '../../../../servicios/ssic/ubicacion-serv.service';
-import { CajaServService } from '../../../../servicios/ssic/caja-serv.service';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
 import { ClientesService } from '../../../../servicios/ssic/clientes.service';
 import { BancosServService } from '../../../../servicios/ssic/bancos-serv.service';
-import { MonederoElectService } from '../../../../servicios/ssic/monedero-elect.service';
 import numeral from 'numeral';
 import { ToWords } from 'to-words';
 import Swal from 'sweetalert2';
@@ -174,15 +170,12 @@ export class AltaVentasMostradorComponent implements OnInit {
   public scanner_timeOut:any;
   listener: (() => void) | undefined;
 
-  constructor(private renderer:Renderer2,
-    private sanitizer:DomSanitizer,
+  constructor(
+    private renderer:Renderer2,
     private monedasServ:MonedasService,
     private fpagoServ:FormaPagoService,
     private _ventServ: VentasServService,
-    private ubicaServ: UbicacionServService,
-    private _cajServ: CajaServService,
     private bancos:BancosServService,
-    private monedero:MonederoElectService,
     private sessionContext: SessionContextService,
     private validator:ValidatorServService,
     private translate:TranslateService,
@@ -190,7 +183,8 @@ export class AltaVentasMostradorComponent implements OnInit {
     private _clientServ: ClientesService,
     private sentinela: SentinelArkManager,
     private encryptor:ServEncryptService,
-    private pvServ:PuntoVentaService) {
+    private pvServ:PuntoVentaService
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
     this.listener = this.renderer.listen('window', 'keydown', (event: KeyboardEvent) => {

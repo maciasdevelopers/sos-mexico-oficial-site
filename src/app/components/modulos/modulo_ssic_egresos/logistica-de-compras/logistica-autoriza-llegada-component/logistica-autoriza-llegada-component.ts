@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular
 import { Subscription } from 'rxjs';
 import { LogisticaService } from '../../../../../servicios/ssic/logistica-service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { MessageService } from 'primeng/api';
@@ -59,7 +58,6 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
   constructor(
     private logisticaService: LogisticaService,
     private validator: ValidatorServService,
-    private _comprServ: ComprasServService,
     private translate: TranslateService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef,

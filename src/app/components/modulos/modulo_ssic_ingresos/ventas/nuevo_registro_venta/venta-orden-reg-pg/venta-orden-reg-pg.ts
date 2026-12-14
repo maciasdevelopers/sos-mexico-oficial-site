@@ -1,22 +1,12 @@
 import { ChangeDetectorRef, Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
-import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
-import { MetodoPagoServService } from '../../../../../../servicios/ssic/metodo-pago-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { VentasServService } from '../../../../../../servicios/ssic/ventas-serv.service';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
-import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
 import { PuntoVentaService } from '../../../../../../servicios/punto-venta.service';
-import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
-import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
 import { puntoVentaUserModelo } from '../../../../../../modelos/ventas/puntoVentaUserModelo';
 import { SessionContextService } from '../../../../../../servicios/session-context';
 import { clienteVentaModelo } from '../../../../../../modelos/ventas/clienteVentaModelo';
@@ -133,26 +123,13 @@ export class VentaOrdenRegPg implements OnInit {
 
 
   constructor(
-    private renderer: Renderer2,
     private pvserv: PuntoVentaService,
     private sessionContext: SessionContextService,
     private _ventServ: VentasServService,
-    private _fcobro: FormaPagoService,
-    private _metPago: MetodoPagoServService,
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private _client: ClientesService,
-    private _cajServ: CajaServService,
     private _monedasServ: MonedasService,
-    private bancosServ: BancosServService,
-    private cuentaBancServ: CuentbancService,
-    private monederoServ: MonederoElectService,
-    private estabServ: EstablecimientosService,
-    private dirServ: DireccionesService,
-    private confirmationService: ConfirmationService,
-    private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef,
-    private messageService: MessageService
+    private cd: ChangeDetectorRef
   ) {
     this.modelPventa = new puntoVentaUserModelo('','','','','','',[],[],[],[]);
     this.modelClienteVenta = new clienteVentaModelo('Público general','---','Público general','XAXX010101000','Público general');

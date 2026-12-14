@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
 import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import { MonederoElectService } from '../../../../../servicios/ssic/monedero-elect.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { MonedasService } from '../../../../../servicios/monedas.service';
@@ -100,7 +99,6 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
   constructor( 
     private cajaServ:CajaServService,
     private cuentaBan:CuentbancService,
-    private encryptor:ServEncryptService,
     private monedero:MonederoElectService,
     private _monedasServ: MonedasService,
     private translate: TranslateService,

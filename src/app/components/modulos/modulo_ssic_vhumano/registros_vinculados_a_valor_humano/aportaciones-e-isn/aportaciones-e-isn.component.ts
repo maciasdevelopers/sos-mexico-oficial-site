@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-aportaciones-e-isn',
@@ -40,7 +39,6 @@ export class AportacionesEIsnComponent implements OnInit{
 	public modal_registro_aportacion_seguridad_social:boolean = false;
 
   constructor(
-    private translate:TranslateService
   ) {
   }
 

@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { SSICReembolsosService } from '../../../../../../servicios/ssic/ssic_reembolsos.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import Swal from 'sweetalert2';
 import { SessionContextService } from '../../../../../../servicios/session-context';
@@ -59,7 +58,6 @@ export class OpDetalleFactReembolso implements OnChanges{
   constructor(
     private reem_serv: SSICReembolsosService,
     private translate: TranslateService,
-    private buyServ: ComprasServService,
     private sanitizer: DomSanitizer,
     private sessionContext: SessionContextService,
     private userServ: UsuariosService,

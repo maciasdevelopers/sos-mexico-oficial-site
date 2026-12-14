@@ -1,10 +1,7 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
 import { ComprasServService } from '../../../../../../../servicios/ssic/compras-serv.service';
-import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
-import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -51,12 +48,8 @@ export class SeguimientoWebOrdenPagoCompraComponent implements OnInit, OnChanges
 
   constructor(
     private route: ActivatedRoute,
-    private validator:ValidatorServService,
     private _comprServ: ComprasServService,
-    private translate:TranslateService,
-    private relInterna:ComunicacionInternaService,
-    private cd: ChangeDetectorRef, 
-    private fb: FormBuilder
+    private translate:TranslateService
   ) {
   }
 

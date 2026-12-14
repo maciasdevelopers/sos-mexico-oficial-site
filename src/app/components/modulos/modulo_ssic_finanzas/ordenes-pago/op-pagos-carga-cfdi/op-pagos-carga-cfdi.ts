@@ -5,11 +5,7 @@ import { CoincidenciaRespuesta, OrdenPagoService } from '../../../../../servicio
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
-import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { NgxFileDropEntry } from 'ngx-file-drop';
 import { MessageService } from 'primeng/api';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
@@ -133,8 +129,6 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     private validator: ValidatorServService,
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
-    private servXlsx: DescargaExcel,
-    private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef,
     private cfdiServ: CFDIService,
     private _provServ: ProveedoresService,

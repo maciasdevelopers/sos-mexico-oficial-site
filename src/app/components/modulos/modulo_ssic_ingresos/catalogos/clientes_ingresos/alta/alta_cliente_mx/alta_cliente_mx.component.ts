@@ -3,7 +3,6 @@ import { Usuarios } from "../../../../../../../modelos/Usuarios";
 import { global } from "../../../../../../../servicios/global_ssic";
 import { ClientesService } from "../../../../../../../servicios/ssic/clientes.service";
 import { InterfPais } from "../../../../../../../interfaces/interf-pais";
-import { PaisService } from "../../../../../../../servicios/ssic/pais.service";
 import { DireccionesService } from "../../../../../../../servicios/ssic/direcciones.service";
 import { MonedasService } from "../../../../../../../servicios/monedas.service";
 import { InterfPagoForma } from "../../../../../../../interfaces/interf-pago-forma";
@@ -113,12 +112,11 @@ export class AltaClienteMxComponent implements OnInit {
   @ViewChild('popOverPhone') popOverPhone!: Popover;
 
   constructor(
-    public _pais: PaisService,
     private translate: TranslateService,
     private validator: ValidatorServService,
     private dirServ: DireccionesService,
-    public _monedasServ: MonedasService,
-    public _fcobro: FormaPagoService,
+    private _monedasServ: MonedasService,
+    private _fcobro: FormaPagoService,
     private sanitizer: DomSanitizer,
     private _client: ClientesService,
     private _regimen: RegimenFiscalService,

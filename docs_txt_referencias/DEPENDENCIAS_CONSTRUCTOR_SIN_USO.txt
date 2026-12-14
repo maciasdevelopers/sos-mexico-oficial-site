@@ -1,0 +1,1070 @@
+﻿DEPENDENCIAS DE CONSTRUCTOR SIN REFERENCIAS EN EL COMPONENTE
+Fecha de analisis: 2026-12-14
+Hallazgos: 411 inyecciones candidatas en 163 archivos de componente.
+
+Metodo: busqueda estatica de propiedades inyectadas por constructor. Se buscaron referencias en el cuerpo de la clase TypeScript y en la plantilla indicada por @Component. No se elimino ninguna dependencia.
+Limitaciones: referencias dinamicas (por ejemplo this["servicio"]) y efectos secundarios de la inyeccion requieren revision manual. El archivo projects/soporte_sos/src/app/app.ts contiene errores de sintaxis y se reviso manualmente para platformId.
+
+COMPONENTE: App
+ARCHIVO TS: projects/soporte_sos/src/app/app.ts
+PLANTILLA: projects/soporte_sos/src/app/app.html
+  Linea 41: platformId (Object (PLATFORM_ID))
+
+COMPONENTE: AdminSoporteUsuarios
+ARCHIVO TS: projects/soporte_sos/src/app/componentes_soporte/support-admin/admin-soporte-usuarios/admin-usuarios-catalogo/admin-usuarios-catalogo.ts
+PLANTILLA: projects/soporte_sos/src/app/componentes_soporte/support-admin/admin-soporte-usuarios/admin-usuarios-catalogo/admin-usuarios-catalogo.html
+  Linea 51: validacion_serv (ValidationService)
+
+COMPONENTE: App
+ARCHIVO TS: src/app/app.ts
+PLANTILLA: src/app/app.html
+  Linea 39: platformId (Object)
+
+COMPONENTE: RaizComponent
+ARCHIVO TS: src/app/components/index_component/index_component.component.ts
+PLANTILLA: src/app/components/index_component/index_component.component.html
+  Linea 93: imgService (ImagesServiceService)
+
+COMPONENTE: NuestrasSolucionesComponent
+ARCHIVO TS: src/app/components/landing_module/nuestras_soluciones/nuestras_soluciones.component.ts
+PLANTILLA: src/app/components/landing_module/nuestras_soluciones/nuestras_soluciones.component.html
+  Linea 33: renderer (Renderer2)
+
+COMPONENTE: PortalAsociadosComponent
+ARCHIVO TS: src/app/components/landing_module/portal_para_terceros/asociados/portal_asociados.component.ts
+PLANTILLA: src/app/components/landing_module/portal_para_terceros/asociados/portal_asociados.component.html
+  Linea 101: sanitizer (DomSanitizer)
+  Linea 107: fb (FormBuilder)
+
+COMPONENTE: PortalParaTercerosComponent
+ARCHIVO TS: src/app/components/landing_module/portal_para_terceros/landing/portal_para_terceros.component.ts
+PLANTILLA: src/app/components/landing_module/portal_para_terceros/landing/portal_para_terceros.component.html
+  Linea 134: validator (ValidatorServService)
+  Linea 135: _medidasCat (UniMedServService)
+  Linea 140: encryptor (ServEncryptService)
+
+COMPONENTE: RegistrateSsicComponent
+ARCHIVO TS: src/app/components/landing_module/registrate_ssic/registrate_ssic.component.ts
+PLANTILLA: src/app/components/landing_module/registrate_ssic/registrate_ssic.component.html
+  Linea 32: renderer (Renderer2)
+  Linea 33: routerr (Router)
+  Linea 34: validator (ValidatorServService)
+  Linea 35: encryptor (ServEncryptService)
+
+COMPONENTE: CompleteRegistroComponent
+ARCHIVO TS: src/app/components/modulos/complete-registro/complete-registro.component.ts
+PLANTILLA: src/app/components/modulos/complete-registro/complete-registro.component.html
+  Linea 14: renderer (Renderer2)
+
+COMPONENTE: InventServComprasAltaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_articulos/invent-serv-compras-alta/invent-serv-compras-alta.component.ts
+PLANTILLA: src/app/components/modulos/modulo_articulos/invent-serv-compras-alta/invent-serv-compras-alta.component.html
+  Linea 69: encryptor (ServEncryptService)
+  Linea 70: _catSat (CatSatServService)
+
+COMPONENTE: ProductosInventariosRegistroComponent
+ARCHIVO TS: src/app/components/modulos/modulo_articulos/productos-inventarios-registro/productos-inventarios-registro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_articulos/productos-inventarios-registro/productos-inventarios-registro.component.html
+  Linea 93: confirmationService (ConfirmationService)
+  Linea 94: primeAlerts (MessageService)
+
+COMPONENTE: ConfigGralEmpresasComponent
+ARCHIVO TS: src/app/components/modulos/modulo_configuracion_general/empresas/empresas_catalogos/empresas_catalogos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_configuracion_general/empresas/empresas_catalogos/empresas_catalogos.component.html
+  Linea 56: users (UsuariosService)
+
+COMPONENTE: ConfigGralUsuariosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_configuracion_general/usuarios/catalogo-usuarios/catalogo-usuarios.ts
+PLANTILLA: src/app/components/modulos/modulo_configuracion_general/usuarios/catalogo-usuarios/catalogo-usuarios.html
+  Linea 60: validator (ValidatorServService)
+  Linea 61: emp_serv (EmpresasServService)
+
+COMPONENTE: UserPermisosModules
+ARCHIVO TS: src/app/components/modulos/modulo_configuracion_general/usuarios/detalle-usuario/user-permisos-modules/user-permisos-modules.ts
+PLANTILLA: src/app/components/modulos/modulo_configuracion_general/usuarios/detalle-usuario/user-permisos-modules/user-permisos-modules.html
+  Linea 53: sessionContext (SessionContextService)
+
+COMPONENTE: CotizacionesProveedoresListadoComponent
+ARCHIVO TS: src/app/components/modulos/modulo_cotizaciones/cotizaciones_proveedores/cotizaciones_proveedores_listado/cotizaciones_proveedores_listado.component.ts
+PLANTILLA: src/app/components/modulos/modulo_cotizaciones/cotizaciones_proveedores/cotizaciones_proveedores_listado/cotizaciones_proveedores_listado.component.html
+  Linea 78: _pais (PaisService)
+
+COMPONENTE: ListaPlantillasComponent
+ARCHIVO TS: src/app/components/modulos/modulo_proyectos/plantillas/lista-plantillas/lista-plantillas.component.ts
+PLANTILLA: src/app/components/modulos/modulo_proyectos/plantillas/lista-plantillas/lista-plantillas.component.html
+  Linea 42: _persServ (EmpleadosService)
+  Linea 43: validator (ValidatorServService)
+
+COMPONENTE: RegistroFamActivosDiferidosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_activos_registro/registro-fam-activos-diferidos/registro-fam-activos-diferidos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_activos_registro/registro-fam-activos-diferidos/registro-fam-activos-diferidos.component.html
+  Linea 48: encryptor (ServEncryptService)
+  Linea 49: _catSat (CatSatServService)
+  Linea 51: _usoCFDI (CFDIService)
+  Linea 53: _provServ (ProveedoresService)
+
+COMPONENTE: RegistroFamActivosFijosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_activos_registro/registro-fam-activos-fijos/registro-fam-activos-fijos.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_activos_registro/registro-fam-activos-fijos/registro-fam-activos-fijos.html
+  Linea 61: _catSat (CatSatServService)
+
+COMPONENTE: EgresosComisionesListaConcluidasComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_compras_reembolsos/compras_comisiones_lista_conc/compras_comisiones_lista_conc.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_compras_reembolsos/compras_comisiones_lista_conc/compras_comisiones_lista_conc.component.html
+  Linea 112: empServ (EmpresasServService)
+
+COMPONENTE: CalculoAportacionesSegSocialComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/calculo_aport_seg_social/calculo_aport_seg_social.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/calculo_aport_seg_social/calculo_aport_seg_social.component.html
+  Linea 67: renderer (Renderer2)
+  Linea 68: _servicioServ (ServiciosService)
+  Linea 69: monedasServ (MonedasService)
+  Linea 70: _medidasServ (UniMedServService)
+  Linea 71: _descServ (DescuentosService)
+  Linea 72: _promoServ (PromocionesService)
+  Linea 73: _catSat (CatSatServService)
+  Linea 74: _fpago (FormaPagoService)
+  Linea 75: _catImp (ImpuestosServService)
+  Linea 76: _clientServ (ClientesService)
+
+COMPONENTE: CalculoDeDerechosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/calculo_de_derechos/calculo_de_derechos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/calculo_de_derechos/calculo_de_derechos.component.html
+  Linea 67: renderer (Renderer2)
+  Linea 68: _servicioServ (ServiciosService)
+  Linea 69: monedasServ (MonedasService)
+  Linea 70: _medidasServ (UniMedServService)
+  Linea 71: _descServ (DescuentosService)
+  Linea 72: _promoServ (PromocionesService)
+  Linea 73: _catSat (CatSatServService)
+  Linea 74: _fpago (FormaPagoService)
+  Linea 75: _catImp (ImpuestosServService)
+  Linea 76: _clientServ (ClientesService)
+
+COMPONENTE: CalculoDeOtrasContribucionesComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/calculo_de_otras_contribuciones/calculo_de_otras_contribuciones.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/calculo_de_otras_contribuciones/calculo_de_otras_contribuciones.component.html
+  Linea 60: renderer (Renderer2)
+  Linea 61: _servicioServ (ServiciosService)
+  Linea 62: monedasServ (MonedasService)
+  Linea 63: _medidasServ (UniMedServService)
+  Linea 64: _descServ (DescuentosService)
+  Linea 65: _promoServ (PromocionesService)
+  Linea 66: _catSat (CatSatServService)
+  Linea 67: _fpago (FormaPagoService)
+  Linea 68: _catImp (ImpuestosServService)
+  Linea 69: _clientServ (ClientesService)
+
+COMPONENTE: ContabPoliticComiComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_comisiones/politicas_comisiones.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_comisiones/politicas_comisiones.component.html
+  Linea 53: renderer (Renderer2)
+
+COMPONENTE: ContabPoliticDetalleComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_detalle/politicas_detalle.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_detalle/politicas_detalle.component.html
+  Linea 55: renderer (Renderer2)
+
+COMPONENTE: ContabilidadPoliticasHomeComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_home/politicas_home.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_home/politicas_home.component.html
+  Linea 38: renderer (Renderer2)
+  Linea 39: _fpago (FormaPagoService)
+  Linea 40: _metPago (MetodoPagoServService)
+
+COMPONENTE: ContabPoliticProvComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_proveedores/politicas_proveedores.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_proveedores/politicas_proveedores.component.html
+  Linea 47: renderer (Renderer2)
+
+COMPONENTE: ContabPoliticReemComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_reembolsos/politicas_reembolsos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/politicas/politicas_reembolsos/politicas_reembolsos.component.html
+  Linea 47: renderer (Renderer2)
+
+COMPONENTE: ReporteAmortizaciones
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/reportes/reporte-amortizaciones/reporte-amortizaciones.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/reportes/reporte-amortizaciones/reporte-amortizaciones.html
+  Linea 33: validator (ValidatorServService)
+
+COMPONENTE: ReporteComprasSinCfdi
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/reportes/reporte-compras-sin-cfdi/reporte-compras-sin-cfdi.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/reportes/reporte-compras-sin-cfdi/reporte-compras-sin-cfdi.html
+  Linea 33: validator (ValidatorServService)
+
+COMPONENTE: ReporteDepreciaciones
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_contabilidad/reportes/reporte-depreciaciones/reporte-depreciaciones.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_contabilidad/reportes/reporte-depreciaciones/reporte-depreciaciones.html
+  Linea 33: validator (ValidatorServService)
+
+COMPONENTE: CompraDevolucionSolicitarComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_nuevo_registro/compras_solicitar_devolucion/compras_solicitar_devolucion.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_nuevo_registro/compras_solicitar_devolucion/compras_solicitar_devolucion.component.html
+  Linea 59: _almService (DireccionesService)
+
+COMPONENTE: SeguimientoInsideOrdenPagoCompraComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_inside/seguim_orden_pago_inside.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_inside/seguim_orden_pago_inside.component.html
+  Linea 52: validator (ValidatorServService)
+  Linea 55: relInterna (ComunicacionInternaService)
+  Linea 56: cd (ChangeDetectorRef)
+  Linea 57: fb (FormBuilder)
+
+COMPONENTE: SeguimientoWebOrdenPagoCompraComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_web/seguim_orden_pago_web.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_web/seguim_orden_pago_web.component.html
+  Linea 54: validator (ValidatorServService)
+  Linea 57: relInterna (ComunicacionInternaService)
+  Linea 58: cd (ChangeDetectorRef)
+  Linea 59: fb (FormBuilder)
+
+COMPONENTE: ComprasListaProrrateanComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_prorrateo_antes_de_recepcion/compras_lista_prorratean/compras_lista_prorratean.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_prorrateo_antes_de_recepcion/compras_lista_prorratean/compras_lista_prorratean.component.html
+  Linea 66: servXlsx (DescargaExcel)
+  Linea 67: estabServ (EstablecimientosService)
+  Linea 69: fb (FormBuilder)
+
+COMPONENTE: ComprasSolicitudesDeDescuentoComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_solicitudes_descuento/buy_soli_descto_list/buy_soli_descto_list.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_solicitudes_descuento/buy_soli_descto_list/buy_soli_descto_list.component.html
+  Linea 57: relInterna (ComunicacionInternaService)
+  Linea 58: servXlsx (DescargaExcel)
+  Linea 60: fb (FormBuilder)
+
+COMPONENTE: CompraDevolucionSolicitudComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_solicitudes_devolucion/compras_solicitudes_devolucion.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_solicitudes_devolucion/compras_solicitudes_devolucion.component.html
+  Linea 59: _almService (DireccionesService)
+
+COMPONENTE: ComprasAutorizadas
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras-autorizadas/compras-autorizadas.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras-autorizadas/compras-autorizadas.html
+  Linea 67: servXlsx (DescargaExcel)
+  Linea 69: fb (FormBuilder)
+
+COMPONENTE: ComprasPagadas
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras-pagadas/compras-pagadas.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras-pagadas/compras-pagadas.html
+  Linea 62: servXlsx (DescargaExcel)
+  Linea 64: fb (FormBuilder)
+
+COMPONENTE: ComprasPorAutorizar
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras-por-autorizar/compras-por-autorizar.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras-por-autorizar/compras-por-autorizar.html
+  Linea 67: servXlsx (DescargaExcel)
+  Linea 69: fb (FormBuilder)
+
+COMPONENTE: ComprasProgramadas
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras-programadas/compras-programadas.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras-programadas/compras-programadas.html
+  Linea 54: relInterna (ComunicacionInternaService)
+  Linea 55: servXlsx (DescargaExcel)
+  Linea 56: estabServ (EstablecimientosService)
+  Linea 58: fb (FormBuilder)
+
+COMPONENTE: RecepcionDeFacturas
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/recepcion-de-facturas/recepcion-de-facturas.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/recepcion-de-facturas/recepcion-de-facturas.html
+  Linea 66: servXlsx (DescargaExcel)
+  Linea 68: fb (FormBuilder)
+
+COMPONENTE: RegistroGeneralCompras
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/registro-general-compras/registro-general-compras.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/registro-general-compras/registro-general-compras.html
+  Linea 74: fb (FormBuilder)
+
+COMPONENTE: EgresosSolicitudesDeCancelacion
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/egresos-solicitudes-de-cancelacion/egresos-solicitudes-de-cancelacion.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/egresos-solicitudes-de-cancelacion/egresos-solicitudes-de-cancelacion.html
+  Linea 60: servXlsx (DescargaExcel)
+
+COMPONENTE: LogisticaAutorizaLlegadaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-autoriza-llegada-component/logistica-autoriza-llegada-component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-autoriza-llegada-component/logistica-autoriza-llegada-component.html
+  Linea 62: _comprServ (ComprasServService)
+
+COMPONENTE: LogisticaContinuarRutaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-continuar-ruta-component/logistica-continuar-ruta-component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-continuar-ruta-component/logistica-continuar-ruta-component.html
+  Linea 160: _comprServ (ComprasServService)
+  Linea 163: servXlsx (DescargaExcel)
+  Linea 166: _monedasServ (MonedasService)
+  Linea 167: cfdiServ (CFDIService)
+
+COMPONENTE: EgresosLogisticaDeCompras
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-de-compras.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-de-compras.html
+  Linea 67: _comprServ (ComprasServService)
+  Linea 71: servXlsx (DescargaExcel)
+  Linea 73: fb (FormBuilder)
+
+COMPONENTE: LogisticaIniciarRutaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-iniciar-ruta-component/logistica-iniciar-ruta-component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-iniciar-ruta-component/logistica-iniciar-ruta-component.html
+  Linea 143: _comprServ (ComprasServService)
+  Linea 146: servXlsx (DescargaExcel)
+  Linea 149: _monedasServ (MonedasService)
+  Linea 150: cfdiServ (CFDIService)
+
+COMPONENTE: LogisticaRegistraLlegadaFechaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-registra-llegada-fecha-component/logistica-registra-llegada-fecha-component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-registra-llegada-fecha-component/logistica-registra-llegada-fecha-component.html
+  Linea 55: _comprServ (ComprasServService)
+
+COMPONENTE: AltaProvEgresosExtranjerosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_proveedor_ext/alta_proveedor_ext.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_proveedor_ext/alta_proveedor_ext.component.html
+  Linea 129: dirServ (DireccionesService)
+  Linea 138: confirmationService (ConfirmationService)
+
+COMPONENTE: EgresosAltaProvReembolsosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_para_reembolsos/egresos_alta_prov_reembolsos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_para_reembolsos/egresos_alta_prov_reembolsos.component.html
+  Linea 194: renderer (Renderer2)
+  Linea 197: _medidasCat (UniMedServService)
+  Linea 205: encryptor (ServEncryptService)
+
+COMPONENTE: ProveedorInfoContactos
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-contactos/proveedor-info-contactos.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-contactos/proveedor-info-contactos.html
+  Linea 110: fb (FormBuilder)
+  Linea 111: cd (ChangeDetectorRef)
+
+COMPONENTE: ProveedorInfoCreditos
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-creditos/proveedor-info-creditos.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-creditos/proveedor-info-creditos.html
+  Linea 68: fb (FormBuilder)
+  Linea 69: cd (ChangeDetectorRef)
+
+COMPONENTE: ProveedorInfoDocFiscales
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-doc-fiscales/proveedor-info-doc-fiscales.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-doc-fiscales/proveedor-info-doc-fiscales.html
+  Linea 57: ngZone (NgZone)
+
+COMPONENTE: ProveedorInfoLocation
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-location/proveedor-info-location.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-location/proveedor-info-location.html
+  Linea 65: cd (ChangeDetectorRef)
+
+COMPONENTE: ProveedorInfo
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-main/proveedor-info-main.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-main/proveedor-info-main.html
+  Linea 82: dirServ (DireccionesService)
+  Linea 83: monedasServ (MonedasService)
+  Linea 84: formaPagoServ (FormaPagoService)
+  Linea 85: sanitizer (DomSanitizer)
+  Linea 89: relInterna (ComunicacionInternaService)
+  Linea 91: cd (ChangeDetectorRef)
+
+COMPONENTE: ProveedorInfoPago
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-pago/proveedor-info-pago.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/proveedor-info/proveedor-info-pago/proveedor-info-pago.html
+  Linea 70: fb (FormBuilder)
+
+COMPONENTE: ProvVinculacionUsuarios
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/prov-vinculacion-usuarios/prov-vinculacion-usuarios.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/prov-vinculacion-usuarios/prov-vinculacion-usuarios.html
+  Linea 44: validator (ValidatorServService)
+  Linea 48: servXlsx (DescargaExcel)
+  Linea 49: relInterna (ComunicacionInternaService)
+
+COMPONENTE: ValidacionProvEgresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/proveedores/validacion/validacionprovegresos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/proveedores/validacion/validacionprovegresos.component.html
+  Linea 62: renderer (Renderer2)
+  Linea 63: validator (ValidatorServService)
+  Linea 64: _medidasCat (UniMedServService)
+  Linea 65: dirServ (DireccionesService)
+  Linea 66: _pais (PaisService)
+  Linea 67: _monedasServ (MonedasService)
+  Linea 68: _fpago (FormaPagoService)
+  Linea 69: sanitizer (DomSanitizer)
+  Linea 73: encryptor (ServEncryptService)
+
+COMPONENTE: ReclasificacionDesglose
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/reclasificacion_compras/reclasificacion-desglose/reclasificacion-desglose.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/reclasificacion_compras/reclasificacion-desglose/reclasificacion-desglose.html
+  Linea 63: relInterna (ComunicacionInternaService)
+  Linea 64: validator (ValidatorServService)
+  Linea 65: _monedasServ (MonedasService)
+
+COMPONENTE: ReclasificacionMain
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_egresos/reclasificacion_compras/reclasificacion-main/reclasificacion-main.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_egresos/reclasificacion_compras/reclasificacion-main/reclasificacion-main.html
+  Linea 59: servXlsx (DescargaExcel)
+  Linea 61: fb (FormBuilder)
+
+COMPONENTE: AcreedoresListaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/acreedores/acreedores-lista/acreedores-lista.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/acreedores/acreedores-lista/acreedores-lista.component.html
+  Linea 105: encryptor (ServEncryptService)
+  Linea 106: _persServ (EmpleadosService)
+
+COMPONENTE: AcreedoresRegistroComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/acreedores/acreedores-registro/acreedores-registro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/acreedores/acreedores-registro/acreedores-registro.component.html
+  Linea 78: _persServ (EmpleadosService)
+  Linea 79: encryptor (ServEncryptService)
+  Linea 82: fb (FormBuilder)
+
+COMPONENTE: ListaCuentasTesoreriaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas_bank_lista/cuentas_bank_lista.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas_bank_lista/cuentas_bank_lista.component.html
+  Linea 64: bancos (BancosServService)
+  Linea 65: monedasServ (MonedasService)
+  Linea 72: fb (FormBuilder)
+
+COMPONENTE: AltaCuentasTesoreriaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas_bank_registro/cuentas_bank_registro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas_bank_registro/cuentas_bank_registro.component.html
+  Linea 98: renderer (Renderer2)
+  Linea 101: cajaServ (CajaServService)
+  Linea 102: dirServ (DireccionesService)
+  Linea 103: responsable (EmpleadosService)
+  Linea 104: monedero (MonederoElectService)
+  Linea 105: dispositivo (DispositivosServService)
+  Linea 111: encryptor (ServEncryptService)
+
+COMPONENTE: CuentasBankInfo
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas-bank-info/cuentas-bank-info.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas-bank-info/cuentas-bank-info.html
+  Linea 64: renderer (Renderer2)
+  Linea 68: encryptor (ServEncryptService)
+  Linea 70: cd (ChangeDetectorRef)
+
+COMPONENTE: DeudoresListaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/deudores/deudores-lista/deudores-lista.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/deudores/deudores-lista/deudores-lista.component.html
+  Linea 89: _persServ (EmpleadosService)
+  Linea 90: encryptor (ServEncryptService)
+
+COMPONENTE: DeudoresRegistroComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/deudores/deudores-registro/deudores-registro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/deudores/deudores-registro/deudores-registro.component.html
+  Linea 75: _persServ (EmpleadosService)
+  Linea 79: fb (FormBuilder)
+
+COMPONENTE: AltaDevicesTesoreriaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/dispositivos/alta/tes_altadevices.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/dispositivos/alta/tes_altadevices.component.html
+  Linea 61: encryptor (ServEncryptService)
+
+COMPONENTE: FederacionEstadosMunicipios
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/federacion-estados-municipios/federacion-estados-municipios.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/federacion-estados-municipios/federacion-estados-municipios.html
+  Linea 64: relInterna (ComunicacionInternaService)
+  Linea 67: fb (FormBuilder)
+
+COMPONENTE: AltaMonederoTesoreriaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/monederos/alta/tes_altamon.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/monederos/alta/tes_altamon.component.html
+  Linea 66: renderer (Renderer2)
+  Linea 75: encryptor (ServEncryptService)
+
+COMPONENTE: ListaMonederoTesoreriaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/monederos/lista/tes_listamon.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/monederos/lista/tes_listamon.component.html
+  Linea 82: renderer (Renderer2)
+
+COMPONENTE: PuntoVentaListaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/punto_de_venta/punto_de_venta_lista/punto_de_venta_lista.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/punto_de_venta/punto_de_venta_lista/punto_de_venta_lista.component.html
+  Linea 61: monedasServ (MonedasService)
+  Linea 62: renderer (Renderer2)
+  Linea 68: encryptor (ServEncryptService)
+
+COMPONENTE: PuntoVentaRegistroComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/catalogos/punto_de_venta/punto_de_venta_registro/punto_de_venta_registro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/catalogos/punto_de_venta/punto_de_venta_registro/punto_de_venta_registro.component.html
+  Linea 85: sanitizer (DomSanitizer)
+  Linea 86: renderer (Renderer2)
+  Linea 95: encryptor (ServEncryptService)
+  Linea 98: _pais (PaisService)
+
+COMPONENTE: DispersionNominasComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/dispersion-nominas/dispersion-nominas.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/dispersion-nominas/dispersion-nominas.html
+  Linea 53: navSupServ (ServNavSuperiorService)
+  Linea 54: routerr (Router)
+
+COMPONENTE: DispersionNominasPendientes
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/dispersion-nominas/dispersion-nominas-pendientes/dispersion-nominas-pendientes.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/dispersion-nominas/dispersion-nominas-pendientes/dispersion-nominas-pendientes.html
+  Linea 70: primeAlerts (MessageService)
+
+COMPONENTE: FinanzasSolicitudesDeCancelacion
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/cancelacion_lista_solicitudes/cancelacion_lista_solicitudes.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/cancelacion_lista_solicitudes/cancelacion_lista_solicitudes.html
+  Linea 69: servXlsx (DescargaExcel)
+
+COMPONENTE: SoliCancelacionAnticipos
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-anticipos/soli-cancelacion-anticipos.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-anticipos/soli-cancelacion-anticipos.html
+  Linea 51: cd (ChangeDetectorRef)
+
+COMPONENTE: SoliCancelacionGralNomina
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-gral-nomina/soli-cancelacion-gral-nomina.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-gral-nomina/soli-cancelacion-gral-nomina.html
+  Linea 51: sentinela (SentinelArkManager)
+  Linea 53: cd (ChangeDetectorRef)
+
+COMPONENTE: SoliCancelacionMovAcree
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-mov-acree/soli-cancelacion-mov-acree.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-mov-acree/soli-cancelacion-mov-acree.html
+  Linea 52: cd (ChangeDetectorRef)
+
+COMPONENTE: SoliCancelacionMovCpropias
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-mov-cpropias/soli-cancelacion-mov-cpropias.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-mov-cpropias/soli-cancelacion-mov-cpropias.html
+  Linea 50: sentinela (SentinelArkManager)
+  Linea 52: cd (ChangeDetectorRef)
+
+COMPONENTE: SoliCancelacionMovDeu
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-mov-deu/soli-cancelacion-mov-deu.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-mov-deu/soli-cancelacion-mov-deu.html
+  Linea 52: cd (ChangeDetectorRef)
+
+COMPONENTE: SoliCancelacionNominaEfectivo
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-nomina-efectivo/soli-cancelacion-nomina-efectivo.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-nomina-efectivo/soli-cancelacion-nomina-efectivo.html
+  Linea 51: sentinela (SentinelArkManager)
+  Linea 53: cd (ChangeDetectorRef)
+
+COMPONENTE: SoliCancelacionNominaEspecie
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-nomina-especie/soli-cancelacion-nomina-especie.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-nomina-especie/soli-cancelacion-nomina-especie.html
+  Linea 51: sentinela (SentinelArkManager)
+  Linea 53: cd (ChangeDetectorRef)
+
+COMPONENTE: SoliCancelacionOrdenDePago
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-orden-de-pago/soli-cancelacion-orden-de-pago.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-orden-de-pago/soli-cancelacion-orden-de-pago.html
+  Linea 51: sentinela (SentinelArkManager)
+  Linea 53: cd (ChangeDetectorRef)
+
+COMPONENTE: SoliCancelacionPago
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-pago/soli-cancelacion-pago.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-pago/soli-cancelacion-pago.html
+  Linea 52: sentinela (SentinelArkManager)
+  Linea 54: cd (ChangeDetectorRef)
+
+COMPONENTE: SoliCancelacionReembolsos
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-reembolsos/soli-cancelacion-reembolsos.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/finanzas-solicitudes-cancelacion/soli-cancelacion-reembolsos/soli-cancelacion-reembolsos.html
+  Linea 53: cd (ChangeDetectorRef)
+
+COMPONENTE: ListaOrdenesCobroComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-cobro/lista-ordenes-cobro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-cobro/lista-ordenes-cobro.component.html
+  Linea 50: sessionContext (SessionContextService)
+  Linea 52: cd (ChangeDetectorRef)
+
+COMPONENTE: OpAcreeRegMovim
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-acreedores/op-acree-reg-movim/op-acree-reg-movim.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-acreedores/op-acree-reg-movim/op-acree-reg-movim.html
+  Linea 115: sentinela (SentinelArkManager)
+  Linea 123: servXlsx (DescargaExcel)
+  Linea 124: cd (ChangeDetectorRef)
+
+COMPONENTE: OpAnticiposListGralComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-anticipos/op_anticipos_list_gral/op_anticipos_list_gral.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-anticipos/op_anticipos_list_gral/op_anticipos_list_gral.component.html
+  Linea 73: _cajServ (CajaServService)
+  Linea 74: _monedasServ (MonedasService)
+  Linea 75: cuentaBan (CuentbancService)
+  Linea 76: monedero (MonederoElectService)
+
+COMPONENTE: OpAnticiposListAutorizar
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-anticipos/op-anticipos-list-autorizar/op-anticipos-list-autorizar.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-anticipos/op-anticipos-list-autorizar/op-anticipos-list-autorizar.html
+  Linea 83: servXlsx (DescargaExcel)
+
+COMPONENTE: OpCatalogoPendientes
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-catalogo-pendientes/op-catalogo-pendientes.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-catalogo-pendientes/op-catalogo-pendientes.html
+  Linea 66: primeAlerts (MessageService)
+
+COMPONENTE: OpDetalleFactAnticipo
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-anticipo/op-info-fact-anticipo.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-anticipo/op-info-fact-anticipo.html
+  Linea 51: cdRef (ChangeDetectorRef)
+
+COMPONENTE: OpDetalleFactCompra
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-compra/op-info-fact-compra.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-compra/op-info-fact-compra.html
+  Linea 57: reem_serv (SSICReembolsosService)
+  Linea 58: nominaServ (NominaService)
+  Linea 61: sanitizer (DomSanitizer)
+  Linea 62: sessionContext (SessionContextService)
+  Linea 63: userServ (UsuariosService)
+  Linea 65: cdRef (ChangeDetectorRef)
+
+COMPONENTE: OpDetalleFactImpFed
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-impfed/op-info-fact-impfed.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-impfed/op-info-fact-impfed.html
+  Linea 56: sanitizer (DomSanitizer)
+  Linea 57: sessionContext (SessionContextService)
+  Linea 59: cdRef (ChangeDetectorRef)
+
+COMPONENTE: OpDetalleFactIMSS
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-imss/op-info-fact-imss.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-imss/op-info-fact-imss.html
+  Linea 64: sanitizer (DomSanitizer)
+  Linea 65: userServ (UsuariosService)
+  Linea 67: cdRef (ChangeDetectorRef)
+
+COMPONENTE: OpDetalleFactISN
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-isn/op-info-fact-isn.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-isn/op-info-fact-isn.html
+  Linea 52: sanitizer (DomSanitizer)
+  Linea 54: cdRef (ChangeDetectorRef)
+
+COMPONENTE: OpDetalleFactNomiEF
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-nomina-efect/op-info-fact-nomina-efect.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-nomina-efect/op-info-fact-nomina-efect.html
+  Linea 59: reem_serv (SSICReembolsosService)
+  Linea 62: buyServ (ComprasServService)
+  Linea 63: sanitizer (DomSanitizer)
+  Linea 64: sessionContext (SessionContextService)
+  Linea 65: userServ (UsuariosService)
+  Linea 67: cdRef (ChangeDetectorRef)
+
+COMPONENTE: OpDetalleFactNomiESP
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-nomina-esp/op-info-fact-nomina-esp.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-nomina-esp/op-info-fact-nomina-esp.html
+  Linea 61: buyServ (ComprasServService)
+  Linea 62: sanitizer (DomSanitizer)
+  Linea 63: sessionContext (SessionContextService)
+  Linea 64: userServ (UsuariosService)
+  Linea 66: cdRef (ChangeDetectorRef)
+
+COMPONENTE: OpDetalleFactReembolso
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-reem/op-info-fact-reem.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-reem/op-info-fact-reem.html
+  Linea 62: buyServ (ComprasServService)
+  Linea 67: cdRef (ChangeDetectorRef)
+
+COMPONENTE: OpDetalleFactVenta
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-venta/op-info-fact-venta.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-detalle-factura-informative/op-info-fact-venta/op-info-fact-venta.html
+  Linea 56: reem_serv (SSICReembolsosService)
+  Linea 57: nominaServ (NominaService)
+  Linea 60: sanitizer (DomSanitizer)
+  Linea 61: sessionContext (SessionContextService)
+  Linea 62: userServ (UsuariosService)
+  Linea 64: cdRef (ChangeDetectorRef)
+
+COMPONENTE: OpDeudorDeuda
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-deudores/op-deudor-deuda/op-deudor-deuda.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-deudores/op-deudor-deuda/op-deudor-deuda.html
+  Linea 59: cd (ChangeDetectorRef)
+
+COMPONENTE: OpDeudorRegmovim
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-deudores/op-deudor-regmovim/op-deudor-regmovim.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-deudores/op-deudor-regmovim/op-deudor-regmovim.html
+  Linea 111: sentinela (SentinelArkManager)
+  Linea 112: servXlsx (DescargaExcel)
+  Linea 113: cd (ChangeDetectorRef)
+
+COMPONENTE: OpPagosCargaCFDI
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-pagos-carga-cfdi/op-pagos-carga-cfdi.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/ordenes-pago/op-pagos-carga-cfdi/op-pagos-carga-cfdi.html
+  Linea 136: servXlsx (DescargaExcel)
+  Linea 137: relInterna (ComunicacionInternaService)
+
+COMPONENTE: PagoNominaEfectivoComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-nomina-efectivo-component/pago-nomina-efectivo-component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-nomina-efectivo-component/pago-nomina-efectivo-component.html
+  Linea 104: ordenDisper (NominaDispersionService)
+  Linea 112: sentinela (SentinelArkManager)
+  Linea 115: cd (ChangeDetectorRef)
+
+COMPONENTE: PagoNominaEspecieComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-nomina-especie-component/pago-nomina-especie-component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-nomina-especie-component/pago-nomina-especie-component.html
+  Linea 102: ordenDisper (NominaDispersionService)
+  Linea 110: sentinela (SentinelArkManager)
+  Linea 113: cd (ChangeDetectorRef)
+
+COMPONENTE: PagoOrdenGeneralComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-orden-general-component/pago-orden-general-component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-orden-general-component/pago-orden-general-component.html
+  Linea 116: cd (ChangeDetectorRef)
+
+COMPONENTE: ControlMovBancComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/registro_de_movimientos_financieros/control-mov-banc/control-mov-banc.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/registro_de_movimientos_financieros/control-mov-banc/control-mov-banc.component.html
+  Linea 108: encryptor (ServEncryptService)
+
+COMPONENTE: MovimientosCuentasPropiasComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_finanzas/registro_de_movimientos_financieros/movimientos-cuentas-propias/movimientos-cuentas-propias.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_finanzas/registro_de_movimientos_financieros/movimientos-cuentas-propias/movimientos-cuentas-propias.component.html
+  Linea 103: encryptor (ServEncryptService)
+
+COMPONENTE: GerenciaComisionesMonitoreoComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_gerencia/monitoreo/comisiones/comisiones_monitoreo/comisiones_monitoreo.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_gerencia/monitoreo/comisiones/comisiones_monitoreo/comisiones_monitoreo.component.html
+  Linea 73: empServ (EmpresasServService)
+
+COMPONENTE: GerenciaComisionesReaperturaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_gerencia/monitoreo/comisiones/comisiones_reapertura/comisiones_reapertura.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_gerencia/monitoreo/comisiones/comisiones_reapertura/comisiones_reapertura.component.html
+  Linea 54: empServ (EmpresasServService)
+
+COMPONENTE: AltaClienteExtComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/alta/alta_cliente_ext/alta_cliente_ext.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/alta/alta_cliente_ext/alta_cliente_ext.component.html
+  Linea 116: renderer (Renderer2)
+  Linea 118: _metPago (MetodoPagoServService)
+  Linea 127: confirmationService (ConfirmationService)
+
+COMPONENTE: AltaClienteMxComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/alta/alta_cliente_mx/alta_cliente_mx.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/alta/alta_cliente_mx/alta_cliente_mx.component.html
+  Linea 116: _pais (PaisService)
+
+COMPONENTE: ClienteInfoCobro
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-cobro/cliente-info-cobro.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-cobro/cliente-info-cobro.html
+  Linea 63: fb (FormBuilder)
+
+COMPONENTE: ClienteInfoContactos
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-contactos/cliente-info-contactos.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-contactos/cliente-info-contactos.html
+  Linea 66: fb (FormBuilder)
+  Linea 67: messageService (MessageService)
+
+COMPONENTE: ClienteInfoCreditos
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-creditos/cliente-info-creditos.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-creditos/cliente-info-creditos.html
+  Linea 45: cd (ChangeDetectorRef)
+  Linea 46: messageService (MessageService)
+
+COMPONENTE: ClienteInfoDocFiscales
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-doc-fiscales/cliente-info-doc-fiscales.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-doc-fiscales/cliente-info-doc-fiscales.html
+  Linea 35: ngZone (NgZone)
+
+COMPONENTE: ClienteInfoLocation
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-location/cliente-info-location.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-location/cliente-info-location.html
+  Linea 46: fb (FormBuilder)
+  Linea 47: cd (ChangeDetectorRef)
+  Linea 48: messageService (MessageService)
+
+COMPONENTE: ClientesInfo
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-main/cliente-info-main.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/cliente-info/cliente-info-main/cliente-info-main.html
+  Linea 84: cd (ChangeDetectorRef)
+  Linea 85: messageService (MessageService)
+
+COMPONENTE: AltaDescuentosIngresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/descuentos_ingresos/descuento_alta/descuento_alta.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/descuentos_ingresos/descuento_alta/descuento_alta.component.html
+  Linea 57: renderer (Renderer2)
+
+COMPONENTE: ListaDescuentosIngresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component.html
+  Linea 62: encryptor (ServEncryptService)
+
+COMPONENTE: DescuentoInfo
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/descuentos_ingresos/descuento_info/descuento_info.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/descuentos_ingresos/descuento_info/descuento_info.html
+  Linea 81: encryptor (ServEncryptService)
+  Linea 83: cd (ChangeDetectorRef)
+
+COMPONENTE: AltaPromocionesIngresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/promociones_ingresos/promocion_alta/promocion_alta.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/promociones_ingresos/promocion_alta/promocion_alta.component.html
+  Linea 58: renderer (Renderer2)
+
+COMPONENTE: ListaPromocionesIngresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/promociones_ingresos/promocion_catalogo/promocion_catalogo.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/promociones_ingresos/promocion_catalogo/promocion_catalogo.component.html
+  Linea 63: renderer (Renderer2)
+  Linea 66: sentinela (SentinelArkManager)
+  Linea 67: encryptor (ServEncryptService)
+
+COMPONENTE: PromocionInfo
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/promociones_ingresos/promocion_info/promocion-info.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/promociones_ingresos/promocion_info/promocion-info.html
+  Linea 72: renderer (Renderer2)
+
+COMPONENTE: ListaPreciosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/lista-precios/lista-precios.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/lista-precios/lista-precios.component.html
+  Linea 67: router (ActivatedRoute)
+  Linea 70: _prodService (ProductosService)
+  Linea 75: _servicioServ (ServiciosService)
+
+COMPONENTE: AltaVentasIngresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta_orden_alta/venta_orden_alta.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta_orden_alta/venta_orden_alta.component.html
+  Linea 150: ubicaServ (UbicacionServService)
+
+COMPONENTE: AltaPedidosIngresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta_pedidos_alta/altapedidosingresos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta_pedidos_alta/altapedidosingresos.component.html
+  Linea 122: ubicaServ (UbicacionServService)
+
+COMPONENTE: VentaOrdenRegPg
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg.html
+  Linea 136: renderer (Renderer2)
+  Linea 140: _fcobro (FormaPagoService)
+  Linea 141: _metPago (MetodoPagoServService)
+  Linea 144: _client (ClientesService)
+  Linea 145: _cajServ (CajaServService)
+  Linea 147: bancosServ (BancosServService)
+  Linea 148: cuentaBancServ (CuentbancService)
+  Linea 149: monederoServ (MonederoElectService)
+  Linea 150: estabServ (EstablecimientosService)
+  Linea 151: dirServ (DireccionesService)
+  Linea 152: confirmationService (ConfirmationService)
+  Linea 153: relInterna (ComunicacionInternaService)
+  Linea 155: messageService (MessageService)
+
+COMPONENTE: ListaGeneralVentasIngresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/seguimiento_venta/venta_orden_lista_general/venta_orden_lista_general.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/seguimiento_venta/venta_orden_lista_general/venta_orden_lista_general.component.html
+  Linea 42: renderer (Renderer2)
+  Linea 43: monedasServ (MonedasService)
+  Linea 44: _ventServ (VentasServService)
+  Linea 45: ubicaServ (UbicacionServService)
+  Linea 46: _cajServ (CajaServService)
+  Linea 47: bancos (BancosServService)
+  Linea 48: validator (ValidatorServService)
+  Linea 49: _clientServ (ClientesService)
+
+COMPONENTE: ListaPedidosIngresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/seguimiento_venta/venta_pedidos_lista/listapedidosingresos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/seguimiento_venta/venta_pedidos_lista/listapedidosingresos.component.html
+  Linea 123: ubicaServ (UbicacionServService)
+
+COMPONENTE: VentasMainComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/ventas-main/ventas-main.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/ventas-main/ventas-main.component.html
+  Linea 50: renderer (Renderer2)
+  Linea 51: sanitizer (DomSanitizer)
+  Linea 52: monedasServ (MonedasService)
+  Linea 53: _ventServ (VentasServService)
+  Linea 54: ubicaServ (UbicacionServService)
+  Linea 55: _cajServ (CajaServService)
+  Linea 56: bancos (BancosServService)
+  Linea 57: monedero (MonederoElectService)
+  Linea 58: validator (ValidatorServService)
+  Linea 59: translate (TranslateService)
+  Linea 60: _clientServ (ClientesService)
+
+COMPONENTE: CodigosDeBarrasComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/codigos-de-barras/codigos-de-barras.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/codigos-de-barras/codigos-de-barras.component.html
+  Linea 53: sanitizer (DomSanitizer)
+  Linea 54: renderer (Renderer2)
+  Linea 55: validator (ValidatorServService)
+  Linea 56: loteServ (LotesServService)
+  Linea 57: translate (TranslateService)
+
+COMPONENTE: DepartamentosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/departamentos/departamentos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/departamentos/departamentos.component.html
+  Linea 48: sanitizer (DomSanitizer)
+  Linea 49: renderer (Renderer2)
+  Linea 50: validator (ValidatorServService)
+  Linea 51: loteServ (LotesServService)
+  Linea 52: translate (TranslateService)
+
+COMPONENTE: EstablecimientosInventariosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/establecimientos/listaestablecimiento.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/establecimientos/listaestablecimiento.component.html
+  Linea 86: sanitizer (DomSanitizer)
+  Linea 87: renderer (Renderer2)
+  Linea 89: encryptor (ServEncryptService)
+
+COMPONENTE: AltaGastoEgresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/gastos/alta/altagastoegresos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/gastos/alta/altagastoegresos.component.html
+  Linea 55: sanitizer (DomSanitizer)
+  Linea 56: renderer (Renderer2)
+
+COMPONENTE: ListaGastoEgresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/gastos/lista/listagastoegresos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/gastos/lista/listagastoegresos.component.html
+  Linea 60: renderer (Renderer2)
+
+COMPONENTE: LineasDeProductosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/lineas-de-productos/lineas-de-productos.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/lineas-de-productos/lineas-de-productos.component.html
+  Linea 48: sanitizer (DomSanitizer)
+  Linea 49: renderer (Renderer2)
+  Linea 50: validator (ValidatorServService)
+  Linea 51: loteServ (LotesServService)
+  Linea 52: translate (TranslateService)
+
+COMPONENTE: CatalogoLoteInventComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/lotes/lotes_cat_component.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/lotes/lotes_cat_component.component.html
+  Linea 67: renderer (Renderer2)
+
+COMPONENTE: ListaPedimentoEgresosComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/pedimentos/pedimentos_cat_component.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/pedimentos/pedimentos_cat_component.component.html
+  Linea 67: renderer (Renderer2)
+
+COMPONENTE: ProductosInventariosMainComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/productos/productos_main/productos_main.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/productos/productos_main/productos_main.component.html
+  Linea 113: sanitizer (DomSanitizer)
+  Linea 124: renderer (Renderer2)
+
+COMPONENTE: ProductosCategoriasComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/productos/productos-categorias/productos-categorias.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/productos/productos-categorias/productos-categorias.component.html
+  Linea 25: messageService (MessageService)
+
+COMPONENTE: ProductosInventariosCatalogoComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/productos/productos-inventarios-catalogo/productos-inventarios-catalogo.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/productos/productos-inventarios-catalogo/productos-inventarios-catalogo.component.html
+  Linea 29: sanitizer (DomSanitizer)
+  Linea 33: renderer (Renderer2)
+
+COMPONENTE: ProductosVmostradorCatalogoComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/productos/productos-vmostrador-catalogo/productos-vmostrador-catalogo.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/productos/productos-vmostrador-catalogo/productos-vmostrador-catalogo.component.html
+  Linea 29: sanitizer (DomSanitizer)
+  Linea 34: renderer (Renderer2)
+
+COMPONENTE: InventServVentasMostradorRegistroComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/servicios/invent-serv-ventas-mostrador-registro/invent-serv-ventas-mostrador-registro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/servicios/invent-serv-ventas-mostrador-registro/invent-serv-ventas-mostrador-registro.component.html
+  Linea 74: sanitizer (DomSanitizer)
+  Linea 75: renderer (Renderer2)
+  Linea 77: encryptor (ServEncryptService)
+  Linea 78: _catSat (CatSatServService)
+
+COMPONENTE: InventServVentasRegistroComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/servicios/invent-serv-ventas-registro/invent-serv-ventas-registro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/servicios/invent-serv-ventas-registro/invent-serv-ventas-registro.component.html
+  Linea 74: sanitizer (DomSanitizer)
+  Linea 75: renderer (Renderer2)
+  Linea 78: encryptor (ServEncryptService)
+  Linea 79: _catSat (CatSatServService)
+
+COMPONENTE: UnidadesMedidaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/unidades-medida/unidades-medida.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/unidades-medida/unidades-medida.component.html
+  Linea 64: sanitizer (DomSanitizer)
+  Linea 65: renderer (Renderer2)
+  Linea 67: loteServ (LotesServService)
+
+COMPONENTE: InventKardexComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/inventarios_reportes/inventarios_kardex/inventarios_kardex.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/inventarios_reportes/inventarios_kardex/inventarios_kardex.component.html
+  Linea 64: primeAlerts (MessageService)
+
+COMPONENTE: InventariosOrdenesRecepcionComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/inventarios_ordenes_recepcion.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/inventarios_ordenes_recepcion.component.html
+  Linea 67: _almService (DireccionesService)
+
+COMPONENTE: TECIAltaDeviceComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_tecinfo/catalogos/dispositivos_de_medicion/alta/teci_altadevices.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_tecinfo/catalogos/dispositivos_de_medicion/alta/teci_altadevices.component.html
+  Linea 53: encryptor (ServEncryptService)
+
+COMPONENTE: ContListaDigitalPlataformComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_tecinfo/catalogos/plataformas_digitales/lista/cont_lista_digital_plataform.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_tecinfo/catalogos/plataformas_digitales/lista/cont_lista_digital_plataform.component.html
+  Linea 61: renderer (Renderer2)
+
+COMPONENTE: SoporteComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_tecinfo/soporte/menu_soporte/soporte.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_tecinfo/soporte/menu_soporte/soporte.component.html
+  Linea 46: soporteServ (SoporteServiceService)
+  Linea 47: trab_serv (EmpleadosService)
+  Linea 48: encryptor (ServEncryptService)
+  Linea 49: validator (ValidatorServService)
+  Linea 50: emp_serv (EmpresasServService)
+  Linea 51: translate (TranslateService)
+  Linea 52: _pais (PaisService)
+  Linea 53: _regimen (RegimenFiscalService)
+
+COMPONENTE: VHCentrosTrabajoAltaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_vhumano/catalogos/centros_de_trabajo/alta/alta_centros_de_trabajo.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_vhumano/catalogos/centros_de_trabajo/alta/alta_centros_de_trabajo.component.html
+  Linea 62: dirServ (DireccionesService)
+  Linea 65: confirmationService (ConfirmationService)
+
+COMPONENTE: VHCentrosTrabajoListaComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_vhumano/catalogos/centros_de_trabajo/lista/lista_centros_de_trabajo.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_vhumano/catalogos/centros_de_trabajo/lista/lista_centros_de_trabajo.component.html
+  Linea 78: dirServ (DireccionesService)
+  Linea 84: confirmationService (ConfirmationService)
+
+COMPONENTE: AportacionesSeguridadSocialRegistroComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/aport_seg_social/aport_seg_social_registro/aport_seg_social_registro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/aport_seg_social/aport_seg_social_registro/aport_seg_social_registro.component.html
+  Linea 67: dirServ (DireccionesService)
+  Linea 71: nominaServ (NominaService)
+  Linea 74: fb (FormBuilder)
+
+COMPONENTE: AportacionesEIsnComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/aportaciones-e-isn.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/aportaciones-e-isn.component.html
+  Linea 43: translate (TranslateService)
+
+COMPONENTE: IsnRegistroComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/imp_sobre_nomi/imp_sobre_nomi_registro/imp_sobre_nomi_registro.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/imp_sobre_nomi/imp_sobre_nomi_registro/imp_sobre_nomi_registro.component.html
+  Linea 59: dirServ (DireccionesService)
+  Linea 65: fb (FormBuilder)
+
+COMPONENTE: NuevoReporteAsimilados
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_vhumano/reportes/analisis_de_asimilados/nuevo-reporte-asimilados/nuevo-reporte-asimilados.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_vhumano/reportes/analisis_de_asimilados/nuevo-reporte-asimilados/nuevo-reporte-asimilados.html
+  Linea 150: servXlsx (DescargaExcel)
+  Linea 151: confirmationService (ConfirmationService)
+
+COMPONENTE: VHReportesNominaAnalisisComponent
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_vhumano/reportes/analisis_de_nomina/analisis_de_nomina.component.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_vhumano/reportes/analisis_de_nomina/analisis_de_nomina.component.html
+  Linea 102: primeAlerts (MessageService)
+  Linea 106: cfdiServ (CFDIService)
+  Linea 108: sessionContext (SessionContextService)
+
+COMPONENTE: NuevoReporteNomina
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_vhumano/reportes/analisis_de_nomina/nuevo-reporte-nomina/nuevo-reporte-nomina.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_vhumano/reportes/analisis_de_nomina/nuevo-reporte-nomina/nuevo-reporte-nomina.html
+  Linea 87: dirServ (DireccionesService)
+  Linea 89: _regimen (RegimenFiscalService)
+  Linea 92: servXlsx (DescargaExcel)
+  Linea 93: confirmationService (ConfirmationService)
+
+COMPONENTE: AltaVentasMostradorComponent
+ARCHIVO TS: src/app/components/modulos/modulo_terceros_asociados/altaventamostrador/altaventamostrador.component.ts
+PLANTILLA: src/app/components/modulos/modulo_terceros_asociados/altaventamostrador/altaventamostrador.component.html
+  Linea 178: sanitizer (DomSanitizer)
+  Linea 182: ubicaServ (UbicacionServService)
+  Linea 183: _cajServ (CajaServService)
+  Linea 185: monedero (MonederoElectService)
+
+COMPONENTE: PerfilUsuarioComponent
+ARCHIVO TS: src/app/components/modulos/modulo_usuario/perfil-usuario/perfil_usuario_main/perfil-usuario.component.ts
+PLANTILLA: src/app/components/modulos/modulo_usuario/perfil-usuario/perfil_usuario_main/perfil-usuario.component.html
+  Linea 45: validator (ValidatorServService)
+  Linea 46: translate (TranslateService)
+  Linea 47: primeAlerts (MessageService)
+  Linea 48: confirmationService (ConfirmationService)
+
+COMPONENTE: PerfilUsuarioPermisos
+ARCHIVO TS: src/app/components/modulos/modulo_usuario/perfil-usuario/perfil-usuario-permisos/perfil-usuario-permisos.ts
+PLANTILLA: src/app/components/modulos/modulo_usuario/perfil-usuario/perfil-usuario-permisos/perfil-usuario-permisos.html
+  Linea 46: validator (ValidatorServService)
+
+COMPONENTE: PerfilUsuarioSeguridad
+ARCHIVO TS: src/app/components/modulos/modulo_usuario/perfil-usuario/perfil-usuario-seguridad/perfil-usuario-seguridad.ts
+PLANTILLA: src/app/components/modulos/modulo_usuario/perfil-usuario/perfil-usuario-seguridad/perfil-usuario-seguridad.html
+  Linea 60: encryptor (ServEncryptService)
+

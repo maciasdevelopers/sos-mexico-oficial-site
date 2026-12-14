@@ -1,4 +1,3 @@
-import { FormControl,FormGroup,Validators } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input,ChangeDetectionStrategy} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
@@ -6,11 +5,7 @@ import { loteAngularModelo } from '../../../../../../modelos/loteAngularModelo';
 import { LotesServService } from '../../../../../../servicios/ssic/lotes-serv.service';
 import { global } from '../../../../../../servicios/global_ssic';
 import { TranslateService } from '@ngx-translate/core';
-import {Observable, of} from 'rxjs';
-import { delay, map, tap } from 'rxjs/operators';
-
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
@@ -52,11 +47,9 @@ export class AltaGastoEgresosComponent implements OnInit {
   public imagenAltaPdfevidencialote:any;
 
   constructor(
-    private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
-    public validator:ValidatorServService,
+    private validator:ValidatorServService,
     private translate:TranslateService,
-    public loteServ:LotesServService) {
+    private loteServ:LotesServService) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelLote = new loteAngularModelo('','','','');
   }

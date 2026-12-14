@@ -26,11 +26,9 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
   constructor(
     private relInterna:ComunicacionInternaService,
     private cd: ChangeDetectorRef,
-    private sanitizer:DomSanitizer,
     private validator:ValidatorServService,
     private translate:TranslateService,
-    private productoServ: ProductosService,
-    private renderer: Renderer2
+    private productoServ: ProductosService
   ){
   }
 

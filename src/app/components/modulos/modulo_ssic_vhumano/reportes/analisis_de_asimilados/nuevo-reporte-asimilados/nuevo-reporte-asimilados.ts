@@ -6,7 +6,6 @@ import { ProveedoresService } from '../../../../../../servicios/proveedores.serv
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { AsimiladosService } from '../../../../../../servicios/ssic/asimilados-service';
 import { asimiladosModelo } from '../../../../../../modelos/asimiladosModelo';
 import numeral from 'numeral';
@@ -147,8 +146,6 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
     private _catImp: ImpuestosServService,
     private relInterna:ComunicacionInternaService,
     private _monedasServ: MonedasService,
-    private servXlsx:DescargaExcel,
-    private confirmationService: ConfirmationService,
     private cd: ChangeDetectorRef,
     private fb: FormBuilder
   ){

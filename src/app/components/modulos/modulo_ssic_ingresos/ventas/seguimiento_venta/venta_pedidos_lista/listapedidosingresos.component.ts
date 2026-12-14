@@ -1,10 +1,8 @@
 import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@angular/core';
-import { global } from '../../../../../../servicios/global_ssic';
 import { InterfMonedas } from '../../../../../../interfaces/interf-monedas';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { VentasServService } from '../../../../../../servicios/ssic/ventas-serv.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { UbicacionServService } from '../../../../../../servicios/ssic/ubicacion-serv.service';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
@@ -120,7 +118,6 @@ export class ListaPedidosIngresosComponent implements OnInit {
     private renderer:Renderer2,
     private monedasServ:MonedasService,
     private _ventServ: VentasServService,
-    private ubicaServ: UbicacionServService,
     private _cajServ: CajaServService,
     private bancos:BancosServService,
     private validator:ValidatorServService,

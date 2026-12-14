@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
 import { SSIC_MENU_REGISTRY, MenuTabConfig } from './catalogo_usuarios_menu';
@@ -57,8 +55,6 @@ export class ConfigGralUsuariosComponent implements OnInit{
 
   constructor(
     private encryptor: ServEncryptService,
-    public validator: ValidatorServService,
-    public emp_serv: EmpresasServService,
     private translate: TranslateService,
     private users:UsuariosService
   ) { }

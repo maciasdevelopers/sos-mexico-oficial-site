@@ -5,12 +5,8 @@ import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { PaisService } from '../../../../../servicios/ssic/pais.service';
 import { DireccionesService } from '../../../../../servicios/ssic/direcciones.service';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service'; 
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
-import numeral from 'numeral';
-import { QRCodeComponent } from 'angularx-qrcode';
 import { TranslateService } from '@ngx-translate/core';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { establecimientoModelo } from '../../../../../modelos/establecimientoModelo';
@@ -83,10 +79,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
   private destruir$ = new Subject<void>();
 
   constructor(
-    private sanitizer: DomSanitizer,
-    private renderer: Renderer2,
     private validator: ValidatorServService,
-    private encryptor: ServEncryptService,
     private dirServ: DireccionesService,
     private translate:TranslateService,
     private _pais: PaisService,

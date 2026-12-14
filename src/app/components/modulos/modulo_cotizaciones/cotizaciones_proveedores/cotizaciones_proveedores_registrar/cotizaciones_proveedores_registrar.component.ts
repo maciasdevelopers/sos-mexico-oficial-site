@@ -165,14 +165,14 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     private _regimen:RegimenFiscalService,
     private validator:ValidatorServService,
     private dirServ:DireccionesService,
-    public _pais:PaisService,
+    private _pais:PaisService,
     private sessionContext: SessionContextService,
     private _monedasServ: MonedasService,
     private _fpago: FormaPagoService,
     private _metPago:MetodoPagoServService,
     private sanitizer:DomSanitizer,
     private loadPageServ: CargaPaginaService,
-    public provServ: ProveedoresService
+    private provServ: ProveedoresService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");

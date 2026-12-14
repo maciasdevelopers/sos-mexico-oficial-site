@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
 
@@ -48,9 +47,9 @@ export class SoliCancelacionNominaEfectivo implements OnInit{
     private ordenDisper: NominaDispersionService,
     private validator: ValidatorServService,
     private translate: TranslateService,
-    private sentinela: SentinelArkManager,
     private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef) {
+    private cd: ChangeDetectorRef
+  ) {
   }
 
   @Input() set SoliCancelacion(value: string) {

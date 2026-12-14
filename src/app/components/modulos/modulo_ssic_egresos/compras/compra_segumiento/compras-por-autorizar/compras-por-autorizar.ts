@@ -4,8 +4,6 @@ import { ComprasServService } from '../../../../../../servicios/ssic/compras-ser
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
-import { FormBuilder } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { solicitudCancelacionModelo } from '../../../../../../modelos/solicitudCancelacionModelo';
 
@@ -64,9 +62,7 @@ export class ComprasPorAutorizar implements OnInit, OnDestroy {
     private _comprServ: ComprasServService,
     private translate:TranslateService,
     private relInterna:ComunicacionInternaService,
-    private servXlsx:DescargaExcel,
-    private cd: ChangeDetectorRef, 
-    private fb: FormBuilder
+    private cd: ChangeDetectorRef
   ) {
     this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
   }
