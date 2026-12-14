@@ -72,7 +72,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     private sentinela:SentinelArkManager,
     private translate:TranslateService,
     private validator:ValidatorServService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private loadPageServ: CargaPaginaService,
     private proveedorServ: ProveedoresService,

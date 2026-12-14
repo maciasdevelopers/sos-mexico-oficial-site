@@ -80,7 +80,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     private translate: TranslateService,
     private relInterna: ComunicacionInternaService,
     private primeAlerts: MessageService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private userServ: UsuariosService,
     private sentinela: SentinelArkManager,
     private cd: ChangeDetectorRef

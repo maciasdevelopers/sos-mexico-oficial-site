@@ -142,7 +142,7 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
     private asimService: AsimiladosService,
     private primeAlerts: MessageService,
     private cfdiServ: CFDIService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private _catImp: ImpuestosServService,
     private relInterna:ComunicacionInternaService,
     private _monedasServ: MonedasService,

@@ -96,7 +96,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
     private translate: TranslateService,
     private validator: ValidatorServService,
     private primeAlerts: MessageService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private nominaServ: NominaService,
     private cfdiServ: CFDIService,
     private sentinela: SentinelArkManager,

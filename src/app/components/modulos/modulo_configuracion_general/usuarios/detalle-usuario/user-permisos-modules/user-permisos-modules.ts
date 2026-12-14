@@ -50,7 +50,7 @@ export class UserPermisosModules {
     private confirmationService: ConfirmationService,
     private primeAlerts: MessageService,
     private translate: TranslateService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private userModule:ModulosUserService,
   ) {}
 

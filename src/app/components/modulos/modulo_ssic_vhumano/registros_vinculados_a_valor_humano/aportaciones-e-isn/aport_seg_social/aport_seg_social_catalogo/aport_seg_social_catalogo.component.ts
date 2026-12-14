@@ -106,7 +106,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
     private sentinela: SentinelArkManager,
     private imssServ:ImssService,
     private ctraserv:CentrosTrabajoService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private relInterna:ComunicacionInternaService,
     private vhumCancelServ: VhumanoCancelacionesService,
     private fb: FormBuilder,

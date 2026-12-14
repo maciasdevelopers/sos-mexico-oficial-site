@@ -93,7 +93,7 @@ export class TercReemRegistrarComponent implements OnInit {
     private _provServ: ProveedoresService,
     private primeAlerts: MessageService,
     private relInterna: ComunicacionInternaService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private cfdiServ: CFDIService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();

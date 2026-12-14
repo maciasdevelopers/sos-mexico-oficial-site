@@ -59,7 +59,7 @@ export class OpDetalleFactReembolso implements OnChanges{
     private reem_serv: SSICReembolsosService,
     private translate: TranslateService,
     private sanitizer: DomSanitizer,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private userServ: UsuariosService,
     private sentinela: SentinelArkManager,
     private cdRef: ChangeDetectorRef

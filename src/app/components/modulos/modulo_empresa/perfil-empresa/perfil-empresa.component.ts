@@ -44,7 +44,7 @@ export class PerfilEmpresaComponent implements OnInit {
   constructor(
     private emp_serv: EmpresasServService,
     private sentinela: SentinelArkManager,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private translate: TranslateService,
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();

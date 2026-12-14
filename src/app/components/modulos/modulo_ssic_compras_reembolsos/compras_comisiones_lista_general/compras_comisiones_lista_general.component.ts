@@ -107,7 +107,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
     private validator: ValidatorServService,
     private dirServ: DireccionesService,
     private relInterna: ComunicacionInternaService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private _monedasServ: MonedasService,
     private fb: FormBuilder,
     private cd: ChangeDetectorRef

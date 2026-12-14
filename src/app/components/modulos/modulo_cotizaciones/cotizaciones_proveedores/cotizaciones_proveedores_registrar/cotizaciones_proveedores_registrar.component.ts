@@ -166,7 +166,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     private validator:ValidatorServService,
     private dirServ:DireccionesService,
     private _pais:PaisService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private _monedasServ: MonedasService,
     private _fpago: FormaPagoService,
     private _metPago:MetodoPagoServService,

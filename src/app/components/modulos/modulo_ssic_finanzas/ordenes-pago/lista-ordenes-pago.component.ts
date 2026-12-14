@@ -55,7 +55,7 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
   activeTabIndex: number = 0;
 
   constructor(
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef) {
   }

@@ -100,7 +100,7 @@ export class AltaRequisicionComponent implements OnInit {
     private _prodService: ProductosService,
     private _reqService: RequisicionesService,
     private _medidasCat: UniMedServService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private translate: TranslateService,
     private router:Router
   ) {

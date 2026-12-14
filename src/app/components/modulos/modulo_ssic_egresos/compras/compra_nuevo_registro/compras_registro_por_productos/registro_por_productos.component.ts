@@ -214,7 +214,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     private _monedasServ: MonedasService,
     private _provServ: ProveedoresService,
     private _comprServ: ComprasServService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private loteServ: LotesServService,
     private pedimServ: PedimentosService,
     private translate: TranslateService,

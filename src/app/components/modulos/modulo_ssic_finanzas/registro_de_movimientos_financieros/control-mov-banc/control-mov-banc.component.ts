@@ -101,7 +101,7 @@ export class ControlMovBancComponent implements OnInit {
     private sentinela: SentinelArkManager,
     private monedasServ:MonedasService,
     private cuentaBan:CuentbancService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _client:ClientesService,

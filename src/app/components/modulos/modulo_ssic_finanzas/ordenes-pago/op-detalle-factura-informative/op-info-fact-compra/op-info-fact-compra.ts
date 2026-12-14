@@ -59,7 +59,7 @@ export class OpDetalleFactCompra implements OnChanges{
     private translate: TranslateService,
     private buyServ: ComprasServService,
     private sanitizer: DomSanitizer,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private userServ: UsuariosService,
     private sentinela: SentinelArkManager,
     private cdRef: ChangeDetectorRef

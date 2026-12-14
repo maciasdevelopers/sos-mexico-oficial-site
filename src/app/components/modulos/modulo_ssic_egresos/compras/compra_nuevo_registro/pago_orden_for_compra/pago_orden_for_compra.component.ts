@@ -104,7 +104,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     private _monedasServ: MonedasService,
     private validator: ValidatorServService,
     private translate: TranslateService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private sentinela: SentinelArkManager,
     private provSer: ProveedoresService,
     private relInterna: ComunicacionInternaService

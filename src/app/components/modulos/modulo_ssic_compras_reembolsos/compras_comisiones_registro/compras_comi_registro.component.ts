@@ -82,7 +82,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
     private translate: TranslateService,
     private validator: ValidatorServService,
     private dirServ: DireccionesService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private _monedasServ: MonedasService
   ) {

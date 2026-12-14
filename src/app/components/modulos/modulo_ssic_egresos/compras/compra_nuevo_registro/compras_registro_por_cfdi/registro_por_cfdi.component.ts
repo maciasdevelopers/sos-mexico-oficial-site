@@ -211,7 +211,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     private cfdiServ: CFDIService,
     private _comprServ: ComprasServService,
     private translate: TranslateService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private _catImp: ImpuestosServService,
     private estabServ: EstablecimientosService,

@@ -132,7 +132,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
     private confirmationService: ConfirmationService,
     private servXlsx: DescargaExcel,
     private _monedasServ: MonedasService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private fb: FormBuilder
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();

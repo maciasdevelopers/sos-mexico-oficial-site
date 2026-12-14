@@ -169,7 +169,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     private asimService: AsimiladosService,
     private sentinela: SentinelArkManager,
     private cfdiServ: CFDIService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private _monedasServ: MonedasService,
     private provServ: ProveedoresService,
     private cd: ChangeDetectorRef,

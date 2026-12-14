@@ -131,7 +131,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     private cd: ChangeDetectorRef,
     private cfdiServ: CFDIService,
     private _monedasServ: MonedasService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private _comprServ: ComprasServService,
     private primeAlerts: MessageService

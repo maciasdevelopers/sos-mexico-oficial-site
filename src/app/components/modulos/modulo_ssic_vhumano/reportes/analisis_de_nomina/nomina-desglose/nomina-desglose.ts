@@ -67,7 +67,7 @@ export class NominaDesglose implements OnInit{
     private nominaServ: NominaService,
     //private sentinela: SentinelArkManager,
     private cfdiServ: CFDIService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     //private _monedasServ: MonedasService,
     private cd: ChangeDetectorRef,
     //private servXlsx: DescargaExcel

@@ -99,7 +99,7 @@ export class VHumReemDetComponent implements OnInit {
     private reem_serv: SSICReembolsosService,
     private translate: TranslateService,
     private relInterna: ComunicacionInternaService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private validator: ValidatorServService,
     private act_rute: ActivatedRoute,
     private userServ: UsuariosService,

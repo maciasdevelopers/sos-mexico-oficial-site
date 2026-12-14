@@ -63,7 +63,7 @@ export class ListaCotizacionComponent implements OnInit {
   constructor(
     private _reqService: RequisicionesService,
     private _cotService: CotizacionesService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private sentinela: SentinelArkManager,
     private router:Router,
     private translate:TranslateService

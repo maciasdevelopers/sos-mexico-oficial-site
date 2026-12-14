@@ -103,7 +103,7 @@ export class OpDeudorRegmovim {
     private cuentaBan: CuentbancService,
     private monedero: MonederoElectService,
     private _monedasServ: MonedasService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private cd: ChangeDetectorRef
   ) {
   }

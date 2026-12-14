@@ -112,7 +112,7 @@ export class OpAcreeRegMovim implements OnInit{
     private cuentaBan: CuentbancService,
     private monedero: MonederoElectService,
     private _monedasServ: MonedasService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private deudorServ: DeudoresService,
     private ordenPago: OrdenPagoService,
     private cd: ChangeDetectorRef

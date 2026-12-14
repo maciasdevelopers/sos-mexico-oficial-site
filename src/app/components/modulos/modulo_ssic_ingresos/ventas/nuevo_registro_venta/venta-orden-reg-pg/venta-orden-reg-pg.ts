@@ -124,7 +124,7 @@ export class VentaOrdenRegPg implements OnInit {
 
   constructor(
     private pvserv: PuntoVentaService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private _ventServ: VentasServService,
     private translate: TranslateService,
     private validator: ValidatorServService,

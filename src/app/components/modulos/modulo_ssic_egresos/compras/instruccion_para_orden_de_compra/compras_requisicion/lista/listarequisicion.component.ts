@@ -60,7 +60,7 @@ export class ListaRequisicionComponent implements OnInit {
   constructor(
     private validator:ValidatorServService,
     private _reqService: RequisicionesService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private sentinela: SentinelArkManager,
     private translate:TranslateService,
     private router:Router) {

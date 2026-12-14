@@ -60,7 +60,7 @@ export class EgresosComisionesListasDeletedComponent implements OnInit {
     private sentinela: SentinelArkManager,
     private comi_serv: SsicComisionesService,
     private translate: TranslateService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();

@@ -54,7 +54,7 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
   constructor(
     private indicadores_serv: FnzsIndicadoresService,
     private cd: ChangeDetectorRef,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     public router: Router
   ) {
     //this.trans_late.use('es');

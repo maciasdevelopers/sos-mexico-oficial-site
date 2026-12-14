@@ -104,7 +104,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     private cfdiServ: CFDIService,
     private compraServ: ComprasServService,
     private translate: TranslateService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef, 
     private primeAlerts: MessageService

@@ -176,7 +176,7 @@ export class AltaVentasMostradorComponent implements OnInit {
     private fpagoServ:FormaPagoService,
     private _ventServ: VentasServService,
     private bancos:BancosServService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _catImp: ImpuestosServService,

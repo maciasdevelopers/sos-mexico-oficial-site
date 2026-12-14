@@ -38,7 +38,7 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
 
   constructor(
     private cd: ChangeDetectorRef,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private empService: EmpresasServService,
     private userRoleService: UserRoleService,
     private router: Router

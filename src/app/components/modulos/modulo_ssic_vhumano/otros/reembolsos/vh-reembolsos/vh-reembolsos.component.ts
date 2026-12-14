@@ -59,7 +59,7 @@ export class VHumReembolsosComponent implements OnInit {
     private reem_serv: SSICReembolsosService,
     private translate: TranslateService,
     private routerr: Router,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private userServ: UsuariosService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();

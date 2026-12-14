@@ -141,7 +141,7 @@ export class TercReemListasComponent implements OnInit {
     private reem_serv: ReembolsosService,
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private primeAlerts: MessageService,
     private cfdiServ: CFDIService,
     private sanitizer: DomSanitizer

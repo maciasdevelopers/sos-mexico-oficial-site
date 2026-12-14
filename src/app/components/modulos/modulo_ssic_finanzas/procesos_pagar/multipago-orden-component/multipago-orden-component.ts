@@ -119,7 +119,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
     private sentinela: SentinelArkManager,
     private provSer: ProveedoresService,
     private relInterna: ComunicacionInternaService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private cd: ChangeDetectorRef) {
     this.identidad = this.sentinela.getIdentifUsuario();
   }

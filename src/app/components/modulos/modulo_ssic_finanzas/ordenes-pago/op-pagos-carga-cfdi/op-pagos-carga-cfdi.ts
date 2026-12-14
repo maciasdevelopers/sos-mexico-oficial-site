@@ -133,7 +133,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     private cfdiServ: CFDIService,
     private _provServ: ProveedoresService,
     private _monedasServ: MonedasService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private primeAlerts: MessageService
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");

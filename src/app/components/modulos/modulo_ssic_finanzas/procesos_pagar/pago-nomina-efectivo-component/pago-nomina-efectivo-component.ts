@@ -106,7 +106,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
     private _monedasServ: MonedasService,
     private validator: ValidatorServService,
     private translate: TranslateService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {

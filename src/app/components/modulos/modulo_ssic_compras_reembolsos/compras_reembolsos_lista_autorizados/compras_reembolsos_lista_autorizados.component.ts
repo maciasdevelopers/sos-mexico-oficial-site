@@ -79,7 +79,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
     private validator: ValidatorServService,
     private translate: TranslateService,
     private relInterna: ComunicacionInternaService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private userServ: UsuariosService,
     private sentinela: SentinelArkManager,
     private cd: ChangeDetectorRef

@@ -96,7 +96,7 @@ export class AltaCotizacionComponent implements OnInit {
     private relInterna: ComunicacionInternaService,
     private _mPago: MetodoPagoServService,
     private translate: TranslateService,
-    private sessionContext: SessionContextService,
+    protected readonly sessionContext: SessionContextService,
     private router: Router) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();
