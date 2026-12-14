@@ -2,17 +2,16 @@ import { FormBuilder, FormGroup, NgForm, ReactiveFormsModule } from '@angular/fo
 import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { CatSatServService } from '../../../../../../servicios/ssic/cat-sat-serv.service';
 import { ActFijosService } from '../../../../../../servicios/ssic/act-fijos.service';
 import { activoFijoAngularModelo } from '../../../../../../modelos/activoFijoAngularModelo';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
 
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { MessageService } from 'primeng/api';
 import { Subject, takeUntil } from 'rxjs';
+import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
@@ -87,13 +86,10 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
   private destruir$ = new Subject<void>();
 
   constructor(
-    private sanitizer: DomSanitizer,
-    private renderer: Renderer2,
     private validator: ValidatorServService,
-    private _catSat: CatSatServService,
     private _actFijo: ActFijosService,
+    private servXlsx:DescargaExcel,
     private translate: TranslateService,
-    private _provServ: ProveedoresService,
     private primeAlerts: MessageService,
     private cd: ChangeDetectorRef, 
     private fb: FormBuilder
@@ -187,7 +183,34 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
     this.listFamActFijosTrue(this.indicadorActivosGeneral);
   }
 
-  descarga_excel_activos_fijos() { }
+  descarga_excel_activos_fijos(){ 
+    const columnas: ExcelColumnas[] = [
+      { label: "Folio", field: "folio_activo", rowspan: 2, align: "center" },
+      { label: "Categoria", field: "categoria", rowspan: 2, align: "center" },
+      { label: "Cuenta contable", field: "categoria_cuenta_contable", rowspan: 2, align: "center" },
+
+      {
+        label: "Depreciación contable", colspan: 5, align: "center", children: [
+          { label: "Tipo", field: "deprec_contable_tipo", align: "right" },
+          { label: "Periodo", field: "deprec_contable_periodo", align: "right" },
+          { label: "Importe", field: "deprec_contable_importe", align: "right" },
+          { label: "Cuenta contable", field: "deprec_contable_cuenta", align: "left" },
+          { label: "Cuenta contable dos", field: "deprec_contable_cuenta_dos", align: "left" },
+        ]
+      },
+      {
+        label: "Depreciación fiscal", colspan: 5, align: "center", children: [
+          { label: "Tipo", field: "deprec_fiscal_tipo", align: "right" },
+          { label: "Periodo", field: "deprec_fiscal_periodo", align: "right" },
+          { label: "Importe", field: "deprec_fiscal_importe", align: "right" },
+          { label: "Cuenta contable", field: "deprec_fiscal_cuenta", align: "left" },
+          { label: "Cuenta contable dos", field: "deprec_fiscal_cuenta_dos", align: "left" },
+        ]
+      },
+      { label: this.translate.instant("observ"), field: "activo_observaciones", rowspan: 2, align: "left" }
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.listActivosTrue, columnas, 'Activos fijos', 'Catálogo de activos fijos.xlsx');
+  }
 
   funcViewActivoFijo(token_act_fijo: any) {
     this._actFijo.viewActivoFijo(token_act_fijo).subscribe(

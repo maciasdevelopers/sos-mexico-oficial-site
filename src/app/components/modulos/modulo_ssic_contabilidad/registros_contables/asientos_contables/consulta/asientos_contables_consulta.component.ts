@@ -1,6 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
 import Swal from 'sweetalert2';
 import {
   AsientoDetalle,
@@ -49,7 +48,6 @@ export class AsientosContablesConsultaComponent implements OnInit {
 
   constructor(
     private readonly asientosService: AsientosContablesService,
-    private readonly router: Router
   ) {}
 
   @Input() set desglose_info_asiento(valor: string){

@@ -1,0 +1,354 @@
+LECTURA DE QR Y CODIGOS DE BARRAS PARA PRODUCTOS Y SERVICIOS
+============================================================
+
+RECOMENDACION
+-------------
+
+1. Para este proyecto, empieza con html5-qrcode. Ya esta instalado en
+   package.json y se usa en varios componentes. Puede leer QR y formatos
+   comunes de barras: EAN-13, EAN-8, UPC-A, UPC-E, CODE-128, CODE-39 e ITF.
+2. Si mas adelante necesitas control mas especializado del lector, puedes
+   evaluar @zxing/browser. No hace falta instalarlo para el ejemplo de abajo.
+3. angularx-qrcode sirve para generar imagenes QR, no para leerlas.
+4. En caja o almacen, un lector USB/Bluetooth que escriba el codigo como
+   teclado puede ser mas rapido y confiable que una camara.
+
+Los navegadores requieren HTTPS para usar la camara, excepto en localhost.
+Solicita permiso al usuario y prueba los codigos reales, la iluminacion y los
+telefonos que usara la empresa.
+
+DISENO DEL CODIGO Y LA BASE DE DATOS
+------------------------------------
+
+- En un codigo de barras comercial, guarda/busca el GTIN o SKU que ya uses.
+- En un QR interno, guarda un identificador opaco estable (por ejemplo, un
+  token del articulo), no el precio, datos personales ni permisos.
+- El codigo es una clave de busqueda, no una prueba de autorizacion. El backend
+  debe resolver el articulo y aplicar la empresa del usuario autenticado.
+- No necesitas guardar la imagen QR en la base de datos. Guarda el codigo
+  asociado al articulo; genera la imagen cuando debas imprimirla.
+- Si un articulo puede tener mas de un codigo, usa una tabla de codigos
+  relacionada, con indice/clave unica por empresa y codigo.
+
+EJEMPLO ANGULAR
+===============
+
+1) HTML DEL COMPONENTE
+----------------------
+
+<!-- lector-catalogo.component.html -->
+
+<button type="button" (click)="iniciarLector()" [disabled]="buscando">
+  Leer QR / codigo de barras
+</button>
+<button type="button" (click)="detenerLector()" [disabled]="!escaneando">
+  Detener camara
+</button>
+
+<div #lector id="lector-codigo-catalogo"></div>
+
+<p *ngIf="codigoLeido">Codigo: {{ codigoLeido }}</p>
+<p *ngIf="error" role="alert">{{ error }}</p>
+
+<section *ngIf="articulo">
+  <h3>{{ articulo.nombre }}</h3>
+  <p>Tipo: {{ articulo.tipo }}</p>
+  <p>Codigo: {{ articulo.codigo }}</p>
+  <p>Precio: {{ articulo.precio ?? 'Sin precio' }}</p>
+</section>
+
+2) SERVICIO ANGULAR QUE LLAMA AL ENDPOINT
+-----------------------------------------
+
+<!-- src/app/servicios/ssic/catalogo-codigo.service.ts -->
+
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { global } from '../global_ssic';
+
+export interface ArticuloPorCodigo {
+  token: string;
+  codigo: string;
+  tipo: 'PRODUCTO' | 'SERVICIO';
+  nombre: string;
+  precio: number | string | null;
+  unidad: string | null;
+}
+
+interface RespuestaCodigo {
+  status: 'success';
+  item: ArticuloPorCodigo;
+}
+
+@Injectable({ providedIn: 'root' })
+export class CatalogoCodigoService {
+  private readonly url = global.urlApi;
+
+  constructor(private readonly http: HttpClient) {}
+
+  buscar(codigo: string): Observable<RespuestaCodigo> {
+    return this.http.post<RespuestaCodigo>(
+      `${this.url}catalogo/codigos/consultar`,
+      { codigo }
+    );
+  }
+}
+
+global.urlApi ya termina en /api/. Usa el interceptor de autenticacion que ya
+tenga configurado la aplicacion para enviar las credenciales/contexto. No
+incluyas empresa_id en el cuerpo de esta peticion.
+
+3) COMPONENTE ANGULAR
+---------------------
+
+<!-- lector-catalogo.component.ts -->
+
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
+} from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  Html5Qrcode,
+  Html5QrcodeSupportedFormats,
+} from 'html5-qrcode';
+import {
+  ArticuloPorCodigo,
+  CatalogoCodigoService,
+} from '../../servicios/ssic/catalogo-codigo.service';
+
+@Component({
+  selector: 'app-lector-catalogo',
+  templateUrl: './lector-catalogo.component.html',
+})
+export class LectorCatalogoComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('lector', { static: true })
+  private lectorElement!: ElementRef<HTMLDivElement>;
+
+  codigoLeido = '';
+  error = '';
+  buscando = false;
+  escaneando = false;
+  articulo: ArticuloPorCodigo | null = null;
+
+  private lectorQr: Html5Qrcode | null = null;
+  private procesandoLectura = false;
+
+  constructor(private readonly catalogo: CatalogoCodigoService) {}
+
+  ngAfterViewInit(): void {
+    this.lectorQr = new Html5Qrcode(this.lectorElement.nativeElement.id, {
+      verbose: false,
+      formatsToSupport: [
+        Html5QrcodeSupportedFormats.QR_CODE,
+        Html5QrcodeSupportedFormats.EAN_13,
+        Html5QrcodeSupportedFormats.EAN_8,
+        Html5QrcodeSupportedFormats.UPC_A,
+        Html5QrcodeSupportedFormats.UPC_E,
+        Html5QrcodeSupportedFormats.CODE_128,
+        Html5QrcodeSupportedFormats.CODE_39,
+        Html5QrcodeSupportedFormats.ITF,
+      ],
+    });
+  }
+
+  async iniciarLector(): Promise<void> {
+    if (!this.lectorQr || this.lectorQr.isScanning || this.buscando) {
+      return;
+    }
+
+    this.error = '';
+    this.articulo = null;
+
+    try {
+      await this.lectorQr.start(
+        { facingMode: 'environment' },
+        { fps: 10 },
+        (textoDecodificado: string) => {
+          void this.alLeerCodigo(textoDecodificado);
+        },
+        () => {
+          // Los fallos de lectura de un fotograma son normales mientras enfoca.
+        }
+      );
+      this.escaneando = true;
+    } catch (error) {
+      console.error('No se pudo iniciar la camara:', error);
+      this.error = 'No se pudo iniciar la camara. Revisa el permiso del navegador.';
+    }
+  }
+
+  async detenerLector(): Promise<void> {
+    if (!this.lectorQr) {
+      return;
+    }
+
+    try {
+      if (this.lectorQr.isScanning) {
+        await this.lectorQr.stop();
+      }
+      this.lectorQr.clear();
+      this.escaneando = false;
+    } catch (error) {
+      console.error('No se pudo detener el lector:', error);
+      this.error = 'No se pudo detener la camara.';
+    }
+  }
+
+  private async alLeerCodigo(texto: string): Promise<void> {
+    if (this.procesandoLectura) {
+      return;
+    }
+
+    const codigo = texto.trim();
+    if (!codigo) {
+      return;
+    }
+
+    this.procesandoLectura = true;
+    this.codigoLeido = codigo;
+    await this.detenerLector();
+    if (this.lectorQr?.isScanning) {
+      this.procesandoLectura = false;
+      return;
+    }
+    this.buscarEnBackend(codigo);
+  }
+
+  private buscarEnBackend(codigo: string): void {
+    this.buscando = true;
+    this.error = '';
+
+    this.catalogo.buscar(codigo).subscribe({
+      next: (respuesta) => {
+        this.articulo = respuesta.item;
+        this.buscando = false;
+        this.procesandoLectura = false;
+      },
+      error: (error: HttpErrorResponse) => {
+        this.articulo = null;
+        this.error =
+          error.status === 404
+            ? 'No se encontro un producto o servicio con ese codigo.'
+            : 'No se pudo consultar el codigo. Intenta de nuevo.';
+        this.buscando = false;
+        this.procesandoLectura = false;
+      },
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.lectorQr?.isScanning) {
+      void this.lectorQr
+        .stop()
+        .then(() => this.lectorQr?.clear())
+        .catch((error: unknown) => {
+          console.error('Error al liberar la camara:', error);
+        });
+    }
+  }
+}
+
+Los imports relativos del componente deben ajustarse a la carpeta donde lo
+coloques. Añade el componente a tu modulo/ruta correspondiente. Si usas
+*ngIf, asegúrate de importar CommonModule en ese modulo.
+
+EJEMPLO LARAVEL
+===============
+
+El ejemplo supone dos tablas: catalogo_items (empresa, id, token, tipo, nombre,
+precio, unidad, activo) y catalogo_item_codigos (empresa, item_id, codigo).
+Adapta los nombres a tus tablas existentes. Impide que el mismo codigo se
+repita dentro de una empresa con una clave unica (empresa, codigo).
+
+1) RUTA
+-------
+
+<!-- routes/api.php -->
+
+use App\Http\Controllers\CatalogoCodigoController;
+
+// Agregar dentro del grupo que ya exige JWT y contexto de empresa:
+Route::post(
+    'catalogo/codigos/consultar',
+    [CatalogoCodigoController::class, 'consultar']
+);
+
+2) CONTROLADOR
+--------------
+
+<!-- app/Http/Controllers/CatalogoCodigoController.php -->
+
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class CatalogoCodigoController extends Controller
+{
+    public function consultar(Request $request)
+    {
+        $datos = $request->validate([
+            'codigo' => ['required', 'string', 'max:128'],
+        ]);
+
+        // El middleware autenticado inyecta el contexto; no confiar en un
+        // empresa_id recibido desde Angular.
+        $contexto = $request->attributes->get('malchut_ctx');
+        if (!$contexto || empty($contexto->empresa_id)) {
+            abort(401, 'No se pudo validar la empresa.');
+        }
+
+        $item = DB::table('catalogo_item_codigos as codigos')
+            ->join('catalogo_items as items', function ($join) {
+                $join->on('items.id', '=', 'codigos.item_id')
+                    ->on('items.empresa', '=', 'codigos.empresa');
+            })
+            ->where('codigos.empresa', $contexto->empresa_id)
+            ->where('codigos.codigo', trim($datos['codigo']))
+            ->where('items.activo', true)
+            ->first([
+                'items.token',
+                'codigos.codigo',
+                'items.tipo',
+                'items.nombre',
+                'items.precio',
+                'items.unidad',
+            ]);
+
+        if (!$item) {
+            return response()->json([
+                'status' => 'not_found',
+                'message' => 'Codigo no registrado en esta empresa.',
+            ], 404);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'item' => $item,
+        ]);
+    }
+}
+
+La URL completa de ejemplo es POST /api/catalogo/codigos/consultar. Al estar
+dentro del middleware, se autentica al usuario y se limita la busqueda a la
+empresa vinculada a su contexto.
+
+PUNTOS DE SEGURIDAD Y OPERACION
+-------------------------------
+
+- No devuelvas ni aceptes el precio como dato confiable del QR; obtenlo del
+  catalogo en Laravel.
+- Asegura un indice unico para (empresa, codigo) en catalogo_item_codigos y un
+  indice en empresa para filtrar el catalogo.
+- Si el lector esta fuera de HTTPS, la camara normalmente no estara disponible.
+- Si un endpoint no encuentra el codigo, responde 404; Angular presenta un
+  mensaje y no interpreta el contenido leido como HTML ni lo ejecuta.
+- Para la operacion de alto volumen, evalua un lector USB/Bluetooth y prueba
+  EAN/UPC reales antes de imprimir etiquetas en grandes cantidades.

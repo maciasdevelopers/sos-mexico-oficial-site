@@ -8,7 +8,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { MonedasService } from "../../../../servicios/monedas.service";
 import { InterfPagoForma } from "../../../../interfaces/interf-pago-forma";
 import { FormaPagoService } from "../../../../servicios/ssic/forma-pago.service";
-import { Router } from "@angular/router";
 import { passwordsAngularModelo } from "../../../../modelos/passwordsAngularModelo";
 import { ServEncryptService } from "../../../../servicios/ssic/serv-encrypt.service";
 import "../../../../../assets/js/zxcvbn.js";
@@ -138,8 +137,6 @@ export class PortalParaTercerosComponent implements OnInit {
     public _monedasServ: MonedasService,
     public _fpago: FormaPagoService,
     private translate:TranslateService,
-    //public _provServ: ProveedoresService,
-    private routerr:Router,
     public encryptor:ServEncryptService) {
     this.token_firebase_web = "";
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");

@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { Subject, takeUntil } from 'rxjs';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 
 @Component({
   selector: 'ingresos_catalogo_de_clientes',
@@ -63,6 +64,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     private translate:TranslateService,
     private _clientServ: ClientesService,
     private validator: ValidatorServService,
+    private servXlsx:DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
   }
@@ -489,19 +491,20 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
 
   descarga_excel_clientes_general() {
     const columnas: ExcelColumnas[] = [
-      { label: "folio", field: "folio", align: "center" },
+      { label: "Folio", field: "folio_client", align: "center" },
       { label: this.translate.instant("client"), field: "nombre", align: "left" },
       { label: this.translate.instant("comercial_name"), field: "nombre_comercial", align: "left" },
-      { label: "pais", field: "pais", align: "center" },
-      { label: "rfc generico", field: "rfc_generico", align: "center" },
-      { label: "rfc", field: "rfc_client", align: "center" },
-      { label: "idTax", field: "tax_id_client", align: "center" },
+      { label: "Pais", field: "pais", align: "center" },
+      { label: "Rfc generico", field: "rfc_generico", align: "center" },
+      { label: "Rfc", field: "rfc_client", align: "center" },
+      { label: "IdTax", field: "tax_id_client", align: "center" },
       { label: "Cuenta contable", field: "cuenta_contable", align: "center" },
+      { label: "Cuenta contable de anticipos", field: "cuenta_contable_anticipos", align: "center" },
       { label: this.translate.instant("yes_auth"), field: "autorizado_translate", align: "center", translate: true },
-      { label: "fecha de autorización", field: "auth_fecha", align: "center" }
+      { label: "Fecha de autorización", field: "auth_fecha", align: "center" }
     ];
     // TODO: Implementar servicio de descarga de Excel para clientes
-    // this.servXlsx.descarga_xlsx_documento(this.list_clientes_general, columnas, 'clientes', 'Catálogo de clientes.xlsx');
+    this.servXlsx.descarga_xlsx_documento(this.list_clientes_general, columnas, 'clientes', 'Catálogo de clientes.xlsx');
   }
 
   ngOnDestroy() {

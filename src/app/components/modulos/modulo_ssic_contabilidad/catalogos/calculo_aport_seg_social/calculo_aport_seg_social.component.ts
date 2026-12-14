@@ -63,7 +63,8 @@ export class CalculoAportacionesSegSocialComponent implements OnInit {
 
   @ViewChild('buscaClaveSat') buscaClaveSat: ElementRef = {} as ElementRef;
 
-  constructor(public renderer: Renderer2, 
+  constructor(
+    public renderer: Renderer2, 
     public _servicioServ:ServiciosService,
     public monedasServ: MonedasService,
     public _medidasServ: UniMedServService,
@@ -72,7 +73,8 @@ export class CalculoAportacionesSegSocialComponent implements OnInit {
     public _catSat: CatSatServService,
     public _fpago: FormaPagoService,
     public _catImp: ImpuestosServService,
-    public _clientServ: ClientesService) {
+    public _clientServ: ClientesService
+  ) {
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     }
 

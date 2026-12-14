@@ -28,10 +28,12 @@ export class RegistrateSsicComponent implements OnInit {
   public token: any;
   public identificaUser: any;
   public boolRegistro:string;
-  constructor(private renderer:Renderer2,
+  constructor(
+    private renderer:Renderer2,
     private routerr:Router,
     private validator:ValidatorServService,
-    private encryptor:ServEncryptService) {
+    private encryptor:ServEncryptService
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.status = '';
     this.boolRegistro = "";

@@ -1,0 +1,189 @@
+﻿REGISTRO DE ARCHIVOS .TXT MOVIDOS DESDE src/app/components
+Fecha: 2026-12-14 14:02:49
+Total: 46
+Los destinos conservan la ruta relativa y el nombre original para evitar colisiones.
+
+ORIGEN: src/app/components/modulos/modulo_configuracion_general/usuarios/detalle-usuario/cdoigoreferencia.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_configuracion_general/usuarios/detalle-usuario
+DESTINO: docs_txt_referencias/modulos/modulo_configuracion_general/usuarios/detalle-usuario/cdoigoreferencia.txt
+
+ORIGEN: src/app/components/modulos/modulo_configuracion_general/usuarios/registro-usuarios/jerar.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_configuracion_general/usuarios/registro-usuarios
+DESTINO: docs_txt_referencias/modulos/modulo_configuracion_general/usuarios/registro-usuarios/jerar.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/cuentas_contables/cuentas_contables_registro/cuentas_ol.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/cuentas_contables/cuentas_contables_registro
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_contabilidad/catalogos/cuentas_contables/cuentas_contables_registro/cuentas_ol.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/cuentas_contables/listado_pendiente.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/cuentas_contables
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_contabilidad/catalogos/cuentas_contables/listado_pendiente.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/asientos_contables/lista/ASIENTOS_CONTABLES_IMPLEMENTACION.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/asientos_contables/lista
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_contabilidad/registros_contables/asientos_contables/lista/ASIENTOS_CONTABLES_IMPLEMENTACION.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios/devengacion_servicios.component.css.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios/devengacion_servicios.component.css.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios/devengacion_servicios.component.html.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios/devengacion_servicios.component.html.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios/devengacion_servicios.component.spec.ts.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios/devengacion_servicios.component.spec.ts.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios/devengacion_servicios.component.ts.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/devengacion_servicios/devengacion_servicios.component.ts.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/JULES_WAS_HERE.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_contabilidad/registros_contables/JULES_WAS_HERE.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_contabilidad/registros_fiscales/declaraciones/declaraciones_lista/declaraciones_db.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_contabilidad/registros_fiscales/declaraciones/declaraciones_lista
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_contabilidad/registros_fiscales/declaraciones/declaraciones_lista/declaraciones_db.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/compras/compra_nuevo_registro/compras_anticipo_proveedor/respaldo.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/compras/compra_nuevo_registro/compras_anticipo_proveedor
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/compras/compra_nuevo_registro/compras_anticipo_proveedor/respaldo.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_prorrateo_antes_de_recepcion/compras_prorrateos_info/info_controlador.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_prorrateo_antes_de_recepcion/compras_prorrateos_info
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_prorrateo_antes_de_recepcion/compras_prorrateos_info/info_controlador.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_solicitudes_descuento/buy-soli-desc-detalle/funciones_de_php.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_solicitudes_descuento/buy-soli-desc-detalle
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/compras/compra_segumiento/compras_solicitudes_descuento/buy-soli-desc-detalle/funciones_de_php.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/compras/instruccion_para_orden_de_compra/compras_cotizaciones/nuevo_registro/respaldo_p.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/compras/instruccion_para_orden_de_compra/compras_cotizaciones/nuevo_registro
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/compras/instruccion_para_orden_de_compra/compras_cotizaciones/nuevo_registro/respaldo_p.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/EGRE_LogisticaComprasController.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/logistica-de-compras/EGRE_LogisticaComprasController.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica_modificaciones.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/logistica-de-compras/logistica_modificaciones.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-continuar-ruta-component/html_logistica.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-continuar-ruta-component
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-continuar-ruta-component/html_logistica.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-iniciar-ruta-component/html.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-iniciar-ruta-component
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-iniciar-ruta-component/html.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-iniciar-ruta-component/ts.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-iniciar-ruta-component
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-iniciar-ruta-component/ts.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-monitor-component/html.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-monitor-component
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-monitor-component/html.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-monitor-component/ts.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-monitor-component
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/logistica-de-compras/logistica-monitor-component/ts.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_for_egresos_main/alta_txt.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_for_egresos_main
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_for_egresos_main/alta_txt.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_proveedor_ext/alta_txt.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_proveedor_ext
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_proveedor_ext/alta_txt.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_proveedor_mx/alta_txt.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_proveedor_mx
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_proveedor_mx/alta_txt.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_txt.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_egresos/proveedores/alta_for_egresos/alta_txt.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_finanzas/catalogos/acreedores/acreedores-registro/acr_reg_html.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_finanzas/catalogos/acreedores/acreedores-registro
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_finanzas/catalogos/acreedores/acreedores-registro/acr_reg_html.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cajas/lista/old.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cajas/lista
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_finanzas/catalogos/cajas/lista/old.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas_bank_lista/old_txt.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas_bank_lista
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas_bank_lista/old_txt.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_finanzas/catalogos/dispositivos/lista/content_old.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_finanzas/catalogos/dispositivos/lista
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_finanzas/catalogos/dispositivos/lista/content_old.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_finanzas/catalogos/punto_de_venta/punto-de-venta-info/punto-de-venta-info.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_finanzas/catalogos/punto_de_venta/punto-de-venta-info
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_finanzas/catalogos/punto_de_venta/punto-de-venta-info/punto-de-venta-info.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-orden-general-component/CORRECCIONES_PAGO_ORDEN_GENERAL.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-orden-general-component
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_finanzas/procesos_pagar/pago-orden-general-component/CORRECCIONES_PAGO_ORDEN_GENERAL.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-orden-general-component/pago-orden-general-component.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_finanzas/procesos_pagar/pago-orden-general-component
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_finanzas/procesos_pagar/pago-orden-general-component/pago-orden-general-component.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_ingresos/ventas/lista-precios/old_txt.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_ingresos/ventas/lista-precios
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_ingresos/ventas/lista-precios/old_txt.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_intang/lista/html.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_intang/lista
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_intang/lista/html.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_intang/lista/ts.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_intang/lista
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_intang/lista/ts.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/establecimientos/COPIA.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/establecimientos
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_inventarios/inventarios_catalogos/establecimientos/COPIA.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_inventarios/inventarios_reportes/inventarios_kardex/kar_dex.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_inventarios/inventarios_reportes/inventarios_kardex
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_inventarios/inventarios_reportes/inventarios_kardex/kar_dex.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones/devolucionproductosproveedor.component.css.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones/devolucionproductosproveedor.component.css.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones/devolucionproductosproveedor.component.html.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones/devolucionproductosproveedor.component.html.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones/devolucionproductosproveedor.component.spec.ts.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones/devolucionproductosproveedor.component.spec.ts.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones/devolucionproductosproveedor.component.ts.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/compras_devoluciones/devolucionproductosproveedor.component.ts.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_vhumano/catalogos/trabajadores/trabajadores_lista/nominas_trabjador.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_vhumano/catalogos/trabajadores/trabajadores_lista
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_vhumano/catalogos/trabajadores/trabajadores_lista/nominas_trabjador.txt
+
+ORIGEN: src/app/components/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/aport_seg_social/aport_seg_social_catalogo/aport_seg_social_catalogo.component.TEMPLATE.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/aport_seg_social/aport_seg_social_catalogo
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/aport_seg_social/aport_seg_social_catalogo/aport_seg_social_catalogo.component.TEMPLATE.txt
+
+ORIGEN: src/app/components/modulos/NavegadorModule/navegador_principal/navegador.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/NavegadorModule/navegador_principal
+DESTINO: docs_txt_referencias/modulos/NavegadorModule/navegador_principal/navegador.txt
+

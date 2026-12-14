@@ -4,7 +4,6 @@ import { CargaPaginaService } from '../../../../../servicios/carga-pagina.servic
 import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
 import { ProyectosService } from '../../../../../servicios/ssic/proyectos-service.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import Swal from 'sweetalert2';
 
 @Component({
   selector: 'proy_block_lista_plantillas',

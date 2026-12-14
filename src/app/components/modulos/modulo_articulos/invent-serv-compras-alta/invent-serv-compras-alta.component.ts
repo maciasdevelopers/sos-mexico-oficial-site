@@ -1,5 +1,3 @@
-import { NgForm,ReactiveFormsModule } from '@angular/forms';
-import { FormControl,FormGroup,Validators } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
@@ -12,7 +10,6 @@ import { ProveedoresService } from '../../../../servicios/proveedores.service';
 import { ServEncryptService } from '../../../../servicios/ssic/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
 import { MonedasService } from '../../../../servicios/monedas.service';
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
 
@@ -68,8 +65,6 @@ export class InventServComprasAltaComponent implements OnInit {
   @ViewChild('buscaClaveSat') buscaClaveSat: ElementRef = {} as ElementRef;
 
   constructor(
-    private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
     public validator:ValidatorServService,
     public encryptor:ServEncryptService,
     public _catSat: CatSatServService,

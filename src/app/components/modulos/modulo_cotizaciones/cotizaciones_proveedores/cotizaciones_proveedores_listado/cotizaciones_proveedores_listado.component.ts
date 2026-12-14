@@ -4,9 +4,7 @@ import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manage
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
 import '../../../../../../assets/js/zxcvbn.js';
-import { RegimenFiscalService } from '../../../../../servicios/regimen-fiscal.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { DireccionesService } from '../../../../../servicios/ssic/direcciones.service';
 import { PaisService } from '../../../../../servicios/ssic/pais.service';
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
 import { CargaPaginaService } from '../../../../../servicios/carga-pagina.service';
@@ -74,9 +72,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
   constructor(
     private sentinela:SentinelArkManager,
     private translate:TranslateService,
-    private _regimen:RegimenFiscalService,
     private validator:ValidatorServService,
-    private dirServ:DireccionesService,
     private sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     public _pais:PaisService,

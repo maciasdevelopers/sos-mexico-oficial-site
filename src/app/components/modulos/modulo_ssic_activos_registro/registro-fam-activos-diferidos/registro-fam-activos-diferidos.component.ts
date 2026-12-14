@@ -1,21 +1,14 @@
 import { NgForm,ReactiveFormsModule } from '@angular/forms';
-import { FormControl,FormGroup,Validators } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
-import { Usuarios } from '../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
 import { CatSatServService } from '../../../../servicios/ssic/cat-sat-serv.service';
-import { InterfUmedida } from '../../../../interfaces/interf-umedida';
 import { ActIntangiblesService } from '../../../../servicios/ssic/act-intangibles.service';
-import { InterfUsoCFDI } from '../../../../interfaces/interf-uso-cfdi';
 import { activoIntangibleAngularModelo } from '../../../../modelos/activoIntangibleAngularModelo';
 import { ProveedoresService } from '../../../../servicios/proveedores.service';
 import { CFDIService } from '../../../../servicios/xml/cfdi.service';
 import { ServEncryptService } from '../../../../servicios/ssic/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
-import numeral from 'numeral';
-import { QRCodeComponent } from 'angularx-qrcode';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
@@ -51,15 +44,14 @@ export class RegistroFamActivosDiferidosComponent implements OnInit {
   amortizacion_periodos:any = [];
 
   constructor(
-    private sanitizer:DomSanitizer,
-    private renderer:Renderer2,
     public validator:ValidatorServService,
     public encryptor:ServEncryptService,
     public _catSat: CatSatServService,
     public _intanServ:ActIntangiblesService,
     public _usoCFDI:CFDIService,
     private translate:TranslateService,
-    public _provServ: ProveedoresService) {
+    public _provServ: ProveedoresService
+  ) {
     this.modeloActIntangible = new activoIntangibleAngularModelo('','','','','','','','','','','');
   }
 

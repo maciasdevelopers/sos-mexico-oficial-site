@@ -4,7 +4,6 @@ import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv
 import { TranslateService } from '@ngx-translate/core';
 import { PaisService } from '../../../../../servicios/ssic/pais.service';
 import { RegimenFiscalService } from '../../../../../servicios/regimen-fiscal.service';
-import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
 import Swal from 'sweetalert2';
 import { InterfPais } from '../../../../../interfaces/interf-pais';
 import { NgForm } from '@angular/forms';
@@ -96,7 +95,6 @@ export class ConfigGralEmpresasRegistroComponent implements OnInit{
   @ViewChild('frmAddEmp') formAddEmp!: NgForm;
   public decisionEditNombre:boolean = false;
   constructor(
-    private trab_serv:EmpleadosService,
     public validator:ValidatorServService,
     public emp_serv:EmpresasServService,
     private translate:TranslateService,

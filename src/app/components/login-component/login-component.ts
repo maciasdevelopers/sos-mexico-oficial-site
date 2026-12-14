@@ -4,9 +4,7 @@ import { ValidatorServService } from '../../servicios/validator-serv.service';
 import { ServEncryptService } from '../../servicios/ssic/serv-encrypt.service';
 import { sessionModelo } from '../../modelos/sessionModelo';
 import { SentinelArkManager } from '../../servicios/sentinel-ark-manager';
-import { ApiInternaService } from '../../servicios/api-interna.service';
 import { Router } from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
 import { TranslateService } from '@ngx-translate/core';
 import { NotificacionesService } from '../../servicios/notificaciones.service';
 import emailjs from '@emailjs/browser';
@@ -84,7 +82,6 @@ export class LoginComponent implements OnInit {
     private encryptor: ServEncryptService,
     private sentinela: SentinelArkManager,
     private routerr: Router,
-    //private galletita: CookieService,
     private translate: TranslateService,
     private primeAlerts: MessageService,
     private confirmationService: ConfirmationService,

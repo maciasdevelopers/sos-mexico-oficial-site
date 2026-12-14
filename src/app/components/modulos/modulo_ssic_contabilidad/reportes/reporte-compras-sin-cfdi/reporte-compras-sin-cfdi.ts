@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
@@ -32,9 +31,7 @@ export class ReporteComprasSinCfdi implements OnInit {
 
   constructor(
     public validator: ValidatorServService,
-    private translate: TranslateService,
-    private servXlsx: DescargaExcel,
-    private cd: ChangeDetectorRef
+    private servXlsx: DescargaExcel
   ) {}
 
   ngOnInit(): void {}

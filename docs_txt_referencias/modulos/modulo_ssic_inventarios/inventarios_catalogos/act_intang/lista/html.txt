@@ -5,7 +5,7 @@
 		<div class="contenidoPagina">
 			<div class="listas_ps revanecer">
 				<div id="listaActivosDif" class="lista-div lista-divNoFlex row">
-					<h4 class="col-12">CATALOGO DE ACTIVOS INTANGIBLES</h4>
+					<h4 class="col-12">CAT&Aacute;LOGO DE ACTIVOS INTANGIBLES</h4>
 
 					<div class="col-12 col-sm-12 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
 						<h6>Activos existentes</h6>

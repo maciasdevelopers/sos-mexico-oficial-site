@@ -1,7 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 import { UserContabilidadService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_contabilidad';
 
 @Component({
@@ -50,7 +49,6 @@ export class UserPermisosContabilidad {
     private confirmationService: ConfirmationService,
     private primeAlerts: MessageService,
     private translate: TranslateService,
-    private users:UsuariosService,
     private userCont:UserContabilidadService
   ) {}
 

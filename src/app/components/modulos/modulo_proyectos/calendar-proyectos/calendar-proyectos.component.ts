@@ -2,14 +2,7 @@ import { Component,OnInit,OnDestroy,Renderer2,ChangeDetectorRef} from '@angular/
 import { Usuarios } from '../../../../modelos/Usuarios';
 import { ProyectosService } from '../../../../servicios/ssic/proyectos-service.service';
 import Swal from 'sweetalert2';
-import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
 import { EmpleadosService } from '../../../../servicios/ssic/empleados.service';
-import { DomSanitizer } from '@angular/platform-browser';
-import { ServNavSuperiorService } from '../../../../servicios/ssic/serv-nav-superior.service';
-import { Router } from '@angular/router';
-import { HttpCancelService } from '../../../../servicios/ssic/http-cancel.service';
-import { UsuariosService } from '../../../../servicios/soporte/usuarios/serv_user.service';
 //fullcalendar
 import { CalendarOptions, DateSelectArg, EventClickArg, EventApi } from '@fullcalendar/core';
 import interactionPlugin from '@fullcalendar/interaction';
@@ -17,7 +10,7 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import listPlugin from '@fullcalendar/list';
 import multiMonthPlugin from '@fullcalendar/multimonth';
-import { INITIAL_EVENTS, createEventId } from './event-utils';
+import { createEventId } from './event-utils';
 import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 
 //const messaging = getMessaging();
@@ -115,7 +108,6 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
     private changeDetector: ChangeDetectorRef,
     private sentinela:SentinelArkManager,
     private _proyServ:ProyectosService,
-    private translate:TranslateService,
     private _persServ:EmpleadosService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();

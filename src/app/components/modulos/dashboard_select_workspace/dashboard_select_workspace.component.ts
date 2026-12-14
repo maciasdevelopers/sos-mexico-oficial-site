@@ -1,12 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { EmpresasServService } from '../../../servicios/ssic/empresas-serv.service';
-import { ChatServService } from '../../../servicios/ssic/chat-serv.service';
-import { SentinelArkManager } from '../../../servicios/sentinel-ark-manager';
-import { TranslateService } from '@ngx-translate/core';
-import { FnzsIndicadoresService } from '../../../servicios/ssic/fnzs-indicadores.service';
 import "bootstrap";
 import { SessionContextService } from '../../../servicios/session-context';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject } from 'rxjs';
 import { Router } from '@angular/router';
 import { UserRoleService } from '../../../servicios/user-role.service';
 
@@ -41,15 +37,11 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   constructor(
-    private sentinela: SentinelArkManager,
-    private chatServ: ChatServService,
-    private indicadores_serv: FnzsIndicadoresService,
     private cd: ChangeDetectorRef,
     private sessionContext: SessionContextService,
     private empService: EmpresasServService,
     private userRoleService: UserRoleService,
-    public router: Router,
-    private translate: TranslateService
+    public router: Router
   ) {}
 
   ngOnInit(): void {

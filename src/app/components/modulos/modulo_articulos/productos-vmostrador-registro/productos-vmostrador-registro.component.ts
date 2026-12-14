@@ -16,13 +16,14 @@ import { MonedasService } from '../../../../servicios/monedas.service';
   styleUrl: './productos-vmostrador-registro.component.css'
 })
 export class ProductosVmostradorRegistroComponent implements OnInit{
-    public modelProd: productoAngularModelo;
-    unidadMedidaCatalogoApi:any = [];
-    catalogoMonedasApi:any = [];
-    public new_clave_registro: string = "";
-    public new_clave_valor: string = "";
-    listaClaveProd:any = [];
-    public progressBarRegistro:boolean = false;
+  public modelProd: productoAngularModelo;
+  unidadMedidaCatalogoApi:any = [];
+  catalogoMonedasApi:any = [];
+  public new_clave_registro: string = "";
+  public new_clave_valor: string = "";
+  listaClaveProd:any = [];
+  public progressBarRegistro:boolean = false;
+
   constructor(
     private validator:ValidatorServService,
     private _medidasCat:UniMedServService,

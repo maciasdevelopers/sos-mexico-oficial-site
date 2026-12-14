@@ -1,9 +1,8 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ImpuestosServService } from '../../../../../../servicios/ssic/impuestos-serv.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
@@ -60,9 +59,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
     private _catImp: ImpuestosServService,
     private validator:ValidatorServService,
     private sentinela: SentinelArkManager,
-    private relInterna: ComunicacionInternaService,
-    private servXlsx:DescargaExcel,
-    private cd: ChangeDetectorRef
+    private relInterna: ComunicacionInternaService
   ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();

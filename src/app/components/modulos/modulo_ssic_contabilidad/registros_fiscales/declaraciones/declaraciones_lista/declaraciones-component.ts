@@ -82,6 +82,7 @@ export class DeclaracionesListaComponent implements OnInit{
 
   public ver_ventana_declaraciones_deleted:boolean = false;
   listaDeclaracionesEliminadas:any = [];
+  
   constructor(
     private fb: FormBuilder,
     private decla_serv:DeclaracionesService,

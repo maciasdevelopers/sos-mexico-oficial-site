@@ -36,12 +36,9 @@ export class ReporteImpuestosSobreNomina implements OnInit {
 
   constructor(
     private reportes_cont_serv:ContabilidadReportesService,
-    private sentinela: SentinelArkManager,
     public validator:ValidatorServService,
-    private translate:TranslateService,
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef,
-    private relInterna: ComunicacionInternaService,
   ) {}
 
   ngOnInit(): void {

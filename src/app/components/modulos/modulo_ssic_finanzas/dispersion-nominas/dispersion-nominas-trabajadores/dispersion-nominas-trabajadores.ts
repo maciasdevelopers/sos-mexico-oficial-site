@@ -9,6 +9,15 @@ import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
+type EstadoCuentaMovimientoExport = Record<string, unknown>;
+
+interface EstadoCuentaTrabajadorExport {
+  estado_de_cuenta?: EstadoCuentaMovimientoExport[] | null;
+  acr_total_debe?: string | number | null;
+  acr_total_haber?: string | number | null;
+  acr_total_saldo?: string | number | null;
+}
+
 @Component({
   selector: 'fnzs_dispersion_nominas_trabajadores',
   standalone: false,
@@ -168,26 +177,34 @@ export class DispersionNominasTrabajadores {
     }
   }
 
-  descarga_excel_trab_estado_cuenta(estado_de_cuenta: any) {
-    /*const est_cuenta_acr = estado_de_cuenta.map((payDone: any) => ({
-      ...payDone,
-      excel_folio_est_cuenta: payDone.tipo_registro_e_cuenta == 'PAGO' ? payDone.pago_folio : (payDone.tipo_registro_e_cuenta == 'CANCELACION' ? payDone.cancelacion_folio : payDone.movimiento_folio),
-      excel_forma_pago: payDone.forma_pago_cfdi + " / " + payDone.metodo_pago_cfdi
-    }));
+  descarga_excel_trab_estado_cuenta(trabajador: EstadoCuentaTrabajadorExport) {
+    const filas = [...(trabajador.estado_de_cuenta ?? [])];
+    filas.push({
+      folio_e_cuenta: 'Totales',
+      estado_cuenta_debe_format: trabajador.acr_total_debe ?? '',
+      estado_cuenta_haber_format: trabajador.acr_total_haber ?? '',
+      estado_cuenta_saldo_format: trabajador.acr_total_saldo ?? '',
+    });
+
     const columnas: ExcelColumnas[] = [
-      { label: "folio", field: "excel_folio_est_cuenta", align: "center" },
+      { label: "folio", field: "folio_e_cuenta", align: "center" },
       { label: this.translate.instant("fecha_cont"), field: "fecha_contabilizacion", align: "center" },
       { label: this.translate.instant("doc_ant"), field: "cancelacion_doc_anterior", align: "center" },
       { label: this.translate.instant("f_pago"), field: "forma_pago_vinculada", align: "center" },
-      { label: this.translate.instant("f_m_pago_cfdi"), field: "excel_forma_pago", align: "center" },
+      { label: this.translate.instant("f_m_pago_cfdi"), field: "f_m_pago_cfdi", align: "center" },
       { label: this.translate.instant("observ"), field: "observacionesPago", align: "left" },
       { label: this.translate.instant("total_import"), field: "monto_pago", align: "right" },
       { label: this.translate.instant("mon_tipo_cambio"), field: "tipo_cambio_movimiento", align: "right" },
-      { label: "debe", field: "estado_cuenta_debe_format", align: "right" },
-      { label: "haber", field: "estado_cuenta_haber_format", align: "right" },
-      { label: "saldo", field: "estado_cuenta_saldo_format", align: "right" }
+      { label: "debe (+)", field: "estado_cuenta_debe_format", align: "right" },
+      { label: "haber (-)", field: "estado_cuenta_haber_format", align: "right" },
+      { label: "saldo (=)", field: "estado_cuenta_saldo_format", align: "right" }
     ];
-    this.servXlsx.descarga_xlsx_documento(est_cuenta_acr, columnas, 'Estado de cuenta de acreedores', 'estado_de_cuenta_de_acreedores.xlsx');*/
+    this.servXlsx.descarga_xlsx_documento(
+      filas,
+      columnas,
+      'Desglose de pagos',
+      'estado_de_cuenta_trabajador.xlsx'
+    );
   }
 
   ngOnDestroy() {

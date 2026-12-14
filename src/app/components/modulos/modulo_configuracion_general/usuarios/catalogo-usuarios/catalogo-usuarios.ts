@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
 import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
@@ -57,7 +56,6 @@ export class ConfigGralUsuariosComponent implements OnInit{
   expandedRowsUsuarios: { [s: string]: boolean } = {};
 
   constructor(
-    private trab_serv: EmpleadosService,
     private encryptor: ServEncryptService,
     public validator: ValidatorServService,
     public emp_serv: EmpresasServService,

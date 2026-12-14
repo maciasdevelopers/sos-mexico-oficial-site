@@ -1,39 +1,7 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input } from "@angular/core";
 import { Usuarios } from "../../../../../modelos/Usuarios";
-import { global } from "../../../../../servicios/global_ssic"; 
-
-import { HttpCancelService } from "../../../../../servicios/ssic/http-cancel.service";
-import { ClientesService } from "../../../../../servicios/ssic/clientes.service";
-
-import { InterfPais } from "../../../../../interfaces/interf-pais";
-import { PaisService } from "../../../../../servicios/ssic/pais.service";
-import { DireccionesService } from "../../../../../servicios/ssic/direcciones.service";
-
-import { InterfMonedas } from "../../../../../interfaces/interf-monedas";
-import { MonedasService } from "../../../../../servicios/monedas.service";
-
-import { InterfPagoForma } from "../../../../../interfaces/interf-pago-forma";
 import { FormaPagoService } from "../../../../../servicios/ssic/forma-pago.service";
-
 import { MetodoPagoServService } from "../../../../../servicios/ssic/metodo-pago-serv.service";
-import { InterfMetodoPago } from "../../../../../interfaces/interf-metodo-pago";
-
-import { ValidatorServService } from "../../../../../servicios/validator-serv.service";
-import { ServEncryptService } from "../../../../../servicios/ssic/serv-encrypt.service";
-import { TranslateService } from "@ngx-translate/core";
-
-import { passwordsAngularModelo } from "../../../../../modelos/passwordsAngularModelo";
-
-import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";
-import { fromEvent, Subscription, interval, timer, take, of } from "rxjs";
-import Swal from "sweetalert2";
-import emailjs from "@emailjs/browser";
-import { Router } from "@angular/router";
-import { DomSanitizer } from "@angular/platform-browser";
-import numeral from 'numeral';
-import { Html5QrcodeScanner } from "html5-qrcode";
-// To use Html5Qrcode (more info below)
-import { Html5Qrcode } from "html5-qrcode";
 
 @Component({
   selector: 'contab_seccion_polit_home',
@@ -69,13 +37,7 @@ export class ContabilidadPoliticasHomeComponent implements OnInit {
   constructor(
     public renderer: Renderer2,
     public _fpago: FormaPagoService,
-    public _metPago: MetodoPagoServService,
-    private routerr: Router,
-    private translate: TranslateService,
-    private validator: ValidatorServService,
-    private encryptor: ServEncryptService,
-    private httpCancelServ: HttpCancelService,
-    private sanitizer: DomSanitizer,
+    public _metPago: MetodoPagoServService
   ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }

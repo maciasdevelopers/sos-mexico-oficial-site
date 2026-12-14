@@ -5,7 +5,7 @@
 		<div class="contenidoPagina">
 			<div class="listas_ps revanecer">
 				<div id="catalogosEstablecimientos" class="lista-div row">
-					<h4 class="col-12">CATALOGO DE ESTABLECIMIENTOS</h4>
+					<h4 class="col-12">CAT&Aacute;LOGO DE ESTABLECIMIENTOS</h4>
 					<div class="col-12 col-sm-12 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
 						<h6>Establecimientos existentes</h6>
 						<div class="busqueda row"> 

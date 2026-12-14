@@ -1,11 +1,11 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { ActFijosService } from '../../../../../servicios/ssic/act-fijos.service';
 import { TranslateService } from '@ngx-translate/core';
-import { MessageService } from 'primeng/api';
 import Swal from 'sweetalert2';
 import { forkJoin, Subject, takeUntil } from 'rxjs';
+import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 
 @Component({
   selector: 'app-cont-act-fijos-component',
@@ -73,8 +73,8 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
   constructor(
     public validator: ValidatorServService,
     public actFijo: ActFijosService,
+    private servXlsx: DescargaExcel,
     private translate: TranslateService,
-    private primeAlerts: MessageService,
     private cd: ChangeDetectorRef
   ){
   }
@@ -141,7 +141,50 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
     this.listActFijosTrue(this.indicadorActivosGeneral);
   }
 
-  descarga_excel_activos_fijos() { }
+  descarga_excel_activos_fijos() {
+    const columnas: ExcelColumnas[] = [
+      { 
+        label: "familia", colspan: 3, align: "center", children: [
+          { label: "Folio", field: "folio_activo", align: "right" },
+          { label: "Categoria", field: "categoria", align: "right" },
+          { label: "Cuenta contable", field: "categoria_cuenta_contable", align: "right" }
+        ]
+      },
+      { label: "Articulo", field: "articulo", rowspan: 2, align: "left" },
+      { label: "Folio de unidad", field: "folio_activof_unidad", rowspan: 2, align: "left" },
+      
+      {
+        label: "Recepción", colspan: 5, align: "center", children: [
+          { label: "Cantidad", field: "cantidad", align: "right" },
+          { label: "Unidad de medida", field: "unidad_medida", align: "right" },
+          { label: "Fecha de recepción", field: "fecha_recep", align: "right" },
+          { label: "Folio", field: "folio_recep", align: "left" },
+          { label: this.translate.instant("observ"), field: "unidad_observaciones", align: "left" },
+        ]
+      },
+      {
+        label: "Depreciación contable", colspan: 4, align: "center", children: [
+          { label: "Tipo", field: "deprec_contable_tipo", align: "right" },
+          { label: "Periodo", field: "deprec_contable_periodo", align: "right" },
+          { label: "Importe", field: "deprec_contable_importe", align: "right" },
+          { label: "Cuenta contable", field: "deprec_contable_cuenta", align: "left" },
+          { label: "Cuenta contable dos", field: "deprec_contable_cuenta_dos", align: "left" },
+        ]
+      },
+      {
+        label: "Depreciación fiscal", colspan: 4, align: "center", children: [
+          { label: "Tipo", field: "deprec_fiscal_tipo", align: "right" },
+          { label: "Periodo", field: "deprec_fiscal_periodo", align: "right" },
+          { label: "Importe", field: "deprec_fiscal_importe", align: "right" },
+          { label: "Cuenta contable", field: "deprec_fiscal_cuenta", align: "left" },
+          { label: "Cuenta contable dos", field: "deprec_fiscal_cuenta_dos", align: "left" },
+        ]
+      },
+      { label: this.translate.instant("observ"), field: "activo_observaciones", rowspan: 2, align: "left" },
+      { label: "Fecha de depreciación", field: "fecha_inicio_depreciacion", rowspan: 2, align: "left" }
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.listActivosCont, columnas, 'Activos fijos', 'Cat&aacute;logo de activos fijos.xlsx');
+  }
 
 ///////////////////////////////////// desglose de activo fijo ////////////////////////////////////////////////
   verActivoFijoToDeprec(token_activof_unidad: any) {

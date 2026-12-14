@@ -18,7 +18,8 @@
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="list_clientes_general.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="list_clientes_general.length == 0 ? true : null"
-                [attr.aria-disabled]="list_clientes_general.length == 0 ? true : null">
+                [attr.aria-disabled]="list_clientes_general.length == 0 ? true : null"
+                 (click)="list_clientes_general.length > 0 && descarga_excel_clientes_general();">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
             </div>
@@ -72,13 +73,13 @@
                   <ng-template #header>
                     <tr>
                       <th class="ultimo"></th>
-                      <th pResizableColumn pSortableColumn="folio_client">folio&nbsp;<p-sortIcon field="folio_client" /></th>
+                      <th pResizableColumn pSortableColumn="folio_client">Folio&nbsp;<p-sortIcon field="folio_client" /></th>
                       <th pResizableColumn pSortableColumn="nombre">{{'client' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
                       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
-                      <th pResizableColumn pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
-                      <th pResizableColumn pSortableColumn="rfc_generico">rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
-                      <th pResizableColumn pSortableColumn="rfc_client">rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
-                      <th pResizableColumn pSortableColumn="tax_id_client">idTax&nbsp;<p-sortIcon field="tax_id_client" /></th>
+                      <th pResizableColumn pSortableColumn="pais">Pais&nbsp;<p-sortIcon field="pais" /></th>
+                      <th pResizableColumn pSortableColumn="rfc_generico">Rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
+                      <th pResizableColumn pSortableColumn="rfc_client">Rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
+                      <th pResizableColumn pSortableColumn="tax_id_client">IdTax&nbsp;<p-sortIcon field="tax_id_client" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable_anticipos">Cuenta contable de anticipos &nbsp;<p-sortIcon field="cuenta_contable_anticipos" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>

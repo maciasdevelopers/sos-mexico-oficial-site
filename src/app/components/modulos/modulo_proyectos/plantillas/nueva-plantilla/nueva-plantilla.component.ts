@@ -57,6 +57,7 @@ export class NuevaPlantillaComponent implements OnInit {
   plantilla_lista_tareas:any = [];
   public plantilla_proy_validate_tareas:boolean = false;
   public style_select_resp:string = "width: 100%!important;";
+  
   constructor(
     private _persServ:EmpleadosService,
     private validator:ValidatorServService,

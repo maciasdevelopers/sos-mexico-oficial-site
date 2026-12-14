@@ -1,11 +1,8 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { ContabilidadReportesService } from '../../../../../servicios/ssic/contabilidad-reportes-service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'app-reporte-nominas',
@@ -36,12 +33,9 @@ export class ReporteNominas implements OnInit {
 
   constructor(
     private reportes_cont_serv:ContabilidadReportesService,
-    private sentinela: SentinelArkManager,
     public validator:ValidatorServService,
-    private translate:TranslateService,
     private servXlsx: DescargaExcel,
-    private cd: ChangeDetectorRef,
-    private relInterna: ComunicacionInternaService,
+    private cd: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {

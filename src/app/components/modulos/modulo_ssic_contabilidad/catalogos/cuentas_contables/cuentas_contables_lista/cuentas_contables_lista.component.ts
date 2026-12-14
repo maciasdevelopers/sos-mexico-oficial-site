@@ -51,7 +51,9 @@ export class CuentasContablesListaComponent implements OnInit {
   cuentaDetalleData:any = [];
 
   expandedRows: { [s: string]: boolean } = {};
-  constructor(private c_contable_serv:CuentasContablesService) {
+  constructor(
+    private c_contable_serv:CuentasContablesService
+  ) {
   }
 
   ngOnInit(): void {

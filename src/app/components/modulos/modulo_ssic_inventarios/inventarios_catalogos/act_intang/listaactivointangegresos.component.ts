@@ -3,31 +3,14 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { InterfClasificacion } from '../../../../../interfaces/interf-clasificacion';
-import { CatSatServService } from '../../../../../servicios/ssic/cat-sat-serv.service';
-import { global } from '../../../../../servicios/global_ssic';
-import { InterfUmedida } from '../../../../../interfaces/interf-umedida';
-
-import { InterfActIntangibles } from '../../../../../interfaces/interf-act-intangibles';
 import { ActIntangiblesService } from '../../../../../servicios/ssic/act-intangibles.service';
-import { InterfUsoCFDI } from '../../../../../interfaces/interf-uso-cfdi';
 import { activoIntangibleAngularModelo } from '../../../../../modelos/activoIntangibleAngularModelo';
-
-import { InterfPais } from '../../../../../interfaces/interf-pais';
-import { PaisService } from '../../../../../servicios/ssic/pais.service';
-
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
-import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
-import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
-
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
-import numeral from 'numeral';
-import { QRCodeComponent } from 'angularx-qrcode';
 import { Subject, takeUntil } from 'rxjs';
 import { MessageService } from 'primeng/api';
+import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
@@ -89,16 +72,11 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
   private destruir$ = new Subject<void>();
 
   constructor(
-    private sanitizer: DomSanitizer,
-    private renderer: Renderer2,
     private validator: ValidatorServService,
-    private encryptor: ServEncryptService,
-    private _catSat: CatSatServService,
     private _intanServ: ActIntangiblesService,
-    private _usoCFDI: CFDIService,
     private translate: TranslateService,
-    private cd: ChangeDetectorRef, 
-    private _provServ: ProveedoresService,
+    private cd: ChangeDetectorRef,
+    private servXlsx:DescargaExcel,
     private primeAlerts: MessageService,
     private fb: FormBuilder
   ) {
@@ -126,7 +104,31 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
     this.modal_registro_activo_familia = true;
   }
 
-  descarga_excel_activos_diferidos() { }
+  descarga_excel_activos_diferidos() {
+    const columnas:ExcelColumnas[] = [
+      {label: "Folio", field: "folio_activo", align: "center"},
+      {label: "Categoria", field: "categoria", align: "center"},
+      {label: "Cuenta contable", field: "categoria_cuenta_contable", align: "center"},
+      {
+        label: "Amortización contable", colspan: 4, align: "center", children: [
+          { label: "Periodo", field: "amortizacion_contable_periodo", align: "right" },
+          { label: "Tiempo de amortización", field: "amortizacion_contable_tiempo_ejecucion", align: "right" },
+          { label: "Cuenta contable", field: "amortizacion_contable_cuenta", align: "right" },
+          { label: "Cuenta contable dos", field: "amortizacion_contable_cuenta_dos", align: "left" },
+        ]
+      },
+      {
+        label: "Amortización fiscal", colspan: 4, align: "center", children: [
+          { label: "Periodo", field: "amortizacion_fiscal_periodo", align: "right" },
+          { label: "Tiempo de amortización", field: "amortizacion_fiscal_tiempo_ejecucion", align: "right" },
+          { label: "Cuenta contable", field: "amortizacion_fiscal_cuenta", align: "right" },
+          { label: "Cuenta contable dos", field: "amortizacion_fiscal_cuenta_dos", align: "left" },
+        ]
+      },
+      {label: this.translate.instant("observ"), field: "activo_observaciones", align: "center"},
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.listActivosTrue,columnas,'Activos diferidos','Catálogo de activos diferidos.xlsx');
+  }
 
   listar_activos_intang_true(){
     this.ver_activos_intang_true(this.indicadorActivosGeneral);

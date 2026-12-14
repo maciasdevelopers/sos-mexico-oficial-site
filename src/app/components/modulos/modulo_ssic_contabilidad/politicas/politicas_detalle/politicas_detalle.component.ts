@@ -1,16 +1,11 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input } from "@angular/core";
 import { Usuarios } from "../../../../../modelos/Usuarios";
-import { global } from "../../../../../servicios/global_ssic"; 
-import { HttpCancelService } from "../../../../../servicios/ssic/http-cancel.service";
-import { ClientesService } from "../../../../../servicios/ssic/clientes.service";
 import { ContabilidadPoliticasService } from "../../../../../servicios/ssic/contabilidad-politicas.service";
 import { ValidatorServService } from "../../../../../servicios/validator-serv.service";
-import { ServEncryptService } from "../../../../../servicios/ssic/serv-encrypt.service";
 import { TranslateService } from "@ngx-translate/core";
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
 import xmlFormat from 'xml-formatter';
 import Swal from "sweetalert2";
-import emailjs from "@emailjs/browser";
 import { ActivatedRoute } from "@angular/router";
 import { DomSanitizer } from "@angular/platform-browser";
 
@@ -60,7 +55,6 @@ export class ContabPoliticDetalleComponent implements OnInit {
     public renderer: Renderer2,
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private encryptor: ServEncryptService,
     private poli_serv: ContabilidadPoliticasService,
     private act_rute:ActivatedRoute,
     private sanitizer:DomSanitizer

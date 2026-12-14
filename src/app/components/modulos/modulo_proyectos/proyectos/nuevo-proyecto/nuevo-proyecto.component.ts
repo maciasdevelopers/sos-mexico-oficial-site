@@ -55,6 +55,7 @@ export class NuevoProyectoComponent implements OnInit {
   arrayEmpleados:any = [];
   public style_select_resp:string = "width: 100%!important;";
   arrayProyectos:any = [];
+  
   constructor(
     private validator:ValidatorServService,
     private translate:TranslateService,

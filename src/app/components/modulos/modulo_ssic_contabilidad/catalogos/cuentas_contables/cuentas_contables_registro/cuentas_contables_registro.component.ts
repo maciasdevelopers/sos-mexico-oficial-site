@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
@@ -81,8 +80,7 @@ export class CuentasContablesRegistroComponent implements OnInit {
   constructor(
     private validator:ValidatorServService,
     private translate:TranslateService,
-    private c_contable_serv:CuentasContablesService,
-    private fb: FormBuilder
+    private c_contable_serv:CuentasContablesService
   ) {
   }
 

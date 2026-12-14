@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
@@ -50,7 +49,6 @@ export class ContabilidadOrdenesDevengacionComponent implements OnInit, OnDestro
   private destruir$ = new Subject<void>();
 
   constructor(
-    private _comprServ: ComprasServService,
     private devengacionServ: OrdenesDevengacionService,
     private validator:ValidatorServService,
     private translate:TranslateService,

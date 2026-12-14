@@ -4,6 +4,8 @@ import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv
 import { TranslateService } from '@ngx-translate/core';
 import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
 import Swal from 'sweetalert2';
+import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 
 @Component({
   selector: 'app_teci_perfiles_empresas',
@@ -52,6 +54,7 @@ export class ConfigGralEmpresasComponent implements OnInit {
   constructor(
     public emp_serv: EmpresasServService,
     private users: UsuariosService,
+    private servXlsx: DescargaExcel,
     private translate: TranslateService,
   ) {
   }
@@ -92,7 +95,16 @@ export class ConfigGralEmpresasComponent implements OnInit {
   }
 
   descarga_excel_empresas() {
-
+    const columnas:ExcelColumnas[] = [
+      {label: this.translate.instant("company_name"), field: "company_name", align: "center"},
+      {label: this.translate.instant("zona_horaria"), field: "zona_horaria", align: "center"},
+      {label: this.translate.instant("zona_horaria_utc"), field: "zona_horaria_utc", align: "center"},
+      {label: this.translate.instant("codigo_pais"), field: "codigo_pais", align: "center"},
+      {label: this.translate.instant("rfc_generico"), field: "rfc_generico", align: "center"},
+      {label: this.translate.instant("rfc_company"), field: "rfc_company", align: "center"},
+      {label: this.translate.instant("tax_id_company"), field: "tax_id_company", align: "center"}
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.catalogo_general_empresas,columnas,'Empresas','catálogo general de empresas.xlsx');
   }
 
   ver_empresa_data(empresa_token: string) {
