@@ -18,6 +18,7 @@ import { Table } from 'primeng/table';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { Subject, takeUntil } from 'rxjs';
+import { Html5Qrcode } from 'html5-qrcode';
 
 @Component({
   selector: 'app-interno-egresos-catalogos-listaprod',
@@ -108,6 +109,15 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   
   private destruir$ = new Subject<void>();
 
+  codigoLeido = '';
+  error = '';
+  buscando = false;
+  escaneando = false;
+  //articulo: ArticuloPorCodigo | null = null;
+
+  private lectorQr: Html5Qrcode | null = null;
+  private procesandoLectura = false;
+
   constructor(
     private translate:TranslateService,
     private productoServ: ProductosService,
@@ -165,6 +175,91 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     ];
   }
   
+  async iniciarLector(): Promise<void> {
+    if (!this.lectorQr || this.lectorQr.isScanning || this.buscando) {
+      return;
+    }
+
+    this.error = '';
+    //this.articulo = null;
+
+    try {
+      await this.lectorQr.start(
+        { facingMode: 'environment' },
+        { fps: 10 },
+        (textoDecodificado: string) => {
+          void this.alLeerCodigo(textoDecodificado);
+        },
+        () => {
+          // Los fallos de lectura de un fotograma son normales mientras enfoca.
+        }
+      );
+      this.escaneando = true;
+    } catch (error) {
+      console.error('No se pudo iniciar la camara:', error);
+      this.error = 'No se pudo iniciar la camara. Revisa el permiso del navegador.';
+    }
+  }
+
+  async detenerLector(): Promise<void> {
+    if (!this.lectorQr) {
+      return;
+    }
+
+    try {
+      if (this.lectorQr.isScanning) {
+        await this.lectorQr.stop();
+      }
+      this.lectorQr.clear();
+      this.escaneando = false;
+    } catch (error) {
+      console.error('No se pudo detener el lector:', error);
+      this.error = 'No se pudo detener la camara.';
+    }
+  }
+
+  private async alLeerCodigo(texto: string): Promise<void> {
+    if (this.procesandoLectura) {
+      return;
+    }
+
+    const codigo = texto.trim();
+    if (!codigo) {
+      return;
+    }
+
+    this.procesandoLectura = true;
+    this.codigoLeido = codigo;
+    await this.detenerLector();
+    if (this.lectorQr?.isScanning) {
+      this.procesandoLectura = false;
+      return;
+    }
+    this.buscarEnBackend(codigo);
+  }
+
+  private buscarEnBackend(codigo: string): void {
+    this.buscando = true;
+    this.error = '';
+
+    this.catalogo.buscar(codigo).subscribe({
+      next: (respuesta) => {
+        this.articulo = respuesta.item;
+        this.buscando = false;
+        this.procesandoLectura = false;
+      },
+      error: (error: HttpErrorResponse) => {
+        this.articulo = null;
+        this.error =
+          error.status === 404
+            ? 'No se encontro un producto o servicio con ese codigo.'
+            : 'No se pudo consultar el codigo. Intenta de nuevo.';
+        this.buscando = false;
+        this.procesandoLectura = false;
+      },
+    });
+  }
+
   verWindowProdCategorias(){
     this.prdCategoriasWindow = true;
   }

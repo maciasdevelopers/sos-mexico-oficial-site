@@ -36,6 +36,13 @@
             </div>
           </div>
 
+          <button type="button" (click)="iniciarLector()" [disabled]="buscando">
+            Leer QR / codigo de barras
+          </button>
+          <button type="button" (click)="detenerLector()" [disabled]="!escaneando">
+            Detener camara
+          </button>
+
           <p-tabs value="0">
             <p-tablist>
               <p-tab value="0">Cat&aacute;logo general de productos</p-tab>
