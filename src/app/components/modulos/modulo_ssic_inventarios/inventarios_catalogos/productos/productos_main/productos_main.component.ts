@@ -182,8 +182,6 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
       (mensaje:any) => {
         if (mensaje == "producto registrado") {
           this.lista_general_productos();
-          $('#modalPrdInventarioReg').modal('hide');
-          $('.modal-backdrop').remove();
         }
       }
     );

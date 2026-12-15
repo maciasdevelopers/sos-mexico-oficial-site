@@ -100,6 +100,7 @@ import { CatGeneralImpuestos } from './catalogos/impuestos/cat-general-impuestos
 import { NgHeaderTemplateDirective } from '@ng-select/ng-select';
 import { CardModule } from 'primeng/card';
 import { DecImpFedCancelacion } from './contabilidad-solicitudes-cancelacion/dec-imp-fed-cancelacion/dec-imp-fed-cancelacion';
+import { PolizasTemplatesModule } from '../modulo_polizas_templates/polizasTemplates.module';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -193,6 +194,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     Toast,
     TooltipModule,
     CardModule,
+    PolizasTemplatesModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,

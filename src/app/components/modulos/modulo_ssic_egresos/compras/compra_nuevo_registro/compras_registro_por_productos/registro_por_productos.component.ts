@@ -749,8 +749,6 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   getRespuestaRegistroProveed() {
     this.relInterna.mensajeProveedorEgresos$.subscribe(
       (mensaje: any) => {
-        $('#windowProveedorRegistro').modal('hide');
-        $('.modal-backdrop').remove();
         mensaje == "registro aprobado" ? this.proveedoresLista() : null;
       }
     );
@@ -760,9 +758,6 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     this.relInterna.mensajeProdInvent$.subscribe(
       (mensaje:any) => {
         if (mensaje == "producto registrado") {
-        $('#windowProveedorRegistro').modal('hide');
-          $('#modalPrdInventarioReg').modal('hide');
-          $('.modal-backdrop').remove();
           this.listar_articulos_proveedor(this.provToken);
           this.descargaDataProvComprasList(this.provToken);
           this.listar_catalogo_general_prod_serv();
@@ -774,9 +769,6 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   getRespuestaProveedorServicios() {
     this.relInterna.mensajeInsertServCompras$.subscribe(
       (mensaje: any) => {
-        $('#windowProveedorRegistro').modal('hide');
-        $('.modal-backdrop').remove();
-        //console.log("services reg.");
         mensaje == "servicio registrado" ? this.descargaDataProvComprasList(this.provToken) : null;
         mensaje == "servicio registrado" ? this.listar_catalogo_general_prod_serv() : null;
       }

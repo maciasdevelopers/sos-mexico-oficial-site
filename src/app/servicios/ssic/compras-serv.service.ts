@@ -131,15 +131,13 @@ export class ComprasServService {
   }
 
   verificaArticuloProd(tokenProveedor: any, token_articulo: any, identificador: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token": sessionStorage.getItem('inside_session_code'), "tokenProveedor": tokenProveedor,
-      "token_articulo": token_articulo, "identificador": identificador
-    });
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'inventarios_catalogos_detalleproductoproveedor', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError));
+    let data = {
+      "tokenProveedor": tokenProveedor,
+      "token_articulo": token_articulo, 
+      "identificador": identificador
+    };
+    return this._httpClient.post(this.url + 'inventarios_catalogos_detalleproductoproveedor', data)
+    .pipe(catchError(this.handlerError));
   }
 
   verificaArticuloServ(tokenProveedor: any, token_articulo: any, identificador: any): Observable<any> {

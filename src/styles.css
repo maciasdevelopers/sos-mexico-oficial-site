@@ -312,7 +312,15 @@ button.p-tablist-next-button{
   border-bottom-right-radius: 8px;
 }
 div.p-tablist-content{background-color: #e7e7ea !important;}
-p-tab.p-tab{border: none!important;color: #353535 !important;padding: 0 !important;padding-left: 10px!important;padding-right: 10px !important;height: 30px;}
+p-tab.p-tab{
+  border: none!important;
+  color: #353535 !important;
+  padding: 0 !important;
+  padding-left: 10px!important;
+  padding-right: 10px !important;
+  height: 30px;
+  line-height: 30px;
+}
 /*p-tab.p-tab-active{border-bottom: solid 1px #353535!important;background-color: #ffc600 !important;}
 p-tab.p-tab-active{border-bottom: solid 2px #ffc600 !important;background-color: #020a5e !important;color: white !important;height: 28px;}*/
 p-tab.p-tab-active {
@@ -320,6 +328,7 @@ p-tab.p-tab-active {
   background-color: #FAECAA !important;
   color: #020a5e !important;
   height: 28px;
+  line-height: 28px;
 }
 .p-tabpanels {
   background: transparent!important;
@@ -705,6 +714,10 @@ div.p-dialog-mask{
   background-color: rgba(0, 0, 0, 0.3);    
   z-index: 1000!important;
   z-index: 1101!important;
+}
+
+.swal2-container {
+  z-index: 2000 !important; /* o más alto que el z-index del p-dialog */
 }
 
 p-dialog.window_login div.p-dialog-mask{

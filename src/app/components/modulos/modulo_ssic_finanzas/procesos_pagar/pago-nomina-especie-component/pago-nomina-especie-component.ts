@@ -224,8 +224,6 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
     this.ordPayAnexosNames = [];
     this.docsOrdPayAnexos = [];
     this.filespayOrder = [];
-    //$('#modalEnviaEvidenciasMultiPago').modal('hide');
-    //$('.modal-backdrop').remove();
   }
 
   ordenPagoAdeudoNomiEspecieFormat() {

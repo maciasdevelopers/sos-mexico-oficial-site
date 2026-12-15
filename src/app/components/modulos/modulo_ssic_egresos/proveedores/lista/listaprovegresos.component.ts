@@ -98,8 +98,6 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   getRespuestaRegistroProveed() {
     this.relInterna.mensajeProveedorEgresos$.subscribe(
       (mensaje: any) => {
-        $('#windowProveedorRegistro').modal('hide');
-        $('.modal-backdrop').remove();
         mensaje == "registro aprobado" ? this.listaBitacoraProv() : null;
         mensaje == "registro aprobado" ? this.lista_proveedores('hoy') : null;
         mensaje == "registro aprobado" ? this.lista_proveedores_mx('hoy') : null;

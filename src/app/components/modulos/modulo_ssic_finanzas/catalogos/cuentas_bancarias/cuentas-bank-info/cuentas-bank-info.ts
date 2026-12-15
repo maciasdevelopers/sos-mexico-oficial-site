@@ -435,8 +435,6 @@ export class CuentasBankInfo implements OnInit{
                 showConfirmButton:false,
                 timer: 3000
               })
-              //$('#'+ventana).modal('hide');
-              //$('.modal-backdrop').remove();
               this.verCuentaInfo();
               this.relInterna.mensajeCuentaUpdate("cuenta_actualizada");
             }

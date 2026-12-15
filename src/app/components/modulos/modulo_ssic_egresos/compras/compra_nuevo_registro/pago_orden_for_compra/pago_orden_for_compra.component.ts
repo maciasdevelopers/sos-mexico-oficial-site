@@ -670,8 +670,6 @@ export class PagoOrdenForCompraComponent implements OnInit {
     this.ordPayAnexosNames = [];
     this.docsOrdPayAnexos = [];
     this.filespayOrder = [];
-    //$('#modalEnviaEvidenciasMultiPago').modal('hide');
-    //$('.modal-backdrop').remove();
   }
 
   onSavePagoForCompra(form: NgForm): void {

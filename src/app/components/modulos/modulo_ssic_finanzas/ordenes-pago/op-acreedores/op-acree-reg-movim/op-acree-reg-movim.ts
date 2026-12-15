@@ -608,8 +608,6 @@ export class OpAcreeRegMovim implements OnInit{
     this.arcPayAnexosNames = [];
     this.docsArcPayAnexos = [];
     this.filespayArc = [];
-    //$('#windowAcreedorInfo').modal('hide');
-    //$('.modal-backdrop').remove();
   }
 
   get pay_acr_to_validate(): Boolean {

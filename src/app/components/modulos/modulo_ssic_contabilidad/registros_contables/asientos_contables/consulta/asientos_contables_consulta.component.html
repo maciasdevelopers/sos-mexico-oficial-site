@@ -124,6 +124,9 @@
             </p-table>
           </div>
         </div>
+
+        <!-- [poliza_moneda]="dataCFDI_comprobante_Moneda" [poliza_concepto]="compra_observaciones" [poliza_desglose]="desglose_poliza"-->
+        <contab_poliza_egresos [poliza_fecha_registro]="asiento.fecha" [poliza_desglose]="movimientos"></contab_poliza_egresos>
       } @else {
         <!-- Mensaje cuando no hay datos If="!loading && !asiento" -->
         <div class="alert alert-warning text-center">

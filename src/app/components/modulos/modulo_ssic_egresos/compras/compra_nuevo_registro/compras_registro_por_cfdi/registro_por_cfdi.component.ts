@@ -761,8 +761,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       (mensaje:any) => {
         if (mensaje == "producto registrado") {
           this.listar_articulos_proveedor(this.dataCFDI_emisor_token);
-          $('#modalPrdInventarioReg').modal('hide');
-          $('.modal-backdrop').remove();
         }
       }
     );
@@ -771,8 +769,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   getRespuestaProveedorServicios() {
     this.relInterna.mensajeInsertServCompras$.subscribe(
       (mensaje: any) => {
-        $('#windowProveedorRegistro').modal('hide');
-        $('.modal-backdrop').remove();
         //console.log("services reg.");
         mensaje == "servicio registrado" ? this.listar_articulos_proveedor(this.dataCFDI_emisor_token) : null;
         mensaje == "servicio registrado" ? this.listar_catalogo_general_prod_serv() : null;

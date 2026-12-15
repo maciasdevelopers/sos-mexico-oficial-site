@@ -296,7 +296,6 @@ export class PortalAsociadosComponent implements OnInit {
                 localStorage.setItem('user_code',response.large_token_access);//tokenUsuario
                 sessionStorage.setItem('inside_session_code',response.large_token_access);//tokenUsuario
                 //window.location.reload();
-                //$('#myModal').modal('hide');
                 this.modulo_progresbar = false;
                 this.ventaMostradorDetalle();
               },3000);

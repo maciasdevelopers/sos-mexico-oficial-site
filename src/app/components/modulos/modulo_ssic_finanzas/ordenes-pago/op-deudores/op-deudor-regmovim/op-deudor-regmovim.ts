@@ -553,8 +553,6 @@ export class OpDeudorRegmovim {
     this.deuPayAnexosNames = [];
     this.docsDeuPayAnexos = [];
     this.filespayDeu = [];
-    //$('#windowdeudorInfo').modal('hide');
-    //$('.modal-backdrop').remove();
   }
 
   get pay_deu_to_validate(): Boolean {

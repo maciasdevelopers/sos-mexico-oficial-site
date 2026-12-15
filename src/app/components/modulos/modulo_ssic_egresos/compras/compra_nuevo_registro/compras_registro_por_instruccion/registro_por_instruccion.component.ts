@@ -534,9 +534,6 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   getRespuestaProveedorServicios(){
     this.relInterna.mensajeInsertServCompras$.subscribe(
       (mensaje:any) => {
-        //$('#windowProveedorRegistro').modal('hide');
-        //$('.modal-backdrop').remove();
-        //console.log("services reg.");
         mensaje == "servicio registrado" ? this.descargaDataProvComprasList(this.proveedor_token) : null;
       }
     );
