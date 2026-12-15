@@ -318,6 +318,12 @@ export class ServiciosService {
       .pipe(catchError(this.errorHandler));
   }
 
+  viewInventariosServEgresosDetalleByCodeBarras(servicio_bar_code: any): Observable<any> {
+    let data = {"servicio_bar_code":servicio_bar_code};
+    return this._httpClient.post(this.url + 'inventarios_catalogos_detalleservicioegresos', data)
+    .pipe(catchError(this.errorHandler));
+  }
+
   viewServEgresosVigentes(tknServicio: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "servdata": tknServicio });

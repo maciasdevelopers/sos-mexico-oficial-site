@@ -11,9 +11,9 @@
           <h4 class="col-12">CAT&Aacute;LOGO DE PRODUCTOS</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="lista_general_productos();lista_productos_eliminados();">
+              <!--<a class="btn btn_extend bg-indigo-600" (click)="lista_general_productos();lista_productos_eliminados();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
-              </a>
+              </a>-->
               <a class="btn btn_extend bg-indigo-600" (click)="verWindowProdCategorias();">
                 <i class="fa-solid fa-plus"></i>&nbsp;Categor&iacute;as de productos
               </a>
@@ -33,22 +33,28 @@
                 (click)="listaProductosTRUE.length > 0 && descarga_excel_lgeneral();">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
+              <p-iconfield iconPosition="left">
+                <p-inputicon styleClass="pi pi-barcode" />
+                <input 
+                  pInputText 
+                  type="text" 
+                  (keydown.enter)="onScan($event)" 
+                  placeholder="Escanea el código..." 
+                  style="height: 25px !important; width: 200px; line-height: 25px !important; padding-left: 2rem;" 
+                />
+              </p-iconfield>
+              <!-- style="font-size: 0.85rem;top: 50%;height: 25px;margin-left: 5px;" <input pInputText type="text" (keydown.enter)="onScan($event)" placeholder="{{'bus_car' | translate}}" style="height: 25px !important;width: 200px;line-height: 25px !important;"/>
+              <input type="text" placeholder="Escanea el código..." autofocus (keydown.enter)="onScan($event)" style="height: 25px !important;width: 200px;line-height: 25px !important;"/>-->
             </div>
           </div>
 
-          <button type="button" (click)="iniciarLector()" [disabled]="buscando">
+
+          <!--<button type="button" (click)="iniciarLector()" [disabled]="buscando">
             Leer QR / codigo de barras
           </button>
           <button type="button" (click)="detenerLector()" [disabled]="!escaneando">
             Detener camara
-          </button>
-
-<input
-      type="text"
-      placeholder="Escanea el código..."
-      autofocus
-      (keydown.enter)="onScan($event)"
-    />
+          </button>-->
 
           <p-tabs value="0">
             <p-tablist>

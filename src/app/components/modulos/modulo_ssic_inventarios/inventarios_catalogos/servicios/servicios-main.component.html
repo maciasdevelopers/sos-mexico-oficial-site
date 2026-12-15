@@ -7,11 +7,10 @@
         <div id="listaServ" class="lista-div lista-divNoFlex row">
           <h4 class="col-12">SERVICIOS</h4>
           <div class="col-12">
-            <div class="btn-group lista_botones col" role="group" aria-label="Basic example"
-              style="margin-bottom: 5px!important;">
-              <a class="btn btn_extend bg-indigo-600" (click)="listaGeneralServicios();">
+            <div class="btn-group lista_botones col" role="group" aria-label="Basic example" style="margin-bottom: 5px!important;">
+              <!--<a class="btn btn_extend bg-indigo-600" (click)="listaGeneralServicios();">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
-              </a>
+              </a>-->
               <a class="btn btn_extend bg-indigo-600" (click)="verSeccionServiciosInventarioComprasReg()">
                 <i class="fa-solid fa-plus" style="margin-left: 5px;"></i>&nbsp;Registrar nuevo servicio para compras
               </a>
@@ -32,6 +31,16 @@
               <a class="btn btn_extend bg-green-600 descarga_lista_excel" (click)="descarga_excel_servicios();">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
+              <p-iconfield iconPosition="left">
+                <p-inputicon styleClass="pi pi-barcode" />
+                <input 
+                  pInputText 
+                  type="text" 
+                  (keydown.enter)="onScan($event)" 
+                  placeholder="Escanea el código..." 
+                  style="height: 25px !important; width: 200px; line-height: 25px !important; padding-left: 2rem;" 
+                />
+              </p-iconfield>
             </div>
 
             <p-dialog header="Registrar nuevo servicio para compras" [(visible)]="viewSeccionServInventComprasReg"

@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
+import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, NgZone} from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ServiciosService } from '../../../../../servicios/ssic/servicios.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -14,6 +14,8 @@ import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { Table } from 'primeng/table';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { Subject, takeUntil } from 'rxjs';
+import { Html5Qrcode } from 'html5-qrcode';
 @Component({
   selector: 'app-invent-serv-main',
   templateUrl: './servicios-main.component.html',
@@ -75,6 +77,23 @@ export class InventServiciosMainComponent implements OnInit {
   public data_moneda_back:string = "";
   @ViewChild('servGralListaTRUE') table_serv_gral!: Table;
   infoForm: FormGroup;
+  
+  private destruir$ = new Subject<void>();
+  
+  //escaneo
+  codigoLeido = '';
+  error = '';
+  buscando = false;
+  escaneando = false;
+  //articulo: ArticuloPorCodigo | null = null;
+
+  private lectorQr: Html5Qrcode | null = null;
+  private procesandoLectura = false;
+  
+  private buffer = '';
+  private lastKeyTime = 0;
+  public scan$ = new Subject<string>();
+  private keydownListener = (e: KeyboardEvent) => this.handleKey(e);
 
   constructor(
     private translate:TranslateService,
@@ -86,6 +105,7 @@ export class InventServiciosMainComponent implements OnInit {
     private relInterna:ComunicacionInternaService,
     private servXlsx:DescargaExcel,
     private _provServ: ProveedoresService,
+    private ngZone: NgZone,
     private fb: FormBuilder) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.servicioModelo = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
@@ -94,6 +114,9 @@ export class InventServiciosMainComponent implements OnInit {
 
     this.infoForm = this.fb.group({
       serv_medida_unidad: [this.servicioModelo.unidad_medida_clave || null],
+    });
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('keydown', this.keydownListener);
     });
   }
 
@@ -111,6 +134,62 @@ export class InventServiciosMainComponent implements OnInit {
     this.monedasCatalogoApi();
     this.buscarSRVPrvVinc = ['folio','rfc_prov','nombre','tiene_clave','eliminacion_proceso','token_serv_claves','encendido'];
     this.buscarSRVPrvList = ['folio','rfc_prov','nombre','encendido','token_cat_proveedores','tiene_clave','asigned_clave'];
+    this.scan$.pipe(takeUntil(this.destruir$)).subscribe((codigo_barras:string) => {
+      console.log('Código escaneado:', codigo_barras);
+      this.codigoLeido = codigo_barras;
+      this.leerServicioByBarCODE(codigo_barras);
+    });
+  }
+  
+  private handleKey(event: KeyboardEvent): void {
+    console.log("probando...");
+    const now = Date.now();
+    // Si pasan más de 50ms entre teclas, fue escritura manual; reinicia el buffer
+    if (now - this.lastKeyTime > 50) {
+      this.buffer = '';
+    }
+    this.lastKeyTime = now;
+
+    if (event.key === 'Enter') {
+      if (this.buffer.length > 2) {
+        const code = this.buffer;
+        this.buffer = '';
+        this.ngZone.run(() => this.scan$.next(code));
+      }
+      return;
+    }
+
+    if (event.key.length === 1) {
+      this.buffer += event.key;
+    }
+  }
+
+  onScan(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const codigo = input.value.trim();
+
+    if (codigo) {
+      console.log('Código escaneado:', codigo);
+      input.value = ''; // Limpia para el siguiente escaneo
+      this.leerServicioByBarCODE(codigo);
+    }
+  }
+
+  leerServicioByBarCODE(codigo: string) {
+    this._servicioServ.viewInventariosServEgresosDetalleByCodeBarras(codigo).subscribe(
+      response => {
+        //console.log(response);
+        if (response.status === 'success') {
+          //this.productoDetalleInfo = response.producto;
+          response.producto.forEach((prod:any) => {
+            console.log("producto: "+prod.producto)
+          });
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   verSeccionServiciosInventarioComprasReg(){

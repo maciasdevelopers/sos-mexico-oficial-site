@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, HostListener, signal, ComponentFactoryResolver, ChangeDetectorRef, OnDestroy} from '@angular/core';
+import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, HostListener, signal, ComponentFactoryResolver, ChangeDetectorRef, OnDestroy, NgZone} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ProductosService } from '../../../../../../servicios/ssic/productos.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -110,6 +110,8 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   
   private destruir$ = new Subject<void>();
 
+  
+  //escaneo
   codigoLeido = '';
   error = '';
   buscando = false;
@@ -118,6 +120,11 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
 
   private lectorQr: Html5Qrcode | null = null;
   private procesandoLectura = false;
+  
+  private buffer = '';
+  private lastKeyTime = 0;
+  public scan$ = new Subject<string>();
+  private keydownListener = (e: KeyboardEvent) => this.handleKey(e);
 
   constructor(
     private translate:TranslateService,
@@ -129,10 +136,14 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     private validator:ValidatorServService,
     private _medidasCat:UniMedServService,
     private servXlsx:DescargaExcel,
+    private ngZone: NgZone,
     private cd: ChangeDetectorRef
   ) {
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-      this.modelProd = new productoAngularModelo('','','','','','','','','',0,0,'','','','','','','',false,false,false,'',0,'','','','',[]);
+    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    this.modelProd = new productoAngularModelo('','','','','','','','','',0,0,'','','','','','','',false,false,false,'',0,'','','','',[]);
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('keydown', this.keydownListener);
+    });
   }
 
   ngOnInit(): void {
@@ -174,17 +185,62 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
       'authorized_fecha',
       'utilizado'
     ];
+    this.scan$.pipe(takeUntil(this.destruir$)).subscribe((codigo_barras:string) => {
+      console.log('Código escaneado:', codigo_barras);
+      this.codigoLeido = codigo_barras;
+      this.leerProductoByBarCODE(codigo_barras);
+    });
   }
   
+  private handleKey(event: KeyboardEvent): void {
+    console.log("probando...");
+    const now = Date.now();
+    // Si pasan más de 50ms entre teclas, fue escritura manual; reinicia el buffer
+    if (now - this.lastKeyTime > 50) {
+      this.buffer = '';
+    }
+    this.lastKeyTime = now;
+
+    if (event.key === 'Enter') {
+      if (this.buffer.length > 2) {
+        const code = this.buffer;
+        this.buffer = '';
+        this.ngZone.run(() => this.scan$.next(code));
+      }
+      return;
+    }
+
+    if (event.key.length === 1) {
+      this.buffer += event.key;
+    }
+  }
+
   onScan(event: Event): void {
     const input = event.target as HTMLInputElement;
     const codigo = input.value.trim();
 
     if (codigo) {
       console.log('Código escaneado:', codigo);
-      this.productoServ.inventariosDetalleByCodeBarras// Llama aquí a tu servicio para buscar el producto
       input.value = ''; // Limpia para el siguiente escaneo
+      this.leerProductoByBarCODE(codigo);
     }
+  }
+
+  leerProductoByBarCODE(codigo: string) {
+    this.productoServ.inventariosDetalleByCodeBarras(codigo).subscribe(
+      response => {
+        //console.log(response);
+        if (response.status === 'success') {
+          //this.productoDetalleInfo = response.producto;
+          response.producto.forEach((prod:any) => {
+            console.log("producto: "+prod.producto)
+          });
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    )
   }
 
   async iniciarLector(): Promise<void> {
@@ -1818,6 +1874,10 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
+    
+    window.removeEventListener('keydown', this.keydownListener);
     this.destruir$.next();
     this.destruir$.complete();
   }
