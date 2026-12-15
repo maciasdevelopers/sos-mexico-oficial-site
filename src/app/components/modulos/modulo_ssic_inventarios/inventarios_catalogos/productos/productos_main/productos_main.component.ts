@@ -19,6 +19,7 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { Subject, takeUntil } from 'rxjs';
 import { Html5Qrcode } from 'html5-qrcode';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-interno-egresos-catalogos-listaprod',
@@ -175,13 +176,24 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     ];
   }
   
+  onScan(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const codigo = input.value.trim();
+
+    if (codigo) {
+      console.log('Código escaneado:', codigo);
+      // Llama aquí a tu servicio para buscar el producto
+      input.value = ''; // Limpia para el siguiente escaneo
+    }
+  }
+
   async iniciarLector(): Promise<void> {
     if (!this.lectorQr || this.lectorQr.isScanning || this.buscando) {
       return;
     }
 
     this.error = '';
-    //this.articulo = null;
+    this.productoDetalleInfo = null;
 
     try {
       await this.lectorQr.start(
@@ -242,14 +254,14 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     this.buscando = true;
     this.error = '';
 
-    this.catalogo.buscar(codigo).subscribe({
+    this.productoServ.inventariosDetalleProducto(codigo).subscribe({
       next: (respuesta) => {
-        this.articulo = respuesta.item;
+        this.productoDetalleInfo = respuesta.item; //this.articulo = respuesta.item;
         this.buscando = false;
         this.procesandoLectura = false;
       },
       error: (error: HttpErrorResponse) => {
-        this.articulo = null;
+        this.productoDetalleInfo = null; //this.articulo = null;
         this.error =
           error.status === 404
             ? 'No se encontro un producto o servicio con ese codigo.'

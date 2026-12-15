@@ -43,6 +43,13 @@
             Detener camara
           </button>
 
+<input
+      type="text"
+      placeholder="Escanea el código..."
+      autofocus
+      (keydown.enter)="onScan($event)"
+    />
+
           <p-tabs value="0">
             <p-tablist>
               <p-tab value="0">Cat&aacute;logo general de productos</p-tab>
