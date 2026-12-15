@@ -36,6 +36,7 @@ import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
 import { ReporteDeContabilidad } from "./reportes/reporte-de-contabilidad/reporte-de-contabilidad";
 import { ContabilidadGuard } from "../../../servicios/ssic_guards/contabilidad-guard";
 import { ContabilidadSolicitudesCancelacion } from "./contabilidad-solicitudes-cancelacion/contabilidad_cancel_soli_list/contabilidad_cancel_soli_list";
+import { PeriodosContablesHistorico } from "./registros_contables/periodos_contables/periodos-contables-historico/periodos-contables-historico";
 
 
 //console.log(sessionStorage.length);//sessionStorage.length
@@ -45,6 +46,7 @@ const sosRutas: Routes = [
   //{path:'politicas',component:ContabilidadPoliticasHomeComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
   //{path:'politicas_info/:tknPolit',component:ContabPoliticDetalleComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
   //Registros contables
+    {path:'periodos_contables',component:PeriodosContablesHistorico,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'registros_contables_para_autorizar',component:RegistrosParaAutorizarComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
     {path:'asientos_contables',component:AsientosContablesListaComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'devengacion_de_servicios',component:ContabilidadOrdenesDevengacionComponent,canActivate:[AuthGuardService,ContabilidadGuard] },

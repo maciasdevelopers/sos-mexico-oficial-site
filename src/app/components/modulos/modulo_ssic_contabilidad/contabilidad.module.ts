@@ -101,6 +101,9 @@ import { NgHeaderTemplateDirective } from '@ng-select/ng-select';
 import { CardModule } from 'primeng/card';
 import { DecImpFedCancelacion } from './contabilidad-solicitudes-cancelacion/dec-imp-fed-cancelacion/dec-imp-fed-cancelacion';
 import { PolizasTemplatesModule } from '../modulo_polizas_templates/polizasTemplates.module';
+import { PeriodoContableRegistro } from './registros_contables/periodos_contables/periodo-contable-registro/periodo-contable-registro';
+import { PeriodosContablesHistorico } from './registros_contables/periodos_contables/periodos-contables-historico/periodos-contables-historico';
+import { PeriodoContableDesglose } from './registros_contables/periodos_contables/periodo-contable-desglose/periodo-contable-desglose';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -149,7 +152,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     CargaMasivaCFDI,
     EsquemasImpuestos,
     CatGeneralImpuestos,
-    DecImpFedCancelacion
+    DecImpFedCancelacion,
+    PeriodoContableRegistro,
+    PeriodosContablesHistorico,
+    PeriodoContableDesglose
   ],
   imports: [
     CommonModule,

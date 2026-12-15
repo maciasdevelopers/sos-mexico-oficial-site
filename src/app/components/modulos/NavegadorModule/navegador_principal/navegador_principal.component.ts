@@ -567,13 +567,14 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
           {
             key: '7-0', label: 'menu_accounting_records',
             children: [
-              { key: '7-0-0', label: 'menu_journal_entries', link: './plataformas/ssic/contabilidad/asientos_contables' },
-              { key: '7-0-1', label: 'menu_records_to_authorize', link: './plataformas/ssic/contabilidad/registros_contables_para_autorizar' },
-              { key: '7-0-2', label: 'menu_daily_ledger', link: './plataformas/ssic/contabilidad/registro_diario' },
-              { key: '7-0-3', label: 'menu_accounting_depreciations_exec', link: './plataformas/ssic/contabilidad/ejecucion_de_depreciaciones_contables' },
-              { key: '7-0-4', label: 'menu_accounting_amortizations_exec', link: './plataformas/ssic/contabilidad/ejecucion_de_amortizaciones_contables' },
-              { key: '7-0-5', label: 'menu_internal_accounting_reconciliation', link: './plataformas/ssic/contabilidad/reconciliacion_interna_contables' },
-              { key: '7-0-6', label: 'menu_service_accrual_orders', link: './plataformas/ssic/contabilidad/devengacion_de_servicios' }
+              { key: '7-0-0', label: 'menu_accounting_periods', link: './plataformas/ssic/contabilidad/periodos_contables' },
+              { key: '7-0-1', label: 'menu_journal_entries', link: './plataformas/ssic/contabilidad/asientos_contables' },
+              { key: '7-0-2', label: 'menu_records_to_authorize', link: './plataformas/ssic/contabilidad/registros_contables_para_autorizar' },
+              { key: '7-0-3', label: 'menu_daily_ledger', link: './plataformas/ssic/contabilidad/registro_diario' },
+              { key: '7-0-4', label: 'menu_accounting_depreciations_exec', link: './plataformas/ssic/contabilidad/ejecucion_de_depreciaciones_contables' },
+              { key: '7-0-5', label: 'menu_accounting_amortizations_exec', link: './plataformas/ssic/contabilidad/ejecucion_de_amortizaciones_contables' },
+              { key: '7-0-6', label: 'menu_internal_accounting_reconciliation', link: './plataformas/ssic/contabilidad/reconciliacion_interna_contables' },
+              { key: '7-0-7', label: 'menu_service_accrual_orders', link: './plataformas/ssic/contabilidad/devengacion_de_servicios' }
             ]
           },
           {
