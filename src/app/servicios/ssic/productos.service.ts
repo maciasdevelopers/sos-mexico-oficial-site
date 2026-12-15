@@ -88,6 +88,12 @@ export class ProductosService {
       .pipe(catchError(this.handlerError));
     }
 
+    inventariosDetalleByCodeBarras(productoserie:any):Observable<any>{
+      let data = {"productoserie":productoserie};
+      return this._httpClient.post(this.url+'inventarios_catalogos_producto_detalle_cod_barras', data)
+      .pipe(catchError(this.handlerError));
+    }
+
     inventariosDetalleProducto(dattknprod:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proddata":dattknprod});

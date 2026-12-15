@@ -182,7 +182,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
 
     if (codigo) {
       console.log('Código escaneado:', codigo);
-      // Llama aquí a tu servicio para buscar el producto
+      this.productoServ.inventariosDetalleByCodeBarras// Llama aquí a tu servicio para buscar el producto
       input.value = ''; // Limpia para el siguiente escaneo
     }
   }
