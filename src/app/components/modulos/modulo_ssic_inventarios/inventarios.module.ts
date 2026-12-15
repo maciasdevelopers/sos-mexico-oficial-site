@@ -120,6 +120,10 @@ import { MultiSelectModule } from 'primeng/multiselect';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ActivosFamRegistroModule } from '../modulo_ssic_activos_registro/activos_fam.module';
 import { DatePickerModule } from 'primeng/datepicker';
+import { ProductoInfoGeneral } from './inventarios_catalogos/productos/producto-info-general/producto-info-general';
+import { ProductoInfoAlmacen } from './inventarios_catalogos/productos/producto-info-almacen/producto-info-almacen';
+import { ProductoInfoCardex } from './inventarios_catalogos/productos/producto-info-cardex/producto-info-cardex';
+import { ProductoInfoMostradorGenerales } from './inventarios_catalogos/productos/producto-info-mostrador-generales/producto-info-mostrador-generales';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -180,7 +184,11 @@ export function HttpLoaderFactory(http: HttpClient) {
     ListaGastoEgresosComponent,
     AltaGastoEgresosComponent,
     //reportes
-    InventKardexComponent
+    InventKardexComponent,
+    ProductoInfoGeneral,
+    ProductoInfoAlmacen,
+    ProductoInfoCardex,
+    ProductoInfoMostradorGenerales
   ],
   imports: [
     //BrowserModule,
