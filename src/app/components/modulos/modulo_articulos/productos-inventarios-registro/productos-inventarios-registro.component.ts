@@ -14,7 +14,7 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 import { NgForm } from '@angular/forms';
 
 @Component({
-  selector: 'app_productos_inventarios_registro',
+  selector: 'invent_productos_inventarios_registro',
   standalone: false,
   templateUrl: './productos-inventarios-registro.component.html',
   styleUrls: [

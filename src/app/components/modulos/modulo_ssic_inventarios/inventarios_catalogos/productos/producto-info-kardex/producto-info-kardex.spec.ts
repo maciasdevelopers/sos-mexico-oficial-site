@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProductoInfoCardex } from './producto-info-cardex';
+import { ProductoInfoKardex } from './producto-info-kardex';
 
-describe('ProductoInfoCardex', () => {
-  let component: ProductoInfoCardex;
-  let fixture: ComponentFixture<ProductoInfoCardex>;
+describe('ProductoInfoKardex', () => {
+  let component: ProductoInfoKardex;
+  let fixture: ComponentFixture<ProductoInfoKardex>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ProductoInfoCardex]
+      declarations: [ProductoInfoKardex]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ProductoInfoCardex);
+    fixture = TestBed.createComponent(ProductoInfoKardex);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

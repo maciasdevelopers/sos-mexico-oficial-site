@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup, NgForm } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
@@ -43,7 +43,7 @@ import { DeclaracionesService } from '../../../../../../servicios/ssic/declaraci
     './declaraciones-registro.css'
   ],
 })
-export class DeclaracionesRegistroComponent {
+export class DeclaracionesRegistroComponent implements OnInit{
   public identidad: any;
   public modelDeclaraciones: declaracionesModelo;
   public modelDeclaracionPagar: declaracionPagarModelo;

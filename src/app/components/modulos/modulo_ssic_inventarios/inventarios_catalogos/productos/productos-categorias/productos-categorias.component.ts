@@ -7,7 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app-productos-categorias',
+  selector: 'invent_productos_categorias',
   standalone: false,
   
   templateUrl: './productos-categorias.component.html',

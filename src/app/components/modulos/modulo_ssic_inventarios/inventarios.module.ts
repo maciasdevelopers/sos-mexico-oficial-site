@@ -122,8 +122,8 @@ import { ActivosFamRegistroModule } from '../modulo_ssic_activos_registro/activo
 import { DatePickerModule } from 'primeng/datepicker';
 import { ProductoInfoGeneral } from './inventarios_catalogos/productos/producto-info-general/producto-info-general';
 import { ProductoInfoAlmacen } from './inventarios_catalogos/productos/producto-info-almacen/producto-info-almacen';
-import { ProductoInfoCardex } from './inventarios_catalogos/productos/producto-info-cardex/producto-info-cardex';
 import { ProductoInfoMostradorGenerales } from './inventarios_catalogos/productos/producto-info-mostrador-generales/producto-info-mostrador-generales';
+import { ProductoInfoKardex } from './inventarios_catalogos/productos/producto-info-kardex/producto-info-kardex';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -187,8 +187,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     InventKardexComponent,
     ProductoInfoGeneral,
     ProductoInfoAlmacen,
-    ProductoInfoCardex,
-    ProductoInfoMostradorGenerales
+    ProductoInfoMostradorGenerales,
+    ProductoInfoKardex
   ],
   imports: [
     //BrowserModule,

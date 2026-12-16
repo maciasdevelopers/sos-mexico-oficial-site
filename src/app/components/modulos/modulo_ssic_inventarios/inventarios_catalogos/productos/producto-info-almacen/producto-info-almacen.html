@@ -1,1 +1,239 @@
-<p>producto-info-almacen works!</p>
+@for (det of productoAlmacenDetalle; track $index) {
+  <div class="col-12 field_header">
+    <h6 class="title">Existencia total combinada:</h6>
+    <h6 class="content">{{det.existencia_total}}</h6>
+  </div>
+  @if (det.almacen_materia_prima.length > 0) {
+    <div class="col-12 card card_main">
+      <div class="card-content">
+        <span class="card-title">Materia prima</span>
+        <div class="inside">
+          @for (almMatPrima of det.almacen_materia_prima; track $index) {
+            <div class="col-12 field_header">
+              <h6 class="title">Existencia total:</h6>
+              <h6 class="content">{{almMatPrima.resTotalExistMatPrim}}</h6>
+            </div>
+            <div class="col-12 field_header">
+              <h6 class="title">Establecimientos relacionados:</h6>
+            </div>
+            <p-divider />
+            <div class="col-12" *ngFor="let datosDirr of almMatPrima.datosDir;index as posMP">
+              <div class="col-12 field_header">
+                <h6 class="title">Establecimiento:</h6>
+                <h6 class="content">{{datosDirr.establecimiento_alias}}</h6>
+              </div>
+              <div class="col-12 field_header">
+                <h6 class="title">Ubicaci&oacute;n:</h6>
+                <h6 class="content">{{datosDirr.dir_completaAlm}}</h6>
+              </div>
+              <div class="col-12 field_header">
+                <h6 class="title">Existencia:</h6>
+                <h6 class="content">{{datosDirr.existAlm}}</h6>
+              </div>
+              <div class="col-12">
+                <p-table [value]="datosDirr.desgloseAlm1" [tableStyle]="{'min-width': '50rem'}">
+                  <ng-template #header>
+                    <tr>
+                      <th pSortableColumn="unidad_entrada_complete">Unidad de entrada:&nbsp;<p-sortIcon field="unidad_entrada_complete"/></th>
+                      <th pSortableColumn="unidad_salida_complete">Unidad de salida:&nbsp;<p-sortIcon field="unidad_salida_complete"/></th>
+                      <th pSortableColumn="existencia">existencia&nbsp;<p-sortIcon field="existencia"/></th>
+                      <th pSortableColumn="num_serie">Num. de serie&nbsp;<p-sortIcon field="num_serie"/></th>
+                      <th pSortableColumn="num_lote">Num. de lote&nbsp;<p-sortIcon field="num_lote"/></th>
+                      <th pSortableColumn="desgloImport">P. aduanal&nbsp;<p-sortIcon field="desgloImport"/></th>
+                      <th pSortableColumn="costo_aplicable">Costo aplicable&nbsp;<p-sortIcon field="costo_aplicable"/></th>
+                      <th pSortableColumn="status_disponibilidad">Disponibilidad&nbsp;<p-sortIcon field="status_disponibilidad"/></th>
+                      <th pSortableColumn="recepcion_compra">Recepci&oacute;n de compra&nbsp;<p-sortIcon field="recepcion_compra"/></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-des>
+                    <tr>
+                      <!--<td>{{des.token_detalle_almacen}}</td>-->
+                      <td>{{des.unidad_entrada_complete}}</td>
+                      <td>{{des.unidad_salida_complete}}</td>
+                      <td>{{des.existencia+" "+des.unidad_entrada_abrev+" / "+des.existencia_convert+" "+des.unidad_salida_abrev}}</td>
+                      <td>{{des.num_serie}}</td>
+                      <td>{{des.num_lote}}</td>
+                      <td>{{des.desgloImport}}</td>
+                      <td>{{des.costo_aplicable}}</td>
+                      <td>{{des.status_disponibilidad ? ['yes' | translate] : 'No'}}</td>
+                      <td>{{des.recepcion_compra}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="9" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+              @if (posMP < almMatPrima.datosDir.length-1) {
+                <p-divider />
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (det.almacen_produccion.length > 0) {
+    <div class="col-12 card card_main">
+      <div class="card-content">
+        <span class="card-title">Producci&oacute;n en proceso</span>
+        <div class="inside">
+          @for (almProdProcess of det.almacen_produccion; track $index) {
+            <div class="col-12 field_header">
+              <h6 class="title">Existencia total:</h6>
+              <h6 class="content">{{almProdProcess.resTotalExistProdProcess}}</h6>
+            </div>
+            <div class="col-12 field_header">
+              <h6 class="title">Establecimientos relacionados:</h6>
+            </div>
+            <p-divider />
+            <div class="col-12" *ngFor="let datosDirr of almProdProcess.datosDir;index as posMP">
+              <div class="col-12 field_header">
+                <h6 class="title">Establecimiento:</h6>
+                <h6 class="content">{{datosDirr.establecimiento_alias}}</h6>
+              </div>
+              <div class="col-12 field_header">
+                <h6 class="title">Ubicaci&oacute;n:</h6>
+                <h6 class="content">{{datosDirr.dir_completaAlm}}</h6>
+              </div>
+              <div class="col-12 field_header">
+                <h6 class="title">Existencia:</h6>
+                <h6 class="content">{{datosDirr.existAlm}}</h6>
+              </div>
+              <div class="col-12">
+                <p-table [value]="datosDirr.desgloseAlm2" [tableStyle]="{'min-width': '50rem'}">
+                  <ng-template #header>
+                    <tr>
+                      <th pSortableColumn="unidad_entrada_complete">Unidad de entrada:&nbsp;<p-sortIcon field="unidad_entrada_complete"/></th>
+                      <th pSortableColumn="unidad_salida_complete">Unidad de salida:&nbsp;<p-sortIcon field="unidad_salida_complete"/></th>
+                      <th pSortableColumn="existencia">existencia&nbsp;<p-sortIcon field="existencia"/></th>
+                      <th pSortableColumn="num_serie">Num. de serie&nbsp;<p-sortIcon field="num_serie"/></th>
+                      <th pSortableColumn="num_lote">Num. de lote&nbsp;<p-sortIcon field="num_lote"/></th>
+                      <th pSortableColumn="desgloImport">P. aduanal&nbsp;<p-sortIcon field="desgloImport"/></th>
+                      <th pSortableColumn="costo_aplicable">Costo aplicable&nbsp;<p-sortIcon field="costo_aplicable"/></th>
+                      <th pSortableColumn="status_disponibilidad">Disponibilidad&nbsp;<p-sortIcon field="status_disponibilidad"/></th>
+                      <th pSortableColumn="recepcion_compra">Recepci&oacute;n de compra&nbsp;<p-sortIcon field="recepcion_compra"/></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-des>
+                    <tr>
+                      <!--<td>{{des.token_detalle_almacen}}</td>-->
+                      <td>{{des.unidad_entrada_complete}}</td>
+                      <td>{{des.unidad_salida_complete}}</td>
+                      <td>{{des.existencia+" "+des.unidad_entrada_abrev+" / "+des.existencia_convert+" "+des.unidad_salida_abrev}}</td>
+                      <td>{{des.num_serie}}</td>
+                      <td>{{des.num_lote}}</td>
+                      <td>{{des.desgloImport}}</td>
+                      <td>{{des.costo_aplicable}}</td>
+                      <td>{{des.status_disponibilidad ? ['yes' | translate] : 'No'}}</td>
+                      <td>{{des.recepcion_compra}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="9" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+              @if (posMP < almProdProcess.datosDir.length-1) {
+                <p-divider />
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (det.almacen_producto_final.length > 0) {
+    <div class="col-12 card card_main">
+      <div class="card-content">
+        <span class="card-title">Producto terminado/alm. general</span>
+        <div class="inside">
+          @for (almProdFin of det.almacen_producto_final; track $index) {
+            <div class="col-12 field_header">
+              <h6 class="title">Existencia total:</h6>
+              <h6 class="content">{{almProdFin.resTotalExistProdTerminado}}</h6>
+            </div>
+            <div class="col-12 field_header">
+              <h6 class="title">Establecimientos relacionados:</h6>
+            </div>
+            <p-divider />
+            <div class="col-12" *ngFor="let datosDirr of almProdFin.datosDir;index as posMP">
+              <div class="col-12 field_header">
+                <h6 class="title">Establecimiento:</h6>
+                <h6 class="content">{{datosDirr.establecimiento_alias}}</h6>
+              </div>
+              <div class="col-12 field_header">
+                <h6 class="title">Ubicaci&oacute;n:</h6>
+                <h6 class="content">{{datosDirr.dir_completaAlm}}</h6>
+              </div>
+              <div class="col-12 field_header">
+                <h6 class="title">Existencia:</h6>
+                <h6 class="content">{{datosDirr.existAlm}}</h6>
+              </div>
+              <div class="col-12">
+                <p-table [value]="datosDirr.desgloseAlm3" [tableStyle]="{'min-width': '50rem'}">
+                  <ng-template #header>
+                    <tr>
+                      <th pSortableColumn="unidad_entrada_complete">Unidad de entrada:&nbsp;<p-sortIcon field="unidad_entrada_complete"/></th>
+                      <th pSortableColumn="unidad_salida_complete">Unidad de salida:&nbsp;<p-sortIcon field="unidad_salida_complete"/></th>
+                      <th pSortableColumn="existencia">existencia&nbsp;<p-sortIcon field="existencia"/></th>
+                      <th pSortableColumn="num_serie">Num. de serie&nbsp;<p-sortIcon field="num_serie"/></th>
+                      <th pSortableColumn="num_lote">Num. de lote&nbsp;<p-sortIcon field="num_lote"/></th>
+                      <th pSortableColumn="desgloImport">P. aduanal&nbsp;<p-sortIcon field="desgloImport"/></th>
+                      <th pSortableColumn="costo_aplicable">Costo aplicable&nbsp;<p-sortIcon field="costo_aplicable"/></th>
+                      <th pSortableColumn="status_disponibilidad">Disponibilidad&nbsp;<p-sortIcon field="status_disponibilidad"/></th>
+                      <th pSortableColumn="recepcion_compra">Recepci&oacute;n de compra&nbsp;<p-sortIcon field="recepcion_compra"/></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-des>
+                    <tr>
+                      <!--<td>{{des.token_detalle_almacen}}</td>-->
+                      <td>{{des.unidad_entrada_complete}}</td>
+                      <td>{{des.unidad_salida_complete}}</td>
+                      <td>{{des.existencia+" "+des.unidad_entrada_abrev+" / "+des.existencia_convert+" "+des.unidad_salida_abrev}}</td>
+                      <td>{{des.num_serie}}</td>
+                      <td>{{des.num_lote}}</td>
+                      <td>{{des.desgloImport}}</td>
+                      <td>{{des.costo_aplicable}}</td>
+                      <td>{{des.status_disponibilidad ? ['yes' | translate] : 'No'}}</td>
+                      <td>{{des.recepcion_compra}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="9" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+              @if (posMP < almProdFin.datosDir.length-1) {
+                <p-divider />
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+}

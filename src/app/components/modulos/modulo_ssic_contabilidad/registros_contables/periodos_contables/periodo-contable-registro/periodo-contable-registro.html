@@ -1,1 +1,88 @@
-<p>periodo-contable-registro works!</p>
+<form class="formDeclaracionImp" #formDeclaracionImp="ngForm" autocomplete="off" name="formDeclaracionImp" enctype="multipart/form-data"><!--(ngSubmit)="validate_declaracion_reg && declaracionRegistro(formDeclaracionImp);" [formGroup]="form" (ngSubmit)="guardar()"-->
+
+  <!--@if (errorMsg()) {
+    <div class="alert alert-danger py-2">{{ errorMsg() }}</div>
+  }
+
+  @if (exitoMsg()) {
+    <div class="alert alert-success py-2">{{ exitoMsg() }}</div>
+  }-->
+
+  <div class="col-12 row">
+    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
+      <label class="activeInput">Ejercicio</label>
+      <p-datepicker id="perContEjercicio" name="perContEjercicio" [(ngModel)]="ejercicio" view="year" dateFormat="yy" [placeholder]="'opt_select' | translate" [readonlyInput]="true" (onSelect)="selectEjercicio();" />
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
+      <label class="activeInput">Mes</label>
+      <p-select [options]="periodo_meses" id="perContMes" name="perContMes" optionLabel="entidad" [filter]="true" appendTo="body" filterBy="entidad" [showClear]="true" [placeholder]="'opt_select' | translate"
+        class="w-full md:w-56" (onChange)="changePeriodoMes($event.value);">
+        <ng-template #selectedItem let-sel>
+          <div class="flex items-center gap-2">
+            <div>{{sel.tipo}}</div>
+          </div>
+        </ng-template>
+        <ng-template let-reg #item>
+          <div class="flex items-center gap-2">
+            <div>{{reg.tipo}}</div>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
+      <label class="activeInput">Módulo</label>
+      <p-select [options]="periodo_modulos" id="perContModulo" name="perContModulo" optionLabel="entidad" [filter]="true" appendTo="body" filterBy="entidad" [showClear]="true" [placeholder]="'opt_select' | translate"
+        class="w-full md:w-56" (onChange)="changePeriodoModulo($event.value);">
+        <ng-template #selectedItem let-sel>
+          <div class="flex items-center gap-2">
+            <div>{{sel.tipo}}</div>
+          </div>
+        </ng-template>
+        <ng-template let-reg #item>
+          <div class="flex items-center gap-2">
+            <div>{{reg.tipo}}</div>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
+      <label class="activeInput">Tipo de periodo</label>
+      <p-select [options]="periodo_tipos_list" id="perContTipo" name="perContTipo" optionLabel="entidad" [filter]="true" appendTo="body" filterBy="entidad" [showClear]="true" [placeholder]="'opt_select' | translate"
+        class="w-full md:w-56" (onChange)="changeTipoPeriodo($event.value);">
+        <ng-template #selectedItem let-sel>
+          <div class="flex items-center gap-2">
+            <div>{{sel.tipo}}</div>
+          </div>
+        </ng-template>
+        <ng-template let-reg #item>
+          <div class="flex items-center gap-2">
+            <div>{{reg.tipo}}</div>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
+      <label class="activeInput">Subperiodo</label>
+      <input type="text" placeholder="00, 01, 02" (input)="obtenerSubperiodo($event.target);">
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
+      <label class="activeInput">Fecha estimada de cierre</label>
+      <input type="date" (change)="period_fecha_estim_cierre($event.target);">
+    </div>
+
+    <div class="col-12 input-group">
+      <label class="activeInput">Observaciones de apertura</label>
+      <textarea id="pago_large_observ" class="validate" (input)="observacionesPeriodo($event.target);"></textarea>
+    </div>
+    <div class="col-12 d-flex justify-content-end">
+      <button type="submit" class="btn btn_extend text-bg-success rounded-3"><!-- [disabled]="guardando() || form.invalid"-->
+        {{ guardando() ? 'Guardando...' : 'Registrar periodo' }}
+      </button>
+    </div>
+  </div>
+</form>

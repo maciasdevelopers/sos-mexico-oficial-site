@@ -122,7 +122,7 @@
 
 <p-dialog header="Desglose de punto de venta registrado" [(visible)]="verPuntoVentaInfo" [modal]="true" [style]="{width: '70vw', height: '70vh'}" [maximizable]="true">
   @if (verPuntoVentaInfo) {
-    <finanzas_catalogos_puntodeventa_desglose  [punto_venta_id]="puntoVentaToken"></finanzas_catalogos_puntodeventa_desglose>
+    <finanzas_catalogos_puntodeventa_desglose [punto_venta_id]="puntoVentaToken"></finanzas_catalogos_puntodeventa_desglose>
   }
 </p-dialog>
 

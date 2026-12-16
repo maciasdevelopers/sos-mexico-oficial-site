@@ -1,1 +1,102 @@
-<p>producto-info-mostrador-generales works!</p>
+@for (most_prd of productoMostradorDetalle; track $index) {
+  <div class="col-12 field_header">
+    <h6 class="title">{{'fecha_reg' | translate}}</h6>
+    <h6 class="content">{{most_prd.fecha_registro_prod}}</h6>
+  </div>
+  <div class="col-12 field_header">
+    <h6 class="title">Clasificaci&oacute;n</h6>
+    <h6 class="content">{{most_prd.clasificacion_folio+' - '+most_prd.concept_class}}</h6>
+  </div>
+  <p-tabs value="0">
+    <p-tablist>
+      <p-tab value="0">Datos generales</p-tab>
+    </p-tablist>
+    <p-tabpanels>
+      <p-tabpanel value="0">
+        <div class="col-12 row">
+          <div class="input-group col-12 concepto">
+            <label for="producto_regCat" id="lblProducto" class="activeInput">Concepto / Descripci&oacute;n</label>
+            <input class="validate" name="producto_regCat" type="text" [value]="most_prd.producto" required (keyup)="keyupProdConcepto($event.target,most_prd);">
+          </div>
+          <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
+            <label for="stockmax_regCat" id="lblStockmax" class="activeInput">Precio sin impuestos {{most_prd.precio_aplicable_format}}</label>
+            <input id="textStockmax" class="validate" name="stockmax_regCat" type="number" [value]="most_prd.precio_aplicable" (keyup)="keyupPrecioAplicableProd($event.target,most_prd);">
+          </div>
+          <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
+            <label for="fechaAltaProd" class="activeInput">Unidad de medida de salida</label>
+            <datalist id="dataListUmedidaSal">
+              <option *ngFor="let medU of unidadMedidaCatalogoApi" value="{{medU.nombre}}">{{"("+medU.simbolo+") "+medU.descripcion+" ("+medU.categoria+")"}}</option>
+            </datalist>
+            <input class="req_uMedida validate" name="req_uMedida" type="text" id="req_uMedida" [value]="most_prd.unidad_medida_salida_clave" list="dataListUmedidaSal" (change)="keyupUnidadMedidaSalidaApiProd($event.target,most_prd);">
+          </div>
+          <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
+            <label class="activeInput">{{'mon_name' | translate}}</label>
+            <datalist id="inputListMonProd">
+              <option *ngFor="let arraMon of catalogoMonedasApi" [value]="arraMon.langEN">{{"código"+arraMon.code+", "+arraMon.decimales+" decimales"}}</option>
+            </datalist>
+            <input class="validate" list="inputListMonProd" type="text" id="reem_moneda_entrante" [value]="most_prd.moneda_aplicable_clave" (change)="keyupMostraVentProdValidateMonedaApi($event.target,most_prd);">
+          </div>
+          <p-divider />
+          <div class="col-12 field_header">
+            <h6 class="title col-12" style="text-align: center;">Identificaci&oacute;n &uacute;nica del producto</h6>
+            <div class="col-12">
+              <ul class="list-group list_opciones">
+                <li class="list-group-item row">
+                  <div class="input-group col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6" style="margin: 0!important;">
+                    <datalist id="dataListClaves">
+                      <option value="GS1">
+                      <option value="SKU">
+                      <option value="UPC">
+                    </datalist>
+                    <label class="activeInput">Est&aacute;ndar de identificaci&oacute;n</label>
+                    <input id="claveNewAlta" class="claveAltaProdProv validate" list="dataListClaves" name="txtAbrevClienteProyecto" type="text" (keyup)="keyupListaClaveInternaClaveNew($event.target);">
+                  </div>
+                  <div class="input-group col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6" style="margin: 0!important;">
+                    <label class="activeInput">C&oacute;digo de identificaci&oacute;n</label>
+                    <input id="claveInterna" class="claveAltaProdProv validate" name="txtClienteProyecto" type="text" (keyup)="keyupListaClaveInternaValorNew($event.target);">
+                  </div>
+                  <div class="input-group col-12" style="margin: 0!important;display: flex;justify-content: end;">
+                    <a class="btn btn_extend text-bg-success rounded-3"
+                      [ngClass]="new_clave_registro == '' || new_clave_valor == '' ? 'disabled' : ''"
+                      style="margin-bottom: 5px!important;"
+                      [attr.disabled]="new_clave_registro == '' || new_clave_valor == '' ? true : null"
+                      [attr.aria-disabled]="new_clave_registro == '' || new_clave_valor == '' ? true : null"
+                      (click)="(new_clave_registro != '' && new_clave_valor != '') && agregaClave();">
+                      <i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}
+                    </a>
+                  </div>
+                </li>
+                <li class="list-group-item" *ngFor="let cpa of listaClaveProdNEW;index as pos">
+                  <div style="display: flex;justify-content: space-between;align-items: center;">
+                    {{cpa.clave_name}}
+                    <p style="margin:0!important;margin-left:10px!important;margin-right:10px!important;font-family:roboto_cr,FontAwesome;">
+                      {{cpa.valor_name}}</p>
+                    <a class="btn btn_extend text-bg-danger rounded-3 secondary-content" (click)="eliminaClave('new',pos);">
+                      <i class="fa-solid fa-eraser" style="font-size: small!important;"></i>
+                    </a>
+                  </div>
+                </li>
+                <li class="list-group-item" *ngFor="let cpa of listaClaveProdOLD" [ngClass]="cpa.eliminacion_proceso ? 'noneView' : ''">
+                  <div style="display: flex;justify-content: space-between;align-items: center;">
+                    {{cpa.clave_nombre}}
+                    <p style="margin:0!important;margin-left:10px!important;margin-right:10px!important;font-family:roboto_cr,FontAwesome;">{{cpa.clave_valor}}</p>
+                    <a class="btn btn_extend text-bg-danger rounded-3 secondary-content" (click)="eliminaClave('old',cpa.token_alta_clave);">
+                      <i class="fa-solid fa-eraser" style="font-size: small!important;"></i>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+  <div class="col-12" style="display: flex !important;justify-content: end!important;">
+    <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaUpdateMostraVentProd(most_prd) ? 'disabled' : ''" [attr.disabled]="!validaUpdateMostraVentProd(most_prd) ? true :null"
+      [attr.aria-disabled]="!validaUpdateMostraVentProd(most_prd) ? true : null" type="submit" name="btnCompraDetalleC"
+      (click)="validaUpdateMostraVentProd(most_prd) && updatesMostraVentProductos(most_prd);">
+      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+    </a>
+  </div>
+}

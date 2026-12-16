@@ -9,7 +9,7 @@ import { ComunicacionInternaService } from '../../../../servicios/comunicacion-i
 import { MonedasService } from '../../../../servicios/monedas.service';
 
 @Component({
-  selector: 'app-productos-vmostrador-registro',
+  selector: 'invent_productos_vmostrador_registro',
   standalone: false,
   
   templateUrl: './productos-vmostrador-registro.component.html',
