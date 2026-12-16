@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { descuentosAngularModelo } from '../../../../../../modelos/descuentosAngularModelo';
-import { DescuentosService } from '../../../../../../servicios/ssic/descuentos.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { DescuentosService } from '../../../../../../servicios/modulo_ssic_ingresos/descuentos.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { InterfServicios } from '../../../../../../interfaces/intef-servicios';
 import Swal from 'sweetalert2';

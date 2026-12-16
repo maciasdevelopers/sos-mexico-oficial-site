@@ -1,10 +1,10 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { ProductosService } from '../../../../../../servicios/ssic/productos.service';
+import { ProductosService } from '../../../../../../servicios/modulo_ssic_inventarios/productos.service';
 import Swal from 'sweetalert2';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({

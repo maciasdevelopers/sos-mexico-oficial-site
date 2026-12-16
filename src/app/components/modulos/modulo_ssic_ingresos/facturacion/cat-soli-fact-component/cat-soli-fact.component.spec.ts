@@ -2,8 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
 import { CatSoliFactComponent } from './cat-soli-fact.component';
-import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
-import { FacturacionSatService } from '../../../../../servicios/ssic/facturacion-sat.service';
+import { CFDIService } from '../../../../../servicios/shared/integraciones/xml/cfdi.service';
+import { FacturacionSatService } from '../../../../../servicios/modulo_ssic_ingresos/facturacion-sat.service';
 
 describe('CatSoliFactComponent', () => {
   let component: CatSoliFactComponent;

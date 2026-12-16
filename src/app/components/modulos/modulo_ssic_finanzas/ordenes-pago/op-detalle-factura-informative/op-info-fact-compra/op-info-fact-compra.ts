@@ -1,14 +1,14 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { SSICReembolsosService } from '../../../../../../servicios/ssic/ssic_reembolsos.service';
+import { SSICReembolsosService } from '../../../../../../servicios/modulo_ssic_compras_reembolsos/ssic_reembolsos.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
+import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import Swal from 'sweetalert2';
-import { SessionContextService } from '../../../../../../servicios/session-context';
+import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 import { DomSanitizer } from '@angular/platform-browser';
 import xmlFormat from 'xml-formatter';
-import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
-import { NominaService } from '../../../../../../servicios/ssic/nomina-service';
+import { UsuariosService } from '../../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service';
+import { NominaService } from '../../../../../../servicios/modulo_ssic_vhumano/nomina-service';
 import { nominaTotalesModelo } from '../../../../../../modelos/nominas/nominaTotalesModelo';
 import numeral from 'numeral';
 

@@ -1,12 +1,12 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { NgxFileDropEntry } from 'ngx-file-drop';
-import { EstablecimientosService } from '../../../../../servicios/establecimientos';
-import { ActFijosService } from '../../../../../servicios/ssic/act-fijos.service';
+import { EstablecimientosService } from '../../../../../servicios/modulo_establecimientos/establecimientos';
+import { ActFijosService } from '../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
 import { Subject, takeUntil } from 'rxjs';
-import { OrdenesRecepcionService } from '../../../../../servicios/ssic/ordenes-recepcion-service';
+import { OrdenesRecepcionService } from '../../../../../servicios/modulo_ssic_inventarios/ordenes-recepcion-service';
 
 @Component({
   selector: 'app_interno_egresos_compras_ordenes_recepcion',

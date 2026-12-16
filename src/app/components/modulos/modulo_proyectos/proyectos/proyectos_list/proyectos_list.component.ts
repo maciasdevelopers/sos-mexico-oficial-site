@@ -1,14 +1,14 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { ProyectosService } from '../../../../../servicios/ssic/proyectos-service.service';
+import { ProyectosService } from '../../../../../servicios/modulo_proyectos/proyectos-service.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { proyectosUpdateModelo } from '../../../../../modelos/proyectos_gestion/proyectosUpdateModelo';
 import { tareasModelo } from '../../../../../modelos/proyectos_gestion/tareasModelo';
 import { tareasUpdateModelo } from '../../../../../modelos/proyectos_gestion/tareasUpdateModelo';
 import { informesModelo } from '../../../../../modelos/proyectos_gestion/informesModelo';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { EmpleadosService } from '../../../../../servicios/modulo_ssic_vhumano/empleados.service';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
 
 @Component({

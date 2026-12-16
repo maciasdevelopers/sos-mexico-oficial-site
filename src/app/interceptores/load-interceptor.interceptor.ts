@@ -7,9 +7,9 @@ import {
 } from '@angular/common/http';
 import { Observable, finalize } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { LoaderServService } from '../servicios/ssic/loader-serv.service';
-import { HttpCancelService } from '../servicios/ssic/http-cancel.service';
-import { global } from '../servicios/global_ssic';
+import { LoaderServService } from '../servicios/shared/ui/loader-serv.service';
+import { HttpCancelService } from '../servicios/shared/http/http-cancel.service';
+import { global } from '../servicios/shared/configuracion/global_ssic';
 
 @Injectable()
 export class LoadInterceptorInterceptor implements HttpInterceptor {

@@ -1,10 +1,10 @@
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
-import { EmpresasServService } from '../../../servicios/ssic/empresas-serv.service';
+import { EmpresasServService } from '../../../servicios/modulo_configuracion_general/empresas-serv.service';
 import "bootstrap";
-import { SessionContextService } from '../../../servicios/session-context';
+import { SessionContextService } from '../../../servicios/shared/security/session-context';
 import { Subject } from 'rxjs';
 import { Router } from '@angular/router';
-import { UserRoleService } from '../../../servicios/user-role.service';
+import { UserRoleService } from '../../../servicios/shared/security/user-role.service';
 
 @Component({
   selector: 'modulo_inside_home_englobe',

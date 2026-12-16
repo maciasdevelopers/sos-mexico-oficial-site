@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
+import { ServEncryptService } from '../../../../../servicios/shared/security/serv-encrypt.service';
 import Swal from 'sweetalert2';
 import emailjs from '@emailjs/browser';
 

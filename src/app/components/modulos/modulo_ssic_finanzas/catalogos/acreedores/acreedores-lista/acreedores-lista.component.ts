@@ -1,15 +1,15 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { AcreedoresService } from '../../../../../../servicios/acreedores.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { AcreedoresService } from '../../../../../../servicios/modulo_ssic_finanzas/acreedores.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { acreedoresModelo } from '../../../../../../modelos/acreedoresModelo';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import { Table } from 'primeng/table';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
+import { RegimenFiscalService } from '../../../../../../servicios/shared/catalogos/regimen-fiscal.service';
 
 @Component({
   selector: 'app-acreedores-lista',

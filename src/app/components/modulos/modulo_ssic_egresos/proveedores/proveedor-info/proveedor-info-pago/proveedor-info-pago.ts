@@ -1,14 +1,14 @@
 import { ChangeDetectorRef, Component, input, OnInit, output } from '@angular/core';
 import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { FormaPagoService } from '../../../../../../servicios/shared/catalogos/forma-pago.service';
 import { DomSanitizer } from '@angular/platform-browser';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
 import { MessageService } from 'primeng/api';
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
 import Swal from 'sweetalert2';
-import { global } from '../../../../../../servicios/global_ssic';
+import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
 
 @Component({
   selector: 'egresos_proveedor_info_pago',

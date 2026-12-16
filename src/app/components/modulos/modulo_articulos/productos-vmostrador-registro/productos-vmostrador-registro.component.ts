@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { productoAngularModelo } from '../../../../modelos/productoAngularModelo';
-import { UniMedServService } from '../../../../servicios/uni-med-serv.service';
+import { UniMedServService } from '../../../../servicios/shared/catalogos/uni-med-serv.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
-import { ProductosService } from '../../../../servicios/ssic/productos.service';
-import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
-import { MonedasService } from '../../../../servicios/monedas.service';
+import { ProductosService } from '../../../../servicios/modulo_ssic_inventarios/productos.service';
+import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
+import { MonedasService } from '../../../../servicios/shared/catalogos/monedas.service';
 
 @Component({
   selector: 'invent_productos_vmostrador_registro',

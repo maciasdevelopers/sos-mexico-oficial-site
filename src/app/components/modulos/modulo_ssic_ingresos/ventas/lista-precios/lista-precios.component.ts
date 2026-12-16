@@ -1,11 +1,11 @@
 import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef } from '@angular/core';
-import { ListaPreciosServiceService } from '../../../../../servicios/ssic/lista-precios-service.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ImpuestosServService } from '../../../../../servicios/ssic/impuestos-serv.service';
+import { ListaPreciosServiceService } from '../../../../../servicios/modulo_ssic_ingresos/lista-precios-service.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { ImpuestosServService } from '../../../../../servicios/shared/catalogos/impuestos-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import numeral from 'numeral';
-import { MonedasService } from '../../../../../servicios/monedas.service';
+import { MonedasService } from '../../../../../servicios/shared/catalogos/monedas.service';
 import { Popover } from 'primeng/popover';
 
 @Component({

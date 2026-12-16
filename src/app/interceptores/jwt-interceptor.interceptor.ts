@@ -7,7 +7,7 @@ import {
 } from '@angular/common/http';
 import { Observable, finalize } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { HttpCancelService } from '../servicios/ssic/http-cancel.service';
+import { HttpCancelService } from '../servicios/shared/http/http-cancel.service';
 
 @Injectable()
 export class JwtInterceptorInterceptor implements HttpInterceptor {

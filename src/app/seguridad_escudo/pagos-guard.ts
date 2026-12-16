@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { ServNavSuperiorService } from '../servicios/ssic/serv-nav-superior.service';
+import { ServNavSuperiorService } from '../servicios/shared/ui/serv-nav-superior.service';
 import { catchError, map, of } from 'rxjs';
 
 export const pagosGuard: CanActivateFn = (route, state) => {

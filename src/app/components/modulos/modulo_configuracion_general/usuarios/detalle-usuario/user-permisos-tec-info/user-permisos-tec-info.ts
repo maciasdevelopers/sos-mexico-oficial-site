@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { UserTecInfoService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_tec_info';
+import { UserTecInfoService } from '../../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_usuario_tec_info';
 
 @Component({
   selector: 'app-user-permisos-tec-info',

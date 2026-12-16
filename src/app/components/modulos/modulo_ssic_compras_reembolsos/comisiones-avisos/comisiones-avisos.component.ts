@@ -5,7 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import '../../../../../assets/js/zxcvbn.js';
 // To use Html5Qrcode (more info below)
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
-import { SsicComisionesService } from "../../../../servicios/ssic/ssic-comisiones.service";
+import { SsicComisionesService } from "../../../../servicios/modulo_ssic_compras_reembolsos/ssic-comisiones.service";
 //const messaging = getMessaging();  
 
 @Component({

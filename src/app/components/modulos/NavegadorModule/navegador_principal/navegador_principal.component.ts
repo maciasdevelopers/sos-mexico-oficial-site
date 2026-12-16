@@ -1,17 +1,17 @@
 import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
-import { EmpresasServService } from '../../../../servicios/ssic/empresas-serv.service';
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
+import { EmpresasServService } from '../../../../servicios/modulo_configuracion_general/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { HttpCancelService } from '../../../../servicios/ssic/http-cancel.service';
+import { HttpCancelService } from '../../../../servicios/shared/http/http-cancel.service';
 import { Router } from '@angular/router';
 import { Subject, interval, takeUntil, timer } from 'rxjs';
 import { DatePipe } from '@angular/common';
 //import { getMessaging, getToken, onMessage } from "@angular/fire/compat/messaging";
-import { NotificacionesService } from '../../../../servicios/notificaciones.service';
-import { ServNavSuperiorService } from '../../../../servicios/ssic/serv-nav-superior.service';
+import { NotificacionesService } from '../../../../servicios/shared/communications/notificaciones.service';
+import { ServNavSuperiorService } from '../../../../servicios/shared/ui/serv-nav-superior.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { SessionContextService } from '../../../../servicios/session-context';
+import { SessionContextService } from '../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'nav_principal_inside_app',

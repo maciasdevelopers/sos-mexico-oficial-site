@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { FormBuilder, NgForm } from '@angular/forms';
 import { nominaImpuestoModelo } from '../../../../../../../modelos/nominas/nominaImpuestoModelo';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import Swal from 'sweetalert2';
-import { NominaService } from '../../../../../../../servicios/ssic/nomina-service';
-import { FedEstMunService } from '../../../../../../../servicios/ssic/fed-est-mun-service';
+import { NominaService } from '../../../../../../../servicios/modulo_ssic_vhumano/nomina-service';
+import { FedEstMunService } from '../../../../../../../servicios/shared/catalogos/fed-est-mun-service';
 
 @Component({
   selector: 'vhum_impuesto_sobre_nomina_registro',

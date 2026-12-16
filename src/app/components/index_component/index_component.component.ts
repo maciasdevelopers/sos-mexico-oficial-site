@@ -1,12 +1,12 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ChangeDetectorRef } from '@angular/core';
-import { ServLandCSSService } from '../../servicios/serv-land-css.service.js'; 
-import { ImagesServiceService } from '../../servicios/ssic/images-service.service';
-import { PublicacionesService } from '../../servicios/ssic/publicaciones.service.js';
-import { VisitasService } from '../../servicios/ssic/visitas.service';
+import { ServLandCSSService } from '../../servicios/shared/ui/serv-land-css.service.js';
+import { ImagesServiceService } from '../../servicios/shared/ui/images-service.service';
+import { PublicacionesService } from '../../servicios/modulo_ssic_tecinfo/publicaciones.service.js';
+import { VisitasService } from '../../servicios/shared/analytics/visitas.service';
 import { TranslateService } from '@ngx-translate/core';
-import { FnzsIndicadoresService } from '../../servicios/ssic/fnzs-indicadores.service';
-import { ComunicacionInternaService } from '../../servicios/comunicacion-interna.service.js';
-import { SessionContextService } from '../../servicios/session-context';
+import { FnzsIndicadoresService } from '../../servicios/modulo_ssic_finanzas/fnzs-indicadores.service';
+import { ComunicacionInternaService } from '../../servicios/shared/communications/comunicacion-interna.service.js';
+import { SessionContextService } from '../../servicios/shared/security/session-context';
 import { forkJoin } from 'rxjs';
 
 @Component({

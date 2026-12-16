@@ -1,13 +1,13 @@
 import { ChangeDetectorRef, Component, OnInit, Renderer2, ViewChild, ViewEncapsulation } from "@angular/core";
 import { Usuarios } from "../../../../../../../modelos/Usuarios";
-import { global } from "../../../../../../../servicios/global_ssic";
-import { ClientesService } from "../../../../../../../servicios/ssic/clientes.service";
+import { global } from "../../../../../../../servicios/shared/configuracion/global_ssic";
+import { ClientesService } from "../../../../../../../servicios/modulo_ssic_ingresos/clientes.service";
 import { InterfPais } from "../../../../../../../interfaces/interf-pais";
-import { PaisService } from "../../../../../../../servicios/ssic/pais.service";
-import { MonedasService } from "../../../../../../../servicios/monedas.service";
+import { PaisService } from "../../../../../../../servicios/shared/catalogos/pais.service";
+import { MonedasService } from "../../../../../../../servicios/shared/catalogos/monedas.service";
 import { InterfPagoForma } from "../../../../../../../interfaces/interf-pago-forma";
-import { FormaPagoService } from "../../../../../../../servicios/ssic/forma-pago.service";
-import { ValidatorServService } from "../../../../../../../servicios/validator-serv.service";
+import { FormaPagoService } from "../../../../../../../servicios/shared/catalogos/forma-pago.service";
+import { ValidatorServService } from "../../../../../../../servicios/shared/forms/validator-serv.service";
 import { TranslateService } from "@ngx-translate/core";
 import { clienteModelo } from "../../../../../../../modelos/clientes/clienteModelo";
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";
@@ -16,12 +16,12 @@ import { DomSanitizer, SafeResourceUrl, SafeUrl } from "@angular/platform-browse
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
 import { FormGroup, Validators, FormBuilder, NgForm } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
-import { RegimenFiscalService } from "../../../../../../../servicios/regimen-fiscal.service";
+import { RegimenFiscalService } from "../../../../../../../servicios/shared/catalogos/regimen-fiscal.service";
 import { ConfirmationService, MessageService } from "primeng/api";
 import { Popover } from 'primeng/popover';
-import { ComunicacionInternaService } from "../../../../../../../servicios/comunicacion-interna.service";
+import { ComunicacionInternaService } from "../../../../../../../servicios/shared/communications/comunicacion-interna.service";
 import { contactoDatosModelo } from "../../../../../../../modelos/clientes/contactoDatosModelo";
-import { ListaPreciosServiceService } from "../../../../../../../servicios/ssic/lista-precios-service.service";
+import { ListaPreciosServiceService } from "../../../../../../../servicios/modulo_ssic_ingresos/lista-precios-service.service";
 
 @Component({
   selector: 'ingresos_registro_de_clientes_alta_extranjeros',

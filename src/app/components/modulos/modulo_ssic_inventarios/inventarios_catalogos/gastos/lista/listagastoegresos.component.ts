@@ -1,9 +1,9 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { GastosService } from '../../../../../../servicios/ssic/gastos-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { GastosService } from '../../../../../../servicios/modulo_ssic_egresos/gastos-serv.service';
 import { loteDetailAngularModelo } from '../../../../../../modelos/loteDetailAngularModelo';
-import { global } from '../../../../../../servicios/global_ssic';
+import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
 import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';

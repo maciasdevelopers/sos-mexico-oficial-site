@@ -1,15 +1,15 @@
 import { ChangeDetectorRef, Component, OnInit, output } from '@angular/core';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';
+import { CuentbancService } from '../../../../../../servicios/modulo_ssic_finanzas/cuentbanc.service';
+import { MonederoElectService } from '../../../../../../servicios/modulo_ssic_finanzas/monedero-elect.service';
 import Swal from 'sweetalert2';
 import numeral from 'numeral';
 import { TranslateService } from '@ngx-translate/core';
 import { NgxFileDropEntry } from 'ngx-file-drop';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'finanzas_op_anticipos_list_autorizar',

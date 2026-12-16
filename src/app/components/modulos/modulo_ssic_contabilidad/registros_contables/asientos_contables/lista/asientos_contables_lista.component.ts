@@ -8,7 +8,7 @@ import {
   AsientosContablesService,
   EstadoAsiento,
   TipoPolizaOption
-} from '../../../../../../servicios/ssic/asientos-contables.service';
+} from '../../../../../../servicios/modulo_ssic_contabilidad/asientos-contables.service';
 
 @Component({
   selector: 'app-asientos-contables-lista',

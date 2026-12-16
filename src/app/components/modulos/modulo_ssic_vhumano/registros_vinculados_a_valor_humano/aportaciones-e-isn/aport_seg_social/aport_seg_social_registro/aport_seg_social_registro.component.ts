@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { FormBuilder, NgForm } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import Swal from 'sweetalert2';
-import { CentrosTrabajoService } from '../../../../../../../servicios/ssic/centros-trabajo-service';
+import { CentrosTrabajoService } from '../../../../../../../servicios/modulo_ssic_vhumano/centros-trabajo-service';
 import { aportacionesIMSSModelo } from '../../../../../../../modelos/aportacionesIMSSModelo';
-import { ImssService } from '../../../../../../../servicios/ssic/imss-service';
+import { ImssService } from '../../../../../../../servicios/modulo_ssic_vhumano/imss-service';
 
 interface Row {
   type: 'section' | 'label' | 'label_aport' | 'input' | 'subtotal';

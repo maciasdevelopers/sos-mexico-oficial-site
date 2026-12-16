@@ -2,8 +2,8 @@ import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 //import { BrowserModule } from '@angular/platform-browser';
 import { routing, appRoutingProviders } from './ingresos.routing';
-import { AuthGuardService } from '../../../servicios/auth-guard.service';
-import { DisAuthGuardService } from '../../../servicios/disauth-guard.service';
+import { AuthGuardService } from '../../../servicios/shared/security/auth-guard.service';
+import { DisAuthGuardService } from '../../../servicios/shared/security/disauth-guard.service';
 //import { NgxSearchFilterModule } from 'ngx-search-filter';
 //import { Ng2SearchPipeModule } from '@ngx-maintenance/ng2-search-filter';
 import { TooltipModule } from 'primeng/tooltip';
@@ -17,7 +17,7 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
 //import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 //import { ServLandCSSService } from './serv-land-css.service';
-import { LenguajesService } from '../../../servicios/lenguajes.service';
+import { LenguajesService } from '../../../servicios/shared/catalogos/lenguajes.service';
 import { DashboardModule } from '../dashboard.module';
 
 import { ListaDescuentosIngresosComponent } from './catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component';

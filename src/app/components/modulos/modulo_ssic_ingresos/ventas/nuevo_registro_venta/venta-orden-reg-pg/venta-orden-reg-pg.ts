@@ -1,14 +1,14 @@
 import { ChangeDetectorRef, Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { VentasServService } from '../../../../../../servicios/ssic/ventas-serv.service';
+import { VentasServService } from '../../../../../../servicios/modulo_ssic_ingresos/ventas-serv.service';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
-import { PuntoVentaService } from '../../../../../../servicios/punto-venta.service';
+import { PuntoVentaService } from '../../../../../../servicios/modulo_ssic_finanzas/punto-venta.service';
 import { puntoVentaUserModelo } from '../../../../../../modelos/ventas/puntoVentaUserModelo';
-import { SessionContextService } from '../../../../../../servicios/session-context';
+import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 import { clienteVentaModelo } from '../../../../../../modelos/ventas/clienteVentaModelo';
 import { ventaRegistroModelo } from '../../../../../../modelos/ventas/ventaRegistroModelo';
 

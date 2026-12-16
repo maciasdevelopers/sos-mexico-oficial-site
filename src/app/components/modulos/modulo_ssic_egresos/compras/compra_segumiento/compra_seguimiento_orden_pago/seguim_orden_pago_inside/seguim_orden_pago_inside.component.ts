@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
-import { ComprasServService } from '../../../../../../../servicios/ssic/compras-serv.service';
+import { ComprasServService } from '../../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 
 @Component({
   selector: 'seguim_orden_pago_inside_compra',

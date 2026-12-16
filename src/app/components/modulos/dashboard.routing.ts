@@ -1,10 +1,10 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../servicios/global_ssic";
-import { AuthGuardService } from "../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../servicios/disauth-guard.service";
-import { SelectWorkspaceGuardService } from "../../servicios/select-workspace-guard.service";
+import { global } from "../../servicios/shared/configuracion/global_ssic";
+import { AuthGuardService } from "../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../servicios/shared/security/disauth-guard.service";
+import { SelectWorkspaceGuardService } from "../../servicios/shared/security/select-workspace-guard.service";
 import { DashboardSelectWorkspaceComponent } from "./dashboard_select_workspace/dashboard_select_workspace.component";
 import { DashboardHomePanelComponent } from "./dashboard_home_panel/dashboard_home_panel.component";
 

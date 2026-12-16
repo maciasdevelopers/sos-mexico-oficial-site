@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { VentasServService } from '../../../../servicios/ssic/ventas-serv.service';
+import { VentasServService } from '../../../../servicios/modulo_ssic_ingresos/ventas-serv.service';
 import { Usuarios } from '../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { ToWords } from 'to-words';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
 
 const toWords = new ToWords({
   localeCode: 'es-MX',

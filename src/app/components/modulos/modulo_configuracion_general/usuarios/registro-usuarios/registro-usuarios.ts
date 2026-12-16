@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
+import { ServEncryptService } from '../../../../../servicios/shared/security/serv-encrypt.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { EmpresasServService } from '../../../../../servicios/modulo_configuracion_general/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
+import { UsuariosService } from '../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service';
 import Swal from 'sweetalert2';
 import emailjs from '@emailjs/browser';
 

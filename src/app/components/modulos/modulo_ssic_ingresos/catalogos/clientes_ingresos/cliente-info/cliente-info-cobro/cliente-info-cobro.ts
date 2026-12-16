@@ -1,15 +1,15 @@
 import { ChangeDetectorRef, Component, input, OnInit, output } from '@angular/core';
 import { clienteFormasCobroModelo } from '../../../../../../../modelos/clientes/clienteFormasCobroModelo';
-import { FormaPagoService } from '../../../../../../../servicios/ssic/forma-pago.service';
+import { FormaPagoService } from '../../../../../../../servicios/shared/catalogos/forma-pago.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
+import { ClientesService } from '../../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { MessageService } from 'primeng/api';
 import { InterfPagoForma } from '../../../../../../../interfaces/interf-pago-forma';
 import Swal from 'sweetalert2';
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
-import { global } from '../../../../../../../servicios/global_ssic';
+import { global } from '../../../../../../../servicios/shared/configuracion/global_ssic';
 
 @Component({
   selector: 'ingresos_cliente_info_cobro',

@@ -1,10 +1,10 @@
 import { NgForm,ReactiveFormsModule } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { LotesServService } from '../../../../../servicios/ssic/lotes-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { LotesServService } from '../../../../../servicios/modulo_ssic_inventarios/lotes-serv.service';
 import { loteDetailAngularModelo } from '../../../../../modelos/loteDetailAngularModelo';
-import { global } from '../../../../../servicios/global_ssic';
+import { global } from '../../../../../servicios/shared/configuracion/global_ssic';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { DomSanitizer } from '@angular/platform-browser';

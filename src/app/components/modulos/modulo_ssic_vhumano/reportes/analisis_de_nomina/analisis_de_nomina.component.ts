@@ -1,16 +1,16 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { NominaService } from '../../../../../servicios/ssic/nomina-service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { MonedasService } from '../../../../../servicios/monedas.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { NominaService } from '../../../../../servicios/modulo_ssic_vhumano/nomina-service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { MonedasService } from '../../../../../servicios/shared/catalogos/monedas.service';
 import Swal from 'sweetalert2';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { Subject, takeUntil } from 'rxjs';
 import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCancelacionModelo';
-import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
+import { VhumanoCancelacionesService } from '../../../../../servicios/modulo_ssic_vhumano/vhumano-cancelaciones-service';
 
 @Component({
   selector: 'vhumano_reportes_nomina_analisis',

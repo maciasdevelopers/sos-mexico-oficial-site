@@ -1,23 +1,23 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
-import { DeudoresService } from '../../../../../../servicios/deudores.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { DeudoresService } from '../../../../../../servicios/modulo_ssic_finanzas/deudores.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
-import { OrdenPagoService } from '../../../../../../servicios/ssic/orden-pago.service';
-import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { OrdenPagoService } from '../../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
+import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';
+import { CuentbancService } from '../../../../../../servicios/modulo_ssic_finanzas/cuentbanc.service';
+import { MonederoElectService } from '../../../../../../servicios/modulo_ssic_finanzas/monedero-elect.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import numeral from 'numeral';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
-import { AcreedoresService } from '../../../../../../servicios/acreedores.service';
-import { SessionContextService } from '../../../../../../servicios/session-context';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
+import { AcreedoresService } from '../../../../../../servicios/modulo_ssic_finanzas/acreedores.service';
+import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'app_ordenes_pago_op_deudores',

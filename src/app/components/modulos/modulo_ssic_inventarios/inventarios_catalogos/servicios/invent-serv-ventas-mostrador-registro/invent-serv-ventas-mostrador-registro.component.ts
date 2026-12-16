@@ -1,15 +1,15 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ClasificacionService } from '../../../../../../servicios/ssic/clasificacion.service';
-import { UniMedServService } from '../../../../../../servicios/uni-med-serv.service';
-import { ServiciosService } from '../../../../../../servicios/ssic/servicios.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { ClasificacionService } from '../../../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
+import { UniMedServService } from '../../../../../../servicios/shared/catalogos/uni-med-serv.service';
+import { ServiciosService } from '../../../../../../servicios/modulo_ssic_inventarios/servicios.service';
 import { servicioAngularModelo } from '../../../../../../modelos/servicioAngularModelo';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'app-inventarios-servicios-ventas-mostrador-registro',

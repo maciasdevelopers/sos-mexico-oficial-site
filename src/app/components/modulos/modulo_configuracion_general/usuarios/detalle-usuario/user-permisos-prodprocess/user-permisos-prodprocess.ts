@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { UserProdProcessService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_prod_process';
+import { UserProdProcessService } from '../../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_usuario_prod_process';
 
 @Component({
   selector: 'app-user-permisos-prodprocess',

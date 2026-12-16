@@ -1,19 +1,19 @@
 import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
+import { CuentbancService } from '../../../../../../servicios/modulo_ssic_finanzas/cuentbanc.service';
+import { BancosServService } from '../../../../../../servicios/modulo_ssic_finanzas/bancos-serv.service';
 import { cuentasModelo } from '../../../../../../modelos/cuentasModelo';
-import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
+import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
+import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';
 import Swal from 'sweetalert2';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
-import { DispositivosServService } from '../../../../../../servicios/ssic/dispositivos-serv.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { MonederoElectService } from '../../../../../../servicios/modulo_ssic_finanzas/monedero-elect.service';
+import { DispositivosServService } from '../../../../../../servicios/modulo_ssic_finanzas/dispositivos-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { MessageService } from 'primeng/api';
 
 

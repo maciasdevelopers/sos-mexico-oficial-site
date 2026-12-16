@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { UserVHumanoService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_valor_humano';
+import { UserVHumanoService } from '../../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_usuario_valor_humano';
 
 @Component({
   selector: 'app-user-permisos-vhumano',

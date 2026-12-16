@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { global } from '../../servicios/global_ssic';
+import { global } from '../../servicios/shared/configuracion/global_ssic';
 import { Router } from '@angular/router';
 
 @Component({

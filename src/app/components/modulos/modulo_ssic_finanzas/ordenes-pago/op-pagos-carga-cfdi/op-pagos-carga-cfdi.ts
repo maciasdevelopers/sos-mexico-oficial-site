@@ -1,19 +1,19 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject, Subscription, takeUntil } from 'rxjs';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { CoincidenciaRespuesta, OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { CoincidenciaRespuesta, OrdenPagoService } from '../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import Swal from 'sweetalert2';
 import { MessageService } from 'primeng/api';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
-import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
-import { SessionContextService } from '../../../../../servicios/session-context';
+import { CFDIService } from '../../../../../servicios/shared/integraciones/xml/cfdi.service';
+import { SessionContextService } from '../../../../../servicios/shared/security/session-context';
 import { comprasModeloFContabilizacion } from '../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
+import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import numeral from 'numeral';
-import { MonedasService } from '../../../../../servicios/monedas.service';
+import { MonedasService } from '../../../../../servicios/shared/catalogos/monedas.service';
 
 @Component({
   selector: 'fnzs_op_pagos_carga_cfdi',

@@ -1,7 +1,7 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input } from "@angular/core";
 import { Usuarios } from "../../../../../modelos/Usuarios";
-import { ContabilidadPoliticasService } from "../../../../../servicios/ssic/contabilidad-politicas.service";
-import { ValidatorServService } from "../../../../../servicios/validator-serv.service";
+import { ContabilidadPoliticasService } from "../../../../../servicios/modulo_ssic_contabilidad/contabilidad-politicas.service";
+import { ValidatorServService } from "../../../../../servicios/shared/forms/validator-serv.service";
 import { TranslateService } from "@ngx-translate/core";
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
 import xmlFormat from 'xml-formatter';

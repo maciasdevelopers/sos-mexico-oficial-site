@@ -2,8 +2,8 @@ import { CommonModule } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 //import { BrowserModule } from '@angular/platform-browser';
 import { routing, appRoutingProviders } from './logistica.routing';
-//import { AuthGuardService } from '../../../servicios/auth-guard.service';
-//import { DisAuthGuardService } from '../../../servicios/disauth-guard.service';
+//import { AuthGuardService } from '../../../servicios/shared/security/auth-guard.service';
+//import { DisAuthGuardService } from '../../../servicios/shared/security/disauth-guard.service';
 //import { NgxSearchFilterModule } from 'ngx-search-filter';
 import { RouterModule } from '@angular/router';
 
@@ -13,10 +13,10 @@ import { LoadInterceptorInterceptor } from '../../../interceptores/load-intercep
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
-import { LenguajesService } from '../../../servicios/lenguajes.service';
+import { LenguajesService } from '../../../servicios/shared/catalogos/lenguajes.service';
 
-import { LogGuardService } from '../../../servicios/logistica/log_auth.service';
-import { LogDisGuardService } from "../../../servicios/logistica/log_disauth.service";
+import { LogGuardService } from '../../../servicios/modulo_logistica/log_auth.service';
+import { LogDisGuardService } from "../../../servicios/modulo_logistica/log_disauth.service";
 
 import { DashboardPrincipalComponent } from "./dashboard-principal/dashboard-principal.component";
 import { DashboardLogisticaComponent } from "./dashboard-logistica/dashboard-logistica.component";

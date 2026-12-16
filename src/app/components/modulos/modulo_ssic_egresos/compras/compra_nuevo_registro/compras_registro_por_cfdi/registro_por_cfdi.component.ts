@@ -1,27 +1,27 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { RequisicionesService } from '../../../../../../servicios/ssic/requisiciones.service';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
-import { ActFijosService } from '../../../../../../servicios/ssic/act-fijos.service';
-import { ActIntangiblesService } from '../../../../../../servicios/ssic/act-intangibles.service';
-import { CFDIService } from '../../../../../../servicios/xml/cfdi.service';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
+import { RequisicionesService } from '../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { ActFijosService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
+import { ActIntangiblesService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-intangibles.service';
+import { CFDIService } from '../../../../../../servicios/shared/integraciones/xml/cfdi.service';
+import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import Swal from 'sweetalert2';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import numeral from 'numeral';
 import { takeUntil, tap } from 'rxjs/operators';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import { MessageService } from 'primeng/api';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { ImpuestosServService } from '../../../../../../servicios/ssic/impuestos-serv.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { ImpuestosServService } from '../../../../../../servicios/shared/catalogos/impuestos-serv.service';
 import { comprasModeloFContabilizacion } from '../../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
 import { NgxFileDropEntry } from 'ngx-file-drop';
-import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
+import { EstablecimientosService } from '../../../../../../servicios/modulo_establecimientos/establecimientos';
 import { Subject, Subscription } from 'rxjs';
-import { SessionContextService } from '../../../../../../servicios/session-context';
+import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'app_compras_registro_cfdi',

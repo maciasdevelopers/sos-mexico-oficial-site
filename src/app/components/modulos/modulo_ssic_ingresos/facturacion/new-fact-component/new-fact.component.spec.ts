@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { of } from 'rxjs';
 
 import { NewFactComponent } from './new-fact.component';
-import { FacturacionSatService } from '../../../../../servicios/ssic/facturacion-sat.service';
+import { FacturacionSatService } from '../../../../../servicios/modulo_ssic_ingresos/facturacion-sat.service';
 
 describe('NewFactComponent', () => {
   let component: NewFactComponent;

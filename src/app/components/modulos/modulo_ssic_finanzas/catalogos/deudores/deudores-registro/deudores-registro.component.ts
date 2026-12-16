@@ -1,15 +1,15 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { deudoresModelo } from '../../../../../../modelos/deudoresModelo';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
-import { DeudoresService } from '../../../../../../servicios/deudores.service';
-import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
+import { DeudoresService } from '../../../../../../servicios/modulo_ssic_finanzas/deudores.service';
+import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
+import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';
 import emailjs from '@emailjs/browser';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { RegimenFiscalService } from '../../../../../../servicios/shared/catalogos/regimen-fiscal.service';
 
 @Component({
   selector: 'app-interno-finanzas-catalogos-deudoresregistro',

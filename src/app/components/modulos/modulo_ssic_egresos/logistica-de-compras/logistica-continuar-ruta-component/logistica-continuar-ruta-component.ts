@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { LogisticaService } from '../../../../../servicios/ssic/logistica-service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { LogisticaService } from '../../../../../servicios/modulo_ssic_egresos/logistica-service';
 import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { logisticaCompraModelo } from '../../../../../modelos/logistica/logisticaCompraModelo';
 import Swal from 'sweetalert2';
 import { NgxFileDropEntry, FileSystemFileEntry } from 'ngx-file-drop';

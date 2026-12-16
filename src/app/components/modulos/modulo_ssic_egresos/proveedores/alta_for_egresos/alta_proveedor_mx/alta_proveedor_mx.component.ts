@@ -1,24 +1,24 @@
 import { Component, OnInit, ViewEncapsulation,  ViewChild, ChangeDetectorRef } from '@angular/core';
 import { proveedorModelo } from '../../../../../../modelos/proveedores/proveedorModelo';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { global } from '../../../../../../servicios/global_ssic';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { DireccionesService } from '../../../../../../servicios/shared/catalogos/direcciones.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
 import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma';
-import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
+import { FormaPagoService } from '../../../../../../servicios/shared/catalogos/forma-pago.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browser';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
-import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
+import { RegimenFiscalService } from '../../../../../../servicios/shared/catalogos/regimen-fiscal.service';
 
 import { FormGroup, FormControl, Validators, FormBuilder, NgForm } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Popover } from 'primeng/popover';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { contactoDatosModelo } from '../../../../../../modelos/clientes/contactoDatosModelo';

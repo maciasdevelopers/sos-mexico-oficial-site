@@ -1,9 +1,9 @@
 // importacion necesaria
 import { ModuleWithProviders, NgModule } from "@angular/core";
 import { Routes, RouterModule } from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 // importacion de componentes
 import { App } from "../../../app";
@@ -43,7 +43,7 @@ import { FacturacionproveedorComponent } from "./compras/compra_nuevo_registro/c
 import { ComisionesYReembolsosComponent } from './comisiones_y_reembolsos/comisiones_y_reembolsos.component';
 import { EgresosSolicitudesDeCancelacion } from "./egresos-solicitudes-de-cancelacion/egresos-solicitudes-de-cancelacion";
 import { TercReemListasComponent } from "./seccion_empleados/terc_reem_lista/terc_reem_lista.component";
-import { EgresosGuard } from "../../../servicios/ssic_guards/egresos-guard";
+import { EgresosGuard } from "../../../servicios/modulo_ssic_egresos/guards/egresos-guard";
 import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-main/reclasificacion-main';
 import { SeguimientoWebOrdenPagoCompraComponent } from "./compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_web/seguim_orden_pago_web.component";
 

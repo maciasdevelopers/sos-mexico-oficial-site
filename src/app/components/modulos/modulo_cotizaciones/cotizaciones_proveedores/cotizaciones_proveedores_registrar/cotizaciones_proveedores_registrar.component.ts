@@ -1,26 +1,26 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, HostListener, AfterViewInit, ViewEncapsulation, Input} from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import { provRfcTipoModelo } from "../../../../../modelos/provRfcTipoModelo";
 import { InterfPais } from "../../../../../interfaces/interf-pais";
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
 import '../../../../../../assets/js/zxcvbn.js';
-import { RegimenFiscalService } from '../../../../../servicios/regimen-fiscal.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { DireccionesService } from '../../../../../servicios/ssic/direcciones.service';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
-import { PaisService } from '../../../../../servicios/ssic/pais.service';
+import { RegimenFiscalService } from '../../../../../servicios/shared/catalogos/regimen-fiscal.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { DireccionesService } from '../../../../../servicios/shared/catalogos/direcciones.service';
+import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { PaisService } from '../../../../../servicios/shared/catalogos/pais.service';
 import { InterfPagoForma } from '../../../../../interfaces/interf-pago-forma';
-import { MonedasService } from '../../../../../servicios/monedas.service';
-import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
-import { MetodoPagoServService } from '../../../../../servicios/ssic/metodo-pago-serv.service';
+import { MonedasService } from '../../../../../servicios/shared/catalogos/monedas.service';
+import { FormaPagoService } from '../../../../../servicios/shared/catalogos/forma-pago.service';
+import { MetodoPagoServService } from '../../../../../servicios/shared/catalogos/metodo-pago-serv.service';
 import { InterfMetodoPago } from '../../../../../interfaces/interf-metodo-pago';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
-import { CargaPaginaService } from '../../../../../servicios/carga-pagina.service';
+import { CargaPaginaService } from '../../../../../servicios/shared/ui/carga-pagina.service';
 import numeral from 'numeral';
-import { SessionContextService } from '../../../../../servicios/session-context';
+import { SessionContextService } from '../../../../../servicios/shared/security/session-context';
 //const messaging = getMessaging();
 
 @Component({

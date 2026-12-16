@@ -1,5 +1,5 @@
 import { Component,OnInit,ViewChild,ElementRef,Renderer2} from '@angular/core';
-import { EmpresasServService } from '../../../servicios/ssic/empresas-serv.service';
+import { EmpresasServService } from '../../../servicios/modulo_configuracion_general/empresas-serv.service';
 
 @Component({
   selector: 'app-complete-registro',

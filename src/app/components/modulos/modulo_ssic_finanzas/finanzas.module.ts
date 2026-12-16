@@ -2,8 +2,8 @@ import { CommonModule } from '@angular/common';
 import { NgModule,LOCALE_ID,CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 //import { BrowserModule } from '@angular/platform-browser';
 import { routing, appRoutingProviders } from './finanzas.routing';
-import { AuthGuardService } from '../../../servicios/auth-guard.service';
-import { DisAuthGuardService } from '../../../servicios/disauth-guard.service';
+import { AuthGuardService } from '../../../servicios/shared/security/auth-guard.service';
+import { DisAuthGuardService } from '../../../servicios/shared/security/disauth-guard.service';
 //import { NgxSearchFilterModule } from 'ngx-search-filter';
 import { RouterModule } from '@angular/router';
 
@@ -15,7 +15,7 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
 //import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 //import { ServLandCSSService } from './serv-land-css.service';
-import { LenguajesService } from '../../../servicios/lenguajes.service';
+import { LenguajesService } from '../../../servicios/shared/catalogos/lenguajes.service';
 import { DashboardModule } from '../dashboard.module';
 
 import { PuntoVentaRegistroComponent } from './catalogos/punto_de_venta/punto_de_venta_registro/punto_de_venta_registro.component';

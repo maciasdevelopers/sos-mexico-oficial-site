@@ -1,9 +1,9 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 
 import { VHCentrosTrabajoAltaComponent } from "./catalogos/centros_de_trabajo/alta/alta_centros_de_trabajo.component";
@@ -16,7 +16,7 @@ import { AportacionesEIsnComponent } from './registros_vinculados_a_valor_humano
 import { VHReportesNominaAnalisisComponent } from "./reportes/analisis_de_nomina/analisis_de_nomina.component";
 import { VHReportesAsimiladosAnalisisComponent } from './reportes/analisis_de_asimilados/analisis_de_asimilados';
 import { VHumanoSolicitudesCancelacion } from "./vhumano-solicitudes-cancelacion/vhumano_cancel_solicitudes/vhumano-solicitudes-cancelacion";
-import { VhumanoGuard } from "../../../servicios/ssic_guards/vhumano-guard";
+import { VhumanoGuard } from "../../../servicios/modulo_ssic_vhumano/guards/vhumano-guard";
 
 //console.log(localStorage.length);
 const sosRutas: Routes = [

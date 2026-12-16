@@ -1,9 +1,9 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
-import { AdminGuardService } from "../../../servicios/admin-guard.service";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
+import { AdminGuardService } from "../../../servicios/modulo_configuracion_general/security/admin-guard.service";
 
 import { ConfigGralEmpresasComponent } from "./empresas/empresas_catalogos/empresas_catalogos.component";
 import { ConfigGralUsuariosComponent } from "./usuarios/catalogo-usuarios/catalogo-usuarios";

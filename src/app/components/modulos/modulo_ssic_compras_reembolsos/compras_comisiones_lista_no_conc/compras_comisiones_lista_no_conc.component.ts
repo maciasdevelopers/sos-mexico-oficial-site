@@ -1,15 +1,15 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, HostListener, AfterViewInit, ViewEncapsulation, Input, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
-import { SsicComisionesService } from '../../../../servicios/ssic/ssic-comisiones.service';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { DireccionesService } from "../../../../servicios/ssic/direcciones.service";
-import { MonedasService } from "../../../../servicios/monedas.service";
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
+import { SsicComisionesService } from '../../../../servicios/modulo_ssic_compras_reembolsos/ssic-comisiones.service';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
+import { DireccionesService } from "../../../../servicios/shared/catalogos/direcciones.service";
+import { MonedasService } from "../../../../servicios/shared/catalogos/monedas.service";
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
-import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { SessionContextService } from '../../../../servicios/session-context';
+import { SessionContextService } from '../../../../servicios/shared/security/session-context';
 import { Subject, takeUntil } from 'rxjs';
 @Component({
   selector: 'app_compras_egr_comi_lista_no_conc',

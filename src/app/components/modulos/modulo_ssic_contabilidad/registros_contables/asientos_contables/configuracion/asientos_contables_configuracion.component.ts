@@ -8,8 +8,8 @@ import {
   EventoContableOption,
   ReglaContable,
   TipoMovimientoAsiento
-} from '../../../../../../servicios/ssic/asientos-contables.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+} from '../../../../../../servicios/modulo_ssic_contabilidad/asientos-contables.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { configReglaContableModelo } from '../../../../../../modelos/infoContable/configReglaContableModelo';
 
 interface EventoOption extends EventoContableOption {

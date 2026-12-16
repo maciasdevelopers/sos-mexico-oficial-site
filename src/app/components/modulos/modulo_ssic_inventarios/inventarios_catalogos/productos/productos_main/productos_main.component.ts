@@ -1,13 +1,13 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, HostListener, signal, ComponentFactoryResolver, ChangeDetectorRef, OnDestroy, NgZone} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ProductosService } from '../../../../../../servicios/ssic/productos.service';
+import { ProductosService } from '../../../../../../servicios/modulo_ssic_inventarios/productos.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { productoAngularModelo } from '../../../../../../modelos/productoAngularModelo';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { Table } from 'primeng/table';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { Subject, takeUntil } from 'rxjs';
 import { Html5Qrcode } from 'html5-qrcode';

@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Subject, takeUntil } from 'rxjs';
 import Swal from 'sweetalert2';
 import { solicitudCancelacionModelo } from '../../../../../../modelos/solicitudCancelacionModelo';

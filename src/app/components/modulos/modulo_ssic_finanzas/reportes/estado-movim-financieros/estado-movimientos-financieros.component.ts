@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 
 @Component({
   selector: 'fnzs_reportes_estado_movimientos_financieros',

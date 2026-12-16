@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, input, OnInit, output } from '@angular/core';
-import { DireccionesService } from '../../../../../../../servicios/ssic/direcciones.service';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
+import { DireccionesService } from '../../../../../../../servicios/shared/catalogos/direcciones.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
+import { ClientesService } from '../../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 

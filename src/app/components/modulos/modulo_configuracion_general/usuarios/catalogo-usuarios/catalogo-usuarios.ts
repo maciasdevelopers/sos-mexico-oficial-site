@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
+import { ServEncryptService } from '../../../../../servicios/shared/security/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
-import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
+import { UsuariosService } from '../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service';
 import { SSIC_MENU_REGISTRY, MenuTabConfig } from './catalogo_usuarios_menu';
 import Swal from 'sweetalert2';
 import emailjs from '@emailjs/browser';

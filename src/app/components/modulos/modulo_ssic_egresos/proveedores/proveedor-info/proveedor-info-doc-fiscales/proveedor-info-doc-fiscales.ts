@@ -2,11 +2,11 @@ import { ChangeDetectorRef, Component, input, output } from '@angular/core';
 import { provDocFiscalModelo } from '../../../../../../modelos/proveedores/provDocFiscalModelo';
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { MessageService } from 'primeng/api';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
-import { global } from '../../../../../../servicios/global_ssic';
+import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
 import Swal from 'sweetalert2';
 
 @Component({

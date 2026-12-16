@@ -1,10 +1,10 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { Subject, takeUntil } from 'rxjs';
-import { OrdenesDevengacionService } from '../../../../../servicios/ssic/ordenes-devengacion-service';
+import { OrdenesDevengacionService } from '../../../../../servicios/modulo_ssic_contabilidad/ordenes-devengacion-service';
 
 @Component({
   selector: 'app-contabilidad-devengacion-servicios',

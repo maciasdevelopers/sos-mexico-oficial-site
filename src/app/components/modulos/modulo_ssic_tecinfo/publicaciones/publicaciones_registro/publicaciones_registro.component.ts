@@ -1,11 +1,11 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { publicacionesModelo } from '../../../../../modelos/publicacionesModelo';
-import { PublicacionesService } from '../../../../../servicios/ssic/publicaciones.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { PublicacionesService } from '../../../../../servicios/modulo_ssic_tecinfo/publicaciones.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { NgForm } from '@angular/forms';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Geolocation } from '@capacitor/geolocation';
 @Component({
   selector: 'control_panel_publicaciones_registro',

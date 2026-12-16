@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { ActFijosService } from '../../../../servicios/ssic/act-fijos.service';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
+import { ActFijosService } from '../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
 import { activoFijoAngularModelo } from '../../../../modelos/activoFijoAngularModelo';

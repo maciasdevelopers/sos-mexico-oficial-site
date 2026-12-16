@@ -1,11 +1,11 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { Subject, takeUntil } from 'rxjs';
-import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { NominaDispersionService } from '../../../../../servicios/modulo_ssic_finanzas/nomina-dispersion-service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { TranslateService } from '@ngx-translate/core';
 

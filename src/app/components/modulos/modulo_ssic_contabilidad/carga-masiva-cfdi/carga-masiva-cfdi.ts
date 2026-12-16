@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { CFDIService } from '../../../../servicios/xml/cfdi.service';
+import { CFDIService } from '../../../../servicios/shared/integraciones/xml/cfdi.service';
 import { CfdiCarga, RespuestaCarga } from '../../../../interfaces/cfdi_interface';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({

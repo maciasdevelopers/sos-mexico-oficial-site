@@ -1,15 +1,15 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
 import '../../../../../../assets/js/zxcvbn.js';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
-import { CargaPaginaService } from '../../../../../servicios/carga-pagina.service';
-import { SessionContextService } from '../../../../../servicios/session-context';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { CargaPaginaService } from '../../../../../servicios/shared/ui/carga-pagina.service';
+import { SessionContextService } from '../../../../../servicios/shared/security/session-context';
 import { Subject, takeUntil } from 'rxjs';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'out_compras_proveedor_listado',

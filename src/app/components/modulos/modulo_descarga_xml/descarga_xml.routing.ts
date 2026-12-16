@@ -1,11 +1,11 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-//import { EmploGuardService } from "../../../servicios/terceros/employees/auth_emplo.service";
-//import { EmploDisGuardService } from "../../../servicios/terceros/employees/disauth_emplo.service";
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+//import { EmploGuardService } from "../../../servicios/modulo_terceros_asociados/employees/auth_emplo.service";
+//import { EmploDisGuardService } from "../../../servicios/modulo_terceros_asociados/employees/disauth_emplo.service";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 // importacion de componentes
 
 //console.log(sessionStorage.length);//sessionStorage.length

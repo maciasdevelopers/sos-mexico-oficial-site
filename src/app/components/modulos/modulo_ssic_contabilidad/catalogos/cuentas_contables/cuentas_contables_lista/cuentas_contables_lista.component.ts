@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CuentasContablesService } from '../../../../../../servicios/ssic/cuentas-contables-service.service';
+import { CuentasContablesService } from '../../../../../../servicios/modulo_ssic_contabilidad/cuentas-contables-service.service';
 import { TreeNode } from 'primeng/api';
 //import { TableModule } from 'primeng/table';
 //import { TreeTableModule } from 'primeng/treetable';

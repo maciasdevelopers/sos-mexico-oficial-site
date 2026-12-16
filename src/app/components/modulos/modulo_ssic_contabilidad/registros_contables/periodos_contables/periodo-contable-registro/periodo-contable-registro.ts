@@ -1,5 +1,11 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { periodoContableModelo } from '../../../../../../modelos/infoContable/periodoContableModelo';
+import { TranslateService } from '@ngx-translate/core';
+import { NgForm } from '@angular/forms';
+import Swal from "sweetalert2";
+import { PeriodContabService } from '../../../../../../servicios/modulo_ssic_contabilidad/period-contab-service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'cont_periodos_contables_registro',
@@ -34,7 +40,8 @@ import { ValidatorServService } from '../../../../../../servicios/validator-serv
   ]
 })
 export class PeriodoContableRegistro implements OnInit{
-  //public modelDeclaraciones: declaracionesModelo;
+  public modelPeriodContable: periodoContableModelo;
+  public cont_periodo_form: boolean = true;
   ejercicio: any = null;
   periodo_meses: any = [
     { label: 'Inicio de operaciones', valor: '0' },
@@ -72,14 +79,14 @@ export class PeriodoContableRegistro implements OnInit{
 
   constructor(
     //private sentinela: SentinelArkManager,
-    //private translate: TranslateService,
+    private translate: TranslateService,
     private validator: ValidatorServService,
     //private _catImp: ImpuestosServService,
-    //private relInterna: ComunicacionInternaService,
-    //private decla_serv: DeclaracionesService,
+    private relInterna: ComunicacionInternaService,
+    private per_cont_serv: PeriodContabService,
     //private cd: ChangeDetectorRef
   ) {
-    //this.modelDeclaraciones = new declaracionesModelo('','','','','','','','','','0','','','MXN',2,[],[],'',[]);
+    this.modelPeriodContable = new periodoContableModelo('','','','','','','');
   }
 
   ngOnInit(): void {
@@ -87,60 +94,115 @@ export class PeriodoContableRegistro implements OnInit{
   }
 
   selectEjercicio() {
-    //console.log(this.ejercicio.getFullYear());
+    console.log(this.ejercicio.getFullYear());
     var perContEjercicio = document.getElementById("perContEjercicio");
     const validacion = this.ejercicio.getFullYear() && this.validator.filtroNum(this.ejercicio.getFullYear());
-    //this.modelDeclaraciones.ejercicio = validacion ? this.ejercicio.getFullYear() : '';
+    this.modelPeriodContable.ejercicio = validacion ? this.ejercicio.getFullYear() : '';
     validacion ? this.validator.correctoInputRow(perContEjercicio) : this.validator.errorInputRow(perContEjercicio);
-    //if (validacion) {
-    //  this.min_ejercicio = new Date(parseInt(this.modelDeclaraciones.ejercicio), 0, 1);
-    //  this.max_ejercicio = new Date(parseInt(this.modelDeclaraciones.ejercicio), 11, 31);
-    //}
-    //console.log(this.modelDeclaraciones);
   }
 
-  changePeriodoMes(opcion: any) {
-    //console.log(opcion);
+  changePeriodoMes(mes: any) {
+    //console.log(mes);
     var perContMes = document.getElementById("perContMes");
-    const tdec = this.periodo_meses.find((row: any) => row.tipo === opcion.valor);
-    const validacion = opcion.valor != '' && typeof tdec !== 'undefined';
-    //this.modelDeclaraciones.tipo_declaracion = validacion ? tdec.valor : '';
+    const validacion = mes != '' && this.validator.filtroAlfaNumerico(mes);
+    this.modelPeriodContable.mes = validacion ? mes : '';
     validacion ? this.validator.correctoInputRow(perContMes) : this.validator.errorInputRow(perContMes);
   }
 
-  changePeriodoModulo(opcion: any) {
-    //console.log(opcion);
+  changePeriodoModulo(modulo: any) {
     var perContModulo = document.getElementById("perContModulo");
-    const tdec = this.periodo_modulos.find((row: any) => row.tipo === opcion.valor);
-    const validacion = opcion.valor != '' && typeof tdec !== 'undefined';
-    //this.modelDeclaraciones.tipo_declaracion = validacion ? tdec.valor : '';
+    const validacion = modulo != '' && this.validator.filtroAlfaNumerico(modulo);
+    this.modelPeriodContable.modulo = validacion ? modulo : '';
     validacion ? this.validator.correctoInputRow(perContModulo) : this.validator.errorInputRow(perContModulo);
   }
 
-  changeTipoPeriodo(opcion: any) {
-    //console.log(opcion);
+  changeTipoPeriodo(typePeriod: any) {
+    console.log(typePeriod);
     var perContTipo = document.getElementById("perContTipo");
-    const tdec = this.periodo_tipos_list.find((row: any) => row.tipo === opcion.valor);
-    const validacion = opcion.valor != '' && typeof tdec !== 'undefined';
-    //this.modelDeclaraciones.tipo_declaracion = validacion ? tdec.valor : '';
+    const validacion = typePeriod != '' && this.validator.filtroAlfaNumerico(typePeriod);
+    this.modelPeriodContable.tipoPeriodo = validacion ? typePeriod : '';
     validacion ? this.validator.correctoInputRow(perContTipo) : this.validator.errorInputRow(perContTipo);
   }
 
   obtenerSubperiodo(event: any) {
     const validacion = event.value != '' && this.validator.filtroNum(event.value);
-    //this.modelDeclaraciones.version = validacion ? event.value : '';
+    this.modelPeriodContable.subperiodo = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   period_fecha_estim_cierre(event: any) {
     const validacion = event.value != '' && this.validator.filtroFecha(event.value);
-    //this.modelDeclaraciones.fecha_contabilizacion = validacion ? event.value : '';
+    this.modelPeriodContable.fecha_estimada_cierre = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   observacionesPeriodo(event: any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
-    //this.modelDeclaraciones.observaciones = validacion ? event.value : "";
+    this.modelPeriodContable.observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaPeriodoContRegistro(): Boolean {
+    const per = this.modelPeriodContable;
+    const validaEjercicio = per.ejercicio != '' && this.validator.filtroNum(per.ejercicio);
+    const validaMes = per.mes != '' && this.validator.filtroAlfaNumerico(per.mes);
+    const validaModulo = per.modulo != '' && this.validator.filtroAlfaNumerico(per.modulo);
+    const validaTypePeriod = per.tipoPeriodo != '' && this.validator.filtroAlfaNumerico(per.tipoPeriodo);
+    const validaSubperiodo = per.subperiodo != '' && this.validator.filtroNum(per.subperiodo);
+    const validaDateEstimCierre = per.fecha_estimada_cierre != '' && this.validator.filtroFecha(per.fecha_estimada_cierre);
+    const validaObserv = per.observaciones != "" && this.validator.filtroAlfaNumerico(per.observaciones) && per.observaciones.length >= 4;
+
+    return validaEjercicio && validaMes && validaModulo && validaTypePeriod && validaSubperiodo && validaDateEstimCierre && validaObserv;
+  }
+
+  periodoRegistro(form: NgForm): void {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.cont_periodo_form = false;
+        this.guardando.set(true);
+        this.per_cont_serv.periodoContableRegistrar(this.modelPeriodContable).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+              this.relInterna.mensajePeriodContableRegistro("periodo_contable_registrado");
+              form.reset();
+              form.resetForm();
+              this.cont_periodo_form = true;
+              this.modelPeriodContable = new periodoContableModelo('','','','','','','');
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
   }
 }

@@ -1,9 +1,9 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ServiciosService } from '../../../../../../servicios/ssic/servicios.service';
+import { ServiciosService } from '../../../../../../servicios/modulo_ssic_inventarios/servicios.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 @Component({
   selector: 'app-invent-serv-compras-lista',
   templateUrl: './invent-serv-compras-lista.component.html',

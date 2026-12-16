@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Subject, takeUntil } from 'rxjs';
-import { LogisticaService } from '../../../../servicios/ssic/logistica-service';
+import { LogisticaService } from '../../../../servicios/modulo_ssic_egresos/logistica-service';
 
 @Component({
   selector: 'app-logistica-de-compras',

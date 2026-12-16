@@ -1,9 +1,9 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 
 // importacion de componentes
@@ -45,7 +45,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 	//cancelaciones
 		import { FinanzasSolicitudesDeCancelacion } from "./finanzas-solicitudes-cancelacion/cancelacion_lista_solicitudes/cancelacion_lista_solicitudes";
 import { pagosGuard } from "../../../seguridad_escudo/pagos-guard";
-import { FinanzasGuard } from "../../../servicios/ssic_guards/finanzas-guard";
+import { FinanzasGuard } from "../../../servicios/modulo_ssic_finanzas/guards/finanzas-guard";
 
 
 //console.log(sessionStorage.length);//sessionStorage.length

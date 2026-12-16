@@ -1,32 +1,32 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input } from "@angular/core";
 import { Usuarios } from "../../../../../../modelos/Usuarios.js";
-import { SentinelArkManager } from "../../../../../../servicios/sentinel-ark-manager.js";
-import { UsuariosService } from "../../../../../../servicios/soporte/usuarios/serv_user.service";
-import { SSICReembolsosService } from "../../../../../../servicios/ssic/ssic_reembolsos.service";
-import { EmpresasServService } from '../../../../../../servicios/ssic/empresas-serv.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from "../../../../../../servicios/ssic/serv-encrypt.service";
-import { FormaPagoService } from "../../../../../../servicios/ssic/forma-pago.service";
+import { SentinelArkManager } from "../../../../../../servicios/shared/security/sentinel-ark-manager.js";
+import { UsuariosService } from "../../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service";
+import { SSICReembolsosService } from "../../../../../../servicios/modulo_ssic_compras_reembolsos/ssic_reembolsos.service";
+import { EmpresasServService } from '../../../../../../servicios/modulo_configuracion_general/empresas-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { ServEncryptService } from "../../../../../../servicios/shared/security/serv-encrypt.service";
+import { FormaPagoService } from "../../../../../../servicios/shared/catalogos/forma-pago.service";
 import { InterfPagoForma } from "../../../../../../interfaces/interf-pago-forma";
-import { MetodoPagoServService } from '../../../../../../servicios/ssic/metodo-pago-serv.service';
+import { MetodoPagoServService } from '../../../../../../servicios/shared/catalogos/metodo-pago-serv.service';
 import { InterfMetodoPago } from '../../../../../../interfaces/interf-metodo-pago';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
 
 import Swal from "sweetalert2";
 import { Router, ActivatedRoute } from '@angular/router';
 declare var zxcvbn: any;
-import { HttpCancelService } from '../../../../../../servicios/ssic/http-cancel.service';
+import { HttpCancelService } from '../../../../../../servicios/shared/http/http-cancel.service';
 import '../../../../../../../assets/js/zxcvbn.js';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
 import { DomSanitizer } from "@angular/platform-browser";
-import { ServNavSuperiorService } from "../../../../../../servicios/ssic/serv-nav-superior.service";
-import { global } from "../../../../../../servicios/global_ssic";
+import { ServNavSuperiorService } from "../../../../../../servicios/shared/ui/serv-nav-superior.service";
+import { global } from "../../../../../../servicios/shared/configuracion/global_ssic";
 import xmlFormat from 'xml-formatter';
-import { EmpleadosService } from "../../../../../../servicios/ssic/empleados.service";
+import { EmpleadosService } from "../../../../../../servicios/modulo_ssic_vhumano/empleados.service";
 import { interval } from "rxjs";
-import { SessionContextService } from "../../../../../../servicios/session-context.js";
-import { ComunicacionInternaService } from "../../../../../../servicios/comunicacion-interna.service.js";
+import { SessionContextService } from "../../../../../../servicios/shared/security/session-context.js";
+import { ComunicacionInternaService } from "../../../../../../servicios/shared/communications/comunicacion-interna.service.js";
 
 @Component({
   selector: 'app-vh-reembolsos',

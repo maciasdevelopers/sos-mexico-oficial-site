@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
-import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
+import { UsuariosService } from '../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service';
 
 @Component({
   selector: 'app-perfil-usuario',

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { MonedasService } from '../../../../servicios/monedas.service';
-import { CFDIService } from '../../../../servicios/xml/cfdi.service';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
+import { MonedasService } from '../../../../servicios/shared/catalogos/monedas.service';
+import { CFDIService } from '../../../../servicios/shared/integraciones/xml/cfdi.service';
 import { TranslateService } from '@ngx-translate/core';
 import { MessageService } from 'primeng/api';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';

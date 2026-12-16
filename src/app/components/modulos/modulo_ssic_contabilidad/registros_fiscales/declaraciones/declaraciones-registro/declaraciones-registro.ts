@@ -2,14 +2,14 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup, NgForm } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { declaracionesModelo } from '../../../../../../modelos/declaraciones/declaracionesModelo';
 import { declaracionPagarModelo } from '../../../../../../modelos/declaraciones/declaracionPagarModelo';
-import { ImpuestosServService } from '../../../../../../servicios/ssic/impuestos-serv.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { DeclaracionesService } from '../../../../../../servicios/ssic/declaraciones-service';
+import { ImpuestosServService } from '../../../../../../servicios/shared/catalogos/impuestos-serv.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { DeclaracionesService } from '../../../../../../servicios/modulo_ssic_contabilidad/declaraciones-service';
 
 @Component({
   selector: 'contabilidad_declaraciones_registro',

@@ -1,8 +1,8 @@
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { LogGuardService } from "../../../servicios/logistica/log_auth.service";
-import { LogDisGuardService } from "../../../servicios/logistica/log_disauth.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { LogGuardService } from "../../../servicios/modulo_logistica/log_auth.service";
+import { LogDisGuardService } from "../../../servicios/modulo_logistica/log_disauth.service";
 
 import { DashboardPrincipalComponent } from "./dashboard-principal/dashboard-principal.component";
 import { DashboardLogisticaComponent } from "./dashboard-logistica/dashboard-logistica.component";

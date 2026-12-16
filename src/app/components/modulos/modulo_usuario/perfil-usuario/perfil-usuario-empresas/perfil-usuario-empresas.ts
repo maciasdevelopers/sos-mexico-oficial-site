@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { takeUntil } from 'rxjs';
-import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
-import { SessionContextService } from '../../../../../servicios/session-context';
+import { EmpresasServService } from '../../../../../servicios/modulo_configuracion_general/empresas-serv.service';
+import { SessionContextService } from '../../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'app-perfil-usuario-empresas',

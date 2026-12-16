@@ -1,14 +1,14 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
-import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
+import { OrdenPagoService } from '../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
+import { NominaDispersionService } from '../../../../../servicios/modulo_ssic_finanzas/nomina-dispersion-service';
 import Swal from 'sweetalert2';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import { Subject, takeUntil } from 'rxjs';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCancelacionModelo';
 

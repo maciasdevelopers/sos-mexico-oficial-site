@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { passwordsAngularModelo } from '../../../../../modelos/passwordsAngularModelo';

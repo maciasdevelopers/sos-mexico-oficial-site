@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, input, OnInit, output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 

@@ -1,18 +1,18 @@
 import { Component,OnInit, Input, ChangeDetectorRef} from '@angular/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 
-import { PuntoVentaService } from '../../../../../../servicios/punto-venta.service';
+import { PuntoVentaService } from '../../../../../../servicios/modulo_ssic_finanzas/punto-venta.service';
 import { TranslateService } from '@ngx-translate/core';
-import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
+import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
 
 import Swal from 'sweetalert2';
-import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
+import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';
 import { Subject, takeUntil } from 'rxjs';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
-import { DispositivosServService } from '../../../../../../servicios/ssic/dispositivos-serv.service';
-import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { CuentbancService } from '../../../../../../servicios/modulo_ssic_finanzas/cuentbanc.service';
+import { MonederoElectService } from '../../../../../../servicios/modulo_ssic_finanzas/monedero-elect.service';
+import { DispositivosServService } from '../../../../../../servicios/modulo_ssic_finanzas/dispositivos-serv.service';
+import { EstablecimientosService } from '../../../../../../servicios/modulo_establecimientos/establecimientos';
 import { puntoDeVentaModelo } from '../../../../../../modelos/puntoDeVentaModelo';
 import { FormBuilder, FormGroup } from '@angular/forms';
 

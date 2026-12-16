@@ -1,9 +1,9 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input,ChangeDetectionStrategy} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { loteAngularModelo } from '../../../../../../modelos/loteAngularModelo';
-import { LotesServService } from '../../../../../../servicios/ssic/lotes-serv.service';
-import { global } from '../../../../../../servicios/global_ssic';
+import { LotesServService } from '../../../../../../servicios/modulo_ssic_inventarios/lotes-serv.service';
+import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';

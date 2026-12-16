@@ -1,14 +1,14 @@
 import { Component, OnInit } from "@angular/core";
-import { SSICReembolsosService } from "../../../../../../servicios/ssic/ssic_reembolsos.service";
+import { SSICReembolsosService } from "../../../../../../servicios/modulo_ssic_compras_reembolsos/ssic_reembolsos.service";
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
 import { interval } from 'rxjs';
 import { Router } from '@angular/router';
-import { ServNavSuperiorService } from "../../../../../../servicios/ssic/serv-nav-superior.service";
-import { SentinelArkManager } from "../../../../../../servicios/sentinel-ark-manager";
-import { global } from "../../../../../../servicios/global_ssic";
-import { UsuariosService } from "../../../../../../servicios/soporte/usuarios/serv_user.service";
-import { SessionContextService } from "../../../../../../servicios/session-context";
+import { ServNavSuperiorService } from "../../../../../../servicios/shared/ui/serv-nav-superior.service";
+import { SentinelArkManager } from "../../../../../../servicios/shared/security/sentinel-ark-manager";
+import { global } from "../../../../../../servicios/shared/configuracion/global_ssic";
+import { UsuariosService } from "../../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service";
+import { SessionContextService } from "../../../../../../servicios/shared/security/session-context";
 declare var zxcvbn: any;
 
 @Component({

@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
-import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
+import { ComprasServService } from '../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { MessageService } from 'primeng/api';
 import numeral from 'numeral';
 

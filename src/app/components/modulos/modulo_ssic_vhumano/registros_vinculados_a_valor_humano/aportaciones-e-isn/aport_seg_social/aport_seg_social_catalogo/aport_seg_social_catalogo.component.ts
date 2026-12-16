@@ -1,22 +1,22 @@
 import { ChangeDetectorRef, Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import Swal from 'sweetalert2';
 import { MessageService } from 'primeng/api';
-import { CFDIService } from '../../../../../../../servicios/xml/cfdi.service';
-import { SentinelArkManager } from '../../../../../../../servicios/sentinel-ark-manager';
-import { ImssService } from '../../../../../../../servicios/ssic/imss-service';
+import { CFDIService } from '../../../../../../../servicios/shared/integraciones/xml/cfdi.service';
+import { SentinelArkManager } from '../../../../../../../servicios/shared/security/sentinel-ark-manager';
+import { ImssService } from '../../../../../../../servicios/modulo_ssic_vhumano/imss-service';
 import { aportacionesIMSSModelo } from '../../../../../../../modelos/aportacionesIMSSModelo';
-import { CentrosTrabajoService } from '../../../../../../../servicios/ssic/centros-trabajo-service';
-import { SessionContextService } from '../../../../../../../servicios/session-context';
+import { CentrosTrabajoService } from '../../../../../../../servicios/modulo_ssic_vhumano/centros-trabajo-service';
+import { SessionContextService } from '../../../../../../../servicios/shared/security/session-context';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { solicitudCancelacionModelo } from '../../../../../../../modelos/solicitudCancelacionModelo';
-import { VhumanoCancelacionesService } from '../../../../../../../servicios/ssic/vhumano-cancelaciones-service';
+import { VhumanoCancelacionesService } from '../../../../../../../servicios/modulo_ssic_vhumano/vhumano-cancelaciones-service';
 
 interface Row {
   type: 'section' | 'label' | 'label_aport' | 'input' | 'subtotal';

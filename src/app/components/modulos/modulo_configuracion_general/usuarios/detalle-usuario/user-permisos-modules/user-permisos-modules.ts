@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { ModulosUserService } from '../../../../../../servicios/soporte/usuarios/modulos-user-service';
-import { SessionContextService } from '../../../../../../servicios/session-context';
+import { ModulosUserService } from '../../../../../../servicios/modulo_configuracion_general/usuarios/permisos/modulos-user-service';
+import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'app-user-permisos-modules',

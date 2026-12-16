@@ -1,8 +1,8 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 
 //catalogos
 //import { TECIAltaDeviceComponent } from './catalogos/dispositivos_de_medicion/alta/teci_altadevices.component';
@@ -16,7 +16,7 @@ import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
   import { SoporteComponent } from "./soporte/menu_soporte/soporte.component";
   import { ComunicacionLista } from "./comunicacion/comunicacion-lista/comunicacion-lista";
   import { PublicacionesListaComponent } from "./publicaciones/publicaciones_lista/publicaciones_lista.component";
-import { TecInfoGuard } from "../../../servicios/ssic_guards/tec-info-guard";
+import { TecInfoGuard } from "../../../servicios/modulo_ssic_tecinfo/guards/tec-info-guard";
   
 //console.log(sessionStorage.length);//sessionStorage.length
 //console.log(localStorage.length);

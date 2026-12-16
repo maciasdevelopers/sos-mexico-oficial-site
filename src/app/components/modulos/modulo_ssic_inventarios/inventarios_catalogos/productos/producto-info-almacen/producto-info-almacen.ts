@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ProductosService } from '../../../../../../servicios/ssic/productos.service';
+import { ProductosService } from '../../../../../../servicios/modulo_ssic_inventarios/productos.service';
 import convert from 'convert';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';

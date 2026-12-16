@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { ComprasServService } from '../../../../../../../servicios/ssic/compras-serv.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
+import { ComprasServService } from '../../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 
 @Component({
   selector: 'app_interno_egresos_compras_descuentos_solicitudes',

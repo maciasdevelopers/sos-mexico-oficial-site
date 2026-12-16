@@ -1,12 +1,12 @@
 import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
+import { CuentbancService } from '../../../../../../servicios/modulo_ssic_finanzas/cuentbanc.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import { Table } from 'primeng/table';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 

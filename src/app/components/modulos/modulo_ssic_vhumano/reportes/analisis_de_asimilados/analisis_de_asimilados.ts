@@ -1,27 +1,27 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { AsimiladosService } from '../../../../../servicios/ssic/asimilados-service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
-import { SessionContextService } from '../../../../../servicios/session-context';
-import { MonedasService } from '../../../../../servicios/monedas.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { AsimiladosService } from '../../../../../servicios/modulo_ssic_vhumano/asimilados-service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { CFDIService } from '../../../../../servicios/shared/integraciones/xml/cfdi.service';
+import { SessionContextService } from '../../../../../servicios/shared/security/session-context';
+import { MonedasService } from '../../../../../servicios/shared/catalogos/monedas.service';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { nominaTotalesModelo } from '../../../../../modelos/nominas/nominaTotalesModelo';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import { Subscription } from 'rxjs';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { asimiladosModelo } from '../../../../../modelos/asimiladosModelo';
-import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
-import { ImpuestosServService } from '../../../../../servicios/ssic/impuestos-serv.service';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
+import { ComprasServService } from '../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
+import { ImpuestosServService } from '../../../../../servicios/shared/catalogos/impuestos-serv.service';
+import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCancelacionModelo';
-import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
+import { VhumanoCancelacionesService } from '../../../../../servicios/modulo_ssic_vhumano/vhumano-cancelaciones-service';
 
 @Component({
   selector: 'vhumano_reportes_asimilados_analisis',

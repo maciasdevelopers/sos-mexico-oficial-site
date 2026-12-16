@@ -1,11 +1,11 @@
 import { ChangeDetectorRef, Component, Input } from '@angular/core';
-import { DeudoresService } from '../../../../../../servicios/deudores.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { DeudoresService } from '../../../../../../servicios/modulo_ssic_finanzas/deudores.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import { solicitudCancelacionModelo } from '../../../../../../modelos/solicitudCancelacionModelo';
 
 @Component({

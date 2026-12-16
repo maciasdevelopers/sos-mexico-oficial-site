@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { EmpresasServService } from '../../../../../servicios/modulo_configuracion_general/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { PaisService } from '../../../../../servicios/ssic/pais.service';
-import { RegimenFiscalService } from '../../../../../servicios/regimen-fiscal.service';
+import { PaisService } from '../../../../../servicios/shared/catalogos/pais.service';
+import { RegimenFiscalService } from '../../../../../servicios/shared/catalogos/regimen-fiscal.service';
 import Swal from 'sweetalert2';
 import { InterfPais } from '../../../../../interfaces/interf-pais';
 import { NgForm } from '@angular/forms';

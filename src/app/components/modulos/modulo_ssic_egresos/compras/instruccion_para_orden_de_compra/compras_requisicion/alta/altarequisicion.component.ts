@@ -1,17 +1,17 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, Input } from '@angular/core';
 import { Usuarios } from '../../../../../../../modelos/Usuarios';
-import { RequisicionesService } from '../../../../../../../servicios/ssic/requisiciones.service';
-import { UniMedServService } from '../../../../../../../servicios/uni-med-serv.service';
-import { ProductosService } from '../../../../../../../servicios/ssic/productos.service';
+import { RequisicionesService } from '../../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
+import { UniMedServService } from '../../../../../../../servicios/shared/catalogos/uni-med-serv.service';
+import { ProductosService } from '../../../../../../../servicios/modulo_ssic_inventarios/productos.service';
 import Swal from 'sweetalert2';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
 import { requisicionesModelo } from '../../../../../../../modelos/compras/requisiciones-modelo/requisicionesModelo';
-import { SentinelArkManager } from '../../../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../../../servicios/shared/security/sentinel-ark-manager';
 import numeral from 'numeral';
 import { Router } from '@angular/router';
-import { SessionContextService } from '../../../../../../../servicios/session-context';
+import { SessionContextService } from '../../../../../../../servicios/shared/security/session-context';
 @Component({
   selector: 'app_interno_egresos_compras_requisicion_registro',
   templateUrl: './altarequisicion.component.html',

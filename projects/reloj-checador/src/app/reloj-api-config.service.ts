@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { Device } from '@capacitor/device';
-import { global } from '../../../../src/app/servicios/global_ssic';
+import { global } from '../../../../src/app/servicios/shared/configuracion/global_ssic';
 
 const TEST_API_URL = 'https://testsistemas.sos-mexico.com.mx/api/';
 

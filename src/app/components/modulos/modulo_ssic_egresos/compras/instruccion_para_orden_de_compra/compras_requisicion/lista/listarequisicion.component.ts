@@ -1,15 +1,15 @@
 import { Component,OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../../../modelos/Usuarios';
-import { RequisicionesService } from '../../../../../../../servicios/ssic/requisiciones.service';
+import { RequisicionesService } from '../../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
 import Swal from 'sweetalert2';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import {Html5QrcodeScanner, Html5QrcodeScannerState} from "html5-qrcode";
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
-import { SentinelArkManager } from '../../../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../../../servicios/shared/security/sentinel-ark-manager';
 import { TranslateService } from '@ngx-translate/core';
 import { Table } from 'primeng/table';
 import { Router } from '@angular/router';
-import { SessionContextService } from '../../../../../../../servicios/session-context';
+import { SessionContextService } from '../../../../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'app_interno_egresos_compras_requisicion_lista',

@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { EmpresasServService } from '../../../../servicios/ssic/empresas-serv.service';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
+import { EmpresasServService } from '../../../../servicios/modulo_configuracion_general/empresas-serv.service';
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { SessionContextService } from '../../../../servicios/session-context';
+import { SessionContextService } from '../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'app-perfil-empresa',

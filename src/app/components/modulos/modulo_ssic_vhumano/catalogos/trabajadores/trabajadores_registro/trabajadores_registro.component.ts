@@ -1,21 +1,21 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { trabajadoresModelo } from '../../../../../../modelos/trabajadoresModelo';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
+import { DireccionesService } from '../../../../../../servicios/shared/catalogos/direcciones.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { InterfPais } from '../../../../../../interfaces/interf-pais';
-import { PaisService } from '../../../../../../servicios/ssic/pais.service';
+import { PaisService } from '../../../../../../servicios/shared/catalogos/pais.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
-import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
-import { CentrosTrabajoService } from '../../../../../../servicios/ssic/centros-trabajo-service';
-import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { RegimenFiscalService } from '../../../../../../servicios/shared/catalogos/regimen-fiscal.service';
+import { CentrosTrabajoService } from '../../../../../../servicios/modulo_ssic_vhumano/centros-trabajo-service';
+import { BancosServService } from '../../../../../../servicios/modulo_ssic_finanzas/bancos-serv.service';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
 
 @Component({
   selector: 'vhumano_trabajadores_registro',

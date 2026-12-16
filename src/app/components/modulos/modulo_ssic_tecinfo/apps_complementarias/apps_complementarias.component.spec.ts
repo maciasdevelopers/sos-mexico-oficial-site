@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppsComplementariasComponent } from './apps_complementarias.component';
 import { provideZonelessChangeDetection } from '@angular/core';
-import { RelojChecadorService } from '../../../../servicios/ssic/reloj-checador.service';
+import { RelojChecadorService } from '../../../../servicios/modulo_ssic_vhumano/reloj-checador.service';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { of } from 'rxjs';

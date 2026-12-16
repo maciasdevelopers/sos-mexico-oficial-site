@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
 import { Usuarios } from '../../../../modelos/Usuarios';
 import { Subject, takeUntil } from 'rxjs';
-import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'app-dispersion-nominas',

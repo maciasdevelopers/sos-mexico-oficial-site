@@ -1,14 +1,14 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { filter, interval, Subject, Subscription, takeUntil } from 'rxjs';
-import { ServLandCSSService } from './servicios/serv-land-css.service';
-import { ServLandJSService } from './servicios/serv-land-js.service';
-import { SentinelArkManager } from './servicios/sentinel-ark-manager';
+import { ServLandCSSService } from './servicios/shared/ui/serv-land-css.service';
+import { ServLandJSService } from './servicios/shared/ui/serv-land-js.service';
+import { SentinelArkManager } from './servicios/shared/security/sentinel-ark-manager';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { AngularFireMessaging } from '@angular/fire/compat/messaging';
-import { NotificacionesService } from './servicios/notificaciones.service';
+import { NotificacionesService } from './servicios/shared/communications/notificaciones.service';
 import { MessageService } from 'primeng/api';
-import { SessionContextService } from './servicios/session-context';
+import { SessionContextService } from './servicios/shared/security/session-context';
 //import { getMessaging, getToken } from 'firebase/messaging';
 import { environment } from '../environments/environment';
 

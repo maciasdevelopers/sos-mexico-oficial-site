@@ -1,16 +1,16 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from "@angular/core";
-import { SSICReembolsosService } from "../../../../servicios/ssic/ssic_reembolsos.service";
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
+import { SSICReembolsosService } from "../../../../servicios/modulo_ssic_compras_reembolsos/ssic_reembolsos.service";
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
 import { Subject, takeUntil } from 'rxjs';
 import '../../../../../assets/js/zxcvbn.js';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from "../../../../servicios/comunicacion-interna.service.js";
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
+import { ComunicacionInternaService } from "../../../../servicios/shared/communications/comunicacion-interna.service.js";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
 import { MessageService } from "primeng/api";
-import { UsuariosService } from "../../../../servicios/soporte/usuarios/serv_user.service";
-import { SessionContextService } from "../../../../servicios/session-context";
+import { UsuariosService } from "../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service";
+import { SessionContextService } from "../../../../servicios/shared/security/session-context";
 @Component({
   selector: 'app_compras_egr_reembolsos_lista_general',
   templateUrl: './compras_reembolsos_lista_general.component.html',

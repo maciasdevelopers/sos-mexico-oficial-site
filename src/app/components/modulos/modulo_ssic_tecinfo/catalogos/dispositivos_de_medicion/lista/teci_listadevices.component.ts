@@ -1,12 +1,12 @@
 import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
-import { DispositivosServService } from '../../../../../../servicios/ssic/dispositivos-serv.service';
+import { DispositivosServService } from '../../../../../../servicios/modulo_ssic_finanzas/dispositivos-serv.service';
 import { dispositivosAngularModelo } from '../../../../../../modelos/dispositivosAngularModelo';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { Html5Qrcode, Html5QrcodeScanner, Html5QrcodeScannerState} from 'html5-qrcode';
-import { global } from '../../../../../../servicios/global_ssic';
+import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
 import { TranslateService } from '@ngx-translate/core';
 
 

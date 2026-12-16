@@ -1,11 +1,11 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ContabilidadReportesService } from '../../../../../servicios/ssic/contabilidad-reportes-service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { ContabilidadReportesService } from '../../../../../servicios/modulo_ssic_contabilidad/contabilidad-reportes-service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'app-reporte-impuestos-sobre-nomina',

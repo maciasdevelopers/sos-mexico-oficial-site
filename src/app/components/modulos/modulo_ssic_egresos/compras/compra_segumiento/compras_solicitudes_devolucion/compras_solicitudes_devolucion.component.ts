@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
+import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
-import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { DireccionesService } from '../../../../../../servicios/shared/catalogos/direcciones.service';
+import { EstablecimientosService } from '../../../../../../servicios/modulo_establecimientos/establecimientos';
 
 @Component({
   selector: 'app_interno_egresos_compras_devolucion_solicitudes',

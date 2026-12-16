@@ -1,11 +1,11 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild } from '@angular/core';
 import { Usuarios } from '../../../modelos/Usuarios';
-import { LoaderServService } from '../../../servicios/ssic/loader-serv.service';
-import { ValidatorServService } from '../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../servicios/ssic/serv-encrypt.service';
-import { ServLandCSSService } from '../../../servicios/serv-land-css.service';
+import { LoaderServService } from '../../../servicios/shared/ui/loader-serv.service';
+import { ValidatorServService } from '../../../servicios/shared/forms/validator-serv.service';
+import { ServEncryptService } from '../../../servicios/shared/security/serv-encrypt.service';
+import { ServLandCSSService } from '../../../servicios/shared/ui/serv-land-css.service';
 import { Router } from '@angular/router';
-import { ImagesServiceService } from '../../../servicios/ssic/images-service.service';
+import { ImagesServiceService } from '../../../servicios/shared/ui/images-service.service';
 
 import Swal from 'sweetalert2';
 

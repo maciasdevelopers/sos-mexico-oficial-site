@@ -1,6 +1,6 @@
 import { Component,OnInit,OnDestroy,ElementRef, ViewEncapsulation,Renderer2,ViewChild,Input,ChangeDetectorRef,HostListener} from '@angular/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
-import { ProyectosService } from '../../../../servicios/ssic/proyectos-service.service';
+import { ProyectosService } from '../../../../servicios/modulo_proyectos/proyectos-service.service';
 import { GanttItem } from '@worktile/gantt';
 
 //const messaging = getMessaging();

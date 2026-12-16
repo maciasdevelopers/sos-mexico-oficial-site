@@ -1,9 +1,9 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
 
@@ -34,7 +34,7 @@ import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
   import { ContabilidadOrdenesDevengacionComponent } from "./registros_contables/contabilidad_ordenes_devengacion/contabilidad_ordenes_devengacion.component";
   import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
 import { ReporteDeContabilidad } from "./reportes/reporte-de-contabilidad/reporte-de-contabilidad";
-import { ContabilidadGuard } from "../../../servicios/ssic_guards/contabilidad-guard";
+import { ContabilidadGuard } from "../../../servicios/modulo_ssic_contabilidad/guards/contabilidad-guard";
 import { ContabilidadSolicitudesCancelacion } from "./contabilidad-solicitudes-cancelacion/contabilidad_cancel_soli_list/contabilidad_cancel_soli_list";
 import { PeriodosContablesHistorico } from "./registros_contables/periodos_contables/periodos-contables-historico/periodos-contables-historico";
 

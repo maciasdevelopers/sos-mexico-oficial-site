@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 
 @Component({
   selector: 'app-reporte-amortizaciones',

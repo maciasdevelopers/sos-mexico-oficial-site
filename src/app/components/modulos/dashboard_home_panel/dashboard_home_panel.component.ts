@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
-import { FnzsIndicadoresService } from '../../../servicios/ssic/fnzs-indicadores.service';
+import { FnzsIndicadoresService } from '../../../servicios/modulo_ssic_finanzas/fnzs-indicadores.service';
 import "bootstrap";
-import { SessionContextService } from '../../../servicios/session-context';
+import { SessionContextService } from '../../../servicios/shared/security/session-context';
 import { Subject, takeUntil } from 'rxjs';
 import { Router } from '@angular/router';
 

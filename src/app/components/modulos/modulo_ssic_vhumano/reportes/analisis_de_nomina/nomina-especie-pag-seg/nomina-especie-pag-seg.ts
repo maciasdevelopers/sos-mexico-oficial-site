@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { NominaService } from '../../../../../../servicios/ssic/nomina-service';
+import { NominaService } from '../../../../../../servicios/modulo_ssic_vhumano/nomina-service';
 
 @Component({
   selector: 'vhum_nomina_especie_seguim_pago',

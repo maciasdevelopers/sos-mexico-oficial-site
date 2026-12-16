@@ -1,15 +1,15 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ImpuestosServService } from '../../../../../../servicios/ssic/impuestos-serv.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { ImpuestosServService } from '../../../../../../servicios/shared/catalogos/impuestos-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'contabilidad_cat_general_impuestos',

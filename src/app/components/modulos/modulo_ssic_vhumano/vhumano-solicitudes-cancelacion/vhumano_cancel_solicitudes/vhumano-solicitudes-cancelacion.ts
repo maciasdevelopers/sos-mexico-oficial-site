@@ -1,9 +1,9 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
+import { VhumanoCancelacionesService } from '../../../../../servicios/modulo_ssic_vhumano/vhumano-cancelaciones-service';
 import { Subject } from 'rxjs';
 
 @Component({

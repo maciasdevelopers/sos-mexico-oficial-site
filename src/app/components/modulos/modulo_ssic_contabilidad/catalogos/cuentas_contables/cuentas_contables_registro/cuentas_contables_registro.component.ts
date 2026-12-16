@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { CuentasContablesService } from '../../../../../../servicios/ssic/cuentas-contables-service.service';
+import { CuentasContablesService } from '../../../../../../servicios/modulo_ssic_contabilidad/cuentas-contables-service.service';
 import { ContCuentaContableCatalogo } from '../../../../../../modelos/cuenta-unificada.model';
 
 @Component({

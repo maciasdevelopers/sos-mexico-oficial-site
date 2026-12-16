@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
+import { CFDIService } from '../../../../../servicios/shared/integraciones/xml/cfdi.service';
 import {
   FacturacionSatConfiguracion,
   FacturacionSatRegistro,
   FacturacionSatService
-} from '../../../../../servicios/ssic/facturacion-sat.service';
+} from '../../../../../servicios/modulo_ssic_ingresos/facturacion-sat.service';
 
 @Component({
   selector: 'app-cat-soli-fact',

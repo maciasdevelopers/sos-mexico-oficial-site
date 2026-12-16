@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
-import { SessionContextService } from '../../../../servicios/session-context';
+import { SessionContextService } from '../../../../servicios/shared/security/session-context';
 import { Subject } from 'rxjs';
 
 @Component({

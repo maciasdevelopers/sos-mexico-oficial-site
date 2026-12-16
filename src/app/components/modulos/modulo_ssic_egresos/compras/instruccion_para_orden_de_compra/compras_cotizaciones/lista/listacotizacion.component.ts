@@ -1,13 +1,13 @@
 import { Component,OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../../../modelos/Usuarios';
-import { RequisicionesService } from '../../../../../../../servicios/ssic/requisiciones.service';
-import { CotizacionesService } from '../../../../../../../servicios/ssic/cotizaciones.service';
+import { RequisicionesService } from '../../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
+import { CotizacionesService } from '../../../../../../../servicios/modulo_cotizaciones/cotizaciones.service';
 import Swal from 'sweetalert2';
-import { SentinelArkManager } from '../../../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../../../servicios/shared/security/sentinel-ark-manager';
 import DataTable from 'datatables.net-dt';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
-import { SessionContextService } from '../../../../../../../servicios/session-context';
+import { SessionContextService } from '../../../../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'app_interno_egresos_compras_cotizacion_lista',

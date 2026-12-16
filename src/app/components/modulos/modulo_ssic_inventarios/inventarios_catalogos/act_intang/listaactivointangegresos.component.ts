@@ -2,15 +2,15 @@ import { FormBuilder, NgForm, ReactiveFormsModule } from '@angular/forms';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ActIntangiblesService } from '../../../../../servicios/ssic/act-intangibles.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { ActIntangiblesService } from '../../../../../servicios/modulo_ssic_activos_registro/act-intangibles.service';
 import { activoIntangibleAngularModelo } from '../../../../../modelos/activoIntangibleAngularModelo';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { Subject, takeUntil } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({

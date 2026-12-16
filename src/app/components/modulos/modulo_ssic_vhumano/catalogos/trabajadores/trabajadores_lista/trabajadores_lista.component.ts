@@ -1,25 +1,25 @@
 import { Component, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { trabajadoresModelo } from '../../../../../../modelos/trabajadoresModelo';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
+import { DireccionesService } from '../../../../../../servicios/shared/catalogos/direcciones.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { PaisService } from '../../../../../../servicios/ssic/pais.service';
+import { PaisService } from '../../../../../../servicios/shared/catalogos/pais.service';
 import { InterfPais } from '../../../../../../interfaces/interf-pais';
 import { CountryISO } from 'ngx-material-intl-tel-input';
-import { CentrosTrabajoService } from '../../../../../../servicios/ssic/centros-trabajo-service';
-import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { CentrosTrabajoService } from '../../../../../../servicios/modulo_ssic_vhumano/centros-trabajo-service';
+import { BancosServService } from '../../../../../../servicios/modulo_ssic_finanzas/bancos-serv.service';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { trabajadoresBajaModelo } from '../../../../../../modelos/trabajadoresBajaModelo';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { SessionContextService } from '../../../../../../servicios/session-context';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'vhumano_trabajadores_catalogo',

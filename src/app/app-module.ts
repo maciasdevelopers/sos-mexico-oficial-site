@@ -37,13 +37,13 @@ import { JwtInterceptorInterceptor } from './interceptores/jwt-interceptor.inter
 import { LoadInterceptorInterceptor } from './interceptores/load-interceptor.interceptor';
 
 //servicios
-import { ServLandCSSService } from './servicios/serv-land-css.service';
-import { AssocGuardService } from './servicios/terceros/associates/auth-assoc.service';
-import { ClientsGuardService } from "./servicios/terceros/clients/auth_clients.service";
-import { SuppliersGuardService } from "./servicios/terceros/suppliers/auth_suppliers.service";
-import { AuthGuardService } from './servicios/auth-guard.service';
-import { DisAuthGuardService } from './servicios/disauth-guard.service';
-import { NotificacionesService } from './servicios/notificaciones.service';
+import { ServLandCSSService } from './servicios/shared/ui/serv-land-css.service';
+import { AssocGuardService } from './servicios/modulo_terceros_asociados/associates/auth-assoc.service';
+import { ClientsGuardService } from "./servicios/modulo_terceros_asociados/clients/auth_clients.service";
+import { SuppliersGuardService } from "./servicios/modulo_terceros_asociados/suppliers/auth_suppliers.service";
+import { AuthGuardService } from './servicios/shared/security/auth-guard.service';
+import { DisAuthGuardService } from './servicios/shared/security/disauth-guard.service';
+import { NotificacionesService } from './servicios/shared/communications/notificaciones.service';
 
 //componentes
 import { RaizComponent } from './components/index_component/index_component.component';
@@ -73,7 +73,7 @@ import { LoginComponent } from './components/login-component/login-component';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { AuthInterceptor } from './interceptores/auth-interceptor';
 import { DividerModule } from 'primeng/divider';
-import { SessionContextService } from './servicios/session-context';
+import { SessionContextService } from './servicios/shared/security/session-context';
 import { FooterModule } from './components/modulos/footerModule/footer.module';
 
 export function HttpLoaderFactory(http: HttpClient) {

@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { RelojChecadorService } from '../../../../servicios/ssic/reloj-checador.service';
+import { RelojChecadorService } from '../../../../servicios/modulo_ssic_vhumano/reloj-checador.service';
 import { Geolocation } from '@capacitor/geolocation';
 import Swal from 'sweetalert2';
 import { NgForm } from '@angular/forms';

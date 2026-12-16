@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { SsicComisionesService } from '../../../../../../servicios/ssic/ssic-comisiones.service';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
+import { SsicComisionesService } from '../../../../../../servicios/modulo_ssic_compras_reembolsos/ssic-comisiones.service';
 import { TranslateService } from '@ngx-translate/core';
 import '../../../../../../../assets/js/zxcvbn.js';
 

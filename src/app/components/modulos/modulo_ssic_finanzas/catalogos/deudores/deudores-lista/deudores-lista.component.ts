@@ -1,17 +1,17 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { DeudoresService } from '../../../../../../servicios/deudores.service';
+import { DeudoresService } from '../../../../../../servicios/modulo_ssic_finanzas/deudores.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { deudoresModelo } from '../../../../../../modelos/deudoresModelo';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
+import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Table } from 'primeng/table';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
+import { RegimenFiscalService } from '../../../../../../servicios/shared/catalogos/regimen-fiscal.service';
 
 @Component({
   selector: 'app-deudores-lista',

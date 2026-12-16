@@ -1,14 +1,14 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
-import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
+import { OrdenPagoService } from '../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
 import { TranslateService } from '@ngx-translate/core';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { MessageService } from 'primeng/api';
 import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCancelacionModelo';
 

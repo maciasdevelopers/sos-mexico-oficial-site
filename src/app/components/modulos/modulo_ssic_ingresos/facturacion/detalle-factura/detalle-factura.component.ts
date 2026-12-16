@@ -1,12 +1,12 @@
 import { Component, OnInit, Output, EventEmitter } from "@angular/core";
-import { SentinelArkManager } from "../../../../../servicios/sentinel-ark-manager.js";
-import { CatSatServService } from '../../../../../servicios/ssic/cat-sat-serv.service';
-import { UniMedServService } from "../../../../../servicios/uni-med-serv.service";
-import { FormaPagoService } from "../../../../../servicios/ssic/forma-pago.service";
+import { SentinelArkManager } from "../../../../../servicios/shared/security/sentinel-ark-manager.js";
+import { CatSatServService } from '../../../../../servicios/shared/catalogos/cat-sat-serv.service';
+import { UniMedServService } from "../../../../../servicios/shared/catalogos/uni-med-serv.service";
+import { FormaPagoService } from "../../../../../servicios/shared/catalogos/forma-pago.service";
 import { InterfPagoForma } from "../../../../../interfaces/interf-pago-forma";
-import { MetodoPagoServService } from '../../../../../servicios/ssic/metodo-pago-serv.service';
+import { MetodoPagoServService } from '../../../../../servicios/shared/catalogos/metodo-pago-serv.service';
 import { InterfMetodoPago } from '../../../../../interfaces/interf-metodo-pago';
-import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
+import { CFDIService } from '../../../../../servicios/shared/integraciones/xml/cfdi.service';
 import { InterfUsoCFDI } from '../../../../../interfaces/interf-uso-cfdi';
 import { TranslateService } from '@ngx-translate/core';
 import { soliCfdiAngularModelo } from "../../../../../modelos/soliCfdiAngularModelo";

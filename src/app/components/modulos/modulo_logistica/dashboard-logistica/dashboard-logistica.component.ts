@@ -1,9 +1,9 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { OrdenesProduccionService } from '../../../../servicios/logistica/ordenes-produccion.service';
+import { OrdenesProduccionService } from '../../../../servicios/modulo_logistica/ordenes-produccion.service';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
 

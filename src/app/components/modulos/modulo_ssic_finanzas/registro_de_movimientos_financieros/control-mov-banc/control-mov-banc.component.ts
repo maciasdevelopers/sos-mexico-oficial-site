@@ -1,24 +1,24 @@
 import { Component, OnInit } from '@angular/core';
-import { MovimientosDineroService } from '../../../../../servicios/ssic/movimientos-dinero.service';
-import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
+import { MovimientosDineroService } from '../../../../../servicios/modulo_ssic_finanzas/movimientos-dinero.service';
+import { CuentbancService } from '../../../../../servicios/modulo_ssic_finanzas/cuentbanc.service';
 import { InterfPagoForma } from '../../../../../interfaces/interf-pago-forma';
-import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
+import { FormaPagoService } from '../../../../../servicios/shared/catalogos/forma-pago.service';
 
-import { MetodoPagoServService } from '../../../../../servicios/ssic/metodo-pago-serv.service';
+import { MetodoPagoServService } from '../../../../../servicios/shared/catalogos/metodo-pago-serv.service';
 import { InterfMetodoPago } from '../../../../../interfaces/interf-metodo-pago';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
-import { MonedasService } from '../../../../../servicios/monedas.service';
+import { MonedasService } from '../../../../../servicios/shared/catalogos/monedas.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { TranslateService } from '@ngx-translate/core';
 
-import { ClientesService } from '../../../../../servicios/ssic/clientes.service';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
-import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { ClientesService } from '../../../../../servicios/modulo_ssic_ingresos/clientes.service';
+import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { EmpleadosService } from '../../../../../servicios/modulo_ssic_vhumano/empleados.service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import numeral from 'numeral';
-import { SessionContextService } from '../../../../../servicios/session-context';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { SessionContextService } from '../../../../../servicios/shared/security/session-context';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'app-control-mov-banc',

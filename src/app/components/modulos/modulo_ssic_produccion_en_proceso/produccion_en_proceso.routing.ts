@@ -1,11 +1,11 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
-import { ProductionProcessGuard } from "../../../servicios/ssic_guards/production-process-guard";
+import { ProductionProcessGuard } from "../../../servicios/modulo_ssic_produccion_en_proceso/guards/production-process-guard";
 
 //console.log(localStorage.length);
 const sosRutas: Routes = [

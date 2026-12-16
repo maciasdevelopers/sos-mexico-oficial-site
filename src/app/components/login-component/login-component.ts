@@ -1,18 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
-import { ValidatorServService } from '../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../servicios/ssic/serv-encrypt.service';
+import { ValidatorServService } from '../../servicios/shared/forms/validator-serv.service';
+import { ServEncryptService } from '../../servicios/shared/security/serv-encrypt.service';
 import { sessionModelo } from '../../modelos/sessionModelo';
-import { SentinelArkManager } from '../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../servicios/shared/security/sentinel-ark-manager';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { NotificacionesService } from '../../servicios/notificaciones.service';
+import { NotificacionesService } from '../../servicios/shared/communications/notificaciones.service';
 import emailjs from '@emailjs/browser';
 import { passwordsAngularModelo } from '../../modelos/passwordsAngularModelo';
 declare var zxcvbn: any;
 import '../../../assets/js/zxcvbn.js';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { ComunicacionInternaService } from '../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../servicios/shared/communications/comunicacion-interna.service';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({

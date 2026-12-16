@@ -1,10 +1,10 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input} from "@angular/core";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
 import { InterfPais } from "../../../../interfaces/interf-pais.js";
-import { PaisService } from "../../../../servicios/ssic/pais.service";
-import { MonedasService } from "../../../../servicios/monedas.service";
+import { PaisService } from "../../../../servicios/shared/catalogos/pais.service";
+import { MonedasService } from "../../../../servicios/shared/catalogos/monedas.service";
 import { InterfPagoForma } from "../../../../interfaces/interf-pago-forma";
-import { FormaPagoService } from "../../../../servicios/ssic/forma-pago.service";
+import { FormaPagoService } from "../../../../servicios/shared/catalogos/forma-pago.service";
 import { passwordsAngularModelo } from "../../../../modelos/passwordsAngularModelo";
 import "../../../../../assets/js/zxcvbn.js";
 

@@ -1,8 +1,8 @@
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 //import { BrowserModule } from '@angular/platform-browser';
-import { AuthGuardService } from '../../../servicios/auth-guard.service'; 
-import { DisAuthGuardService } from '../../../servicios/disauth-guard.service';
+import { AuthGuardService } from '../../../servicios/shared/security/auth-guard.service';
+import { DisAuthGuardService } from '../../../servicios/shared/security/disauth-guard.service';
 //import { NgxSearchFilterModule } from 'ngx-search-filter';
 import { NgxFileDropModule } from 'ngx-file-drop';
 

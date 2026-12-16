@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
-import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ConnectableObservable } from 'rxjs';
 

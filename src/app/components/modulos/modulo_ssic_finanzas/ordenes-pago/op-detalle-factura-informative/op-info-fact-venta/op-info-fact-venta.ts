@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
+import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import Swal from 'sweetalert2';
 
 @Component({

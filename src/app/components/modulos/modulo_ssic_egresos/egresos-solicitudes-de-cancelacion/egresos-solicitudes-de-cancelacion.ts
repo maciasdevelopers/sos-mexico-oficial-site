@@ -1,10 +1,10 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
+import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Usuarios } from '../../../../modelos/Usuarios';
-import { EgresosCancelacionesService } from '../../../../servicios/ssic/egresos-cancelaciones-service';
+import { EgresosCancelacionesService } from '../../../../servicios/modulo_ssic_egresos/egresos-cancelaciones-service';
 import Swal from 'sweetalert2';
 
 @Component({

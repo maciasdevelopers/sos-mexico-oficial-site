@@ -1,12 +1,12 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, NgForm } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
+import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import Swal from 'sweetalert2';
 import { solicitudCancelacionModelo } from '../../../../../../modelos/solicitudCancelacionModelo';
 

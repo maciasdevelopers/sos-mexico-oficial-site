@@ -1,9 +1,9 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { AssocGuardService } from "../../../servicios/terceros/associates/auth-assoc.service";
-import { AssocDisGuardService } from "../../../servicios/terceros/associates/disauth_assoc.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { AssocGuardService } from "../../../servicios/modulo_terceros_asociados/associates/auth-assoc.service";
+import { AssocDisGuardService } from "../../../servicios/modulo_terceros_asociados/associates/disauth_assoc.service";
 // importacion de componentes
 //import { AsociadosTercerosComponent } from "./main_asociados/asociados_terceros.component";
 import { AltaVentasMostradorComponent } from "./altaventamostrador/altaventamostrador.component";

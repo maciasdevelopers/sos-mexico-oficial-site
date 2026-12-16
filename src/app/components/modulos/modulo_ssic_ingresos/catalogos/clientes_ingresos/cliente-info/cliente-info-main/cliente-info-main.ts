@@ -1,15 +1,15 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { RegimenFiscalService } from '../../../../../../../servicios/regimen-fiscal.service';
+import { ClientesService } from '../../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
+import { RegimenFiscalService } from '../../../../../../../servicios/shared/catalogos/regimen-fiscal.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { PhoneNumberUtil, PhoneNumberFormat } from 'google-libphonenumber';
 import Swal from 'sweetalert2';
 import { InterfUmedida } from '../../../../../../../interfaces/interf-umedida';
 import { InterfPais } from '../../../../../../../interfaces/interf-pais';
-import { ListaPreciosServiceService } from '../../../../../../../servicios/ssic/lista-precios-service.service';
+import { ListaPreciosServiceService } from '../../../../../../../servicios/modulo_ssic_ingresos/lista-precios-service.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({

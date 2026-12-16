@@ -1,23 +1,23 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, Input } from '@angular/core';
 import { Usuarios } from '../../../../../../../modelos/Usuarios';
-import { RequisicionesService } from '../../../../../../../servicios/ssic/requisiciones.service';
-import { SentinelArkManager } from '../../../../../../../servicios/sentinel-ark-manager';
-import { UniMedServService } from '../../../../../../../servicios/uni-med-serv.service';
-import { CotizacionesService } from '../../../../../../../servicios/ssic/cotizaciones.service';
-import { MonedasService } from '../../../../../../../servicios/monedas.service';
-import { ProveedoresService } from '../../../../../../../servicios/proveedores.service';
+import { RequisicionesService } from '../../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
+import { SentinelArkManager } from '../../../../../../../servicios/shared/security/sentinel-ark-manager';
+import { UniMedServService } from '../../../../../../../servicios/shared/catalogos/uni-med-serv.service';
+import { CotizacionesService } from '../../../../../../../servicios/modulo_cotizaciones/cotizaciones.service';
+import { MonedasService } from '../../../../../../../servicios/shared/catalogos/monedas.service';
+import { ProveedoresService } from '../../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { InterfPagoForma } from '../../../../../../../interfaces/interf-pago-forma';
-import { FormaPagoService } from '../../../../../../../servicios/ssic/forma-pago.service';
-import { MetodoPagoServService } from '../../../../../../../servicios/ssic/metodo-pago-serv.service';
+import { FormaPagoService } from '../../../../../../../servicios/shared/catalogos/forma-pago.service';
+import { MetodoPagoServService } from '../../../../../../../servicios/shared/catalogos/metodo-pago-serv.service';
 import { InterfMetodoPago } from '../../../../../../../interfaces/interf-metodo-pago';
 import Swal from 'sweetalert2';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import numeral from 'numeral';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
-import { SessionContextService } from '../../../../../../../servicios/session-context';
-import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
+import { SessionContextService } from '../../../../../../../servicios/shared/security/session-context';
+import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'app_interno_egresos_compras_cotizacion_registro',

@@ -1,24 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ReembolsosService } from '../../../../../servicios/employees_reembolsos.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
-import { MonedasService } from '../../../../../servicios/monedas.service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { ReembolsosService } from '../../../../../servicios/modulo_ssic_vhumano/employees_reembolsos.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { FormaPagoService } from '../../../../../servicios/shared/catalogos/forma-pago.service';
+import { MonedasService } from '../../../../../servicios/shared/catalogos/monedas.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
 //import { getMessaging, getToken, onMessage } from "firebase/messaging";
 //const messaging = getMessaging();
-import { SsicComisionesService } from '../../../../../servicios/ssic/ssic-comisiones.service';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
+import { SsicComisionesService } from '../../../../../servicios/modulo_ssic_compras_reembolsos/ssic-comisiones.service';
+import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import numeral from 'numeral';
 import { MessageService } from 'primeng/api';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
-import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
+import { CFDIService } from '../../../../../servicios/shared/integraciones/xml/cfdi.service';
 import { reemNewFaseUnoModelo } from '../../../../../modelos/reembolsos/reemNewFaseUnoModelo';
 import { reemNewFaseDosModelo } from '../../../../../modelos/reembolsos/reemNewFaseDosModelo';
-import { SessionContextService } from '../../../../../servicios/session-context';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { SessionContextService } from '../../../../../servicios/shared/security/session-context';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 declare var zxcvbn: any;
 @Component({
   selector: 'terc_reembolso_new_solicitud',

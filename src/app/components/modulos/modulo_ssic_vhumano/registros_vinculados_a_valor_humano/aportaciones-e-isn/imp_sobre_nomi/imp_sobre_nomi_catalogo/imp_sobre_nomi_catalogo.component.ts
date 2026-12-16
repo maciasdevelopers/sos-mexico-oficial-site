@@ -1,23 +1,23 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { DireccionesService } from '../../../../../../../servicios/ssic/direcciones.service';
+import { DireccionesService } from '../../../../../../../servicios/shared/catalogos/direcciones.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import { FormBuilder, FormGroup, NgForm } from '@angular/forms';
 import { nominaImpuestoModelo } from '../../../../../../../modelos/nominas/nominaImpuestoModelo';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import Swal from 'sweetalert2';
-import { NominaService } from '../../../../../../../servicios/ssic/nomina-service';
+import { NominaService } from '../../../../../../../servicios/modulo_ssic_vhumano/nomina-service';
 import { MessageService } from 'primeng/api';
-import { CFDIService } from '../../../../../../../servicios/xml/cfdi.service';
-import { SentinelArkManager } from '../../../../../../../servicios/sentinel-ark-manager';
-import { SessionContextService } from '../../../../../../../servicios/session-context';
+import { CFDIService } from '../../../../../../../servicios/shared/integraciones/xml/cfdi.service';
+import { SentinelArkManager } from '../../../../../../../servicios/shared/security/sentinel-ark-manager';
+import { SessionContextService } from '../../../../../../../servicios/shared/security/session-context';
 import { Subject, takeUntil } from 'rxjs';
 import { solicitudCancelacionModelo } from '../../../../../../../modelos/solicitudCancelacionModelo';
 import { ExcelColumnas } from '../../../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../../../servicios/descarga-excel';
-import { VhumanoCancelacionesService } from '../../../../../../../servicios/ssic/vhumano-cancelaciones-service';
+import { DescargaExcel } from '../../../../../../../servicios/shared/ui/descarga-excel';
+import { VhumanoCancelacionesService } from '../../../../../../../servicios/modulo_ssic_vhumano/vhumano-cancelaciones-service';
 
 @Component({
   selector: 'vhum_isnomina_catalogo',

@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { DeclaracionesService } from '../../../../../../servicios/ssic/declaraciones-service';
+import { DeclaracionesService } from '../../../../../../servicios/modulo_ssic_contabilidad/declaraciones-service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import Swal from 'sweetalert2';
 import { declaracionesModelo } from '../../../../../../modelos/declaraciones/declaracionesModelo';
 

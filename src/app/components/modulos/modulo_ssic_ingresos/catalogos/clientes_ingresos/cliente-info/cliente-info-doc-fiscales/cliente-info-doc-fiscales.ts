@@ -2,11 +2,11 @@ import { ChangeDetectorRef, Component, input, NgZone, output } from '@angular/co
 import Swal from 'sweetalert2';
 import { clientesDocFiscalModelo } from '../../../../../../../modelos/clientes/clientesDocFiscalModelo';
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
-import { global } from '../../../../../../../servicios/global_ssic';
+import { global } from '../../../../../../../servicios/shared/configuracion/global_ssic';
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
+import { ClientesService } from '../../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { MessageService } from 'primeng/api';
 
 @Component({

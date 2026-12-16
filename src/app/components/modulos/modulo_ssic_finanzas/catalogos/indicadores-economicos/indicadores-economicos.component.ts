@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { FnzsIndicadoresService } from '../../../../../servicios/ssic/fnzs-indicadores.service';
-import { OpenaiService } from '../../../../../servicios/chat_gpt/openai.service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { FnzsIndicadoresService } from '../../../../../servicios/modulo_ssic_finanzas/fnzs-indicadores.service';
+import { OpenaiService } from '../../../../../servicios/shared/integraciones/ai/openai.service';
 
 @Component({
   selector: 'app-indicadores-economicos',

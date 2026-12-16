@@ -1,16 +1,16 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { MessageService } from 'primeng/api';
 import { TranslateService } from '@ngx-translate/core';
-import { CFDIService } from '../../../../../../servicios/xml/cfdi.service';
+import { CFDIService } from '../../../../../../servicios/shared/integraciones/xml/cfdi.service';
 import { Subject } from 'rxjs';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
-import { SessionContextService } from '../../../../../../servicios/session-context';
+import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 import numeral from 'numeral';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { comprasModeloFContabilizacion } from '../../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 

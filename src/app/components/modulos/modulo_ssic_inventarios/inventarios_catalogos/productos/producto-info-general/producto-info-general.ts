@@ -2,13 +2,13 @@ import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { productoAngularModelo } from '../../../../../../modelos/productoAngularModelo';
 import { TranslateService } from '@ngx-translate/core';
-import { ProductosService } from '../../../../../../servicios/ssic/productos.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { ClasificacionService } from '../../../../../../servicios/ssic/clasificacion.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { UniMedServService } from '../../../../../../servicios/uni-med-serv.service';
+import { ProductosService } from '../../../../../../servicios/modulo_ssic_inventarios/productos.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { ClasificacionService } from '../../../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { UniMedServService } from '../../../../../../servicios/shared/catalogos/uni-med-serv.service';
 import Swal from 'sweetalert2';
 
 @Component({

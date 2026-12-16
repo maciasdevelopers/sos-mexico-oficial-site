@@ -1,10 +1,10 @@
 import { Component,OnInit } from '@angular/core';
-import { RequisicionesService } from '../../../../../servicios/ssic/requisiciones.service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { RequisicionesService } from '../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import Swal from 'sweetalert2';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SeriesService } from '../../../../../servicios/ssic/series-service.service';
+import { SeriesService } from '../../../../../servicios/modulo_ssic_inventarios/series-service.service';
 import { tap } from 'rxjs/operators';
 import { NgForm } from '@angular/forms';
 

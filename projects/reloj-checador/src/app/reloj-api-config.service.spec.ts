@@ -1,4 +1,4 @@
-import { global } from '../../../../src/app/servicios/global_ssic';
+import { global } from '../../../../src/app/servicios/shared/configuracion/global_ssic';
 import { relojApiUrlForDevice } from './reloj-api-config.service';
 
 describe('RelojApiConfigService', () => {

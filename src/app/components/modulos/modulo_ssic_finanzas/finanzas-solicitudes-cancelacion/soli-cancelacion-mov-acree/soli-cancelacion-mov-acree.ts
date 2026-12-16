@@ -1,9 +1,9 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 import Swal from 'sweetalert2';
-import { FNZSSoliCancelacionService } from '../../../../../servicios/ssic/finanzas/fnzssoli-cancelacion-service';
+import { FNZSSoliCancelacionService } from '../../../../../servicios/modulo_ssic_finanzas/fnzssoli-cancelacion-service';
 
 @Component({
   selector: 'fnzs_solicitud_cancelacion_acreedor_movimiento',

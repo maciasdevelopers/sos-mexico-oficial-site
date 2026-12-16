@@ -1,12 +1,12 @@
 import { Component,OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
-import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
+import { ClientesService } from '../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
 import Swal from 'sweetalert2';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { Subject, takeUntil } from 'rxjs';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 
 @Component({
   selector: 'ingresos_catalogo_de_clientes',

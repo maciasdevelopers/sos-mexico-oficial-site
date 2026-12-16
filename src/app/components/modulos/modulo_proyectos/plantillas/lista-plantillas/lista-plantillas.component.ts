@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { CargaPaginaService } from '../../../../../servicios/carga-pagina.service';
-import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
-import { ProyectosService } from '../../../../../servicios/ssic/proyectos-service.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { CargaPaginaService } from '../../../../../servicios/shared/ui/carga-pagina.service';
+import { EmpleadosService } from '../../../../../servicios/modulo_ssic_vhumano/empleados.service';
+import { ProyectosService } from '../../../../../servicios/modulo_proyectos/proyectos-service.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 
 @Component({
   selector: 'proy_block_lista_plantillas',

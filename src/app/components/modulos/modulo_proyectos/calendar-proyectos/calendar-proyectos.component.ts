@@ -1,8 +1,8 @@
 import { Component,OnInit,OnDestroy,Renderer2,ChangeDetectorRef} from '@angular/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
-import { ProyectosService } from '../../../../servicios/ssic/proyectos-service.service';
+import { ProyectosService } from '../../../../servicios/modulo_proyectos/proyectos-service.service';
 import Swal from 'sweetalert2';
-import { EmpleadosService } from '../../../../servicios/ssic/empleados.service';
+import { EmpleadosService } from '../../../../servicios/modulo_ssic_vhumano/empleados.service';
 //fullcalendar
 import { CalendarOptions, DateSelectArg, EventClickArg, EventApi } from '@fullcalendar/core';
 import interactionPlugin from '@fullcalendar/interaction';
@@ -11,7 +11,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import listPlugin from '@fullcalendar/list';
 import multiMonthPlugin from '@fullcalendar/multimonth';
 import { createEventId } from './event-utils';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
 
 //const messaging = getMessaging();
 

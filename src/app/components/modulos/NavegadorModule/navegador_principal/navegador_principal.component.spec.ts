@@ -11,9 +11,9 @@ import { ToastModule } from 'primeng/toast';
 import { DialogModule } from 'primeng/dialog';
 import { AvatarModule } from 'primeng/avatar';
 import { MessageService } from 'primeng/api';
-import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
-import { SessionContextService } from '../../../../servicios/session-context';
-import { EmpresasServService } from '../../../../servicios/ssic/empresas-serv.service';
+import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
+import { SessionContextService } from '../../../../servicios/shared/security/session-context';
+import { EmpresasServService } from '../../../../servicios/modulo_configuracion_general/empresas-serv.service';
 import { of } from 'rxjs';
 
 describe('NavegadorPrincipalComponent', () => {

@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { LogisticaService } from '../../../../../servicios/ssic/logistica-service';
+import { LogisticaService } from '../../../../../servicios/modulo_ssic_egresos/logistica-service';
 import { Subscription } from 'rxjs';
 import { TreeNode } from 'primeng/api';
 

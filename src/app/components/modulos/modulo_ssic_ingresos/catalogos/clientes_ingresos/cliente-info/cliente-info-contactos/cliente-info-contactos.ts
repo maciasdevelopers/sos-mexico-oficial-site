@@ -1,8 +1,8 @@
 import { Component, input, output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder } from '@angular/forms';
-import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
+import { ClientesService } from '../../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { MessageService } from 'primeng/api';
 import { contactoDatosModelo } from '../../../../../../../modelos/clientes/contactoDatosModelo';
 import Swal from 'sweetalert2';

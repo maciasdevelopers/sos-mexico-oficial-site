@@ -1,24 +1,24 @@
 import { ChangeDetectorRef, Component,OnDestroy,OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { RequisicionesService } from '../../../../../../servicios/ssic/requisiciones.service';
-import { CotizacionesService } from '../../../../../../servicios/ssic/cotizaciones.service';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { LotesServService } from '../../../../../../servicios/ssic/lotes-serv.service';
-import { PedimentosService } from '../../../../../../servicios/ssic/pedimentos-serv.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
-import { ActFijosService } from '../../../../../../servicios/ssic/act-fijos.service';
-import { ActIntangiblesService } from '../../../../../../servicios/ssic/act-intangibles.service';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
+import { RequisicionesService } from '../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
+import { CotizacionesService } from '../../../../../../servicios/modulo_cotizaciones/cotizaciones.service';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
+import { LotesServService } from '../../../../../../servicios/modulo_ssic_inventarios/lotes-serv.service';
+import { PedimentosService } from '../../../../../../servicios/modulo_ssic_egresos/pedimentos-serv.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { ActFijosService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
+import { ActIntangiblesService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-intangibles.service';
+import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import Swal from 'sweetalert2';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import numeral from 'numeral';
 import { takeUntil, tap } from 'rxjs/operators';
-import { SeriesService } from '../../../../../../servicios/ssic/series-service.service';
+import { SeriesService } from '../../../../../../servicios/modulo_ssic_inventarios/series-service.service';
 import { MessageService } from 'primeng/api';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { EstablecimientosService } from '../../../../../../servicios/modulo_establecimientos/establecimientos';
 import { Subject } from 'rxjs';
 
 @Component({

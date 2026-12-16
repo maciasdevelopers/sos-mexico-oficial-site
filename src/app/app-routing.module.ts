@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import {ModuleWithProviders} from "@angular/core";
 import { RouterModule, Routes } from '@angular/router';
-import { AuthGuardService } from "./servicios/auth-guard.service";
-import { DisAuthGuardService } from "./servicios/disauth-guard.service";
+import { AuthGuardService } from "./servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "./servicios/shared/security/disauth-guard.service";
 import { PermissionDeniedComponent } from "./components/permission_denied/permission_denied.component";
 import { ErrorComponent } from "./components/error/error.component";
 import { RaizComponent } from './components/index_component/index_component.component';

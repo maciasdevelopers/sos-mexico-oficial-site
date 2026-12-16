@@ -1,17 +1,17 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { DeclaracionesService } from '../../../../../../servicios/ssic/declaraciones-service';
+import { DeclaracionesService } from '../../../../../../servicios/modulo_ssic_contabilidad/declaraciones-service';
 import Swal from 'sweetalert2';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { declaracionesModelo } from '../../../../../../modelos/declaraciones/declaracionesModelo';
 import { declaracionPagarModelo } from '../../../../../../modelos/declaraciones/declaracionPagarModelo';
 import { NgxFileDropEntry } from 'ngx-file-drop';
-import { ImpuestosServService } from '../../../../../../servicios/ssic/impuestos-serv.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ImpuestosServService } from '../../../../../../servicios/shared/catalogos/impuestos-serv.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 
 @Component({
   selector: 'app-declaraciones-component',

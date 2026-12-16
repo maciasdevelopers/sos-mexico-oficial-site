@@ -7,8 +7,8 @@ import { NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';//import { NgxP
 import { NgxFileDropModule } from 'ngx-file-drop';
 import { FormsModule } from '@angular/forms';
 import { routing, appRoutingProviders } from './empresaRutas.routing';
-import { AuthGuardService } from '../../../servicios/auth-guard.service';
-import { DisAuthGuardService } from '../../../servicios/disauth-guard.service';
+import { AuthGuardService } from '../../../servicios/shared/security/auth-guard.service';
+import { DisAuthGuardService } from '../../../servicios/shared/security/disauth-guard.service';
 import { JwtInterceptorInterceptor } from '../../../interceptores/jwt-interceptor.interceptor';
 import { LoadInterceptorInterceptor } from '../../../interceptores/load-interceptor.interceptor';
 import { TRANSLATE_HTTP_LOADER_CONFIG, TranslateHttpLoader } from '@ngx-translate/http-loader';

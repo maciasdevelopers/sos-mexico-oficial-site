@@ -1,14 +1,14 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
+import { FormaPagoService } from '../../../../../../servicios/shared/catalogos/forma-pago.service';
 import { NgForm } from '@angular/forms';
 import numeral from 'numeral';
 import { Subject, takeUntil } from 'rxjs';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'app_compras_proveedores_anticipo',

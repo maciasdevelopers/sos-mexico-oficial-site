@@ -2,16 +2,16 @@ import { FormBuilder, NgForm, ReactiveFormsModule } from '@angular/forms';
 import { FormGroup, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { PaisService } from '../../../../servicios/ssic/pais.service';
-import { DireccionesService } from '../../../../servicios/ssic/direcciones.service';
-import { EmpleadosService } from '../../../../servicios/ssic/empleados.service'; 
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
+import { PaisService } from '../../../../servicios/shared/catalogos/pais.service';
+import { DireccionesService } from '../../../../servicios/shared/catalogos/direcciones.service';
+import { EmpleadosService } from '../../../../servicios/modulo_ssic_vhumano/empleados.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { establecimientoModelo } from '../../../../modelos/establecimientoModelo';
-import { EstablecimientosService } from '../../../../servicios/establecimientos';
-import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
+import { EstablecimientosService } from '../../../../servicios/modulo_establecimientos/establecimientos';
+import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({

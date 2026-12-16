@@ -1,19 +1,19 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input} from "@angular/core";
-import { ValidatorServService } from "../../../../servicios/validator-serv.service";
+import { ValidatorServService } from "../../../../servicios/shared/forms/validator-serv.service";
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
 import { Router } from "@angular/router";
 import { DomSanitizer } from "@angular/platform-browser";
-import { ServEncryptService } from "../../../../servicios/ssic/serv-encrypt.service";
+import { ServEncryptService } from "../../../../servicios/shared/security/serv-encrypt.service";
 declare var zxcvbn:any;
 import "../../../../../assets/js/zxcvbn.js";
-import { VentasServService } from "../../../../servicios/ssic/ventas-serv.service";
+import { VentasServService } from "../../../../servicios/modulo_ssic_ingresos/ventas-serv.service";
 import { CookieService } from "ngx-cookie-service";
 import { Subscription,interval,timer } from 'rxjs';
-import { SolicitudFacturaService } from "../../../../servicios/solicitud-factura.service";
-import { RegimenFiscalService } from "../../../../servicios/regimen-fiscal.service";
+import { SolicitudFacturaService } from "../../../../servicios/shared/integraciones/facturacion/solicitud-factura.service";
+import { RegimenFiscalService } from "../../../../servicios/shared/catalogos/regimen-fiscal.service";
 import { direccionesDipoModelo } from "../../../../modelos/direccionesDipoModelo.js";
-import { DireccionesService } from "../../../../servicios/ssic/direcciones.service";
+import { DireccionesService } from "../../../../servicios/shared/catalogos/direcciones.service";
 import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
 import { CountryISO } from "ngx-material-intl-tel-input";
 

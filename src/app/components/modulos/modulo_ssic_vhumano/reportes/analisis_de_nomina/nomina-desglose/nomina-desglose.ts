@@ -1,12 +1,12 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { NominaService } from '../../../../../../servicios/ssic/nomina-service';
+import { NominaService } from '../../../../../../servicios/modulo_ssic_vhumano/nomina-service';
 import { nominaTotalesModelo } from '../../../../../../modelos/nominas/nominaTotalesModelo';
 import numeral from 'numeral';
-import { CFDIService } from '../../../../../../servicios/xml/cfdi.service';
+import { CFDIService } from '../../../../../../servicios/shared/integraciones/xml/cfdi.service';
 import { MessageService } from 'primeng/api';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
-import { SessionContextService } from '../../../../../../servicios/session-context';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 

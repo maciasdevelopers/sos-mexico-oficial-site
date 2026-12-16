@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { FedEstMunService } from '../../../../../servicios/ssic/fed-est-mun-service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { FedEstMunService } from '../../../../../servicios/shared/catalogos/fed-est-mun-service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { FormBuilder, NgForm } from '@angular/forms';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { estadosMunicipiosModelo } from '../../../../../modelos/estadosMunicipiosModelo';

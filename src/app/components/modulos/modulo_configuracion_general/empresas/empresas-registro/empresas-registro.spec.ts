@@ -4,9 +4,9 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TranslateModule } from '@ngx-translate/core';
-import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { SessionContextService } from '../../../../../servicios/session-context';
+import { EmpresasServService } from '../../../../../servicios/modulo_configuracion_general/empresas-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { SessionContextService } from '../../../../../servicios/shared/security/session-context';
 import { of } from 'rxjs';
 
 describe('ConfigGralEmpresasRegistroComponent', () => {

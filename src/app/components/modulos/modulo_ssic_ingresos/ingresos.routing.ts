@@ -1,9 +1,9 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 //import { SoporteComponent }  from './tecinfo/soporte/soporte.component';
 
@@ -27,7 +27,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 	import { DetalleFacturaComponent } from './facturacion/detalle-factura/detalle-factura.component';
 	import { NewFactComponent } from "./facturacion/new-fact-component/new-fact.component";
 	import { IngresosSolicitudesCancelacion } from "./ingresos-solicitudes-cancelacion/ingresos-solicitudes-cancelacion";
-import { IngresosGuard } from "../../../servicios/ssic_guards/ingresos-guard";
+import { IngresosGuard } from "../../../servicios/modulo_ssic_ingresos/guards/ingresos-guard";
 	//AltaVentasIngresosComponent
 
 //console.log(localStorage.length);

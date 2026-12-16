@@ -1,11 +1,11 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
-import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { OrdenPagoService } from '../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { NgForm } from '@angular/forms';

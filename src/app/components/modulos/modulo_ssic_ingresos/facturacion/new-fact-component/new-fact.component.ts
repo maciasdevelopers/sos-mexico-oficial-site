@@ -7,7 +7,7 @@ import {
   FacturacionSatResultado,
   FacturacionSatService,
   FacturacionSatSolicitud
-} from '../../../../../servicios/ssic/facturacion-sat.service';
+} from '../../../../../servicios/modulo_ssic_ingresos/facturacion-sat.service';
 
 @Component({
   selector: 'app-new-fact',

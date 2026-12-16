@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { DocumentsService } from '../../../../servicios/documents.service';
+import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
+import { DocumentsService } from '../../../../servicios/shared/documents/documents.service';
 import numeral from 'numeral';
 
 @Component({

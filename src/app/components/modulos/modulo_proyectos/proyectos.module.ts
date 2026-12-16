@@ -22,8 +22,8 @@ import { TRANSLATE_HTTP_LOADER_CONFIG, TranslateHttpLoader } from '@ngx-translat
 
 //servicios
 import { routing, appRoutingProviders } from './proyectos.routing';
-import { AuthGuardService } from '../../../servicios/auth-guard.service';
-import { DisAuthGuardService } from '../../../servicios/disauth-guard.service';
+import { AuthGuardService } from '../../../servicios/shared/security/auth-guard.service';
+import { DisAuthGuardService } from '../../../servicios/shared/security/disauth-guard.service';
 import { TreeModule } from '@ali-hm/angular-tree-component';
 
 //componentes

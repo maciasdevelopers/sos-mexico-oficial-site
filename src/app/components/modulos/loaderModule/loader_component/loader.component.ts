@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LoaderServService } from '../../../../servicios/ssic/loader-serv.service';
+import { LoaderServService } from '../../../../servicios/shared/ui/loader-serv.service';
 
 @Component({
   selector: 'app-loader',

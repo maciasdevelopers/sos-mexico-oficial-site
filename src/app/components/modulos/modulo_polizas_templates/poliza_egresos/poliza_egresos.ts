@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
-import { SessionContextService } from '../../../../servicios/session-context';
+import { SessionContextService } from '../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'contab_poliza_egresos',

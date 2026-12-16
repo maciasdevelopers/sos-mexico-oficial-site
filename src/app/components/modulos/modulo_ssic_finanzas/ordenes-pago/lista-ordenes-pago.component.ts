@@ -1,7 +1,7 @@
 import { Component, OnInit, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID, ChangeDetectorRef, effect } from '@angular/core';
 import { Chart } from 'chart.js/auto';
-import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
-import { SessionContextService } from '../../../../servicios/session-context';
+import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
+import { SessionContextService } from '../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'sos_finanzas_ordenes_de_pago_main',

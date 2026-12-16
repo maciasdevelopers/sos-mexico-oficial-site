@@ -1,10 +1,10 @@
 import { Component, OnInit, OnDestroy, Input, ChangeDetectorRef } from '@angular/core';
-import { ComprasServService } from '../../../../../../../servicios/ssic/compras-serv.service';
-import { ProductosService } from '../../../../../../../servicios/ssic/productos.service';
-import { ActFijosService } from '../../../../../../../servicios/ssic/act-fijos.service';
-import { ActIntangiblesService } from '../../../../../../../servicios/ssic/act-intangibles.service';
-import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
-import { MonedasService } from '../../../../../../../servicios/monedas.service';
+import { ComprasServService } from '../../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
+import { ProductosService } from '../../../../../../../servicios/modulo_ssic_inventarios/productos.service';
+import { ActFijosService } from '../../../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
+import { ActIntangiblesService } from '../../../../../../../servicios/modulo_ssic_activos_registro/act-intangibles.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
+import { MonedasService } from '../../../../../../../servicios/shared/catalogos/monedas.service';
 import { TranslateService } from '@ngx-translate/core';
 import { prorrateoModelo } from '../../../../../../../modelos/prorrateoModelo';
 import { Subscription } from 'rxjs';

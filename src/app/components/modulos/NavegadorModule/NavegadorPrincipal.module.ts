@@ -8,7 +8,7 @@ import { NgOptimizedImage } from '@angular/common';
 
 //import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 //import { ServLandCSSService } from './serv-land-css.service';
-import { LenguajesService } from '../../../servicios/lenguajes.service';
+import { LenguajesService } from '../../../servicios/shared/catalogos/lenguajes.service';
 import { RouterModule } from '@angular/router';
 
 import { style } from '@angular/animations';

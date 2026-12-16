@@ -1,10 +1,10 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { AcreedoresService } from '../../../../../../servicios/acreedores.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { AcreedoresService } from '../../../../../../servicios/modulo_ssic_finanzas/acreedores.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 
 @Component({
   selector: 'app_ordenes_pago_op_acreedores',

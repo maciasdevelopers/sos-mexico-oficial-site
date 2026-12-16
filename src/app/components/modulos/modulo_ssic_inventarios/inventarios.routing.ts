@@ -1,9 +1,9 @@
 // importacion necesaria
 import { ModuleWithProviders, NgModule } from "@angular/core";
 import { Routes, RouterModule } from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 // importacion de componentes
 import { App } from "../../../app";
@@ -51,7 +51,7 @@ import { EstablecimientosInventariosComponent } from './inventarios_catalogos/es
 import { UnidadesMedidaComponent } from './inventarios_catalogos/unidades-medida/unidades-medida.component';
 import { InventKardexComponent } from "./inventarios_reportes/inventarios_kardex/inventarios_kardex.component";
 import { InventariosOrdenesRecepcionComponent } from "./reg_vinc_movim_alinventario/ordenes_de_recepcion/inventarios_ordenes_recepcion.component";
-import { InventariosGuard } from "../../../servicios/ssic_guards/inventarios-guard";
+import { InventariosGuard } from "../../../servicios/modulo_ssic_inventarios/guards/inventarios-guard";
 
 //import { ListaGastoEgresosComponent } from "./gastos/lista/listagastoegresos.component";
 //import { AltaGastoEgresosComponent } from "./gastos/alta/altagastoegresos.component";

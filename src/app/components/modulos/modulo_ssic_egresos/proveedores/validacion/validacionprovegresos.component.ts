@@ -1,14 +1,14 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { UniMedServService } from '../../../../../servicios/uni-med-serv.service';
-import { PaisService } from '../../../../../servicios/ssic/pais.service';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
-import { MonedasService } from '../../../../../servicios/monedas.service';
-import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { UniMedServService } from '../../../../../servicios/shared/catalogos/uni-med-serv.service';
+import { PaisService } from '../../../../../servicios/shared/catalogos/pais.service';
+import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { MonedasService } from '../../../../../servicios/shared/catalogos/monedas.service';
+import { FormaPagoService } from '../../../../../servicios/shared/catalogos/forma-pago.service';
 import Swal from 'sweetalert2';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
+import { ServEncryptService } from '../../../../../servicios/shared/security/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'app-interno-egresos-catalogos-proveedores-autorizacion',

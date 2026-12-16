@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { UserFinanzasService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_finanzas';
+import { UserFinanzasService } from '../../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_usuario_finanzas';
 
 @Component({
   selector: 'app-user-permisos-finanzas',

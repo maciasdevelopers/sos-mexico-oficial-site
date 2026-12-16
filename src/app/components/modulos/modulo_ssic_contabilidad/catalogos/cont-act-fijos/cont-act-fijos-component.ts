@@ -1,11 +1,11 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ActFijosService } from '../../../../../servicios/ssic/act-fijos.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { ActFijosService } from '../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { forkJoin, Subject, takeUntil } from 'rxjs';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 
 @Component({
   selector: 'app-cont-act-fijos-component',

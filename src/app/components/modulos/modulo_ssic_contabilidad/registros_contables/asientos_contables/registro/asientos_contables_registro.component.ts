@@ -12,7 +12,7 @@ import {
   MovimientoAsientoPayload,
   TipoMovimientoAsiento,
   TipoPolizaOption
-} from '../../../../../../servicios/ssic/asientos-contables.service';
+} from '../../../../../../servicios/modulo_ssic_contabilidad/asientos-contables.service';
 
 interface MovimientoCaptura extends MovimientoAsiento {
   cuenta_contable?: CuentaContableOption;

@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 import { routing, appRoutingProviders } from './dashboard.routing';
-import { AuthGuardService } from '../../servicios/auth-guard.service';
-import { DisAuthGuardService } from '../../servicios/disauth-guard.service';
+import { AuthGuardService } from '../../servicios/shared/security/auth-guard.service';
+import { DisAuthGuardService } from '../../servicios/shared/security/disauth-guard.service';
 import { NgSelectModule } from '@ng-select/ng-select';////import { NgxSearchFilterModule } from 'ngx-search-filter';
 import { HttpClientModule, HttpClient, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { JwtInterceptorInterceptor } from '../../interceptores/jwt-interceptor.interceptor';

@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, output } from '@angular/core';
 import Swal from 'sweetalert2';
-import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { VhumanoCancelacionesService } from '../../../../../servicios/modulo_ssic_vhumano/vhumano-cancelaciones-service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { nominaTotalesModelo } from '../../../../../modelos/nominas/nominaTotalesModelo';
 import numeral from 'numeral';

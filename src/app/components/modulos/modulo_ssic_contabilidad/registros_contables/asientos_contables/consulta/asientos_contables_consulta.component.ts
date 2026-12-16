@@ -6,7 +6,7 @@ import {
   AsientosContablesService,
   EstadoAsiento,
   TipoMovimientoAsiento
-} from '../../../../../../servicios/ssic/asientos-contables.service';
+} from '../../../../../../servicios/modulo_ssic_contabilidad/asientos-contables.service';
 
 @Component({
   selector: 'contab_asientos_contables_consulta',

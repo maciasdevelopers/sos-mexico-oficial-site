@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { VisitasService } from '../../../../servicios/ssic/visitas.service';
+import { VisitasService } from '../../../../servicios/shared/analytics/visitas.service';
 
 @Component({
   selector: 'app-footer-inside',

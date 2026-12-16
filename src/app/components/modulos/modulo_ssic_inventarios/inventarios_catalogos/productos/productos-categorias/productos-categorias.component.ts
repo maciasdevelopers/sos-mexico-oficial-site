@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { ClasificacionService } from '../../../../../../servicios/ssic/clasificacion.service';
+import { ClasificacionService } from '../../../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
 import { TableRowCollapseEvent, TableRowExpandEvent } from 'primeng/table';
 import { MessageService, TreeNode } from 'primeng/api';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 

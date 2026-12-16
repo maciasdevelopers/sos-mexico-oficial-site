@@ -1,12 +1,12 @@
 import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@angular/core';
 import { InterfMonedas } from '../../../../../../interfaces/interf-monedas';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { VentasServService } from '../../../../../../servicios/ssic/ventas-serv.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { VentasServService } from '../../../../../../servicios/modulo_ssic_ingresos/ventas-serv.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
-import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
+import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { ClientesService } from '../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
+import { BancosServService } from '../../../../../../servicios/modulo_ssic_finanzas/bancos-serv.service';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';

@@ -1,10 +1,10 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { PublicacionesService } from '../../../../../servicios/ssic/publicaciones.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { PublicacionesService } from '../../../../../servicios/modulo_ssic_tecinfo/publicaciones.service';
 import { publicacionesModelo } from '../../../../../modelos/publicacionesModelo';
 import { NgForm } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
 
 @Component({

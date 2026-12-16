@@ -1,0 +1,48 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable,throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { global } from '../shared/configuracion/global_ssic'; 
+import { periodoContableModelo } from '../../modelos/infoContable/periodoContableModelo';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PeriodContabService {
+  public url:string;
+  httpOptions = {
+    Headers: new HttpHeaders({
+      'Content-type': 'Aplication/json'
+    })
+  }
+
+  constructor(public httpcliente:HttpClient) {
+    this.url = global.urlApi;
+  }
+
+  periodoContableRegistrar(modelPerCont:periodoContableModelo):Observable<any>{
+    let data = {
+      "ejercicio":modelPerCont.ejercicio, 
+      "mes":modelPerCont.mes, 
+      "modulo":modelPerCont.modulo, 
+      "tipoPeriodo":modelPerCont.tipoPeriodo,
+      "subperiodo":modelPerCont.subperiodo,
+      "fecha_estimada_cierre":modelPerCont.fecha_estimada_cierre,
+      "observaciones":modelPerCont.observaciones 
+    };
+    console.log(data);
+    return this.httpcliente.post(this.url+'contabilidad_periodos_contables_registrar',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  handlerError(error: { error: { message: string; }; status: any; message: any; }){
+		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
+		if(error.error instanceof ErrorEvent){
+			errorMessage = `Error: ${error.error.message}`;
+		} else {
+      errorMessage = error.error.message;
+		}
+		return throwError(errorMessage);
+	}
+  
+}

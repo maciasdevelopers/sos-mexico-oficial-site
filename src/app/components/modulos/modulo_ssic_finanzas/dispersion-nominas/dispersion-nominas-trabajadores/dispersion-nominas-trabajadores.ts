@@ -2,12 +2,12 @@ import { ChangeDetectorRef, Component } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { Subject } from 'rxjs';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
-import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { NominaDispersionService } from '../../../../../servicios/modulo_ssic_finanzas/nomina-dispersion-service';
+import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
+import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 type EstadoCuentaMovimientoExport = Record<string, unknown>;
 

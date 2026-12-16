@@ -1,9 +1,9 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
-import { AuthGuardService } from "../../../servicios/auth-guard.service";
-import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
+import { global } from "../../../servicios/shared/configuracion/global_ssic";
+import { AuthGuardService } from "../../../servicios/shared/security/auth-guard.service";
+import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-guard.service";
 //import { SoporteComponent }  from './tecinfo/soporte/soporte.component';
 
 // importacion de componentes
@@ -12,7 +12,7 @@ import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
     import { GerenciaComisionesDetalleComponent } from "./monitoreo/comisiones/comisiones_detalle/comisiones_detalle.component";
     import { GerenciaComisionesReaperturaComponent } from './monitoreo/comisiones/comisiones_reapertura/comisiones_reapertura.component';
     import { GerenciaComisionesMonitoreoComponent } from './monitoreo/comisiones/comisiones_monitoreo/comisiones_monitoreo.component';
-import { GerenciaGuard } from "../../../servicios/ssic_guards/gerencia-guard";
+import { GerenciaGuard } from "../../../servicios/modulo_ssic_gerencia/guards/gerencia-guard";
 
 //console.log(sessionStorage.length);//sessionStorage.length
 //console.log(localStorage.length);

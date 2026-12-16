@@ -1,22 +1,22 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
-import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
+import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { AsimiladosService } from '../../../../../../servicios/ssic/asimilados-service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
+import { AsimiladosService } from '../../../../../../servicios/modulo_ssic_vhumano/asimilados-service';
 import { asimiladosModelo } from '../../../../../../modelos/asimiladosModelo';
 import numeral from 'numeral';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
-import { CFDIService } from '../../../../../../servicios/xml/cfdi.service';
-import { SessionContextService } from '../../../../../../servicios/session-context';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
+import { CFDIService } from '../../../../../../servicios/shared/integraciones/xml/cfdi.service';
+import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
+import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import { Subject, Subscription } from 'rxjs';
 import { FormBuilder, FormGroup, NgForm } from '@angular/forms';
-import { ImpuestosServService } from '../../../../../../servicios/ssic/impuestos-serv.service';
+import { ImpuestosServService } from '../../../../../../servicios/shared/catalogos/impuestos-serv.service';
 
 @Component({
   selector: 'vhumano_reportes_asimilados_nuevo_reporte',
