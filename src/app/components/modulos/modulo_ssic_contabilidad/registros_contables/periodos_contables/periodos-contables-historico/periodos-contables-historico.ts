@@ -1,4 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { TranslateService } from '@ngx-translate/core';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
+import { PeriodContabService } from '../../../../../../servicios/modulo_ssic_contabilidad/period-contab-service';
 
 @Component({
   selector: 'cont_periodos_contables_historico',
@@ -36,7 +42,84 @@ export class PeriodosContablesHistorico implements OnInit{
   contWindowRegistroPeriodoCont:boolean = false;
   contWindowPeriodoContDesglose:boolean = false;
 
+  listaPeriodosContables:any = [];
+  indicador_contabl_periodos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoPerContables: Date[] | undefined;
+  
+  private destruir$ = new Subject<void>();
+
+  constructor(
+    private per_cont_serv: PeriodContabService,
+    private validator:ValidatorServService,
+    private relInterna:ComunicacionInternaService,
+    private translate:TranslateService,
+    private servXlsx:DescargaExcel,
+    private cd: ChangeDetectorRef
+  ) {
+  }
+
   ngOnInit(): void {
-    
+    this.listadoPeriodosContables('hoy');
+  }
+
+  onPeriodoRegistrado() {
+    this.contWindowRegistroPeriodoCont = false;
+    this.recargar_listado_per_contables();
+  }
+  
+  recargar_listado_per_contables() {
+    this.listadoPeriodosContables(this.indicador_contabl_periodos);
+  }
+
+  listadoPeriodosContables(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicador_contabl_periodos = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var pcont_list_otras_fechas = document.getElementById("pcont_list_otras_fechas");
+      if (this.rangoPeriodoPerContables && this.rangoPeriodoPerContables.length === 2) {
+        const dateInicio = this.rangoPeriodoPerContables[0];
+        const dateFin = this.rangoPeriodoPerContables[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(pcont_list_otras_fechas);
+          } else {
+            this.validator.errorInputRow(pcont_list_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(pcont_list_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(pcont_list_otras_fechas);
+        return;
+      }
+    }
+
+    this.per_cont_serv.periodosContablesLista(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          this.listaPeriodosContables = response.caja;
+          this.cd.detectChanges();
+        } else {
+          this.listaPeriodosContables = [];
+        }
+      },
+      error: (err) => {        
+        console.error('Error al cargar la lista de cajas:', err);
+        this.listaPeriodosContables = [];
+      }
+    });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

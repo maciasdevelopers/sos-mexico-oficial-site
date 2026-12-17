@@ -223,7 +223,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
     this.pay_order_forma_pago = "";
     //this.validator.limpiaInputRow(document.getElementById("pagos_forma_pago"));
     this.pay_order_observacion = "";
-    //this.validator.limpiaTextarea(document.getElementById("pago_large_observ"));
+    //this.validator.limpiaTextarea(document.getElementById("nominaPagoComments"));
     this.ordPayAnexosNames = [];
     this.docsOrdPayAnexos = [];
     this.filespayOrder = [];

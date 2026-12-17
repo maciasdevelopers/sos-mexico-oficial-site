@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, output, signal } from '@angular/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { periodoContableModelo } from '../../../../../../modelos/infoContable/periodoContableModelo';
 import { TranslateService } from '@ngx-translate/core';
@@ -76,17 +76,15 @@ export class PeriodoContableRegistro implements OnInit{
   errorMsg = signal<string | null>(null);
   exitoMsg = signal<string | null>(null);
 
+  peridoRegistradoEmisor = output<void>();
 
   constructor(
-    //private sentinela: SentinelArkManager,
     private translate: TranslateService,
     private validator: ValidatorServService,
-    //private _catImp: ImpuestosServService,
     private relInterna: ComunicacionInternaService,
-    private per_cont_serv: PeriodContabService,
-    //private cd: ChangeDetectorRef
+    private per_cont_serv: PeriodContabService
   ) {
-    this.modelPeriodContable = new periodoContableModelo('','','','','','','');
+    this.modelPeriodContable = new periodoContableModelo('','','','','','','','','');
   }
 
   ngOnInit(): void {
@@ -122,12 +120,32 @@ export class PeriodoContableRegistro implements OnInit{
     const validacion = typePeriod != '' && this.validator.filtroAlfaNumerico(typePeriod);
     this.modelPeriodContable.tipoPeriodo = validacion ? typePeriod : '';
     validacion ? this.validator.correctoInputRow(perContTipo) : this.validator.errorInputRow(perContTipo);
+
+    if (validacion && this.modelPeriodContable.tipoPeriodo === 'mes') {
+      this.modelPeriodContable.periodo_fecha_inicio = '';
+      this.modelPeriodContable.periodo_fecha_fin = '';
+    }
   }
 
   obtenerSubperiodo(event: any) {
     const validacion = event.value != '' && this.validator.filtroNum(event.value);
     this.modelPeriodContable.subperiodo = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+  
+  period_fecha_inicio(target: EventTarget | null): void {
+    const input = target as HTMLInputElement;
+    const validacion = input?.value != '' && this.validator.filtroFecha(input?.value);
+    this.modelPeriodContable.periodo_fecha_inicio = validacion ? input?.value : '';
+    validacion ? this.validator.correctoInputRow(input) : this.validator.errorInputRow(input);
+  }
+  
+  // Función para capturar la fecha de fin
+  period_fecha_fin(target: EventTarget | null): void {
+    const input = target as HTMLInputElement;
+    const validacion = input?.value != '' && this.validator.filtroFecha(input?.value);
+    this.modelPeriodContable.periodo_fecha_fin = validacion ? input?.value : '';
+    validacion ? this.validator.correctoInputRow(input) : this.validator.errorInputRow(input);
   }
 
   period_fecha_estim_cierre(event: any) {
@@ -152,7 +170,9 @@ export class PeriodoContableRegistro implements OnInit{
     const validaDateEstimCierre = per.fecha_estimada_cierre != '' && this.validator.filtroFecha(per.fecha_estimada_cierre);
     const validaObserv = per.observaciones != "" && this.validator.filtroAlfaNumerico(per.observaciones) && per.observaciones.length >= 4;
 
-    return validaEjercicio && validaMes && validaModulo && validaTypePeriod && validaSubperiodo && validaDateEstimCierre && validaObserv;
+    const fechasValidas = per.tipoPeriodo === 'mes' ||(!!per.periodo_fecha_inicio && !!per.periodo_fecha_fin && per.periodo_fecha_fin >= per.periodo_fecha_inicio);
+
+    return validaEjercicio && validaMes && validaModulo && validaTypePeriod && validaSubperiodo && fechasValidas && validaDateEstimCierre && validaObserv;
   }
 
   periodoRegistro(form: NgForm): void {
@@ -167,12 +187,12 @@ export class PeriodoContableRegistro implements OnInit{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.cont_periodo_form = false;
         this.guardando.set(true);
         this.per_cont_serv.periodoContableRegistrar(this.modelPeriodContable).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
+              this.cont_periodo_form = false;
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',
@@ -186,7 +206,8 @@ export class PeriodoContableRegistro implements OnInit{
               form.reset();
               form.resetForm();
               this.cont_periodo_form = true;
-              this.modelPeriodContable = new periodoContableModelo('','','','','','','');
+              this.modelPeriodContable = new periodoContableModelo('','','','','','','','','');
+              this.peridoRegistradoEmisor.emit();
             }
             if (response.status == 'error') {
               Swal.fire({

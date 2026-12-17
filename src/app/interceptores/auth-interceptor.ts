@@ -129,6 +129,8 @@ export class AuthInterceptor implements HttpInterceptor {
             'Verifica los datos ingresados e intenta de nuevo.';
         } else if (error.status === 403) {
           mensajeCuerpo = 'No tiene permisos para realizar esta acción.';
+        } else if (error.status === 409) {
+          mensajeCuerpo = 'No se pudo completar la operación debido a un conflicto con el estado actual del registro.';
         } else if (error.status === 500) {
           mensajeCuerpo = 'Error en el servidor de SOS-México. Intente más tarde.';
         } else if (error.status === 0) {
