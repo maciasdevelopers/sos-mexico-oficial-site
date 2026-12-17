@@ -1,6 +1,6 @@
 
 @if (view_form_reg_act_diferido) {
-  <form class="formAddIntangiblesCat" #formAddIntangiblesCat="ngForm" autocomplete="off" name="formAddIntangiblesCat" enctype="multipart/form-data" (ngSubmit)="validateRegistroActivo && registroActivoIntangible(formAddIntangiblesCat);">
+  <form class="formAddActDiferidoCat" #formAddActDiferidoCat="ngForm" autocomplete="off" name="formAddActDiferidoCat" enctype="multipart/form-data" (ngSubmit)="validateRegistroActivo && registroActivoIntangible(formAddActDiferidoCat);">
     <div class="col-12 row">
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
         <label for="new_actd_categoria" class="activeInput">Categoria</label>
@@ -68,7 +68,7 @@
 
       <div class="col-12 input-group" style="margin-bottom: 10px!important;">
         <label class="activeInput">{{'observ' | translate}}</label>
-        <textarea id="pago_large_observ" class="validate" (keyup)="activoObservaciones($event.target);"></textarea>
+        <textarea id="actDiferidoObserv" class="validate" (keyup)="activoObservaciones($event.target);"></textarea>
       </div>
 
       <div class="col-12 row" style="margin-top: 5px!important;">

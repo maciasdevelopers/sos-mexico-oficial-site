@@ -34,9 +34,9 @@
             [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
             [maximizable]="true">
             @if (fed_registro_form) {
-            <form class="formAportSegSocial" #formAportSegSocial="ngForm" autocomplete="off" name="formAportSegSocial"
+            <form class="formFedEstMun" #formFedEstMun="ngForm" autocomplete="off" name="formFedEstMun"
               enctype="multipart/form-data"
-              (ngSubmit)="validaFedEstMunRegistro && fedEstMunRegistro(formAportSegSocial);">
+              (ngSubmit)="validaFedEstMunRegistro && fedEstMunRegistro(formFedEstMun);">
               <div class="col-12 row" style="padding: 0!important;">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
                   <label class="activeInput">{{'fecha_cont' | translate}}</label>
@@ -54,8 +54,7 @@
                 </div>
                 <div class="col-12 input-group">
                   <label class="activeInput">{{'observ' | translate}}</label>
-                  <textarea id="pago_large_observ" name="pago_large_observ" class="validate"
-                    (keyup)="keyupFedEstMunObservacion($event.target);"></textarea>
+                  <textarea id="fedEstMunObserv" name="fedEstMunObserv" class="validate" (keyup)="keyupFedEstMunObservacion($event.target);"></textarea>
                 </div>
                 <div class="col-12"
                   style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
@@ -145,7 +144,7 @@
   [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (ver_info_fed_form) {
   @for (fedet of fed_detalle; track $index) {
-  <form class="formAportSegSocial" #formAportSegSocial="ngForm" autocomplete="off" name="formAportSegSocial"
+  <form class="formFedEstMun" #formFedEstMun="ngForm" autocomplete="off" name="formFedEstMun"
     enctype="multipart/form-data"
     (ngSubmit)="validaFedEstMunUpdate(fedet.fed_est_mun_token) && actualizaFedEstMun(fedet.fed_est_mun_token);">
     <div class="col-12 row" style="padding: 0!important;">
@@ -168,7 +167,7 @@
       </div>
       <div class="col-12 input-group">
         <label class="activeInput">{{'observ' | translate}}</label>
-        <textarea id="pago_large_observ" name="pago_large_observ" class="validate"
+        <textarea id="fedEstMunObserv" name="fedEstMunObserv" class="validate"
           [value]="fedet.fed_est_mun_observaciones"
           (keyup)="detFedEstMunObservacion($event.target,fedet.fed_est_mun_token);"></textarea>
       </div>

@@ -20,6 +20,12 @@ export class PeriodContabService {
     this.url = global.urlApi;
   }
 
+  periodosContablesLista(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpcliente.post(this.url+'contabilidad_periodos_contables_catalogo',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   periodoContableRegistrar(modelPerCont:periodoContableModelo):Observable<any>{
     let data = {
       "ejercicio":modelPerCont.ejercicio, 
@@ -27,6 +33,8 @@ export class PeriodContabService {
       "modulo":modelPerCont.modulo, 
       "tipoPeriodo":modelPerCont.tipoPeriodo,
       "subperiodo":modelPerCont.subperiodo,
+      "periodo_fecha_inicio":modelPerCont.periodo_fecha_inicio,
+      "periodo_fecha_fin":modelPerCont.periodo_fecha_fin,
       "fecha_estimada_cierre":modelPerCont.fecha_estimada_cierre,
       "observaciones":modelPerCont.observaciones 
     };

@@ -60,7 +60,7 @@
           </ng-template>
           <ng-template let-tper #item>
             <div class="flex items-center gap-2">
-              <div>{{tper.valor}}</div>
+              <div>{{tper.label}}</div>
             </div>
           </ng-template>
         </p-select>
@@ -68,17 +68,29 @@
   
       <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
         <label class="activeInput">Subperiodo</label>
-        <input type="text" placeholder="00, 01, 02" (input)="obtenerSubperiodo($event.target);">
+        <input id="perContSubPeriod" name="perContSubPeriod" type="text" placeholder="00, 01, 02" (input)="obtenerSubperiodo($event.target);">
       </div>
   
+      @if (modelPeriodContable.tipoPeriodo && modelPeriodContable.tipoPeriodo !== 'mes') {
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
+          <label class="activeInput">Fecha inicio del periodo</label>
+          <input type="date" name="perContFechaInicio" (change)="period_fecha_inicio($event.target);">
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
+          <label class="activeInput">Fecha fin del periodo</label>
+          <input type="date" name="perContFechaFin" (change)="period_fecha_fin($event.target);">
+        </div>
+      }
+
       <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
         <label class="activeInput">Fecha estimada de cierre</label>
-        <input type="date" (change)="period_fecha_estim_cierre($event.target);">
+        <input id="perContDateEstimCierre" name="perContDateEstimCierre" type="date" (change)="period_fecha_estim_cierre($event.target);">
       </div>
   
       <div class="col-12 input-group">
         <label class="activeInput">Observaciones de apertura</label>
-        <textarea id="pago_large_observ" class="validate" (input)="observacionesPeriodo($event.target);"></textarea>
+        <textarea id="perContObserv" name="perContObserv" class="validate" (input)="observacionesPeriodo($event.target);"></textarea>
       </div>
       <div class="col-12 d-flex justify-content-end">
         @if (validaPeriodoContRegistro) {
