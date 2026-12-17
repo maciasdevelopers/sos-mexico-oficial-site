@@ -1,0 +1,125 @@
+RESUMEN: PROYECTO ANGULAR EN DOCKER
+==================================
+
+PROYECTO
+--------
+Ruta:
+C:\sistemas\sos_entorno\sos-mexico-oficial-site
+
+El repositorio contiene tres aplicaciones Angular:
+- Aplicacion principal
+- soporte_sos
+- reloj-checador
+
+CAMBIOS Y CONFIGURACION REALIZADOS
+----------------------------------
+- Dockerfile multi-etapa: compila las aplicaciones y las sirve con Nginx.
+- compose.yaml: ejecucion de produccion en el puerto 8080.
+- compose.dev.yaml: servidor Angular de desarrollo con el codigo local montado
+  en el contenedor y recarga de cambios.
+- nginx.conf: rutas de las tres aplicaciones y endpoint de comprobacion /health.
+- .dockerignore: evita copiar archivos innecesarios a la imagen.
+- README.md: instrucciones de uso de Docker.
+- Se alineo @capacitor/geolocation a 7.1.8 para que sea compatible con
+  @capacitor/core 7. La instalacion limpia desde package-lock.json fue validada.
+- Se corrigio un error de sintaxis en projects\soporte_sos\src\app\app.ts
+  que impedia compilar la aplicacion soporte_sos.
+- Las compilaciones revisadas de las aplicaciones pasaron.
+
+REQUISITOS PARA EJECUTAR DOCKER
+-------------------------------
+- Docker Desktop instalado y abierto.
+- Virtualizacion habilitada en BIOS/UEFI: SVM o AMD-V para AMD; VT-x para Intel.
+- Docker Desktop debe mostrar el motor iniciado.
+- Verificacion desde PowerShell o CMD:
+
+  docker version
+  docker compose version
+  docker info
+
+  En docker version debe aparecer Client y Server.
+
+DESARROLLO DESDE VS CODE, POWERSHELL O CMD
+------------------------------------------
+1. Si Angular ya esta ejecutandose localmente con ng serve, detenlo con Ctrl+C
+   para liberar el puerto 4200. No es necesario cerrar VS Code.
+
+2. Abre una terminal integrada en VS Code o una terminal externa y ve a la
+   raiz del proyecto.
+
+   PowerShell:
+   cd "C:\sistemas\sos_entorno\sos-mexico-oficial-site"
+
+   CMD:
+   cd /d "C:\sistemas\sos_entorno\sos-mexico-oficial-site"
+
+3. La primera vez, instala las dependencias dentro del contenedor:
+
+   docker compose -f compose.dev.yaml run --rm frontend-dev npm ci
+
+   Esta instalacion ya se ejecuto correctamente. El volumen Docker
+   frontend_node_modules conserva las dependencias para usos posteriores.
+   Repite npm ci si cambia package.json o package-lock.json.
+
+4. Inicia Angular en Docker:
+
+   docker compose -f compose.dev.yaml up --build
+
+5. Abre http://localhost:4200
+
+   Mantén la terminal abierta mientras trabajas. Los cambios guardados desde
+   VS Code se reflejan normalmente en el navegador. Si un cambio no aparece,
+   revisa los mensajes de la terminal y recarga la pagina.
+
+6. Para detener el servidor, presiona Ctrl+C en la terminal.
+
+APLICACIONES SECUNDARIAS EN MODO DESARROLLO
+-------------------------------------------
+Para levantar soporte (en otra terminal):
+
+docker compose -f compose.dev.yaml run --rm -p 4201:4201 frontend-dev npx ng serve soporte_sos --host 0.0.0.0 --port 4201 --poll 2000
+
+URL: http://localhost:4201/
+
+Para levantar reloj-checador (en otra terminal):
+
+docker compose -f compose.dev.yaml run --rm -p 4202:4202 frontend-dev npx ng serve reloj-checador --host 0.0.0.0 --port 4202 --poll 2000
+
+URL: http://localhost:4202/
+
+En equipos con memoria limitada, evita ejecutar varias compilaciones o
+servidores a la vez.
+
+PRODUCCION LOCAL CON DOCKER
+---------------------------
+Para compilar la imagen de produccion y levantar Nginx:
+
+docker compose up --build -d
+
+URLs:
+- Aplicacion principal: http://localhost:8080/
+- Soporte: http://localhost:8080/soporte_sos/
+- Reloj checador: http://localhost:8080/reloj-checador/
+
+Estado y registros:
+
+docker compose ps
+docker compose logs -f frontend
+
+Detener:
+
+docker compose down
+
+BACKEND Y NOTAS
+---------------
+- Esta configuracion contiene las aplicaciones Angular; no inicia Laravel.
+  El frontend sigue usando la API configurada en
+  src\app\servicios\shared\configuracion\global_ssic.ts.
+- Para usar la camara del reloj checador en un dominio real, publica el sitio
+  mediante HTTPS.
+- La instalacion npm informo de dependencias obsoletas y vulnerabilidades.
+  No ejecutar npm audit fix --force sin revisar los cambios, porque puede
+  introducir actualizaciones incompatibles.
+- La compilacion de las tres aplicaciones puede consumir memoria. En un equipo
+  de 2 GB de RAM, conviene compilar en una computadora mas potente o entorno
+  remoto.

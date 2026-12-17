@@ -105,7 +105,7 @@ export class PeriodosContablesHistorico implements OnInit{
     this.per_cont_serv.periodosContablesLista(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => {
         if (response.status === 'success') {
-          this.listaPeriodosContables = response.caja;
+          this.listaPeriodosContables = response.periodosLista;
           this.cd.detectChanges();
         } else {
           this.listaPeriodosContables = [];
