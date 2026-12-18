@@ -1,0 +1,78 @@
+<main class="activation-page">
+  <section class="activation-card" aria-labelledby="activation-title">
+    <div class="brand-mark" aria-hidden="true">SOS</div>
+    <p class="eyebrow">SISTEMAS SOS-MÉXICO</p>
+    <h1 id="activation-title">Activar acceso al reloj checador</h1>
+
+    <p *ngIf="cargando" class="message" role="status">Validando la invitación…</p>
+    <p *ngIf="error" class="notice notice-error" role="alert">{{ error }}</p>
+
+    <ng-container *ngIf="invitacion && !completada">
+      <p class="message">
+        Esta invitación vinculará una llave de acceso a la cuenta del trabajador indicado:
+      </p>
+
+      <dl class="employee-details">
+        <dt>Trabajador</dt>
+        <dd>{{ invitacion.nombreEmpleado }}</dd>
+        <dt>Empresa</dt>
+        <dd>{{ invitacion.nombreEmpresa }}</dd>
+        <ng-container *ngIf="invitacion.correoEnmascarado">
+          <dt>Correo de invitación</dt>
+          <dd>{{ invitacion.correoEnmascarado }}</dd>
+        </ng-container>
+      </dl>
+
+      <p *ngIf="!passkeyDisponible" class="notice notice-error" role="alert">
+        Este navegador o dispositivo no permite registrar una passkey. Abre el enlace desde
+        un teléfono compatible y con conexión segura.
+      </p>
+
+      <ng-container *ngIf="!registro">
+        <label class="identity-confirmation">
+          <input
+            type="checkbox"
+            name="confirmoIdentidad"
+            [(ngModel)]="confirmoIdentidad"
+            [disabled]="!passkeyDisponible || procesando">
+          <span>
+            Confirmo que soy este trabajador y autorizo vincular este dispositivo a mi acceso.
+          </span>
+        </label>
+
+        <button
+          class="button button-primary"
+          type="button"
+          (click)="prepararRegistro()"
+          [disabled]="!confirmoIdentidad || !passkeyDisponible || procesando">
+          {{ procesando ? 'Preparando activación…' : 'Continuar' }}
+        </button>
+      </ng-container>
+
+      <ng-container *ngIf="registro">
+        <p class="message">
+          En el siguiente paso, el teléfono te pedirá confirmar con su método de desbloqueo.
+          La aplicación no recibe tu huella, rostro ni PIN.
+        </p>
+        <button
+          class="button button-primary"
+          type="button"
+          (click)="registrarPasskey()"
+          [disabled]="procesando">
+          {{ procesando ? 'Registrando llave de acceso…' : 'Crear acceso con huella, rostro o PIN' }}
+        </button>
+      </ng-container>
+    </ng-container>
+
+    <ng-container *ngIf="completada">
+      <p class="notice notice-success" role="status">
+        Tu acceso quedó activado. Ya puedes iniciar sesión en el reloj checador con la passkey.
+      </p>
+      <a class="button button-primary button-link" href="/reloj_checador/#/login">
+        Ir al reloj checador
+      </a>
+    </ng-container>
+
+    <a *ngIf="!completada" class="back-link" routerLink="/">Volver al inicio</a>
+  </section>
+</main>

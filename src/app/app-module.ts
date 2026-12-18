@@ -75,6 +75,7 @@ import { AuthInterceptor } from './interceptores/auth-interceptor';
 import { DividerModule } from 'primeng/divider';
 import { SessionContextService } from './servicios/shared/security/session-context';
 import { FooterModule } from './components/modulos/footerModule/footer.module';
+import { RelojInvitacionActivacionComponent } from './components/reloj-invitacion-activacion/reloj-invitacion-activacion.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -102,6 +103,7 @@ export function iniciaSesionFactory(sessionContext:SessionContextService){
     ErrorComponent,
     ComingSoonComponent,
     LoginComponent,
+    RelojInvitacionActivacionComponent,
   ],
   imports: [
     AppRoutingModule,

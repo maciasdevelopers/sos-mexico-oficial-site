@@ -992,9 +992,11 @@ Para Android, el RP ID debe corresponder al dominio permitido del sitio. Publica
 com.sosmexico.relojchecador y la huella SHA-256 del certificado de firma
 utilizado. El Android App Link del proyecto esta limitado a
 /reloj_checador/ para no capturar rutas de la aplicacion principal. La URL de
-invitacion debe usar la ruta base asignada:
-https://sos-mexico.com.mx/reloj_checador/#/activar?token=...
-El build Angular del reloj usa baseHref relativo para funcionar en esa ruta y
+invitacion para activar desde la aplicacion Angular principal debe apuntar a:
+https://sos-mexico.com.mx/#/activar?token=...
+Configurar RELOJ_URL como https://sos-mexico.com.mx para que Laravel construya
+ese enlace. La aplicacion reloj-checador permanece bajo /reloj_checador/ para
+login y uso diario; su build usa baseHref relativo para funcionar en esa ruta y
 dentro del APK. Probar registro y login en un dispositivo Android con Credential
 Manager y proveedor de passkeys configurado. El puente nativo creado aqui es
 Android; iOS requiere su propia implementacion.
@@ -1011,7 +1013,7 @@ Un QR puede transportar el enlace temporal de invitacion:
 - escanear muestra la pantalla; la aceptacion ocurre por POST despues de una
   accion explicita;
 - para el Angular con hash routing, construir el enlace como
-  https://sos-mexico.com.mx/reloj_checador/#/activar?token=...; el token permanece en el
+  https://sos-mexico.com.mx/#/activar?token=...; el token permanece en el
   fragmento y el servidor no lo recibe en la peticion GET. Angular debe leerlo,
   limpiarlo inmediatamente con
   history.replaceState y enviarlo al backend por POST;
