@@ -353,6 +353,7 @@ export class PeriodosContablesHistorico implements OnInit{
     })
   }
 
+  
   ngOnDestroy() {
     this.destruir$.next();
     this.destruir$.complete();
