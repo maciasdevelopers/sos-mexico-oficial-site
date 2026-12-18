@@ -181,10 +181,7 @@
                       <td class="ultimo">
                         
                         <a class="btn btn_extend text-bg-danger rounded-3"
-                          [ngClass]="!actWork.puede_eliminar ? 'disabled' : ''"
-                          [attr.disabled]="!actWork.puede_eliminar ? true : null"
-                          [attr.aria-disabled]="!actWork.puede_eliminar ? true : null"
-                          (click)="actWork.puede_eliminar && invitarTrabajadorRelojChecador(actWork.token_empleado_vhum);">
+                          (click)="invitarTrabajadorRelojChecador(actWork.token_empleado_vhum);">
                           <i class="fa-solid fa-eraser"></i>&nbsp;Dar de baja
                         </a>
                       </td>

@@ -267,12 +267,112 @@ Funciones auxiliares que deben existir en el servicio/controlador nuevo:
   vinculacion activa del administrador a la empresa.
 - obtenerTrabajadorInvitable(empresaId, empleado_token): devuelve solo
   trabajadores activos de esa empresa.
-- correoUtilizable(correo): valida que el correo descifrado sea utilizable y
-  que el destinatario corresponda al dato controlado por la empresa.
+- correoUtilizable(correo): valida tipo, longitud, caracteres de control y
+  sintaxis del correo descifrado. No prueba que exista el buzon ni que pertenezca
+  al trabajador.
 - notificarInvitacion(destino, url, invitacionId): envia y registra resultado;
   no debe registrar token ni URL secreta en logs.
 - emitirSesionReloj(usuario, empresa): reutiliza UserEmpresaService y el
   mecanismo de large_token_access del login dedicado.
+
+Ejemplo para VHUM_RelojInvitacionesController:
+
+private function correoUtilizable(mixed $correo): bool
+{
+    if (!is_string($correo)) {
+        return false;
+    }
+
+    $correo = trim($correo);
+
+    if ($correo === '' || strlen($correo) > 254) {
+        return false;
+    }
+
+    // Evita caracteres de control, incluidos CR/LF que podrian alterar headers.
+    if (preg_match('/[\x00-\x1F\x7F]/', $correo) === 1) {
+        return false;
+    }
+
+    return filter_var($correo, FILTER_VALIDATE_EMAIL) !== false;
+}
+
+Uso:
+
+$destino = $JwtAuth->desencriptar($empleadoActual->correo);
+abort_if(
+    !$this->correoUtilizable($destino),
+    422,
+    'El trabajador no tiene un correo utilizable.'
+);
+
+Esta funcion solo valida formato. La entrega de la invitacion al correo
+registrado y la aceptacion del token prueban control de ese buzon, pero no
+demuestran por si solas que el dato de contacto pertenezca a la persona correcta.
+Si la politica requiere un contacto previamente verificado, agregar y consultar
+un indicador como correo_verificado_at, o completar una verificacion controlada
+antes de invitar. No usar una consulta DNS/MX como sustituto de esa verificacion.
+
+Ejemplo sin cola, con envio sincrono mediante el mailer configurado en Laravel:
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use RuntimeException;
+
+private function notificarInvitacion(
+    string $destino,
+    string $url,
+    int $invitacionId
+): void {
+    if (!$this->correoUtilizable($destino)) {
+        throw new RuntimeException('El destinatario de la invitacion no es utilizable.');
+    }
+
+    $pendiente = DB::table('vhum_reloj_invitaciones')
+        ->where('id', $invitacionId)
+        ->where('estado', 'PENDIENTE')
+        ->whereNull('sent_at')
+        ->where('expires_at', '>', now())
+        ->exists();
+
+    if (!$pendiente) {
+        throw new RuntimeException('La invitacion ya no esta pendiente o expiro.');
+    }
+
+    // Enviar primero; nunca marcar sent_at antes de que el mailer acepte el envio.
+    Mail::raw(
+        "Recibiste una invitacion para activar tu acceso al reloj checador.\n\n"
+        . "Abre este enlace desde tu telefono para continuar:\n{$url}\n\n"
+        . "El enlace es temporal y de un solo uso. Si no esperabas esta invitacion, "
+        . "puedes ignorar este mensaje.",
+        function ($message) use ($destino) {
+            $message->to($destino)
+                ->subject('Invitacion al reloj checador');
+        }
+    );
+
+    $actualizada = DB::table('vhum_reloj_invitaciones')
+        ->where('id', $invitacionId)
+        ->where('estado', 'PENDIENTE')
+        ->whereNull('sent_at')
+        ->update([
+            'sent_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+    if ($actualizada !== 1) {
+        throw new RuntimeException('No se pudo registrar el envio de la invitacion.');
+    }
+}
+
+No capturar ni ocultar aqui los errores del mailer: el controlador que llama
+esta funcion debe atraparlos, revocar la invitacion pendiente y devolver un error
+seguro. No incluir destino, URL ni token en logs. sent_at significa que el
+transporte de correo acepto el mensaje; no garantiza que haya llegado a Inbox.
+Configurar MAIL_MAILER, MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD,
+MAIL_ENCRYPTION, MAIL_FROM_ADDRESS y MAIL_FROM_NAME en el entorno, no en el
+codigo. Si se usa cola, mover el envio y el marcado de sent_at a un Job y marcarlo
+solo despues del envio exitoso del Job.
 
 5. VINCULO ENTRE EL TRABAJADOR Y SU USUARIO
 -------------------------------------------
@@ -360,6 +460,65 @@ E. Integridad
    - No usar cascade delete que borre marcaciones o auditoria al dar de baja un
      trabajador.
 
+SQL DE REFERENCIA PARA MYSQL
+----------------------------
+Crear estas dos tablas nuevas; no recrear las tablas de asistencia. Los IDs se
+declaran BIGINT UNSIGNED como en las migraciones nuevas del reloj. No se agregan
+FKs a las tablas heredadas porque antes hay que confirmar con SHOW CREATE TABLE
+que sus tipos, motor y claves sean compatibles.
+
+CREATE TABLE `vhum_reloj_invitaciones` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `empresa` BIGINT UNSIGNED NOT NULL,
+    `empleado_id` BIGINT UNSIGNED NOT NULL,
+    `invitado_por` BIGINT UNSIGNED NOT NULL,
+    `usuario_id` BIGINT UNSIGNED NULL,
+    `token_hash` CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    `canal` VARCHAR(16) NOT NULL DEFAULT 'EMAIL',
+    `estado` VARCHAR(24) NOT NULL DEFAULT 'PENDIENTE',
+    `expires_at` DATETIME NOT NULL,
+    `sent_at` DATETIME NULL,
+    `accepted_at` DATETIME NULL,
+    `revoked_at` DATETIME NULL,
+    `created_at` TIMESTAMP NULL DEFAULT NULL,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `vhum_reloj_inv_token_uq` (`token_hash`),
+    KEY `vhum_reloj_inv_emp_trab_estado_idx` (`empresa`, `empleado_id`, `estado`),
+    KEY `vhum_reloj_inv_usuario_idx` (`usuario_id`),
+    KEY `vhum_reloj_inv_expira_idx` (`estado`, `expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `vhum_reloj_passkeys` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `usuario_id` BIGINT UNSIGNED NOT NULL,
+    `credential_id` TEXT NOT NULL,
+    `credential_id_hash` CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    `public_key` LONGTEXT NOT NULL,
+    `sign_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    `transports` JSON NULL,
+    `nombre_dispositivo` VARCHAR(120) NULL,
+    `created_at` TIMESTAMP NULL DEFAULT NULL,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    `last_used_at` DATETIME NULL,
+    `revoked_at` DATETIME NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `vhum_reloj_passkey_cred_uq` (`credential_id_hash`),
+    KEY `vhum_reloj_passkey_usuario_activa_idx` (`usuario_id`, `revoked_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+`token_hash` y `credential_id_hash` almacenan SHA-256 hexadecimal (64
+caracteres); nunca guardar el token original de invitacion. Para buscar una
+passkey, calcular el hash del credential ID recibido y consultar por
+credential_id_hash. La clave publica no es secreta; nunca guardar la clave
+privada ni datos biometricos.
+
+Los challenges y grants de registro/login deben expirar y consumirse una sola
+vez. Preferir Redis/cache con TTL. Si el proyecto no tiene cache persistente y
+se decide crear una tabla para ellos, disenar esa tabla despues de decidir el
+flujo de expiracion y consumo; no convertir los challenges en registros
+permanentes de passkey.
+
 7. RUTAS A AGREGAR EN routes/api.php
 ------------------------------------
 El proyecto utiliza rutas bajo el prefijo api de Laravel. Las rutas existentes
@@ -428,6 +587,112 @@ No usar solo el rol visual del Angular como control de acceso.
 No consumir una invitacion mediante GET. Los escaneres de correo pueden abrir
 enlaces automaticamente. GET puede mostrar la pagina de activacion, pero el
 trabajador debe confirmar y Angular debe enviar el token por POST.
+
+SERVICIO DE PERMISOS PARA LA INVITACION
+---------------------------------------
+El backend de referencia ya maneja permisos de modulo con estas tablas:
+- teci_usuarios_acceso_modulos: privilegios por usuario, empresa y menu.
+- teci_usuarios_catalogo_modulos_acceso: catalogo de menus/modulos.
+- main_empresa_usuario: vinculacion activa del usuario con la empresa.
+- main_empresas: estado activo de la empresa.
+
+Ejemplo para app/Services/PermisosService.php. El servicio falla cerrado:
+si no existe la configuracion o la vinculacion activa, devuelve false. El
+nombre de la accion se convierte a una columna mediante una lista permitida;
+no se debe usar una columna recibida directamente del request.
+
+<?php
+
+namespace App\Services;
+
+use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
+
+class PermisosService
+{
+    private const COLUMNAS_PRIVILEGIO = [
+        'acceso' => 'privilegio_acceso',
+        'crear' => 'privilegio_crear',
+        'editar' => 'privilegio_editar',
+        'consultar' => 'privilegio_consulta',
+        'cancelar' => 'privilegio_cancelar',
+        'eliminar' => 'privilegio_elimina',
+        'ver_documentos' => 'privilegio_ver_docs',
+    ];
+
+    public function puede(
+        int $usuarioId,
+        int $empresaId,
+        string $tokenModulo,
+        string $accion
+    ): bool {
+        if ($usuarioId <= 0 || $empresaId <= 0 || $tokenModulo === '') {
+            throw new InvalidArgumentException('Usuario, empresa o modulo no valido.');
+        }
+
+        $columna = self::COLUMNAS_PRIVILEGIO[$accion] ?? null;
+        if ($columna === null) {
+            throw new InvalidArgumentException('Accion de permiso no reconocida.');
+        }
+
+        return DB::table('teci_usuarios_acceso_modulos AS conf')
+            ->join(
+                'teci_usuarios_catalogo_modulos_acceso AS menu',
+                'conf.menu',
+                '=',
+                'menu.id'
+            )
+            ->join('main_empresas AS empresa', 'conf.empresa', '=', 'empresa.id')
+            ->join('main_empresa_usuario AS vinculo', function ($join) {
+                $join->on('vinculo.empresa', '=', 'conf.empresa')
+                    ->on('vinculo.usuario', '=', 'conf.usuario')
+                    ->where('vinculo.vinculacion_estado', true);
+            })
+            ->where('conf.usuario', $usuarioId)
+            ->where('conf.empresa', $empresaId)
+            ->where('menu.token_modulo_acceso', $tokenModulo)
+            ->where('empresa.status_empresa', true)
+            ->where('conf.privilegio_acceso', true)
+            ->where('conf.' . $columna, true)
+            ->exists();
+    }
+}
+
+Inyeccion y uso desde VHUM_RelojInvitacionesController:
+
+use App\Services\PermisosService;
+
+public function __construct(
+    private PermisosService $permisosService
+) {}
+
+private function autorizarInvitacion(object $usuario, int $empresaId): void
+{
+    $puedeInvitar = $this->permisosService->puede(
+        (int) $usuario->id,
+        $empresaId,
+        (string) config('modulos.tokens.valor_humano'),
+        'crear'
+    );
+
+    abort_unless(
+        $puedeInvitar,
+        403,
+        'No tienes permiso para invitar trabajadores al reloj checador.'
+    );
+}
+
+En el controlador, se llama con el usuario resuelto desde user_auth y el ID de
+empresa obtenido del contexto autenticado:
+
+$this->autorizarInvitacion($usuarioDb, (int) $empresaDb->id);
+
+IMPORTANTE: el permiso 'crear' de Valor Humano es a nivel de modulo; no es un
+permiso exclusivo de invitaciones. Con este ejemplo, cualquier usuario con
+acceso y privilegio de creacion en Valor Humano podra invitar. Si la politica
+requiere que solo administradores de reloj inviten, agrega un permiso especifico
+para esa operacion o una regla de rol adicional del lado del servidor. No
+reutilices el rol visual de Angular como autorizacion.
 
 8. CODIGO DE REFERENCIA PARA CREAR INVITACION
 ---------------------------------------------
