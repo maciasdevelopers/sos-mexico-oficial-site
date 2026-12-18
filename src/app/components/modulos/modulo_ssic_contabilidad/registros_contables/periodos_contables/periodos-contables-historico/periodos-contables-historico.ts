@@ -5,6 +5,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/shared/c
 import { TranslateService } from '@ngx-translate/core';
 import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import { PeriodContabService } from '../../../../../../servicios/modulo_ssic_contabilidad/period-contab-service';
+import Swal from "sweetalert2";
 
 @Component({
   selector: 'cont_periodos_contables_historico',
@@ -40,11 +41,14 @@ import { PeriodContabService } from '../../../../../../servicios/modulo_ssic_con
 })
 export class PeriodosContablesHistorico implements OnInit{
   contWindowRegistroPeriodoCont:boolean = false;
-  contWindowPeriodoContDesglose:boolean = false;
 
   listaPeriodosContables:any = [];
   indicador_contabl_periodos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoPerContables: Date[] | undefined;
+
+  contWindowPeriodoContDesglose:boolean = false;
+  periodoContDesgloseToken:string = "";
+  periodoContDesgloseFolio:string = "";
   
   private destruir$ = new Subject<void>();
 
@@ -116,6 +120,237 @@ export class PeriodosContablesHistorico implements OnInit{
         this.listaPeriodosContables = [];
       }
     });
+  }
+
+  verDesglosePeriodo(periodoContable:any){
+    this.contWindowPeriodoContDesglose = true;
+    this.periodoContDesgloseToken = periodoContable.token_periodo;
+    this.periodoContDesgloseFolio = periodoContable.folio_periodo_contable;
+  }
+
+  bloquearPeriodoContable(periodo_contable:any){//periodo_contable.token_periodo
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.per_cont_serv.periodoContableBloquear(periodo_contable.token_periodo).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+              this.relInterna.mensajePeriodContableRegistro("periodo_contable_registrado");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+  cerrarPeriodoContable(periodo_contable:any){//periodo_contable.token_periodo
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.per_cont_serv.periodoContableCerrar(periodo_contable.token_periodo).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+              this.relInterna.mensajePeriodContableRegistro("periodo_contable_registrado");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+  abrirPeriodoContable(periodo_contable:any){//periodo_contable.token_periodo
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.per_cont_serv.periodoContableAbrir(periodo_contable.token_periodo).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+              this.relInterna.mensajePeriodContableRegistro("periodo_contable_registrado");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+  reabrirPeriodoContable(periodo_contable:any){//periodo_contable.token_periodo
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.per_cont_serv.periodoContableReabrir(periodo_contable.token_periodo).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+              this.relInterna.mensajePeriodContableRegistro("periodo_contable_registrado");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+  deletePeriodoContable(periodo_contable_token:string){
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_delete"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_delete"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.per_cont_serv.periodoContableEnviarAPapelera(periodo_contable_token).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+              this.relInterna.mensajePeriodContableRegistro("periodo_contable_registrado");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
   }
 
   ngOnDestroy() {

@@ -14,5 +14,6 @@ input, select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px so
 .button-link { background: transparent; color: #51677f; }
 .notice { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; }
 .notice-error { background: #fff0ef; color: #a52e27; }
+.passkey-note { margin: 0; color: #6b7b8f; font-size: .86rem; line-height: 1.5; text-align: center; }
 .privacy-note { margin: 22px 0 0; color: #8290a0; font-size: .78rem; line-height: 1.5; text-align: center; }
 @media (max-width: 480px) { .login-card { padding: 28px 22px; } }

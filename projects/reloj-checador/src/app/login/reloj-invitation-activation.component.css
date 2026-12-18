@@ -1,0 +1,18 @@
+:host { display: block; min-height: 100vh; }
+.activation-page { display: grid; min-height: 100vh; place-items: center; padding: 28px 16px; background: radial-gradient(circle at top left, #e1f3ed, transparent 38%), #f2f5f8; }
+.activation-card { width: min(100%, 470px); padding: 38px; border: 1px solid #e1e9ed; border-radius: 20px; background: #fff; box-shadow: 0 20px 60px #123c2d12; }
+.brand-mark { display: grid; width: 52px; height: 52px; place-items: center; margin-bottom: 24px; border-radius: 15px; background: #147d64; color: #fff; font-size: 1.1rem; font-weight: 850; letter-spacing: -.06em; }
+.eyebrow { margin-bottom: 8px; color: #55708f; font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+h1 { margin: 0; color: #172436; font-size: 2rem; letter-spacing: -.04em; }
+.message { color: #6b7b8f; line-height: 1.55; }
+dl { display: grid; grid-template-columns: 1fr; gap: 5px; margin: 22px 0; }
+dt { color: #8290a0; font-size: .78rem; font-weight: 700; }
+dd { margin: 0 0 10px; color: #172436; font-weight: 700; }
+.button { width: 100%; min-height: 44px; margin-top: 8px; padding: 10px 16px; border: 0; border-radius: 9px; font: inherit; font-weight: 750; cursor: pointer; }
+.button:disabled { cursor: not-allowed; opacity: .55; }
+.button-primary { background: #147d64; color: #fff; }
+.notice { padding: 12px 14px; border-radius: 10px; line-height: 1.5; }
+.notice-error { background: #fff0ef; color: #a52e27; }
+.notice-success { background: #e9f7f1; color: #147d64; }
+.back-link { display: block; margin-top: 20px; color: #51677f; font-size: .86rem; text-align: center; text-decoration: none; }
+@media (max-width: 480px) { .activation-card { padding: 28px 22px; } }

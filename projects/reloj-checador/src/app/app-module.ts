@@ -5,7 +5,8 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
-import { AsistenciaDashboardComponent } from './asistencia-dashboard/asistencia-dashboard.component';
+import { RelojLayoutComponent } from './layout/reloj-layout.component';
+import { RelojInvitationActivationComponent } from './login/reloj-invitation-activation.component';
 import { RelojLoginComponent } from './login/reloj-login.component';
 import { RelojAuthInterceptor } from './reloj-auth.interceptor';
 import { RelojApiConfigService } from './reloj-api-config.service';
@@ -17,8 +18,9 @@ export function initializeRelojApiConfig(config: RelojApiConfigService): () => P
 @NgModule({
   declarations: [
     App,
-    AsistenciaDashboardComponent,
-    RelojLoginComponent
+    RelojLayoutComponent,
+    RelojLoginComponent,
+    RelojInvitationActivationComponent
   ],
   imports: [
     BrowserModule,

@@ -3,24 +3,44 @@
     <div class="brand-mark" aria-hidden="true">SOS</div>
     <p class="eyebrow">SISTEMAS SOS-MÉXICO</p>
     <h1>Reloj checador</h1>
-    <p class="intro">Accede con tu usuario habitual del sistema.</p>
+    <p class="intro">Accede de forma segura desde tu teléfono.</p>
 
     <p *ngIf="error" class="notice notice-error" role="alert">{{ error }}</p>
 
-    <form *ngIf="!empresas.length" (ngSubmit)="iniciarSesion()" #loginForm="ngForm">
-      <label for="codigoAcceso">Código de acceso o correo</label>
-      <input id="codigoAcceso" name="codigoAcceso" [(ngModel)]="codigoAcceso"
-        autocomplete="username" required>
-
-      <label for="contrasena">Contraseña</label>
-      <input id="contrasena" name="contrasena" type="password" [(ngModel)]="contrasena"
-        autocomplete="current-password" required>
-
-      <button class="button button-primary" type="submit"
-        [disabled]="!loginForm.valid || cargando">
-        {{ cargando ? 'Validando…' : 'Iniciar sesión' }}
+    <ng-container *ngIf="!empresas.length">
+      <button *ngIf="passkeyDisponible" class="button button-primary" type="button"
+        (click)="iniciarConPasskey()" [disabled]="cargando">
+        {{ cargando ? 'Esperando autenticación…' : 'Iniciar con passkey' }}
       </button>
-    </form>
+      <p *ngIf="passkeyDisponible" class="passkey-note">
+        Confirma con la huella, el rostro o el bloqueo de pantalla de tu teléfono.
+      </p>
+      <p *ngIf="passkeyAviso" class="passkey-note">{{ passkeyAviso }}</p>
+
+      <button *ngIf="passkeyDisponible && !mostrarLoginTradicional"
+        class="button button-link" type="button" (click)="mostrarLoginTradicional = true">
+        Usar usuario y contraseña
+      </button>
+
+      <form *ngIf="mostrarLoginTradicional" (ngSubmit)="iniciarSesion()" #loginForm="ngForm">
+        <label for="codigoAcceso">Código de acceso o correo</label>
+        <input id="codigoAcceso" name="codigoAcceso" [(ngModel)]="codigoAcceso"
+          autocomplete="username" required>
+
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" name="contrasena" type="password" [(ngModel)]="contrasena"
+          autocomplete="current-password" required>
+
+        <button class="button button-primary" type="submit"
+          [disabled]="!loginForm.valid || cargando">
+          {{ cargando ? 'Validando…' : 'Iniciar con usuario y contraseña' }}
+        </button>
+        <button *ngIf="passkeyDisponible" class="button button-link" type="button"
+          (click)="mostrarLoginTradicional = false">
+          Volver a passkey
+        </button>
+      </form>
+    </ng-container>
 
     <form *ngIf="empresas.length" (ngSubmit)="seleccionarEmpresa()" #empresaForm="ngForm">
       <label for="empresa">Empresa</label>
@@ -39,6 +59,8 @@
       </button>
     </form>
 
-    <p class="privacy-note">Tu sesión se valida con los servicios de autenticación de SOS-México.</p>
+    <p class="privacy-note">
+      La passkey se confirma en el teléfono. La aplicación no recibe ni almacena tu huella o PIN.
+    </p>
   </section>
 </main>

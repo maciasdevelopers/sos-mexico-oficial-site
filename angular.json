@@ -311,6 +311,7 @@
             "allowedCommonJsDependencies": [
               "crypto-js"
             ],
+            "baseHref": "./",
             "browser": "projects/reloj-checador/src/main.ts",
             "polyfills": [
               "zone.js"
@@ -323,6 +324,7 @@
               }
             ],
             "styles": [
+              "projects/reloj-checador/src/reloj-checador.css",
               "projects/reloj-checador/src/styles.css"
             ]
           },
@@ -383,6 +385,7 @@
               }
             ],
             "styles": [
+              "projects/reloj-checador/src/reloj-checador.css",
               "projects/reloj-checador/src/styles.css"
             ]
           }

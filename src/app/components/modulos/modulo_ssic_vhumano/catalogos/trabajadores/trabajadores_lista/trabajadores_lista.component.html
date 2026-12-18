@@ -155,16 +155,11 @@
                   <ng-template #header>
                     <tr>
                       <th class="ultimo"></th>
-                      <th pResizableColumn pSortableColumn="folio_empleado">folio&nbsp;<p-sortIcon
-                          field="folio_empleado" /></th>
-                      <th pResizableColumn pSortableColumn="paterno">{{'surname' | translate}}&nbsp;<p-sortIcon
-                          field="paterno" /></th>
-                      <th pResizableColumn pSortableColumn="materno">{{'maternal_surname' | translate}}&nbsp;<p-sortIcon
-                          field="materno" /></th>
-                      <th pResizableColumn pSortableColumn="nombres">{{'personal_name' | translate}}&nbsp;<p-sortIcon
-                          field="nombres" /></th>
-                      <th pResizableColumn pSortableColumn="rfc">{{'rfc_company' | translate}}&nbsp;<p-sortIcon
-                          field="rfc" /></th>
+                      <th pResizableColumn pSortableColumn="folio_empleado">folio&nbsp;<p-sortIcon field="folio_empleado" /></th>
+                      <th pResizableColumn pSortableColumn="paterno">{{'surname' | translate}}&nbsp;<p-sortIcon field="paterno" /></th>
+                      <th pResizableColumn pSortableColumn="materno">{{'maternal_surname' | translate}}&nbsp;<p-sortIcon field="materno" /></th>
+                      <th pResizableColumn pSortableColumn="nombres">{{'personal_name' | translate}}&nbsp;<p-sortIcon field="nombres" /></th>
+                      <th pResizableColumn pSortableColumn="rfc">{{'rfc_company' | translate}}&nbsp;<p-sortIcon field="rfc" /></th>
                       <th pResizableColumn pSortableColumn="curp">curp&nbsp;<p-sortIcon field="curp" /></th>
                       <th class="ultimo"></th>
                       <th class="ultimo"></th>
@@ -183,6 +178,16 @@
                       <td class="name">{{actWork.nombres}}</td>
                       <td class="name">{{actWork.rfc}}</td>
                       <td class="name">{{actWork.curp}}</td>
+                      <td class="ultimo">
+                        
+                        <a class="btn btn_extend text-bg-danger rounded-3"
+                          [ngClass]="!actWork.puede_eliminar ? 'disabled' : ''"
+                          [attr.disabled]="!actWork.puede_eliminar ? true : null"
+                          [attr.aria-disabled]="!actWork.puede_eliminar ? true : null"
+                          (click)="actWork.puede_eliminar && invitarTrabajadorRelojChecador(actWork.token_empleado_vhum);">
+                          <i class="fa-solid fa-eraser"></i>&nbsp;Dar de baja
+                        </a>
+                      </td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"
                           [ngClass]="!actWork.puede_eliminar ? 'disabled' : ''"

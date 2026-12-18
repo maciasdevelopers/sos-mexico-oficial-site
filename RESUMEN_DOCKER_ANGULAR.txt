@@ -123,3 +123,15 @@ BACKEND Y NOTAS
 - La compilacion de las tres aplicaciones puede consumir memoria. En un equipo
   de 2 GB de RAM, conviene compilar en una computadora mas potente o entorno
   remoto.
+
+
+los cambios de docker se cargan aún sin iniciar angular desde docker?
+
+1:35 p.m.
+
+
+No. Los cambios se guardan en tus archivos, pero Docker no actualiza la aplicación mientras el contenedor de desarrollo está detenido.
+
+Si usas ng serve desde VS Code, los cambios se actualizan en ese servidor local.
+Para verlos en Docker en vivo, inicia docker compose -f compose.dev.yaml up y deja el contenedor activo.
+Si ejecutas la versión de producción, debes reconstruirla tras los cambios: docker compose up --build -d.

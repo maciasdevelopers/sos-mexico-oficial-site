@@ -21,16 +21,6 @@ export class EmpleadosService {
     this.url = global.urlApi;
   }
 
-  catalogoAreasEmp(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'lista_areas_sos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
   catalogoGeneralTrabajadores(): Observable<any>{
     return this.httpcliente.post(this.url+'valor_humano_catalogo_general_trabajadores',null)
     .pipe(catchError(this.handlerError));
@@ -42,119 +32,78 @@ export class EmpleadosService {
     .pipe(catchError(this.handlerError));
   }
 
+  invitarTrabajadorRelojChecador(token_empleado_vhum:any):Observable<any>{
+    let data = {"empleado_token":token_empleado_vhum,"canal":"EMAIL"};
+    return this.httpcliente.post(this.url+'valor_humano_catalogos_trabajador_invitacion_enviar',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   valorHumanoTrabajadoresDetalle(token_empleado_vhum:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_trabajadores_detalle',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_empleado_vhum":token_empleado_vhum};
+    return this.httpcliente.post(this.url+'valor_humano_trabajadores_detalle',data)
+    .pipe(catchError(this.handlerError));
   }
 
   altaTrabajador(token_empleado_vhum:any):Observable<any>{
-    let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    //console.log(cuenta);
-    let parametros = 'json='+encodeURIComponent(cuenta);
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    return this.httpcliente.post(this.url+'valor_humano_catalogos_alta_trabajador',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_empleado_vhum":token_empleado_vhum};
+    return this.httpcliente.post(this.url+'valor_humano_catalogos_alta_trabajador',data)
+    .pipe(catchError(this.handlerError));
   }
 
   bajaTrabajador(token_empleado_vhum:any,baja_motivo:any,fecha_contabilizacion:any):Observable<any>{
-    let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum,"baja_motivo":baja_motivo,"fecha_contabilizacion":fecha_contabilizacion});
-    //console.log(cuenta);
-    let parametros = 'json='+encodeURIComponent(cuenta);
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    return this.httpcliente.post(this.url+'valor_humano_catalogos_baja_trabajador',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_empleado_vhum":token_empleado_vhum,"baja_motivo":baja_motivo,"fecha_contabilizacion":fecha_contabilizacion};
+    return this.httpcliente.post(this.url+'valor_humano_catalogos_baja_trabajador',data)
+    .pipe(catchError(this.handlerError));
+    
   }
 
   catalogoTrabajadoresActivos(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_activos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_activos',null)
+    .pipe(catchError(this.handlerError));
   }
 
   catalogoTrabajadoresInactivos(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_inactivos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_inactivos',null)
+    .pipe(catchError(this.handlerError));
   }
 
   catalogoTrabajadoresEliminados(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_eliminados',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_eliminados',null)
+    .pipe(catchError(this.handlerError));
   }
 
   valorHumanoTrabajadorEliminar(token_empleado_vhum:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_trabajadores_eliminar',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_empleado_vhum":token_empleado_vhum};
+    return this.httpcliente.post(this.url+'valor_humano_trabajadores_eliminar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   valorHumanoTrabajadorRestaurar(token_empleado_vhum:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_trabajadores_restaurar',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_empleado_vhum":token_empleado_vhum};
+    return this.httpcliente.post(this.url+'valor_humano_trabajadores_restaurar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   valorHumanoTrabajadorDeletePermanente(token_empleado_vhum:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_trabajadores_eliminacion_permanente',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_empleado_vhum":token_empleado_vhum};
+    return this.httpcliente.post(this.url+'valor_humano_trabajadores_eliminacion_permanente',data)
+    .pipe(catchError(this.handlerError));
   }
 
   valorHumanoTrabajadoresInfoNominas(token_empleado_vhum:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_empleado_vhum":token_empleado_vhum});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_trabajadores_info_para_nominas',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_empleado_vhum":token_empleado_vhum};
+    return this.httpcliente.post(this.url+'valor_humano_trabajadores_info_para_nominas',data)
+    .pipe(catchError(this.handlerError));
   }
 
   valorHumanoTrabajadoresInfoNominasByNSS(trabajador_nss:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"trabajador_nss":trabajador_nss});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_trabajadores_info_para_nominas_by_nss',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"trabajador_nss":trabajador_nss};
+    return this.httpcliente.post(this.url+'valor_humano_trabajadores_info_para_nominas_by_nss',data)
+    .pipe(catchError(this.handlerError));
   }
 
   actualizarTrabajador(trabajador:trabajadoresModelo,salario_diario:string,salario_integrado:string,entra_en_vigor:string,observacion:string,token_empleado_vhum:any):Observable<any>{
-    let cuenta = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "token_empleado_vhum":token_empleado_vhum,
       "apePaterno":trabajador.apePaterno,
       "apeMaterno":trabajador.apeMaterno,
@@ -207,38 +156,24 @@ export class EmpleadosService {
       "salario_integrado":salario_integrado,
       "entra_en_vigor":entra_en_vigor,
       "observacion":observacion
-    });
-    //console.log(cuenta);
-    let parametros = 'json='+encodeURIComponent(cuenta);
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    return this.httpcliente.post(this.url+'valor_humano_catalogos_actualizatrabajador',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    };
+    return this.httpcliente.post(this.url+'valor_humano_catalogos_actualizatrabajador',data)
+    .pipe(catchError(this.handlerError));
   }
 
   listaResponsables(token_establecimiento:string): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_establecimiento":token_establecimiento});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'inventarios_catalogos_establecimientoresponsables',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_establecimiento":token_establecimiento};
+    return this.httpcliente.post(this.url+'inventarios_catalogos_establecimientoresponsables',data)
+    .pipe(catchError(this.handlerError));
   }
 
   listaResponsablesMonedero(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'listapersgeneral',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'listapersgeneral',null)
+    .pipe(catchError(this.handlerError));
   }
 
   registroTrabajador(trabajador:trabajadoresModelo):Observable<any>{
-    let cuenta = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let dataTrabajador = {
       "apePaterno":trabajador.apePaterno,
       "apeMaterno":trabajador.apeMaterno,
       "nombres":trabajador.nombres,
@@ -284,11 +219,8 @@ export class EmpleadosService {
       "turno":trabajador.turno,
       "nomina_salario_diario":trabajador.nomina_salario_diario,
       "nomina_salario_integrado":trabajador.nomina_salario_integrado,
-    });
-    //console.log(cuenta);
-    let parametros = 'json='+encodeURIComponent(cuenta);
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    return this.httpcliente.post(this.url+'valor_humano_catalogos_registratrabajador',parametros, {headers: headers}).pipe(
+    };
+    return this.httpcliente.post(this.url+'valor_humano_catalogos_registratrabajador',dataTrabajador).pipe(
       catchError(this.handlerError)
     );
   }

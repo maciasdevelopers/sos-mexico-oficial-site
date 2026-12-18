@@ -74,7 +74,6 @@ export class RegistroUsuarios implements OnInit{
 
   ngOnInit(): void {
     this.listando_catalogo_general_emp();
-    //this.catalogoAreasEmp();
     //this.listando_catalogo_de_usuarios();
   }
 

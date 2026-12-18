@@ -1,0 +1,855 @@
+RELOJ CHECADOR: FUNCIONES EXISTENTES, INVITACION Y PASSKEYS
+==========================================================
+
+Actualizado: 17/12/2026
+
+Este archivo es una guia de implementacion para el backend Laravel de
+referencia. No contiene cambios ejecutables en Laravel. Antes de crear
+migraciones o rutas, validar el esquema y los permisos de la base de datos real.
+
+FUENTES REVISADAS
+-----------------
+- app/Http/Controllers/VHUM_TrabajadoresController.php
+- app/Http/Controllers/VHUM_RelojChecadorController.php
+- app/Http/Controllers/VHUM_RelojChecadorLoginController.php
+- app/Services/RelojChecadorService.php
+- routes/api.php
+- database/migrations/2026_11_29_040000_create_vhum_reloj_checador_tables.php
+
+RESUMEN DE LA DECISION
+----------------------
+El backend de referencia YA contiene:
+1. Registro y administracion de trabajadores en
+   vhum_empleados_catalogo.
+2. Un inicio de sesion del reloj con codigo y contrasena en
+   VHUM_RelojChecadorLoginController::login.
+3. Las funciones principales de asistencia, horarios, reportes, incidencias y
+   solicitudes en VHUM_RelojChecadorController.
+4. Las tablas de marcaciones, jornadas, asignaciones e incidencias.
+
+Lo que falta para acceso con passkey es el proceso de invitacion, vinculacion
+segura del usuario con el trabajador, registro y revocacion de passkeys, y los
+endpoints WebAuthn. La app Angular del reloj todavia usa
+usuario_login_main; no esta conectada al login dedicado de reloj ni a passkeys.
+
+No se deben duplicar las funciones de asistencia que ya existen. El trabajo
+nuevo debe integrarse con los controladores y relaciones que se describen aqui.
+
+1. MODELO REAL DE TRABAJADOR, USUARIO Y EMPRESA
+-----------------------------------------------
+La relacion usada por el login dedicado y por el controlador nuevo del reloj es:
+
+- vhum_empleados_catalogo.id: ID interno del registro del trabajador.
+- vhum_empleados_catalogo.empleado_token: identificador opaco que la app
+  principal ya recibe como token_empleado_vhum.
+- vhum_empleados_catalogo.empleado_empresa: ID de main_empresas.id.
+- vhum_empleados_catalogo.empleado_name: ID de la persona en sos_personas.
+- vhum_empleados_catalogo.status: el registro debe estar activo.
+- vhum_empleados_catalogo.causa_baja: debe ser false para permitir acceso.
+- vhum_empleados_catalogo.correo y telefono_numero: datos guardados cifrados
+  por el codigo actual; solo el servidor debe descifrarlos cuando sea necesario.
+- teci_usuarios_catalogo.empleado: ID de vhum_empleados_catalogo.id asociado al
+  usuario que inicia sesion.
+- teci_usuarios_catalogo.login_permission: el login dedicado exige que sea true.
+- main_empresa_usuario: relaciona un usuario con una empresa y debe tener
+  vinculacion_estado = true.
+- main_empresas.empresa_token se usa para seleccionar la empresa; la empresa
+  tambien debe tener status_empresa = true.
+
+La comprobacion de acceso debe coincidir con
+VHUM_RelojChecadorLoginController::login y
+VHUM_RelojChecadorController::contexto: usuario.empleado apunta al trabajador,
+el trabajador pertenece a la empresa seleccionada, esta activo y no tiene baja,
+y existe una vinculacion activa usuario-empresa.
+
+registraTrabajador() crea vhum_empleados_catalogo y guarda empleado_empresa,
+empleado_name, empleado_token, correo, telefono_numero y status. En el codigo
+revisado no establece teci_usuarios_catalogo.empleado. Por tanto, registrar al
+trabajador no crea automaticamente su cuenta de acceso al reloj.
+
+No confundir:
+- main_empresa_usuario: relaciona USUARIO con EMPRESA; no identifica por si
+  sola a que trabajador corresponde.
+- teci_usuarios_catalogo.empleado: relaciona USUARIO con TRABAJADOR.
+- empleado_token: token opaco del trabajador; no es un usuario ni una clave.
+
+VHUM_TrabajadoresController::generaPassCodeUserPersonalSOS usa relaciones
+heredadas con empresapersonal y no debe usarse como vinculo de empleado para el
+nuevo reloj. La ruta genera_credenciales_acceso_usuario llama a una funcion
+homonima de MAIN_UsuarioController y solo asigna codigo/contrasena a un usuario
+ya vinculado a empresa; no crea teci_usuarios_catalogo.empleado ni una
+invitacion. Las tablas personal, empresapersonal y asistencias pertenecen a
+flujos anteriores; no asumir que son el esquema nuevo de VHUM.
+
+2. LOGIN EXISTENTE Y DIFERENCIA CON ANGULAR
+-------------------------------------------
+Existe la ruta publica con limite de intentos:
+
+POST /api/vhum_reloj_checador/login
+Controlador: VHUM_RelojChecadorLoginController::login
+Body:
+{
+  "empresa_token": "...",
+  "codigo_acceso": "...",
+  "contrasena": "..."
+}
+
+El metodo actual:
+- busca acceso_codigo o acceso_email junto con acceso_password;
+- exige login_permission;
+- valida que la empresa este activa;
+- valida teci_usuarios_catalogo.empleado y que ese trabajador pertenezca a
+  empresa_token, tenga status=true y causa_baja=false;
+- valida la relacion activa en main_empresa_usuario;
+- crea el contexto de empresa con UserEmpresaService;
+- registra la sesion y devuelve large_token_access con expiracion de 1800 s.
+
+La ruta esta en el grupo de api.php que omite autenticacion previa y usa
+throttle:10,1. El metodo tambien tiene un RateLimiter propio.
+
+La app Angular del reloj actualmente llama a usuario_login_main y luego carga
+empresas para seleccionarlas. Eso NO coincide con el endpoint anterior, que
+requiere empresa_token desde el primer login. Al integrar este endpoint o
+passkeys, adaptar RelojAuthService y RelojLoginComponent; no basta con agregar
+un boton visual.
+
+El codigo de referencia compara acceso_password con un valor generado mediante
+encriptarAccessClaves. Esa es la convencion heredada para el login actual; no es
+un protocolo passkey ni sustituye la verificacion de WebAuthn. No copiar esa
+logica para guardar claves publicas, challenges o claves privadas.
+
+3. FUNCIONES DE ASISTENCIA YA IMPLEMENTADAS
+-------------------------------------------
+routes/api.php ya registra estas rutas bajo el middleware de usuario y empresa:
+
+GET    /api/vhum_reloj_checador/estado
+POST   /api/vhum_reloj_checador/marcar
+GET    /api/vhum_reloj_checador/historial
+GET    /api/vhum_reloj_checador/empleados
+GET    /api/vhum_reloj_checador/jornadas
+POST   /api/vhum_reloj_checador/jornadas
+POST   /api/vhum_reloj_checador/asignaciones
+GET    /api/vhum_reloj_checador/reporte
+GET    /api/vhum_reloj_checador/solicitudes
+POST   /api/vhum_reloj_checador/solicitudes
+POST   /api/vhum_reloj_checador/solicitudes/{id}/cancelar
+GET    /api/vhum_reloj_checador/solicitudes/gestion
+POST   /api/vhum_reloj_checador/solicitudes/{id}/resolver
+POST   /api/vhum_reloj_checador/incidencias/{id}/justificar
+POST   /api/vhum_reloj_checador/incidencias/{id}/resolver
+
+Estas rutas llaman a los metodos de VHUM_RelojChecadorController:
+- estado(): siguiente marcacion, horario, zona y registros del dia.
+- marcar(): registra el evento siguiente, usa request_token UUID idempotente y
+  crea incidencias de retardo o salida anticipada cuando corresponde.
+- historial(): consulta el historial del trabajador autenticado, maximo 90 dias.
+- justificarPropiaIncidencia(): permite al trabajador justificar una incidencia
+  propia pendiente.
+- empleados(): lista trabajadores activos para administradores.
+- jornadas() y crearJornada(): consulta y crea horarios con sus dias.
+- asignarJornada(): asigna un horario con fechas de vigencia.
+- reporte(): arma el resumen de asistencias, faltas, permisos e incidencias.
+- solicitudesPropias() y crearSolicitud(): administra las solicitudes propias.
+- cancelarSolicitud(): permite cancelar solicitudes propias pendientes.
+- solicitudesGestion() y resolverSolicitud(): consulta y autoriza solicitudes.
+- justificarIncidencia(): resuelve incidencias con permiso de gestion.
+- contexto(): deriva el usuario y empresa autenticados, y si es necesario
+  encuentra el trabajador activo vinculado.
+- exigirGestion(): restringe operaciones administrativas a perfiles autorizados.
+
+Tablas de asistencia que aparecen en la migracion revisada:
+- vhum_asistencia_jornadas
+- vhum_asistencia_jornada_dias
+- vhum_asistencia_asignaciones
+- vhum_asistencia_marcaciones
+- vhum_asistencia_incidencias
+
+El controlador tambien consulta vhum_asistencia_solicitudes. La migracion
+2026_11_29_050000_create_vhum_asistencia_solicitudes_table.php crea esa tabla.
+Revisar y ejecutar ambas migraciones en orden en el entorno destino antes de
+habilitar las rutas de solicitudes.
+
+Las rutas antiguas valor_humano_checador_entrada_personal,
+valor_humano_checador_salida_personal y checador_personal llaman a metodos
+legacy de VHUM_TrabajadoresController y usan tablas anteriores. No conectarlas
+al Angular nuevo, que espera vhum_reloj_checador/*.
+
+4. INVITACION: CAMBIOS NUEVOS
+-----------------------------
+El administrador inicia la invitacion desde Angular principal. Laravel toma la
+empresa y al usuario invitador del contexto autenticado; no debe aceptar una
+empresa arbitraria enviada por el navegador.
+
+Al seleccionar un trabajador, Angular debe usar su token_empleado_vhum. El
+servidor busca el registro dentro de la empresa autenticada:
+
+vhum_empleados_catalogo.empleado_token = token_empleado_vhum
+vhum_empleados_catalogo.empleado_empresa = empresa_id del contexto
+vhum_empleados_catalogo.status = true
+vhum_empleados_catalogo.causa_baja = false
+
+El servidor descifra correo o telefono_numero unicamente para enviar la
+invitacion. El controlador actual no muestra un campo de contacto verificado.
+La invitacion debe demostrar control del correo/telefono del registro antes de
+activar la cuenta. Si el dato esta desactualizado, primero se actualiza y se
+verifica por un proceso controlado; no aceptar un destino libre enviado por el
+navegador.
+
+Funciones nuevas sugeridas, preferiblemente en un controlador separado
+VHUM_RelojInvitacionesController:
+
+1. invitar(Request $request)
+   - Requiere usuario y empresa autenticados y permiso especifico para invitar.
+   - Recibe empleado_token, no empresa_id ni usuario_id.
+   - Valida trabajador activo dentro de la empresa del contexto.
+   - Verifica que tenga un contacto utilizable.
+   - Revoca invitaciones pendientes previas para ese trabajador/empresa.
+   - Genera un token aleatorio de un solo uso, guarda solo SHA-256 y fecha de
+     expiracion, y envia el enlace al contacto del registro.
+   - No devuelve el token en la respuesta a Angular ni lo escribe en logs.
+
+2. reenviar(Request $request, int $invitacionId)
+   - Solo para administrador autorizado en la misma empresa.
+   - Revoca el token anterior y emite uno nuevo; nunca reutiliza el token.
+   - Registra resultado de envio y conserva limites de frecuencia.
+
+3. revocar(Request $request, int $invitacionId)
+   - Revoca una invitacion pendiente sin modificar la relacion laboral.
+
+4. validar(Request $request)
+   - POST con token de invitacion.
+   - Comprueba hash, expiracion, estado y trabajador activo.
+   - Devuelve solo nombre visible de trabajador y empresa; nunca CURP, RFC,
+     NSS, cuenta bancaria, direccion ni otros datos de nomina.
+   - No marca la invitacion como aceptada.
+
+5. iniciarRegistro(Request $request)
+   - Verifica nuevamente la invitacion y crea un contexto de alta de corta
+     duracion ligado a invitacion, empleado, empresa y proposito registro.
+   - El contexto se consume una sola vez. No crea una sesion normal de usuario.
+
+6. opcionesRegistroPasskey(Request $request)
+   - Requiere el contexto de alta temporal.
+   - Pide a la biblioteca WebAuthn opciones/challenge de registro.
+
+7. verificarRegistroPasskey(Request $request)
+   - Verifica respuesta WebAuthn con biblioteca mantenida.
+   - Comprueba challenge, origen exacto, RP ID, caducidad, uso unico y
+     verificacion del usuario.
+   - En una transaccion bloquea la invitacion y el trabajador.
+   - Crea o vincula el usuario, crea la relacion usuario-empresa activa,
+     guarda la credencial publica y consume la invitacion.
+   - Solo al terminar correctamente emite la sesion de reloj.
+
+8. opcionesLoginPasskey(Request $request)
+   - Inicia autenticacion WebAuthn con challenge aleatorio y expiracion corta.
+   - Para login sin escribir codigo, configurar credenciales discoverable y
+     asociar el userHandle a teci_usuarios_catalogo.id.
+
+9. verificarLoginPasskey(Request $request)
+   - Verifica assertion, challenge, origen, RP ID, firma, user verification y
+     contador cuando el autenticador lo soporte.
+   - Busca usuario por credential_id y vuelve a comprobar:
+     login_permission, usuario.empleado, trabajador activo y empresa activa.
+   - Reutiliza la misma validacion de empresa/sesion de login(); no crea un
+     mecanismo de permisos alternativo.
+
+10. listarPasskeys(Request $request) y revocarPasskey(Request $request, int $id)
+    - El usuario puede listar y revocar sus dispositivos autenticados.
+    - Un administrador puede revocar solo con permiso y auditoria.
+    - La credencial revocada no vuelve a habilitarse.
+
+11. cerrarSesion(Request $request)
+    - Revoca la sesion/token emitido y registra el cierre.
+
+Funciones auxiliares que deben existir en el servicio/controlador nuevo:
+- autorizarInvitacion(usuario, empresaId): comprueba permiso de gestion y
+  vinculacion activa del administrador a la empresa.
+- obtenerTrabajadorInvitable(empresaId, empleado_token): devuelve solo
+  trabajadores activos de esa empresa.
+- correoUtilizable(correo): valida que el correo descifrado sea utilizable y
+  que el destinatario corresponda al dato controlado por la empresa.
+- notificarInvitacion(destino, url, invitacionId): envia y registra resultado;
+  no debe registrar token ni URL secreta en logs.
+- emitirSesionReloj(usuario, empresa): reutiliza UserEmpresaService y el
+  mecanismo de large_token_access del login dedicado.
+
+5. VINCULO ENTRE EL TRABAJADOR Y SU USUARIO
+-------------------------------------------
+Usar las relaciones que ya comprueba el login:
+
+teci_usuarios_catalogo.empleado = vhum_empleados_catalogo.id
+main_empresa_usuario.empresa = main_empresas.id
+main_empresa_usuario.usuario = teci_usuarios_catalogo.id
+main_empresa_usuario.vinculacion_estado = true
+
+En verificarRegistroPasskey(), bajo transaccion:
+1. Bloquear invitacion y trabajador (lockForUpdate).
+2. Confirmar que invitacion sigue pendiente y no vencio.
+3. Confirmar que el trabajador no esta dado de baja.
+4. Buscar si ya existe un teci_usuarios_catalogo con empleado = id trabajador.
+5. Si existe, comprobar que el contacto fue verificado y no reasignar una cuenta
+   que ya pertenece a otro empleado.
+6. Si no existe, crear o completar un usuario limitado al reloj, con
+   teci_usuarios_catalogo.empleado = id del trabajador y login_permission=true.
+   Respetar los campos obligatorios reales de User/teci_usuarios_catalogo.
+7. Crear o activar main_empresa_usuario para la empresa del trabajador.
+8. Insertar la credencial passkey.
+9. Marcar invitacion como aceptada y consumir el contexto temporal.
+10. Emitir token de sesion usando la misma logica de UserEmpresaService que ya
+    utiliza VHUM_RelojChecadorLoginController::login.
+
+No llamar sin revision a MAIN_UsuarioController::registraUsuarioNuevo para
+aceptar la invitacion: ese flujo crea usuarios generales, solicita empresas y
+asigna permisos de varios modulos. El usuario invitado al reloj debe recibir
+solo las facultades que correspondan a su rol.
+
+No asumir que basta con insertar main_empresa_usuario: sin
+teci_usuarios_catalogo.empleado el login actual responde que el usuario no esta
+vinculado a un trabajador. Tampoco actualizar un usuario por correo sin
+verificacion, porque el correo de un registro no verificado no demuestra
+identidad.
+
+6. MIGRACIONES NUEVAS PARA INVITACION Y PASSKEY
+-----------------------------------------------
+Revisar primero las migraciones existentes. No recrear tablas de asistencia.
+
+A. vhum_reloj_invitaciones
+   - id
+   - empresa: FK/ID de main_empresas
+   - empleado_id: FK/ID de vhum_empleados_catalogo
+   - invitado_por: ID del administrador
+   - usuario_id: nullable, se completa cuando se vincula la cuenta
+   - token_hash: hash SHA-256 unico; nunca guardar token original
+   - canal: EMAIL o SMS
+   - estado: PENDIENTE, REGISTRO_INICIADO, ACEPTADA, REVOCADA, EXPIRADA,
+     ERROR_ENVIO
+   - expires_at, sent_at, accepted_at, revoked_at
+   - timestamps e indices por empresa/empleado/estado y token_hash
+
+B. vhum_reloj_passkeys
+   - id
+   - usuario_id: FK de teci_usuarios_catalogo
+   - credential_id: identificador original en el formato de la libreria
+   - credential_id_hash: hash indexable y unico para buscar sin problemas de
+     longitud de indice
+   - public_key: clave publica WebAuthn
+   - sign_count
+   - transports: JSON nullable
+   - nombre_dispositivo: etiqueta opcional proporcionada por el usuario
+   - created_at, last_used_at, revoked_at
+
+C. Contacto verificado
+   - El registro actual guarda correo y telefono cifrados, pero el controlador
+     revisado no expone un indicador de verificacion.
+   - Agregar correo_verificado_at/telefono_verificado_at o una tabla de
+     verificaciones, segun el esquema real.
+   - La aceptacion desde el enlace enviado al contacto puede completar su
+     verificacion si la politica de la empresa asi lo permite.
+
+D. Challenge/contexto temporal
+   - Guardar en cache/Redis o sesion segura, con expiracion corta y uso unico.
+   - Ligar a invitacion o usuario, empresa, proposito y challenge.
+   - No guardar challenge WebAuthn como dato permanente ni loguearlo.
+
+E. Integridad
+   - Revisar duplicados antes de agregar restricciones unicas a
+     teci_usuarios_catalogo.empleado.
+   - Usar transacciones e indices unicos para evitar aceptar una invitacion o
+     registrar una passkey dos veces.
+   - No usar cascade delete que borre marcaciones o auditoria al dar de baja un
+     trabajador.
+
+7. RUTAS A AGREGAR EN routes/api.php
+------------------------------------
+El proyecto utiliza rutas bajo el prefijo api de Laravel. Las rutas existentes
+de asistencia siguen bajo /vhum_reloj_checador. Las nuevas rutas de invitacion
+y passkeys usan el prefijo valor_humano_catalogos_trabajador_.
+
+RUTAS PRIVADAS (usuario autenticado y contexto de empresa):
+POST   /api/valor_humano_catalogos_trabajador_invitacion_enviar
+POST   /api/valor_humano_catalogos_trabajador_invitacion_reenviar/{id}
+POST   /api/valor_humano_catalogos_trabajador_invitacion_revocar/{id}
+GET    /api/valor_humano_catalogos_trabajador_passkeys
+DELETE /api/valor_humano_catalogos_trabajador_passkeys/{id}
+POST   /api/valor_humano_catalogos_trabajador_logout
+
+RUTAS PUBLICAS CON RATE LIMIT Y TOKEN TEMPORAL:
+POST   /api/valor_humano_catalogos_trabajador_invitacion_validar
+POST   /api/valor_humano_catalogos_trabajador_invitacion_registro_iniciar
+POST   /api/valor_humano_catalogos_trabajador_passkey_registro_opciones
+POST   /api/valor_humano_catalogos_trabajador_passkey_registro_verificar
+POST   /api/valor_humano_catalogos_trabajador_passkey_login_opciones
+POST   /api/valor_humano_catalogos_trabajador_passkey_login_verificar
+
+Fragmento de routes/api.php. Como Laravel agrega automaticamente /api, no
+escribir /api dentro de las rutas:
+
+Route::middleware([
+    'refresh.user', 'jwt.auth', 'refresh.moriah', 'moriah.context', 'activity.log',
+])->group(function () {
+    Route::post('valor_humano_catalogos_trabajador_invitacion_enviar',
+        [VHUM_RelojInvitacionesController::class, 'invitar']);
+    Route::post('valor_humano_catalogos_trabajador_invitacion_reenviar/{id}',
+        [VHUM_RelojInvitacionesController::class, 'reenviar']);
+    Route::post('valor_humano_catalogos_trabajador_invitacion_revocar/{id}',
+        [VHUM_RelojInvitacionesController::class, 'revocar']);
+    Route::get('valor_humano_catalogos_trabajador_passkeys',
+        [VHUM_RelojPasskeysController::class, 'listar']);
+    Route::delete('valor_humano_catalogos_trabajador_passkeys/{id}',
+        [VHUM_RelojPasskeysController::class, 'revocar']);
+    Route::post('valor_humano_catalogos_trabajador_logout',
+        [VHUM_RelojPasskeysController::class, 'cerrarSesion']);
+});
+
+Route::middleware('throttle:12,1')->group(function () {
+    Route::post('valor_humano_catalogos_trabajador_invitacion_validar',
+        [VHUM_RelojInvitacionesController::class, 'validar']);
+    Route::post('valor_humano_catalogos_trabajador_invitacion_registro_iniciar',
+        [VHUM_RelojInvitacionesController::class, 'iniciarRegistro']);
+    Route::post('valor_humano_catalogos_trabajador_passkey_registro_opciones',
+        [VHUM_RelojPasskeysController::class, 'opcionesRegistro']);
+    Route::post('valor_humano_catalogos_trabajador_passkey_registro_verificar',
+        [VHUM_RelojPasskeysController::class, 'verificarRegistro']);
+    Route::post('valor_humano_catalogos_trabajador_passkey_login_opciones',
+        [VHUM_RelojPasskeysController::class, 'opcionesLogin']);
+    Route::post('valor_humano_catalogos_trabajador_passkey_login_verificar',
+        [VHUM_RelojPasskeysController::class, 'verificarLogin']);
+});
+
+En api.php, agrupar las rutas privadas con los mismos middleware de las rutas
+actuales del reloj:
+refresh.user, jwt.auth, refresh.moriah, moriah.context, activity.log.
+Las rutas publicas no pueden depender de ese JWT previo; deben tener
+throttle/rate limiting y validar invitacion o challenge en cada solicitud.
+El envio de invitacion debe exigir un permiso explicito de administracion.
+No usar solo el rol visual del Angular como control de acceso.
+
+No consumir una invitacion mediante GET. Los escaneres de correo pueden abrir
+enlaces automaticamente. GET puede mostrar la pagina de activacion, pero el
+trabajador debe confirmar y Angular debe enviar el token por POST.
+
+8. CODIGO DE REFERENCIA PARA CREAR INVITACION
+---------------------------------------------
+Pseudocodigo Laravel adaptado al contexto usado por el backend. No es copiar y
+pegar: completar politica de autorizacion, Mailable/Notification y esquema.
+
+public function invitar(Request $request)
+{
+    $datos = $request->validate([
+        'empleado_token' => ['required', 'string', 'max:255'],
+        'canal' => ['required', Rule::in(['EMAIL'])],
+    ]);
+
+    $ctx = $request->attributes->get('malchut_ctx');
+    $auth = $request->attributes->get('user_auth');
+    abort_unless($ctx && $auth && $ctx->empresa_id, 401);
+
+    $empresaId = (int) $ctx->empresa_id;
+    $usuario = DB::table('teci_usuarios_catalogo')
+        ->where('usuario_token', $auth->keter_davidic)
+        ->first();
+    abort_unless($usuario, 401);
+
+    $this->autorizarInvitacion($usuario, $empresaId);
+
+    $empleado = DB::table('vhum_empleados_catalogo')
+        ->where('empleado_token', $datos['empleado_token'])
+        ->where('empleado_empresa', $empresaId)
+        ->where('status', true)
+        ->where('causa_baja', false)
+        ->first(['id', 'empleado_token']);
+    abort_unless($empleado, 404);
+
+    $token = bin2hex(random_bytes(32));
+    $invitacion = DB::transaction(function () use (
+        $empresaId, $empleado, $usuario, $token
+    ) {
+        $empleadoActual = DB::table('vhum_empleados_catalogo')
+            ->where('id', $empleado->id)
+            ->where('empleado_empresa', $empresaId)
+            ->where('status', true)
+            ->where('causa_baja', false)
+            ->lockForUpdate()
+            ->first(['id', 'correo']);
+        abort_unless($empleadoActual, 404);
+
+        // correo esta cifrado en los registros creados por registraTrabajador().
+        // Descifrar solo en servidor; nunca devolverlo ni escribirlo en logs.
+        $destino = $this->jwtAuth->desencriptar($empleadoActual->correo);
+        abort_if(!$this->correoUtilizable($destino), 422, 'El trabajador no tiene correo valido.');
+
+        DB::table('vhum_reloj_invitaciones')
+            ->where('empresa', $empresaId)
+            ->where('empleado_id', $empleadoActual->id)
+            ->where('estado', 'PENDIENTE')
+            ->lockForUpdate()
+            ->update(['estado' => 'REVOCADA', 'revoked_at' => now()]);
+
+        $id = DB::table('vhum_reloj_invitaciones')->insertGetId([
+            'empresa' => $empresaId,
+            'empleado_id' => $empleadoActual->id,
+            'invitado_por' => $usuario->id,
+            'token_hash' => hash('sha256', $token),
+            'canal' => 'EMAIL',
+            'estado' => 'PENDIENTE',
+            'expires_at' => now()->addHours(24),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        return ['id' => $id, 'destino' => $destino];
+    });
+
+    // Enviar despues del commit. Si se usa una cola, proteger el payload que
+    // contiene el token y evitar que el secreto aparezca en logs. Si falla el
+    // proveedor, registrar ERROR_ENVIO y permitir reintentar con token nuevo.
+    $url = rtrim(config('app.reloj_url'), '/') . '/#/activar?token=' . rawurlencode($token);
+    $this->notificarInvitacion($invitacion['destino'], $url, $invitacion['id']);
+
+    return response()->json(['status' => 'success', 'message' => 'Invitacion enviada.'], 202);
+}
+
+Los siguientes metodos tambien pertenecen a VHUM_RelojInvitacionesController:
+
+public function reenviar(Request $request, int $id)
+{
+    $ctx = $request->attributes->get('malchut_ctx');
+    $auth = $request->attributes->get('user_auth');
+    abort_unless($ctx && $auth && $ctx->empresa_id, 401);
+    $this->autorizarInvitacion($auth, (int) $ctx->empresa_id);
+
+    // El servicio comprueba propiedad/estado/expiracion, revoca el token viejo,
+    // genera uno nuevo y lo envia al contacto verificado.
+    $this->relojInvitaciones->reenviar($id, (int) $ctx->empresa_id, $auth);
+
+    return response()->json(['status' => 'success', 'message' => 'Invitacion reenviada.'], 202);
+}
+
+public function revocar(Request $request, int $id)
+{
+    $ctx = $request->attributes->get('malchut_ctx');
+    $auth = $request->attributes->get('user_auth');
+    abort_unless($ctx && $auth && $ctx->empresa_id, 401);
+    $this->autorizarInvitacion($auth, (int) $ctx->empresa_id);
+
+    // El servicio solo revoca la invitacion de esta empresa; no toca al trabajador.
+    $this->relojInvitaciones->revocar($id, (int) $ctx->empresa_id, $auth);
+
+    return response()->json(['status' => 'success', 'message' => 'Invitacion revocada.']);
+}
+
+public function validar(Request $request)
+{
+    $datos = $request->validate(['token' => ['required', 'string', 'max:255']]);
+    $invitacion = $this->relojInvitaciones->validarToken($datos['token']);
+
+    return response()->json([
+        'status' => 'success',
+        'data' => [
+            'employee_name' => $invitacion->nombre_visible,
+            'company_name' => $invitacion->empresa_nombre,
+        ],
+    ]);
+}
+
+public function iniciarRegistro(Request $request)
+{
+    $datos = $request->validate(['token' => ['required', 'string', 'max:255']]);
+    // Emite un grant corto, de un solo uso, sin crear aun una sesion normal.
+    $grant = $this->relojInvitaciones->iniciarRegistro($datos['token']);
+
+    return response()->json(['status' => 'success', 'registration_grant' => $grant]);
+}
+
+La respuesta no contiene el token ni el enlace. Para un envio por correo, el
+enlace se entrega al contacto del trabajador. Si se ofrece QR, debe contener ese
+mismo enlace temporal de un solo uso, no datos personales ni una credencial
+permanente. El envio debe actualizar sent_at solo despues de confirmar el
+resultado. Si se usa cola, proteger el payload del token o usar un outbox
+cifrado; permitir reintento sin dejar una invitacion pendiente que nunca se
+envio.
+
+9. CONTRATOS DE LAS FUNCIONES DE INVITACION Y PASSKEY
+----------------------------------------------------
+validarInvitacion(token):
+  Busca token_hash = SHA256(token); exige PENDIENTE, no expirado, no revocado;
+  confirma empresa y trabajador activos; devuelve nombre minimo y estado.
+
+iniciarRegistro(token):
+  Crea grant temporal de registro, limitado a invitacion_id/empresa/empleado,
+  con expiracion corta. No crea token normal de sesion.
+
+opcionesRegistroPasskey(grant):
+  Llama a la libreria WebAuthn y almacena challenge temporal ligado a
+  empleado/usuario y origen permitido.
+
+verificarRegistroPasskey(grant, respuesta):
+  Valida cryptograficamente con la libreria; transacciona vinculacion del
+  usuario, main_empresa_usuario y passkey; marca invitacion aceptada y emite la
+  sesion solo al final.
+
+opcionesLoginPasskey():
+  Crea challenge para autenticacion discoverable; rate limit por IP y cuenta
+  cuando exista identificador.
+
+verificarLoginPasskey(assertion):
+  Encuentra la credencial, verifica firma/challenge/origen/RP ID, estado del
+  usuario y del trabajador, empresa activa y vinculacion. Emite la misma clase
+  de sesion que el login actual. Deriva la empresa desde el trabajador; si hay
+  mas de un contexto autorizado, presenta solo las empresas permitidas y valida
+  la seleccion antes de emitir la sesion.
+
+reenviarInvitacion(id):
+  Requiere permiso de empresa, revoca token anterior, crea token nuevo y envia.
+
+revocarInvitacion(id):
+  Requiere permiso y cambia estado; no elimina al trabajador ni sus marcaciones.
+
+revocarPasskey(id):
+  Revoca la credencial del usuario; no elimina el vinculo laboral.
+
+METODOS DE VHUM_RelojPasskeysController PARA LAS RUTAS
+------------------------------------------------------
+Los nombres relojWebAuthn y relojSesiones representan servicios nuevos que
+deben crearse. El primero debe usar una biblioteca WebAuthn mantenida; no
+implementar verificacion de firmas a mano. Estos metodos muestran el contrato
+de cada endpoint, no sustituyen las validaciones del servicio.
+
+public function opcionesRegistro(Request $request)
+{
+    $datos = $request->validate([
+        'registration_grant' => ['required', 'string', 'max:512'],
+    ]);
+    $options = $this->relojWebAuthn->opcionesRegistro($datos['registration_grant']);
+
+    return response()->json(['status' => 'success', 'options' => $options]);
+}
+
+public function verificarRegistro(Request $request)
+{
+    $datos = $request->validate([
+        'registration_grant' => ['required', 'string', 'max:512'],
+        'attestation' => ['required', 'array'],
+    ]);
+    // Verifica challenge/origin/RP ID/firma y, en una transaccion, vincula
+    // trabajador, usuario, empresa y passkey; consume el grant una sola vez.
+    $sesion = $this->relojWebAuthn->verificarRegistro(
+        $datos['registration_grant'],
+        $datos['attestation']
+    );
+
+    return response()->json([
+        'status' => 'success',
+        'large_token_access' => $sesion->token,
+        'dataUsers' => ['name' => $sesion->nombre],
+    ]);
+}
+
+public function opcionesLogin(Request $request)
+{
+    // Challenge discoverable; aplicar limites por IP y no revelar si existe cuenta.
+    $options = $this->relojWebAuthn->opcionesLogin($request->ip());
+
+    return response()->json(['status' => 'success', 'options' => $options]);
+}
+
+public function verificarLogin(Request $request)
+{
+    $datos = $request->validate(['assertion' => ['required', 'array']]);
+    // El servicio verifica la assertion y estado del usuario/trabajador y emite
+    // el mismo tipo de sesion que el login normal. Nunca acepta empresa del cliente.
+    $sesion = $this->relojWebAuthn->verificarLogin($datos['assertion'], $request->ip());
+
+    return response()->json([
+        'status' => 'success',
+        'large_token_access' => $sesion->token,
+        'dataUsers' => ['name' => $sesion->nombre],
+    ]);
+}
+
+public function listar(Request $request)
+{
+    $auth = $request->attributes->get('user_auth');
+    abort_unless($auth, 401);
+    // Devolver solo metadata de passkeys pertenecientes al usuario autenticado;
+    // nunca clave privada ni datos biometricos.
+    $passkeys = $this->relojWebAuthn->listarParaUsuario($auth->keter_davidic);
+
+    return response()->json(['status' => 'success', 'data' => $passkeys]);
+}
+
+public function revocar(Request $request, int $id)
+{
+    $auth = $request->attributes->get('user_auth');
+    abort_unless($auth, 401);
+    $this->relojWebAuthn->revocarParaUsuario($id, $auth->keter_davidic);
+
+    return response()->json(['status' => 'success', 'message' => 'Passkey revocada.']);
+}
+
+public function cerrarSesion(Request $request)
+{
+    $auth = $request->attributes->get('user_auth');
+    abort_unless($auth, 401);
+    $this->relojSesiones->revocarSesionActual($auth);
+
+    return response()->json(['status' => 'success', 'message' => 'Sesion cerrada.']);
+}
+
+10. WEBAuthn Y CONFIGURACION DE PASSKEY
+---------------------------------------
+Usar una biblioteca WebAuthn mantenida y compatible con Laravel/PHP de este
+proyecto. Antes de instalarla, revisar composer.json, version de PHP y
+compatibilidad con Laravel 11. No implementar manualmente validacion de firmas.
+
+En registro y login verificar como minimo:
+- challenge correcto, vigente y de un solo uso;
+- origin exacto del sitio/app autorizado;
+- RP ID del dominio real del reloj;
+- respuesta y firma mediante biblioteca;
+- user verification segun la politica;
+- credential_id no duplicado;
+- estado vigente de usuario, empresa y trabajador.
+
+WebAuthn no entrega la huella, Face ID ni PIN a Laravel. El telefono verifica al
+usuario y entrega una assertion criptografica. Laravel guarda credential_id,
+clave publica y metadatos compatibles; nunca clave privada ni datos biometricos.
+
+El frontend reloj-checador usa WebAuthn del navegador cuando esta en web y un
+puente nativo Android con Credential Manager cuando esta en Capacitor 7. El
+puente recibe las opciones WebAuthn completas del servidor y devuelve la
+respuesta JSON completa; no lee biometria ni implementa verificacion
+criptografica. El backend debe devolver opciones compatibles con WebAuthn JSON
+y verificar la respuesta con una biblioteca mantenida.
+
+Para Android, el RP ID debe corresponder al dominio permitido del sitio. Publicar
+/.well-known/assetlinks.json en sos-mexico.com.mx con el applicationId
+com.sosmexico.relojchecador y la huella SHA-256 del certificado de firma
+utilizado. El Android App Link del proyecto esta limitado a
+/reloj_checador/ para no capturar rutas de la aplicacion principal. La URL de
+invitacion debe usar la ruta base asignada:
+https://sos-mexico.com.mx/reloj_checador/#/activar?token=...
+El build Angular del reloj usa baseHref relativo para funcionar en esa ruta y
+dentro del APK. Probar registro y login en un dispositivo Android con Credential
+Manager y proveedor de passkeys configurado. El puente nativo creado aqui es
+Android; iOS requiere su propia implementacion.
+
+11. QR: USO ACEPTABLE
+---------------------
+No usar QR permanente como contrasena ni como unica autenticacion. Cualquiera
+que fotografiara ese QR podria suplantar al trabajador.
+
+Un QR puede transportar el enlace temporal de invitacion:
+- aleatorio, expiracion corta, un solo uso;
+- el backend guarda solo el hash;
+- no incluir nombre completo, CURP, NSS, RFC, salario, correo ni IDs internos;
+- escanear muestra la pantalla; la aceptacion ocurre por POST despues de una
+  accion explicita;
+- para el Angular con hash routing, construir el enlace como
+  https://sos-mexico.com.mx/reloj_checador/#/activar?token=...; el token permanece en el
+  fragmento y el servidor no lo recibe en la peticion GET. Angular debe leerlo,
+  limpiarlo inmediatamente con
+  history.replaceState y enviarlo al backend por POST;
+- configurar Referrer-Policy: no-referrer y excluir el token de logs,
+  analiticas, telemetria, mensajes de error, localStorage y sessionStorage.
+
+La passkey queda registrada en el telefono y es el mecanismo persistente de
+acceso. El QR solo inicia la vinculacion.
+
+12. SESION Y RECUPERACION
+-------------------------
+- Reutilizar UserEmpresaService y el mecanismo de large_token_access actual,
+  con expiracion, refresh y revocacion definidos.
+- El frontend actual mantiene los tokens de sesion solo en sessionStorage y no
+  los copia a localStorage. Si se requiere persistir una sesion entre aperturas,
+  agregar almacenamiento seguro nativo antes de produccion; no guardar secretos
+  de larga duracion en localStorage.
+- En perdida de telefono, administrador autorizado verifica identidad,
+  revoca la passkey perdida y reenvia una invitacion para registrar otra.
+- Permitir registrar una segunda passkey desde una sesion autenticada.
+- Una baja (causa_baja=true o status=false) debe impedir nuevo login aunque la
+  passkey siga registrada.
+- Revocar acceso al usuario y desactivar vinculacion cuando termine la relacion
+  laboral, segun politica de retencion de registros.
+- Registrar actor, trabajador, empresa, operacion, fecha y resultado; no guardar
+  token de invitacion, challenge, assertion completa ni secretos en logs.
+
+13. ORDEN RECOMENDADO DE IMPLEMENTACION
+---------------------------------------
+1. Confirmar migraciones reales para usuario.empleado, main_empresa_usuario y
+   tablas de asistencia; completar vhum_asistencia_solicitudes si falta.
+2. Verificar que todo trabajador que usara el reloj tenga
+   teci_usuarios_catalogo.empleado y vinculacion activa.
+3. Definir como verificar correo/telefono del registro de VHUM.
+4. Crear tablas de invitacion y passkey, indices unicos y estados.
+5. Implementar permisos y rutas privadas de invitar, reenviar y revocar.
+6. Implementar validar/iniciar invitacion y envio por email.
+7. Integrar biblioteca WebAuthn y endpoints de registro/verificacion.
+8. Agregar login passkey reutilizando la validacion y emision de sesion del
+   login existente.
+9. Integrar Angular: el reloj ya contiene activacion por invitacion, registro de
+   passkey, login passkey, enlace entrante y el login tradicional de respaldo.
+   Implementar el backend respetando los contratos del siguiente apartado.
+10. Conservar login con codigo/contrasena como recuperacion durante migracion;
+    retirarlo solo cuando passkeys y recuperacion esten probados en produccion.
+
+CONTRATO HTTP ESPERADO POR EL FRONTEND ANGULAR
+-----------------------------------------------
+Todas las rutas de invitacion/registro/login siguientes se encuentran bajo
+/api/valor_humano_catalogos_trabajador_ y son publicas con rate limit, challenge
+o grant temporal. El cliente no envia cookies ni el JWT existente a estas rutas.
+
+POST valor_humano_catalogos_trabajador_invitacion_validar
+  Request:  {"token":"<token temporal>"}
+  Response: {"status":"success","data":{
+              "employee_name":"Nombre visible","company_name":"Empresa"}}
+
+POST valor_humano_catalogos_trabajador_invitacion_registro_iniciar
+  Request:  {"token":"<token temporal>"}
+  Response: {"status":"success","registration_grant":"<grant temporal>"}
+
+POST valor_humano_catalogos_trabajador_passkey_registro_opciones
+  Request:  {"registration_grant":"<grant temporal>"}
+  Response: {"status":"success","options":<PublicKeyCredentialCreationOptionsJSON>}
+
+POST valor_humano_catalogos_trabajador_passkey_registro_verificar
+  Request:  {"registration_grant":"<grant temporal>","attestation":<respuesta WebAuthn>}
+
+POST valor_humano_catalogos_trabajador_passkey_login_opciones
+  Request:  {}
+  Response: {"status":"success","options":<PublicKeyCredentialRequestOptionsJSON>}
+
+POST valor_humano_catalogos_trabajador_passkey_login_verificar
+  Request:  {"assertion":<respuesta WebAuthn>}
+
+Las dos rutas de verificacion deben responder con la sesion base de usuario
+utilizada por el cliente: {"status":"success","large_token_access":"<JWT>",
+"dataUsers":{"name":"Nombre"}}. Despues, Angular consulta
+catalogo_empresas_vinculadas y usa select_empresa_vinculada; el backend debe
+limitar esa lista y validar la seleccion contra el trabajador activo y sus
+vinculaciones de empresa.
+
+El campo options debe contener el objeto WebAuthn completo: challenge,
+credential IDs y user ID como base64url sin padding. No envolverlo en otro campo
+publicKey. La respuesta attestation/assertion se envia completa, sin transformar
+su contenido JSON. Las respuestas de error deben usar status distinto de
+"success" y message con texto seguro para mostrar; nunca incluir tokens,
+challenges ni datos sensibles.
+
+14. PRUEBAS OBLIGATORIAS ANTES DE PRODUCCION
+--------------------------------------------
+- Un administrador solo invita trabajadores activos de su empresa.
+- No se puede invitar una baja, un registro de otra empresa ni un contacto no
+  controlado.
+- Token incorrecto, vencido, revocado o ya usado no permite activar.
+- Doble aceptacion concurrente no crea usuarios, relaciones o passkeys duplicados.
+- El usuario solo entra si login_permission=true, usuario.empleado coincide,
+  trabajador status=true/causa_baja=false y main_empresa_usuario activo.
+- Usuario sin relacion con empresa no puede acceder modificando empresa_token.
+- Challenge vencido/reutilizado, origin/RP ID incorrecto y firma invalida se
+  rechazan.
+- Revocar passkey impide iniciar la siguiente sesion con esa credencial.
+- Probar login, logout, expiracion, cambio de empresa y baja del trabajador.
+- Probar solicitudes; confirmar que existe la tabla vhum_asistencia_solicitudes.
+- Probar Android e iOS reales, HTTPS, CORS/deep links, almacenamiento seguro y
+  politica de logs.

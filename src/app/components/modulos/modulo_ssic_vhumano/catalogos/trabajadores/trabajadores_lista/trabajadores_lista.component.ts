@@ -414,6 +414,57 @@ export class VHTrabajadoresListaComponent implements OnInit {
     });
   }
 
+  invitarTrabajadorRelojChecador(token_empleado_vhum: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        //this.viewFormulario = false;
+        this.trab_serv.invitarTrabajadorRelojChecador(token_empleado_vhum).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position: 'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              });
+              this.validator.limpiaInputRow(document.getElementById("trabajadorBajaMotivo"));
+              this.validator.limpiaInputRow(document.getElementById("trabajadorBajaFecha"));
+              this.baja_trabajador_ver = false;
+              this.bajaModeloTrab = new trabajadoresBajaModelo('', '', '');
+              this.listando_catalogo_trabajadores();
+              this.listando_catalogo_trab_activos();
+              this.listando_catalogo_trab_inactivos();
+              this.listando_catalogo_trab_eliminados();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    });
+  }
+
   bajaTrabajador(token_empleado_vhum: any) {
     this.bajaModeloTrab.token_empleado_vhum = token_empleado_vhum;
     this.baja_trabajador_ver = true;

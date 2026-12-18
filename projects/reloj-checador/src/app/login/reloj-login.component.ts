@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { EmpresaVinculada, RelojAuthService } from '../reloj-auth.service';
+import { RelojPasskeyService } from '../reloj-passkey.service';
 
 @Component({
   selector: 'app-reloj-login',
@@ -15,16 +16,50 @@ export class RelojLoginComponent implements OnInit {
   empresaSeleccionada = '';
   cargando = false;
   error = '';
+  passkeyDisponible = false;
+  passkeyAviso = '';
+  mostrarLoginTradicional = false;
 
   constructor(
     private readonly auth: RelojAuthService,
+    private readonly passkeys: RelojPasskeyService,
     private readonly router: Router
   ) {}
 
   ngOnInit(): void {
+    this.passkeys.isAvailable().then(available => {
+      this.passkeyDisponible = available;
+      this.mostrarLoginTradicional = !available;
+      if (!available) {
+        this.passkeyAviso = 'Este dispositivo no tiene disponible el acceso con passkey.';
+      }
+    }).catch(() => {
+      this.passkeyDisponible = false;
+      this.mostrarLoginTradicional = true;
+      this.passkeyAviso = 'No se pudo comprobar el acceso con passkey. Puedes usar tu cuenta habitual.';
+    });
+
     if (this.auth.hasUserSession && !this.auth.isAuthenticated) {
       this.cargarEmpresas();
     }
+  }
+
+  iniciarConPasskey(): void {
+    if (this.cargando || !this.passkeyDisponible) {
+      return;
+    }
+    this.error = '';
+    this.cargando = true;
+    this.auth.loginConPasskey().subscribe({
+      next: () => {
+        this.cargando = false;
+        this.cargarEmpresas();
+      },
+      error: error => {
+        this.cargando = false;
+        this.mostrarError(error);
+      }
+    });
   }
 
   iniciarSesion(): void {
@@ -87,6 +122,7 @@ export class RelojLoginComponent implements OnInit {
     this.empresas = [];
     this.empresaSeleccionada = '';
     this.error = '';
+    this.mostrarLoginTradicional = !this.passkeyDisponible;
   }
 
   private mostrarError(error: { error?: { message?: string }; message?: string }): void {

@@ -6,21 +6,25 @@ import {
   HttpRequest,
   HttpResponse
 } from '@angular/common/http';
+import { HttpContextToken } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+
+export const RELOJ_SKIP_AUTH = new HttpContextToken<boolean>(() => false);
 
 @Injectable()
 export class RelojAuthInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     const token = sessionStorage.getItem('reloj_inside_session_code');
-    const companyToken = sessionStorage.getItem('reloj_moriah_key') ?? localStorage.getItem('reloj_moriah_key');
-    let authenticated = request.clone({ withCredentials: true });
+    const companyToken = sessionStorage.getItem('reloj_moriah_key');
+    const skipAuth = request.context.get(RELOJ_SKIP_AUTH);
+    let authenticated = request.clone({ withCredentials: !skipAuth });
 
-    if (token) {
+    if (!skipAuth && token) {
       authenticated = authenticated.clone({
         setHeaders: { Authorization: `Bearer ${token}` }
       });
     }
-    if (companyToken) {
+    if (!skipAuth && companyToken) {
       authenticated = authenticated.clone({
         setHeaders: { 'X-Moriah-Key': companyToken }
       });
@@ -35,11 +39,9 @@ export class RelojAuthInterceptor implements HttpInterceptor {
         const refreshedCompany = event.headers.get('X-Refreshed-Moriah');
         if (refreshedToken) {
           sessionStorage.setItem('reloj_inside_session_code', refreshedToken);
-          localStorage.setItem('reloj_user_code', refreshedToken);
         }
         if (refreshedCompany) {
           sessionStorage.setItem('reloj_moriah_key', refreshedCompany);
-          localStorage.setItem('reloj_moriah_key', refreshedCompany);
         }
       })
     );

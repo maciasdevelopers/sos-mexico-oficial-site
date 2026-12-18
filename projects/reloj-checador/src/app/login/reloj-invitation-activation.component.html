@@ -1,0 +1,38 @@
+<main class="activation-page">
+  <section class="activation-card">
+    <div class="brand-mark" aria-hidden="true">SOS</div>
+    <p class="eyebrow">SISTEMAS SOS-MÉXICO</p>
+    <h1>Activar acceso</h1>
+
+    <p *ngIf="cargando" class="message">Validando la invitación…</p>
+    <p *ngIf="error" class="notice notice-error" role="alert">{{ error }}</p>
+
+    <ng-container *ngIf="invitacion && !completada">
+      <p class="message">Esta invitación es para vincular tu acceso de reloj checador:</p>
+      <dl>
+        <dt>Trabajador</dt>
+        <dd>{{ invitacion.nombreEmpleado }}</dd>
+        <dt>Empresa</dt>
+        <dd>{{ invitacion.nombreEmpresa }}</dd>
+      </dl>
+      <p class="message">
+        Al continuar, el teléfono registrará una passkey. Para iniciar sesión después,
+        el dispositivo te pedirá confirmar con su método de desbloqueo.
+      </p>
+      <button class="button button-primary" type="button" (click)="activar()" [disabled]="activando">
+        {{ activando ? 'Configurando passkey…' : 'Aceptar e instalar passkey' }}
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="completada">
+      <p class="notice notice-success" role="status">
+        Tu acceso quedó activado. Ya puedes iniciar sesión con la passkey de este teléfono.
+      </p>
+      <button class="button button-primary" type="button" (click)="irAlAcceso()">
+        Ir al reloj checador
+      </button>
+    </ng-container>
+
+    <a class="back-link" routerLink="/login">Volver al inicio de sesión</a>
+  </section>
+</main>

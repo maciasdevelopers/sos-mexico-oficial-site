@@ -56,35 +56,82 @@
               <ng-template #header>
                 <tr>
                   <th class="ultimo"></th>
-                  <th pSortableColumn="caja_folio">No. caja &nbsp;<p-sortIcon field="caja_folio" /></th>
-                  <th pSortableColumn="caja_alias">Alias &nbsp;<p-sortIcon field="caja_alias" /></th>
-                  <th pSortableColumn="establecimiento">Almacen (Alias) &nbsp;<p-sortIcon field="establecimiento" /></th>
-                  <th pSortableColumn="salDoCaja">Saldo&nbsp;<p-sortIcon field="salDoCaja" /></th>
+                  <th pSortableColumn="folio_periodo_contable">Folio&nbsp;<p-sortIcon field="folio_periodo_contable" /></th>
+                  <th pSortableColumn="ejercicio">Ejercicio&nbsp;<p-sortIcon field="ejercicio" /></th>
+                  <th pSortableColumn="mes_letter">Mes&nbsp;<p-sortIcon field="mes_letter" /></th>
+                  <th pSortableColumn="modulo">M&oacute;dulo&nbsp;<p-sortIcon field="modulo" /></th>
+                  <th pSortableColumn="tipo_periodo">Tipo de periodo&nbsp;<p-sortIcon field="tipo_periodo" /></th>
+                  <th pSortableColumn="subperiodo">Subperiodo&nbsp;<p-sortIcon field="subperiodo" /></th>
+                  <th pSortableColumn="apertura_fecha">Fecha de apertura&nbsp;<p-sortIcon field="apertura_fecha" /></th>
+                  <th pSortableColumn="periodo_fecha_inicio">Fecha inicio del periodo&nbsp;<p-sortIcon field="periodo_fecha_inicio" /></th>
+                  <th pSortableColumn="periodo_fecha_fin">Fecha fin del periodo&nbsp;<p-sortIcon field="periodo_fecha_fin" /></th>
+                  <th pSortableColumn="cierre_fecha_estimada">Fecha estimada de cierre&nbsp;<p-sortIcon field="cierre_fecha_estimada" /></th>
+                  <th pSortableColumn="estado" colspan="2">Estado&nbsp;<p-sortIcon field="estado" /></th>
                   <th class="ultimo"></th>
                 </tr>
               </ng-template>
-              <ng-template #body let-cja>
+              <ng-template #body let-pCont>
                 <tr>
                   <td class="ultimo">
-                    <!--<a class="btn bg-blue-600" (click)="functViewCaja(cja.token_caja);">
+                    <a class="btn bg-blue-600" (click)="verDesglosePeriodo(pCont);">
                       <i class="fa-solid fa-info"></i>
-                    </a>-->
+                    </a>
                   </td>
-                  <td>{{cja.caja_folio}}</td>
-                  <td>{{cja.caja_alias}}</td>
-                  <td>{{cja.establecimiento}}</td>
-                  <td class="td_importes">{{cja.salDoCaja}}</td>
+                  <td>{{pCont.folio_periodo_contable}}</td>
+                  <td>{{pCont.ejercicio}}</td>
+                  <td class="name">{{pCont.mes_letter}}</td>
+                  <td class="name">{{pCont.modulo}}</td>
+                  <td class="name">{{pCont.tipo_periodo}}</td>
+                  <td class="name">{{pCont.subperiodo}}</td>
+                  <td class="name">{{pCont.apertura_fecha}}</td>
+                  <td class="name">{{pCont.periodo_fecha_inicio}}</td>
+                  <td class="name">{{pCont.periodo_fecha_fin}}</td>
+                  <td class="name">{{pCont.cierre_fecha_estimada}}</td>
+                  <!--Estado-->
+                  <td class="name">{{pCont.estado}}</td>
                   <td class="ultimo">
-                    
-                    <!--<a class="btn btn_extend text-bg-danger rounded-3" (click)="functDelCaja(cja.token_caja);">
+                    @if (pCont.estado == 'abierto') {
+                      <div style="display: flex;flex-direction: row;justify-content: space-between;">
+                        <a class="btn btn_extend btn-warning-custom" (click)="bloquearPeriodoContable(pCont);">
+                          <i class="fa-solid fa-ban"></i>&nbsp;Bloquear periodo
+                        </a>
+                        <a class="btn btn_extend text-bg-danger rounded-3" style="margin-left: 5px;" (click)="cerrarPeriodoContable(pCont);">
+                          <i class="fa-solid fa-lock"></i>&nbsp;Cerrar periodo
+                        </a>
+                      </div>
+                    } 
+                    @if (pCont.estado == 'bloqueado') {
+                      <div style="display: flex;flex-direction: row;justify-content: space-between;">
+                        <a class="btn btn_extend text-bg-success rounded-3" (click)="abrirPeriodoContable(pCont);">
+                          <i class="fa-solid fa-unlock"></i>&nbsp;Abrir periodo
+                        </a>
+                        <a class="btn btn_extend text-bg-danger rounded-3" style="margin-left: 5px;" (click)="cerrarPeriodoContable(pCont);">
+                          <i class="fa-solid fa-lock"></i>&nbsp;Cerrar periodo
+                        </a>
+                      </div>
+                    } 
+                    @if (pCont.estado == 'cerrado') {
+                      <div style="display: flex;flex-direction: row;justify-content: space-between;">
+                        <span class="text-color-secondary text-sm flex align-items-center gap-1" style="height: 25px;">
+                          <i class="pi pi-verified"></i> Cierre definitivo
+                        </span>
+                        <a class="btn btn_extend bg-blue-600" style="margin-left: 5px;" (click)="reabrirPeriodoContable(pCont);">
+                          <i class="fa-solid fa-unlock"></i>&nbsp;Reabrir periodo (Solo Admin)
+                        </a>
+                      </div>
+                    }
+                  </td>
+
+                  <td class="ultimo">
+                    <a class="btn btn_extend text-bg-danger rounded-3" (click)="deletePeriodoContable(pCont.token_periodo);">
                       <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                    </a>-->
+                    </a>
                   </td>
                 </tr>
               </ng-template>
               <ng-template pTemplate="emptymessage">
                 <tr>
-                  <td colspan="6" class="text-center py-4">
+                  <td colspan="14" class="text-center py-4">
                     <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                     <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                       {{'no_rows' | translate}}
@@ -101,9 +148,14 @@
   </div>
 </div>
 
-<p-dialog header="Nuevo periodo contable" [(visible)]="contWindowRegistroPeriodoCont" [modal]="true" [style]="{ width: '50rem' }"
-  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <cont_periodos_contables_registro 
-    (peridoRegistradoEmisor)="onPeriodoRegistrado()"
-  ></cont_periodos_contables_registro>
+<p-dialog header="Nuevo periodo contable" [(visible)]="contWindowRegistroPeriodoCont" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (contWindowRegistroPeriodoCont) {
+    <cont_periodos_contables_registro (peridoRegistradoEmisor)="onPeriodoRegistrado()"></cont_periodos_contables_registro>
+  }
+</p-dialog>
+
+<p-dialog header="Desglose de periodo contable" [(visible)]="contWindowPeriodoContDesglose" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (contWindowPeriodoContDesglose) {
+    <cont_periodos_contables_desglose (peridoRegistradoEmisor)="onPeriodoRegistrado()"></cont_periodos_contables_desglose>
+  }
 </p-dialog>

@@ -19,7 +19,7 @@
 			$dataMensaje = array(
 				'status' => 'error',
 				'code' => 200,
-				'message' => 'El rango de fechas es inválido',
+				'message' => 'Los datos recibidos son inválidos, favor de verificarlos.',
 				'errors' => $validate->errors()
 			);
     } else {

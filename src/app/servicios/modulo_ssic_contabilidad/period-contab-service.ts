@@ -20,12 +20,6 @@ export class PeriodContabService {
     this.url = global.urlApi;
   }
 
-  periodosContablesLista(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
-    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this.httpcliente.post(this.url+'contabilidad_periodos_contables_catalogo',data)
-    .pipe(catchError(this.handlerError));
-  }
-
   periodoContableRegistrar(modelPerCont:periodoContableModelo):Observable<any>{
     let data = {
       "ejercicio":modelPerCont.ejercicio, 
@@ -40,6 +34,42 @@ export class PeriodContabService {
     };
     console.log(data);
     return this.httpcliente.post(this.url+'contabilidad_periodos_contables_registrar',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  periodosContablesLista(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpcliente.post(this.url+'contabilidad_periodos_contables_catalogo',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  periodoContableBloquear(token_periodo:string): Observable<any>{
+    let data = {"token_periodo":token_periodo};
+    return this.httpcliente.post(this.url+'contabilidad_periodos_contables_bloquear',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  periodoContableCerrar(token_periodo:string): Observable<any>{
+    let data = {"token_periodo":token_periodo};
+    return this.httpcliente.post(this.url+'contabilidad_periodos_contables_cerrar',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  periodoContableAbrir(token_periodo:string): Observable<any>{
+    let data = {"token_periodo":token_periodo};
+    return this.httpcliente.post(this.url+'contabilidad_periodos_contables_abrir',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  periodoContableReabrir(token_periodo:string): Observable<any>{
+    let data = {"token_periodo":token_periodo};
+    return this.httpcliente.post(this.url+'contabilidad_periodos_contables_reabrir',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  periodoContableEnviarAPapelera(token_periodo:string): Observable<any>{
+    let data = {"token_periodo":token_periodo};
+    return this.httpcliente.post(this.url+'contabilidad_periodos_contables_delete_to_papelera',data)
     .pipe(catchError(this.handlerError));
   }
 
