@@ -849,7 +849,6 @@ class JwtAuth{
     return base64_encode($encripta . "::" . $iv);
   }
 
-
   public static function encriptar($texto){
     $key = 'textoencriptado';
     // Generamos IV de 16 bytes con tu toque personalizado

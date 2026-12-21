@@ -19,8 +19,7 @@ class VHUM_RelojChecadorLoginController extends Controller
     ) {
     }
 
-    public function login(Request $request)
-    {
+    public function login(Request $request){
         $datos = $request->validate([
             'empresa_token' => ['required', 'string', 'max:100'],
             'codigo_acceso' => ['required', 'string', 'max:255'],
