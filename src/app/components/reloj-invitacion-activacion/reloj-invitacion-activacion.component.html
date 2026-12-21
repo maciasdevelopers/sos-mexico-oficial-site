@@ -1,7 +1,12 @@
 <main class="activation-page">
   <section class="activation-card" aria-labelledby="activation-title">
-    <div class="brand-mark" aria-hidden="true">SOS</div>
-    <p class="eyebrow">SISTEMAS SOS-MÉXICO</p>
+    <div class="brand-header">
+      <img class="main-logo" src="./assets/images/logotypo.png" alt="SOS México" />
+      <div class="gold-line"></div>
+      <h1 class="hero-title" style="margin: 0 !important;">SOS <span class="gold-text">M&eacute;xico</span></h1>
+      <div class="ssic-tag">{{'title_site' | translate}}</div>
+    </div>
+    
     <h1 id="activation-title">Activar acceso al reloj checador</h1>
 
     <p *ngIf="cargando" class="message" role="status">Validando la invitación…</p>
@@ -73,6 +78,6 @@
       </a>
     </ng-container>
 
-    <a *ngIf="!completada" class="back-link" routerLink="/">Volver al inicio</a>
+    <a *ngIf="!completada" class="back-link" href="/" (click)="volverAlInicio($event)">Volver al inicio</a>
   </section>
 </main>

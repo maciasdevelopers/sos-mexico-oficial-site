@@ -1,0 +1,104 @@
+RELOJ CHECADOR: VINCULACION DE EMPLEADOS Y CODIGOS QR
+====================================================
+
+LOGIN YA IMPLEMENTADO
+---------------------
+Endpoint: POST /api/vhum_reloj_checador/login
+Body JSON:
+{
+  "empresa_token": "TOKEN_PUBLICO_EMPRESA",
+  "codigo_acceso": "CODIGO_O_CORREO",
+  "contrasena": "CONTRASENA"
+}
+
+El endpoint valida las credenciales existentes de SOS y solo inicia sesión
+cuando el usuario tiene un empleado activo (`teci_usuarios_catalogo.empleado`
+-> `vhum_empleados_catalogo.id`) registrado en esa empresa y una vinculacion
+activa en `main_empresa_usuario`. Devuelve `large_token_access`, compatible
+con el middleware JWT que ya protege las rutas del reloj checador.
+
+Si un empleado no tiene usuario vinculado, el login no lo crea ni asocia
+automaticamente. La vinculacion debe hacerse desde un flujo administrativo
+autenticado o mediante una invitacion controlada.
+
+RECOMENDACION DE SEGURIDAD PARA EL QR
+-------------------------------------
+No pongas en el QR el nombre, correo, CURP, numero de empleado, token de
+usuario ni datos de la empresa. Un QR con datos fijos se puede fotografiar,
+copiar y reutilizar; ademas expone informacion personal. El QR debe contener
+solamente un secreto aleatorio, opaco, de un solo uso y con vencimiento.
+
+Flujo sugerido:
+1. Un administrador autenticado elige al empleado y solicita una invitacion.
+2. Laravel genera un secreto criptograficamente aleatorio (por ejemplo,
+   bin2hex(random_bytes(32))).
+3. En una tabla de invitaciones, guarda SOLO hash('sha256', $secreto), el
+   empleado_id, empresa, fecha de expiracion, fecha de uso y quien lo emitio.
+   No almacenes el secreto en claro.
+4. El QR codifica una URL de activacion con el secreto; nunca recibe un id
+   de empleado como autoridad. Entrega el QR al empleado por un canal seguro.
+5. El empleado escanea el QR, confirma su identidad por un segundo canal
+   (por ejemplo, codigo temporal enviado al correo/telefono ya verificado) y
+   define/activa sus credenciales. Laravel compara el hash, bloquea la fila
+   dentro de una transaccion, valida expiracion/no uso, y vincula el usuario
+   solo al empleado y empresa guardados al emitir la invitacion.
+6. La invitacion se marca usada en esa misma transaccion. Permite revocarla
+   y registra auditoria. No aceptes empresa_id ni empleado_id enviados por el
+   navegador como sustituto de esa validacion.
+
+La tabla de invitaciones debe guardar el hash y estado, no es necesario
+guardar el PNG ni el contenido secreto del QR. La base de datos es necesaria
+para poder expirar, invalidar, auditar y evitar que el QR se use dos veces.
+Si el sistema necesita volver a mostrar el QR, emite una invitacion nueva.
+
+GENERAR EL CODIGO QR EN LARAVEL
+-------------------------------
+El backend ya declara werneckbh/laravel-qr-code y otros controladores usan
+la fachada QRCode. Una vez generado $secreto y guardado su hash:
+
+  Storage::disk('local')->makeDirectory('invitaciones');
+  $url = config('app.frontend_url') . '/activar-empleado?token='
+      . rawurlencode($secreto);
+  QRCode::text($url)
+      ->setOutfile(Storage::disk('local')->path('invitaciones/qr-temporal.png'))
+      ->png();
+
+Configura frontend_url en el servidor (por ejemplo, con una variable
+FRONTEND_URL y una entrada en config); no recibas la URL de redirect del
+navegador. Usa HTTPS, protege el archivo y eliminalo cuando no sea necesario;
+no lo guardes en un directorio publico permanente. Genera un nombre de archivo
+aleatorio para cada invitacion.
+
+GENERAR/MOSTRAR EL CODIGO QR EN ANGULAR
+---------------------------------------
+Laravel debe crear y registrar la invitacion, y devolver el secreto solo una
+vez al administrador autorizado. Angular puede renderizar esa URL como QR
+con una libreria Angular QR ya aprobada por el proyecto (por ejemplo, la
+familia angularx-qrcode si esta instalada):
+
+  qrData = `${frontendUrl}/activar-empleado?token=${encodeURIComponent(token)}`;
+
+El componente Angular solo representa qrData; no genera la identidad,
+no cambia el empleado asociado y no persiste el token en localStorage.
+Al abrir activacion, elimina el token de la barra de direcciones despues de
+leerlo (history.replaceState), define Referrer-Policy: no-referrer y descarta
+el secreto al cerrar la pantalla. Evita registrar la URL completa en
+analytics, logs o herramientas de seguimiento.
+
+HUELLA DIGITAL / BIOMETRIA
+--------------------------
+No uses la huella como identificador de cuenta ni guardes imagenes/minucias
+biometricas en Angular o en la base de datos de asistencia. Si se incorpora
+biometria, usa WebAuthn/passkeys: el dispositivo conserva la biometria y el
+servidor registra la credencial publica y verifica desafios firmados. Para
+lectores fisicos de huella, se requiere SDK del fabricante, consentimiento,
+politica de retencion y controles legales/de privacidad. Para vincular una
+cuenta por primera vez, QR de invitacion de un solo uso mas verificacion por
+un canal independiente suele ser mas sencillo, pero no sustituye la
+verificacion de identidad ni debe funcionar como login permanente.
+
+UBICACION
+---------
+Este archivo se entrega en la raiz del backend Laravel. En la copia indicada
+no hay codigo fuente Angular; no se debe colocar un controlador PHP dentro
+del proyecto Angular porque Angular no lo ejecuta.

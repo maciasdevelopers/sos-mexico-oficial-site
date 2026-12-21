@@ -10,8 +10,8 @@ import { PortalAsociadosComponent } from './components/landing_module/portal_par
 import { RelojInvitacionActivacionComponent } from './components/reloj-invitacion-activacion/reloj-invitacion-activacion.component';
 
 const routes: Routes = [
-  {path:'activar',component: RelojInvitacionActivacionComponent},
-  {path:'',component: RaizComponent,canActivate:[DisAuthGuardService]},
+  {path:'',pathMatch:'full',component: RaizComponent,canActivate:[DisAuthGuardService]},
+  {path:'activar_reloj_checador',component: RelojInvitacionActivacionComponent},//,canActivate:[DisAuthGuardService]
   {path:'asociados',component: PortalAsociadosComponent},
   {path:'bolsa_de_trabajo',component: ErrorComponent,canActivate:[DisAuthGuardService]},
   {path:'plataformas',loadChildren: () => import('./components/modulos/dashboard.module').then(m => m.DashboardModule),canActivate:[AuthGuardService]},

@@ -27,9 +27,11 @@ El backend de referencia YA contiene:
    solicitudes en VHUM_RelojChecadorController.
 4. Las tablas de marcaciones, jornadas, asignaciones e incidencias.
 
-Lo que falta para acceso con passkey es el proceso de invitacion, vinculacion
-segura del usuario con el trabajador, registro y revocacion de passkeys, y los
-endpoints WebAuthn. La app Angular del reloj todavia usa
+El backend ya implementa el ciclo inicial de invitacion en
+VHUM_RelojInvitacionesController y RelojInvitaciones: emitir y reenviar enlaces,
+revocar invitaciones, validar el token e iniciar un grant temporal de registro.
+Siguen pendientes la vinculacion segura del usuario con el trabajador, el
+registro y revocacion de passkeys, y los endpoints WebAuthn. La app Angular del reloj todavia usa
 usuario_login_main; no esta conectada al login dedicado de reloj ni a passkeys.
 
 No se deben duplicar las funciones de asistencia que ya existen. El trabajo
@@ -194,6 +196,12 @@ La invitacion debe demostrar control del correo/telefono del registro antes de
 activar la cuenta. Si el dato esta desactualizado, primero se actualiza y se
 verifica por un proceso controlado; no aceptar un destino libre enviado por el
 navegador.
+
+La implementacion inicial usa exclusivamente el correo guardado en el
+trabajador, valida su formato y envia el enlace a ese destino. No existe un
+indicador previo de verificacion en el esquema revisado: aceptar el enlace
+demuestra control del buzon, no que el correo pertenezca a la persona correcta.
+El administrador debe confirmar que el dato registrado es vigente.
 
 Funciones nuevas sugeridas, preferiblemente en un controlador separado
 VHUM_RelojInvitacionesController:
@@ -451,6 +459,10 @@ D. Challenge/contexto temporal
    - Guardar en cache/Redis o sesion segura, con expiracion corta y uso unico.
    - Ligar a invitacion o usuario, empresa, proposito y challenge.
    - No guardar challenge WebAuthn como dato permanente ni loguearlo.
+   - La migracion 2026_12_18_000000 tambien crea
+     vhum_reloj_registro_grants: guarda solo el hash del grant de registro,
+     ligado a invitacion/empresa/trabajador, con expiracion, consumo y
+     revocacion. No almacena challenges WebAuthn.
 
 E. Integridad
    - Revisar duplicados antes de agregar restricciones unicas a
@@ -462,7 +474,7 @@ E. Integridad
 
 SQL DE REFERENCIA PARA MYSQL
 ----------------------------
-Crear estas dos tablas nuevas; no recrear las tablas de asistencia. Los IDs se
+Crear estas tablas nuevas; no recrear las tablas de asistencia. Los IDs se
 declaran BIGINT UNSIGNED como en las migraciones nuevas del reloj. No se agregan
 FKs a las tablas heredadas porque antes hay que confirmar con SHOW CREATE TABLE
 que sus tipos, motor y claves sean compatibles.
@@ -489,6 +501,26 @@ CREATE TABLE `vhum_reloj_invitaciones` (
     KEY `vhum_reloj_inv_expira_idx` (`estado`, `expires_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE `vhum_reloj_registro_grants` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `invitacion_id` BIGINT UNSIGNED NOT NULL,
+    `empresa` BIGINT UNSIGNED NOT NULL,
+    `empleado_id` BIGINT UNSIGNED NOT NULL,
+    `grant_hash` CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    `expires_at` DATETIME NOT NULL,
+    `consumed_at` DATETIME NULL,
+    `revoked_at` DATETIME NULL,
+    `created_at` TIMESTAMP NULL DEFAULT NULL,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `vhum_reloj_grant_hash_uq` (`grant_hash`),
+    KEY `vhum_reloj_grant_inv_exp_idx` (`invitacion_id`, `expires_at`),
+    KEY `vhum_reloj_grant_emp_trab_idx` (`empresa`, `empleado_id`),
+    CONSTRAINT `vhum_reloj_grant_inv_fk`
+        FOREIGN KEY (`invitacion_id`) REFERENCES `vhum_reloj_invitaciones` (`id`)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `vhum_reloj_passkeys` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `usuario_id` BIGINT UNSIGNED NOT NULL,
@@ -507,16 +539,17 @@ CREATE TABLE `vhum_reloj_passkeys` (
     KEY `vhum_reloj_passkey_usuario_activa_idx` (`usuario_id`, `revoked_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-`token_hash` y `credential_id_hash` almacenan SHA-256 hexadecimal (64
+`token_hash`, `grant_hash` y `credential_id_hash` almacenan SHA-256 hexadecimal (64
 caracteres); nunca guardar el token original de invitacion. Para buscar una
 passkey, calcular el hash del credential ID recibido y consultar por
 credential_id_hash. La clave publica no es secreta; nunca guardar la clave
 privada ni datos biometricos.
 
-Los challenges y grants de registro/login deben expirar y consumirse una sola
-vez. Preferir Redis/cache con TTL. Si el proyecto no tiene cache persistente y
-se decide crear una tabla para ellos, disenar esa tabla despues de decidir el
-flujo de expiracion y consumo; no convertir los challenges en registros
+El grant de registro de invitacion expira a los 10 minutos y se almacena como
+hash en vhum_reloj_registro_grants; al iniciar el registro, el token de
+invitacion pasa a REGISTRO_INICIADO y no vuelve a emitirse otro grant con ese
+token. Los challenges WebAuthn y los grants de login deben expirar y consumirse
+una sola vez; preferir Redis/cache con TTL y no convertirlos en registros
 permanentes de passkey.
 
 7. RUTAS A AGREGAR EN routes/api.php
@@ -524,6 +557,10 @@ permanentes de passkey.
 El proyecto utiliza rutas bajo el prefijo api de Laravel. Las rutas existentes
 de asistencia siguen bajo /vhum_reloj_checador. Las nuevas rutas de invitacion
 y passkeys usan el prefijo valor_humano_catalogos_trabajador_.
+
+Las rutas para enviar, reenviar, revocar, validar e iniciar el registro de
+invitaciones ya estan implementadas. Las rutas de passkeys de esta lista siguen
+pendientes y deben apuntar a VHUM_RelojPasskeysController.
 
 RUTAS PRIVADAS (usuario autenticado y contexto de empresa):
 POST   /api/valor_humano_catalogos_trabajador_invitacion_enviar
@@ -768,7 +805,7 @@ public function invitar(Request $request)
     // Enviar despues del commit. Si se usa una cola, proteger el payload que
     // contiene el token y evitar que el secreto aparezca en logs. Si falla el
     // proveedor, registrar ERROR_ENVIO y permitir reintentar con token nuevo.
-    $url = rtrim(config('app.reloj_url'), '/') . '/#/activar?token=' . rawurlencode($token);
+    $url = rtrim(config('app.reloj_url'), '/') . '?token=' . rawurlencode($token);
     $this->notificarInvitacion($invitacion['destino'], $url, $invitacion['id']);
 
     return response()->json(['status' => 'success', 'message' => 'Invitacion enviada.'], 202);
@@ -993,9 +1030,10 @@ com.sosmexico.relojchecador y la huella SHA-256 del certificado de firma
 utilizado. El Android App Link del proyecto esta limitado a
 /reloj_checador/ para no capturar rutas de la aplicacion principal. La URL de
 invitacion para activar desde la aplicacion Angular principal debe apuntar a:
-https://sos-mexico.com.mx/#/activar?token=...
-Configurar RELOJ_URL como https://sos-mexico.com.mx para que Laravel construya
-ese enlace. La aplicacion reloj-checador permanece bajo /reloj_checador/ para
+https://sos-mexico.com.mx/activar_reloj_checador?token=...
+Configurar RELOJ_CHECADOR_ACTIVATION_URL con la URL completa de activacion,
+incluyendo /activar_reloj_checador.
+La aplicacion reloj-checador permanece bajo /reloj_checador/ para
 login y uso diario; su build usa baseHref relativo para funcionar en esa ruta y
 dentro del APK. Probar registro y login en un dispositivo Android con Credential
 Manager y proveedor de passkeys configurado. El puente nativo creado aqui es
@@ -1012,10 +1050,10 @@ Un QR puede transportar el enlace temporal de invitacion:
 - no incluir nombre completo, CURP, NSS, RFC, salario, correo ni IDs internos;
 - escanear muestra la pantalla; la aceptacion ocurre por POST despues de una
   accion explicita;
-- para el Angular con hash routing, construir el enlace como
-  https://sos-mexico.com.mx/#/activar?token=...; el token permanece en el
-  fragmento y el servidor no lo recibe en la peticion GET. Angular debe leerlo,
-  limpiarlo inmediatamente con
+- construir el enlace de activacion con URL limpia como
+  https://sos-mexico.com.mx/activar_reloj_checador?token=...; el servidor web
+  recibe el query string en el GET, por lo que su access log debe excluirlo o
+  redactarlo. Angular debe leerlo, limpiarlo inmediatamente con
   history.replaceState y enviarlo al backend por POST;
 - configurar Referrer-Policy: no-referrer y excluir el token de logs,
   analiticas, telemetria, mensajes de error, localStorage y sessionStorage.

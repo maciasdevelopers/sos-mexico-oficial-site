@@ -1,3 +1,4 @@
+import { isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { filter, interval, Subject, Subscription, takeUntil } from 'rxjs';
 import { ServLandCSSService } from './servicios/shared/ui/serv-land-css.service';
@@ -60,7 +61,14 @@ export class App implements OnInit {
       this.limpiarYSalir();
     }
 
-    this.inicializarRuteo();
+    if (!this.esActivacionRelojDirecta) {
+      this.inicializarRuteo();
+    }
+  }
+
+  get esActivacionRelojDirecta(): boolean {
+    return isPlatformBrowser(this.platformId)
+      && window.location.pathname.replace(/\/$/, '') === '/activar_reloj_checador';
   }
 
   private validarSesion(): boolean {
@@ -197,7 +205,11 @@ export class App implements OnInit {
     localStorage.clear();
     sessionStorage.clear();
     this.translate.use('es');
-    enrutador.navigate(['./']);
+    const esActivacionPublica = isPlatformBrowser(this.platformId)
+      && (this.esActivacionRelojDirecta || window.location.hash.split('?')[0] === '#/activar');
+    if (!esActivacionPublica) {
+      enrutador.navigate(['./']);
+    }
   }
 
   ngOnDestroy(): void {

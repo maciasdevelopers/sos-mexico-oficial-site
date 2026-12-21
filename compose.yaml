@@ -1,5 +1,6 @@
 services:
   frontend:
+    image: angelmacdev/sos-mexico-frontend:latest
     build:
       context: .
       dockerfile: Dockerfile

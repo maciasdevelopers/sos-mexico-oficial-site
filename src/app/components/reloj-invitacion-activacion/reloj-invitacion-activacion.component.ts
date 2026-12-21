@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RelojInvitacionService } from '../../servicios/modulo_ssic_vhumano/reloj-invitacion.service';
 import type { InvitacionRelojPrincipal, RegistroPasskeyPreparado } from '../../servicios/modulo_ssic_vhumano/reloj-invitacion.service';
@@ -7,7 +7,10 @@ import type { InvitacionRelojPrincipal, RegistroPasskeyPreparado } from '../../s
 @Component({
   selector: 'app-reloj-invitacion-activacion',
   templateUrl: './reloj-invitacion-activacion.component.html',
-  styleUrls: ['./reloj-invitacion-activacion.component.css'],
+  styleUrls: [
+    '../../styles/page_landing_index.css',
+    './reloj-invitacion-activacion.component.css'
+  ],
   standalone: false
 })
 export class RelojInvitacionActivacionComponent implements OnInit {
@@ -26,6 +29,7 @@ export class RelojInvitacionActivacionComponent implements OnInit {
   constructor(
     private readonly route: ActivatedRoute,
     private readonly router: Router,
+    private cd: ChangeDetectorRef,
     private readonly invitaciones: RelojInvitacionService,
     @Inject(PLATFORM_ID) platformId: object
   ) {
@@ -33,7 +37,10 @@ export class RelojInvitacionActivacionComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.token = this.route.snapshot.queryParamMap.get('token') ?? '';
+    const tokenDeRutaDirecta = this.esRutaDirecta()
+      ? new URLSearchParams(window.location.search).get('token')
+      : null;
+    this.token = this.route.snapshot.queryParamMap.get('token') ?? tokenDeRutaDirecta ?? '';
 
     if (!this.token) {
       this.cargando = false;
@@ -55,8 +62,10 @@ export class RelojInvitacionActivacionComponent implements OnInit {
 
     this.invitaciones.validarInvitacion(this.token).subscribe({
       next: invitacion => {
+        console.log(invitacion);
         this.invitacion = invitacion;
         this.cargando = false;
+        this.cd.detectChanges();
       },
       error: error => {
         this.cargando = false;
@@ -114,11 +123,19 @@ export class RelojInvitacionActivacionComponent implements OnInit {
     }
   }
 
-  volverAlInicio(): void {
-    this.router.navigate(['/']);
+  volverAlInicio(event: MouseEvent): void {
+    if (!this.esRutaDirecta()) {
+      event.preventDefault();
+      this.router.navigate(['/']);
+    }
   }
 
   private limpiarTokenDeUrl(): void {
+    if (this.esRutaDirecta()) {
+      window.history.replaceState(window.history.state, '', window.location.pathname);
+      return;
+    }
+
     if (this.route.snapshot.queryParamMap.has('token')) {
       this.router.navigate([], {
         relativeTo: this.route,
@@ -127,6 +144,11 @@ export class RelojInvitacionActivacionComponent implements OnInit {
         replaceUrl: true
       });
     }
+  }
+
+  private esRutaDirecta(): boolean {
+    return this.esNavegador
+      && window.location.pathname.replace(/\/$/, '') === '/activar_reloj_checador';
   }
 
   private mostrarError(error: unknown): void {
