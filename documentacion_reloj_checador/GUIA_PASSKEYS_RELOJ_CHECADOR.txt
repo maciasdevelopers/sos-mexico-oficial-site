@@ -1,11 +1,13 @@
 RELOJ CHECADOR: FUNCIONES EXISTENTES, INVITACION Y PASSKEYS
 ==========================================================
 
-Actualizado: 17/12/2026
+Actualizado: 21/12/2026
 
 Este archivo es una guia de implementacion para el backend Laravel de
 referencia. No contiene cambios ejecutables en Laravel. Antes de crear
 migraciones o rutas, validar el esquema y los permisos de la base de datos real.
+Las rutas de codigo indicadas aqui son relativas a
+servidor_backend/backend_pruebas_actualizado, salvo que se indique otra cosa.
 
 FUENTES REVISADAS
 -----------------
@@ -27,12 +29,21 @@ El backend de referencia YA contiene:
    solicitudes en VHUM_RelojChecadorController.
 4. Las tablas de marcaciones, jornadas, asignaciones e incidencias.
 
-El backend ya implementa el ciclo inicial de invitacion en
-VHUM_RelojInvitacionesController y RelojInvitaciones: emitir y reenviar enlaces,
-revocar invitaciones, validar el token e iniciar un grant temporal de registro.
-Siguen pendientes la vinculacion segura del usuario con el trabajador, el
-registro y revocacion de passkeys, y los endpoints WebAuthn. La app Angular del reloj todavia usa
-usuario_login_main; no esta conectada al login dedicado de reloj ni a passkeys.
+El codigo del backend de referencia implementa el ciclo de invitaciones en
+VHUM_RelojInvitacionesController y RelojInvitaciones, y las ceremonias WebAuthn
+de registro/login en VHUM_RelojPasskeysController y RelojPasskeys. Tambien
+incluye rutas autenticadas para listar/revocar passkeys propias y para que un
+usuario con permiso de edicion revoque las passkeys de un trabajador. Durante
+el registro, el servicio vincula o crea la cuenta del trabajador y su relacion
+con la empresa. La app principal contiene la pantalla de activacion;
+reloj-checador contiene registro/login passkey y conserva el login tradicional
+como alternativa. El cierre de sesion remoto no esta implementado: el JWT
+heredado no tiene revocacion server-side.
+
+La presencia del codigo no confirma que las migraciones, variables WebAuthn,
+assetlinks.json y rutas esten desplegados/configurados en el servidor real.
+Validar esos requisitos y probar con el APK firmado que se distribuira antes de
+habilitar el acceso en produccion.
 
 No se deben duplicar las funciones de asistencia que ya existen. El trabajo
 nuevo debe integrarse con los controladores y relaciones que se describen aqui.
@@ -109,11 +120,12 @@ El metodo actual:
 La ruta esta en el grupo de api.php que omite autenticacion previa y usa
 throttle:10,1. El metodo tambien tiene un RateLimiter propio.
 
-La app Angular del reloj actualmente llama a usuario_login_main y luego carga
-empresas para seleccionarlas. Eso NO coincide con el endpoint anterior, que
-requiere empresa_token desde el primer login. Al integrar este endpoint o
-passkeys, adaptar RelojAuthService y RelojLoginComponent; no basta con agregar
-un boton visual.
+El login tradicional de reloj-checador conserva usuario_login_main y luego
+carga empresas para seleccionarlas; no usa el endpoint dedicado
+vhum_reloj_checador/login, que requiere empresa_token desde el primer login.
+El flujo passkey es independiente: consulta opciones/verifica la assertion y
+despues selecciona una empresa vinculada. No confundir esos dos flujos ni
+considerar suficiente agregar solo un boton visual.
 
 El codigo de referencia compara acceso_password con un valor generado mediante
 encriptarAccessClaves. Esa es la convencion heredada para el login actual; no es
@@ -262,13 +274,17 @@ VHUM_RelojInvitacionesController:
    - Reutiliza la misma validacion de empresa/sesion de login(); no crea un
      mecanismo de permisos alternativo.
 
-10. listarPasskeys(Request $request) y revocarPasskey(Request $request, int $id)
-    - El usuario puede listar y revocar sus dispositivos autenticados.
-    - Un administrador puede revocar solo con permiso y auditoria.
-    - La credencial revocada no vuelve a habilitarse.
+10. Listado/revocacion de passkeys
+    - Implementado: el usuario lista y revoca sus passkeys propias, restringidas
+      a la empresa activa.
+    - Implementado: un usuario con permiso de edicion en Valor Humano puede
+      revocar todas las passkeys de un trabajador en la empresa activa.
+    - La credencial revocada no vuelve a habilitarse para nuevos inicios.
 
 11. cerrarSesion(Request $request)
-    - Revoca la sesion/token emitido y registra el cierre.
+    - No implementado como revocacion server-side: el backend heredado no
+      mantiene una lista revocable de sesiones JWT. El logout del cliente
+      elimina sus tokens locales, pero no invalida un JWT ya emitido.
 
 Funciones auxiliares que deben existir en el servicio/controlador nuevo:
 - autorizarInvitacion(usuario, empresaId): comprueba permiso de gestion y
@@ -558,9 +574,10 @@ El proyecto utiliza rutas bajo el prefijo api de Laravel. Las rutas existentes
 de asistencia siguen bajo /vhum_reloj_checador. Las nuevas rutas de invitacion
 y passkeys usan el prefijo valor_humano_catalogos_trabajador_.
 
-Las rutas para enviar, reenviar, revocar, validar e iniciar el registro de
-invitaciones ya estan implementadas. Las rutas de passkeys de esta lista siguen
-pendientes y deben apuntar a VHUM_RelojPasskeysController.
+Las rutas para enviar, reenviar y revocar invitaciones, validar/iniciar el
+registro y ejecutar las ceremonias publicas de passkey estan implementadas en
+routes/api.php. Tambien estan implementadas las rutas autenticadas de listado y
+revocacion de passkeys. No existe una ruta de logout que revoque una sesion JWT.
 
 RUTAS PRIVADAS (usuario autenticado y contexto de empresa):
 POST   /api/valor_humano_catalogos_trabajador_invitacion_enviar
@@ -568,7 +585,7 @@ POST   /api/valor_humano_catalogos_trabajador_invitacion_reenviar/{id}
 POST   /api/valor_humano_catalogos_trabajador_invitacion_revocar/{id}
 GET    /api/valor_humano_catalogos_trabajador_passkeys
 DELETE /api/valor_humano_catalogos_trabajador_passkeys/{id}
-POST   /api/valor_humano_catalogos_trabajador_logout
+POST   /api/valor_humano_catalogos_trabajador_passkeys_revocar_trabajador
 
 RUTAS PUBLICAS CON RATE LIMIT Y TOKEN TEMPORAL:
 POST   /api/valor_humano_catalogos_trabajador_invitacion_validar
@@ -594,8 +611,8 @@ Route::middleware([
         [VHUM_RelojPasskeysController::class, 'listar']);
     Route::delete('valor_humano_catalogos_trabajador_passkeys/{id}',
         [VHUM_RelojPasskeysController::class, 'revocar']);
-    Route::post('valor_humano_catalogos_trabajador_logout',
-        [VHUM_RelojPasskeysController::class, 'cerrarSesion']);
+    Route::post('valor_humano_catalogos_trabajador_passkeys_revocar_trabajador',
+        [VHUM_RelojPasskeysController::class, 'revocarTrabajador']);
 });
 
 Route::middleware('throttle:12,1')->group(function () {
@@ -912,10 +929,11 @@ revocarPasskey(id):
 
 METODOS DE VHUM_RelojPasskeysController PARA LAS RUTAS
 ------------------------------------------------------
-Los nombres relojWebAuthn y relojSesiones representan servicios nuevos que
-deben crearse. El primero debe usar una biblioteca WebAuthn mantenida; no
-implementar verificacion de firmas a mano. Estos metodos muestran el contrato
-de cada endpoint, no sustituyen las validaciones del servicio.
+El codigo que sigue es un boceto historico del contrato, no la implementacion
+actual. No copiarlo sobre el controlador vigente: los servicios reales son
+RelojPasskeys y RelojInvitaciones, y sus rutas registradas se muestran arriba.
+La biblioteca WebAuthn debe validar firmas; no implementar esa verificacion
+manualmente.
 
 public function opcionesRegistro(Request $request)
 {
@@ -989,14 +1007,10 @@ public function revocar(Request $request, int $id)
     return response()->json(['status' => 'success', 'message' => 'Passkey revocada.']);
 }
 
-public function cerrarSesion(Request $request)
-{
-    $auth = $request->attributes->get('user_auth');
-    abort_unless($auth, 401);
-    $this->relojSesiones->revocarSesionActual($auth);
-
-    return response()->json(['status' => 'success', 'message' => 'Sesion cerrada.']);
-}
+No implementar este ejemplo de cerrarSesion tal cual. El backend actual no
+mantiene sesiones JWT revocables; una respuesta de exito sin invalidar el
+token seria engañosa. Para cierre remoto inmediato se requiere una lista de
+sesiones validada por el middleware JWT.
 
 10. WEBAuthn Y CONFIGURACION DE PASSKEY
 ---------------------------------------
@@ -1079,8 +1093,12 @@ acceso. El QR solo inicia la vinculacion.
 - Registrar actor, trabajador, empresa, operacion, fecha y resultado; no guardar
   token de invitacion, challenge, assertion completa ni secretos en logs.
 
-13. ORDEN RECOMENDADO DE IMPLEMENTACION
----------------------------------------
+13. ORDEN ORIGINAL DE IMPLEMENTACION (HISTORICO)
+------------------------------------------------
+Los pasos siguientes documentan el orden del diseno inicial. El ciclo de
+invitaciones, las ceremonias WebAuthn y la revocacion/listado de passkeys ya se
+implementaron en el backend de referencia. Para el estado actual y el despliegue,
+consultar LISTA_CAMBIOS_RELOJ_CHECADOR.txt y README_PASSKEYS_RELOJ.md.
 1. Confirmar migraciones reales para usuario.empleado, main_empresa_usuario y
    tablas de asistencia; completar vhum_asistencia_solicitudes si falta.
 2. Verificar que todo trabajador que usara el reloj tenga

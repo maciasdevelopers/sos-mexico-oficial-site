@@ -3,7 +3,7 @@ RELOJ CHECADOR: VINCULACION DE EMPLEADOS Y CODIGOS QR
 
 LOGIN YA IMPLEMENTADO
 ---------------------
-Endpoint: POST /api/vhum_reloj_checador/login
+Endpoint de ejemplo: POST /api/vhum_reloj_checador/login
 Body JSON:
 {
   "empresa_token": "TOKEN_PUBLICO_EMPRESA",
@@ -99,6 +99,6 @@ verificacion de identidad ni debe funcionar como login permanente.
 
 UBICACION
 ---------
-Este archivo se entrega en la raiz del backend Laravel. En la copia indicada
-no hay codigo fuente Angular; no se debe colocar un controlador PHP dentro
-del proyecto Angular porque Angular no lo ejecuta.
+Este TXT se conserva en documentacion_reloj_checador/backend como referencia
+del backend. No se debe colocar un controlador PHP dentro del proyecto Angular
+porque Angular no lo ejecuta.

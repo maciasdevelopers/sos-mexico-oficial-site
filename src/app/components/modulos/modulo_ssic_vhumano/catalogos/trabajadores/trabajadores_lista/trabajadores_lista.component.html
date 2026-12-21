@@ -163,6 +163,7 @@
                       <th pResizableColumn pSortableColumn="curp">curp&nbsp;<p-sortIcon field="curp" /></th>
                       <th class="ultimo"></th>
                       <th class="ultimo"></th>
+                      <th class="ultimo"></th>
                     </tr>
                   </ng-template>
                   <ng-template #body let-actWork>
@@ -180,9 +181,9 @@
                       <td class="name">{{actWork.curp}}</td>
                       <td class="ultimo">
                         
-                        <a class="btn btn_extend text-bg-danger rounded-3"
+                        <a class="btn btn_extend text-bg-success rounded-3"
                           (click)="invitarTrabajadorRelojChecador(actWork.token_empleado_vhum);">
-                          <i class="fa-solid fa-eraser"></i>&nbsp;Dar de baja
+                          <i class="fa-solid fa-envelope"></i>&nbsp;{{'reloj_invitar_accion' | translate}}
                         </a>
                       </td>
                       <td class="ultimo">
@@ -207,7 +208,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="9" class="text-center py-4">
+                      <td colspan="10" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}

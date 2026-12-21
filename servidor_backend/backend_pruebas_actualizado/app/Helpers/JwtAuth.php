@@ -831,13 +831,21 @@ class JwtAuth{
   }
 
   public static function encriptarAccessClaves($texto){
-    //$key = 'textoencriptado';
-    $keyHex = $_ENV['APP_ENCRYPTION_KEY'];
+    $keyHex = config('app.legacy_encryption_key');
+    if (!is_string($keyHex) || preg_match('/\A[a-fA-F0-9]{64}\z/', $keyHex) !== 1) {
+      throw new \RuntimeException(
+        'APP_ENCRYPTION_KEY debe configurarse como una clave hexadecimal de 64 caracteres.'
+      );
+    }
+
     $key = hex2bin($keyHex);
-    //$iv = "1234567812345678";
     $ivHex = "8f1a2b3c4d5e6f7a8f1a2b3c4d5e6f7a";
     $iv = hex2bin($ivHex);
     $encripta = openssl_encrypt($texto, "aes-256-cbc", $key, 0, $iv);
+    if ($encripta === false) {
+      throw new \RuntimeException('No se pudieron cifrar las credenciales heredadas.');
+    }
+
     return base64_encode($encripta . "::" . $iv);
   }
 

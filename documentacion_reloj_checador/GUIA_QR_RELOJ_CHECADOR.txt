@@ -4,7 +4,7 @@ RELOJ CHECADOR: VINCULACION DE EMPLEADOS Y CODIGOS QR
 LOGIN DE REFERENCIA
 -------------------
 El ejemplo Laravel esta en:
-EJEMPLO_VHUM_RelojChecadorLoginController.php
+EJEMPLO_VHUM_RelojChecadorLoginController.php.txt
 
 Endpoint de referencia: POST /api/vhum_reloj_checador/login
 Body JSON:
@@ -107,6 +107,6 @@ verificacion de identidad ni debe funcionar como login permanente.
 
 UBICACION
 ---------
-Este TXT y el PHP de ejemplo estan en la raiz del proyecto Angular para
-referencia. El PHP no es ejecutable desde Angular; debe integrarse en el
-backend Laravel que realmente atienda la API.
+Este TXT y el ejemplo PHP estan en documentacion_reloj_checador dentro del
+repositorio principal. El PHP no es ejecutable desde Angular; debe integrarse
+en el backend Laravel que realmente atienda la API.

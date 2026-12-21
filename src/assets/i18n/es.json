@@ -972,6 +972,14 @@
   "yes_auth": "autorizado(a)",
   "yes_cancel_venta": "Sí, cancelar venta",
   "yes_rechas": "rechazado",
+  "reloj_invitar_accion": "Invitar al reloj checador",
+  "reloj_invitar_titulo": "Invitar al reloj checador",
+  "reloj_invitar_confirmacion": "Se enviará un enlace de activación al correo registrado del trabajador.",
+  "reloj_invitar_confirmar": "Enviar invitación",
+  "reloj_invitar_exito": "Invitación enviada",
+  "reloj_invitar_exito_detalle": "Se envió el enlace de activación al trabajador.",
+  "reloj_invitar_error": "No se pudo enviar la invitación",
+  "reloj_invitar_error_generico": "Intenta de nuevo más tarde.",
   "zona_horaria": "Zona horaria",
   "zona_horaria_utc": "Zona horaria UTC"
 }

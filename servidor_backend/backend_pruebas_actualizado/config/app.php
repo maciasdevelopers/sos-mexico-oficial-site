@@ -54,6 +54,7 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
     'reloj_url' => env('RELOJ_CHECADOR_ACTIVATION_URL'),
+    'legacy_encryption_key' => env('APP_ENCRYPTION_KEY'),
 
     'asset_url' => env('ASSET_URL', null),
 

@@ -254,9 +254,11 @@ ALCANCE Y CONSIDERACIONES DE NOMINA
 - Incluye jornadas semanales, tolerancia, asignacion por periodo, entrada/salida,
   comida opcional, historial, reporte diario, retardos, salida anticipada y flujo
   de justificacion/resolucion.
-- No incluye huella, reconocimiento facial, geolocalizacion, dispositivos
-  fisicos, calculo de nomina ni exportacion a NOI. Las marcaciones no se editan
-  ni borran desde esta interfaz.
+- No captura ni almacena huellas, reconocimiento facial ni datos biometricos.
+  El acceso por passkey usa la verificacion local del dispositivo (huella,
+  rostro o PIN) sin enviar esos datos a la aplicacion. No incluye
+  geolocalizacion, dispositivos fisicos, calculo de nomina ni exportacion a
+  NOI. Las marcaciones no se editan ni borran desde esta interfaz.
 - Las faltas del reporte se muestran como ausencia cuando no existe entrada en
   una fecha pasada; no se genera automaticamente una incidencia de falta.
 - La asignacion requiere que el trabajador ya exista, este activo y tenga usuario

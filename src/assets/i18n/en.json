@@ -972,6 +972,14 @@
   "yes_auth": "authorized",
   "yes_cancel_venta": "Yes, cancel sale",
   "yes_rechas": "rejected",
+  "reloj_invitar_accion": "Invite to clock",
+  "reloj_invitar_titulo": "Invite to clock",
+  "reloj_invitar_confirmacion": "An activation link will be sent to the worker's registered email address.",
+  "reloj_invitar_confirmar": "Send invitation",
+  "reloj_invitar_exito": "Invitation sent",
+  "reloj_invitar_exito_detalle": "The activation link was sent to the worker.",
+  "reloj_invitar_error": "Could not send invitation",
+  "reloj_invitar_error_generico": "Please try again later.",
   "zona_horaria": "Timezone",
   "zona_horaria_utc": "UTC Timezone"
 }

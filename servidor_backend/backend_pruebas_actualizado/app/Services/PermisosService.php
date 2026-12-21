@@ -9,6 +9,7 @@ class PermisosService
 {
     private const COLUMNAS_PRIVILEGIO = [
         'crear' => 'privilegio_crear',
+        'editar' => 'privilegio_editar',
     ];
 
     public function puede(

@@ -342,6 +342,51 @@ class RelojPasskeys
         }, 3);
     }
 
+    public function listarParaUsuario(int $usuarioId, int $empresaId): array
+    {
+        return DB::table('vhum_reloj_passkeys')
+            ->where('usuario_id', $usuarioId)
+            ->where('empresa', $empresaId)
+            ->orderByDesc('created_at')
+            ->get(['id', 'nombre', 'created_at', 'last_used_at', 'revoked_at'])
+            ->map(static fn (object $passkey): array => [
+                'id' => (int) $passkey->id,
+                'nombre' => $passkey->nombre,
+                'created_at' => $passkey->created_at,
+                'last_used_at' => $passkey->last_used_at,
+                'revoked_at' => $passkey->revoked_at,
+            ])
+            ->all();
+    }
+
+    public function revocarParaUsuario(int $passkeyId, int $usuarioId, int $empresaId): void
+    {
+        $revocada = DB::table('vhum_reloj_passkeys')
+            ->where('id', $passkeyId)
+            ->where('usuario_id', $usuarioId)
+            ->where('empresa', $empresaId)
+            ->whereNull('revoked_at')
+            ->update(['revoked_at' => now(), 'updated_at' => now()]);
+
+        abort_unless($revocada === 1, 404, 'No se encontró una passkey activa para revocar.');
+    }
+
+    public function revocarParaEmpleado(string $empleadoToken, int $empresaId): int
+    {
+        $empleado = DB::table('vhum_empleados_catalogo')
+            ->where('empleado_token', $empleadoToken)
+            ->where('empleado_empresa', $empresaId)
+            ->first(['id']);
+
+        abort_unless($empleado, 404, 'No se encontró el trabajador en esta empresa.');
+
+        return DB::table('vhum_reloj_passkeys')
+            ->where('empresa', $empresaId)
+            ->where('empleado_id', $empleado->id)
+            ->whereNull('revoked_at')
+            ->update(['revoked_at' => now(), 'updated_at' => now()]);
+    }
+
     private function grantValido(string $registrationGrant): object
     {
         $grant = DB::table('vhum_reloj_registro_grants as registro')
@@ -505,7 +550,7 @@ class RelojPasskeys
 
     private function cifrarCorreoAcceso(string $value): string
     {
-        $key = $_ENV['APP_ENCRYPTION_KEY'] ?? null;
+        $key = config('app.legacy_encryption_key');
         abort_unless(
             is_string($key) && preg_match('/\A[a-fA-F0-9]{64}\z/', $key) === 1,
             500,

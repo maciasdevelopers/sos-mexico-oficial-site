@@ -1,0 +1,176 @@
+LISTA DE CAMBIOS Y ACTUALIZACION - RELOJ CHECADOR
+=================================================
+Fecha: 21/12/2026
+
+OBJETIVO
+--------
+Este documento resume los cambios implementados en el backend Laravel de
+referencia y lo que se debe replicar/configurar en el backend de pruebas del
+hosting. No incluye valores secretos ni modifica el .env real del hosting.
+
+CAMBIOS IMPLEMENTADOS
+---------------------
+1. Autenticacion del cliente Android/web:
+   - El interceptor del reloj envia X-SOS-Client-App: reloj-checador a las
+     peticiones de la API.
+   - Laravel puede distinguir el token Bearer del reloj de las cookies del
+     portal y renovar el token correcto.
+
+2. Ciclo de passkeys:
+   - Registro por invitacion y login WebAuthn con challenges de un solo uso,
+     vencimiento, validacion de origen/RP y comprobacion del trabajador activo.
+   - GET /api/valor_humano_catalogos_trabajador_passkeys lista solo passkeys
+     propias de la empresa activa.
+   - DELETE /api/valor_humano_catalogos_trabajador_passkeys/{id} revoca una
+     passkey propia de la empresa activa.
+   - POST /api/valor_humano_catalogos_trabajador_passkeys_revocar_trabajador
+     revoca las passkeys activas de un trabajador en la empresa activa. Requiere
+     permiso de edicion en Valor Humano.
+
+3. APP_ENCRYPTION_KEY:
+   - Se expone mediante config/app.php y se consume desde la configuracion de
+     Laravel, de modo que siga disponible despues de ejecutar config:cache.
+   - JwtAuth valida que la clave tenga 64 caracteres hexadecimales antes de
+     cifrar. El algoritmo y formato de cifrado existentes se conservan.
+
+4. Pruebas y documentacion:
+   - Se agregaron pruebas de aislamiento por usuario/empresa, revocacion y
+     lectura de la clave desde configuracion cacheada.
+   - Se actualizaron instrucciones de configuracion, Digital Asset Links,
+     rutas, despliegue y limitaciones de logout.
+
+ARCHIVOS QUE DEBEN REPLICARSE EN EL HOSTING
+-------------------------------------------
+Backend Laravel:
+- servidor_backend/backend_pruebas_actualizado/app/Helpers/JwtAuth.php
+- servidor_backend/backend_pruebas_actualizado/app/Http/Controllers/VHUM_RelojInvitacionesController.php
+- servidor_backend/backend_pruebas_actualizado/app/Http/Controllers/VHUM_RelojPasskeysController.php
+- servidor_backend/backend_pruebas_actualizado/app/Services/PermisosService.php
+- servidor_backend/backend_pruebas_actualizado/app/Services/RelojInvitaciones.php
+- servidor_backend/backend_pruebas_actualizado/app/Services/RelojPasskeys.php
+- servidor_backend/backend_pruebas_actualizado/config/app.php
+- servidor_backend/backend_pruebas_actualizado/config/reloj_webauthn.php
+- servidor_backend/backend_pruebas_actualizado/routes/api.php
+- Migracion 2026_12_18_000000_create_vhum_reloj_invitaciones_tables.php
+- Migracion 2026_12_20_000000_create_vhum_reloj_passkey_tables.php
+- composer.json y composer.lock, que incluyen web-auth/webauthn-lib.
+
+Cliente:
+- projects/reloj-checador/src/app/reloj-auth.interceptor.ts
+
+No reemplazar el .env completo del hosting ni copiar APP_ENCRYPTION_KEY desde
+otro entorno. Mantener la clave vigente del backend de pruebas.
+
+CONFIGURACION DEL HOSTING
+------------------------
+Requisitos:
+- PHP 8.2 o superior y extension OpenSSL habilitada.
+- Servir el sitio/API por HTTPS.
+- CORS debe aceptar el origen real del sitio web, el origen de Android WebView
+  (normalmente https://localhost) y el encabezado X-SOS-Client-App. El backend
+  de referencia permite todos los headers y contempla esos origenes conocidos;
+  revisar la configuracion del hosting.
+
+Valores WebAuthn de referencia para el dominio actual:
+
+RELOJ_WEBAUTHN_RP_ID=sos-mexico.com.mx
+RELOJ_WEBAUTHN_RP_NAME="SOS Mexico - Reloj Checador"
+RELOJ_WEBAUTHN_ORIGINS=https://sos-mexico.com.mx
+RELOJ_WEBAUTHN_CHALLENGE_TTL=180
+
+Cuando se habilite el APK final, agregar a RELOJ_WEBAUTHN_ORIGINS el origen:
+android:apk-key-hash:<HUELLA_SHA256_BASE64URL>
+
+La huella debe calcularse desde el certificado que firma el APK distribuido.
+Publicar tambien /.well-known/assetlinks.json para el paquete
+com.sosmexico.relojchecador con esa misma huella. No utilizar la huella del APK
+como sustituto de la del certificado.
+
+APP_ENCRYPTION_KEY debe conservar exactamente la clave ya usada por ese
+backend. Debe ser hexadecimal de 64 caracteres. No regenerarla ni sustituirla:
+otros valores impedirian descifrar credenciales heredadas. No incluir la clave
+en este documento, en Git ni en el .env.example.
+
+PASOS DE DESPLIEGUE
+-------------------
+1. Respaldar la base de datos y desplegar el codigo indicado.
+2. Configurar las variables anteriores de manera segura en el hosting.
+3. Instalar dependencias en el entorno de pruebas:
+   composer install
+4. Ejecutar las migraciones nuevas:
+   php artisan migrate --force
+5. Reconstruir la configuracion:
+   php artisan config:clear
+   php artisan config:cache
+6. Ejecutar en staging:
+   php artisan test --filter=RelojPasskeysTest
+   php artisan test --filter=RelojInvitacionesTest
+7. Validar activacion por correo, login passkey en Android real, CORS y
+   assetlinks.json antes de habilitar a usuarios.
+8. En produccion, instalar dependencias optimizadas sin PHPUnit:
+   composer install --no-dev --optimize-autoloader
+
+COMPILAR, INSTALAR Y EJECUTAR LA APP ANDROID
+--------------------------------------------
+Requisitos en Windows:
+- Node.js/npm instalado y dependencias del repositorio disponibles (`npm install`
+  solo si aun no existe node_modules).
+- JDK compatible con Android Gradle Plugin, Android SDK y Android SDK Platform
+  Tools instalados. Configurar `JAVA_HOME` y aceptar las licencias del SDK.
+- Iniciar un emulador desde Android Studio o conectar un telefono con depuracion
+  USB habilitada. Confirmar que `adb devices` lo muestre como `device`.
+
+Desde PowerShell, en la raiz del repositorio:
+
+1. Compilar la app web, sincronizar Capacitor y generar el APK debug:
+   npm.cmd run android:reloj-checador:debug
+
+2. Comprobar que se creo el APK:
+   Test-Path .\projects\reloj-checador\android\app\build\outputs\apk\debug\app-debug.apk
+
+3. Instalar o actualizar el APK en el emulador/dispositivo:
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r .\projects\reloj-checador\android\app\build\outputs\apk\debug\app-debug.apk
+
+4. Abrir la app:
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" shell monkey -p com.sosmexico.relojchecador 1
+
+Si `adb.exe` no esta en esa ruta, localizar `adb.exe` dentro del directorio
+Android SDK configurado en Android Studio y sustituir la ruta en los comandos.
+Para comprobar la conexion:
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" devices
+
+Tambien se puede abrir `projects/reloj-checador/android` en Android Studio,
+esperar la sincronizacion de Gradle y pulsar Run con el emulador seleccionado.
+El APK debug queda en:
+projects/reloj-checador/android/app/build/outputs/apk/debug/app-debug.apk
+
+El APK debug sirve para pruebas y no es el APK de distribucion. Passkeys en
+Android requieren que el origen `android:apk-key-hash` y `assetlinks.json`
+correspondan al certificado que firma el APK instalado. Para validar passkeys
+con el APK debug, tambien hay que autorizar su certificado debug en ambos
+lugares; para usuarios finales, usar el certificado release definitivo. La app
+ademas necesita conectividad al API HTTPS configurado.
+
+LIMITACION DE SESIONES
+----------------------
+El logout actual del reloj elimina los tokens del dispositivo, pero el backend
+heredado no mantiene una lista revocable de sesiones JWT. Revocar una passkey
+impide futuros inicios con esa credencial; no invalida inmediatamente un JWT
+emitido anteriormente. El cierre remoto inmediato requiere una implementacion
+separada de sesiones revocables, coordinada con el mecanismo JWT compartido.
+
+VALIDACION LOCAL
+----------------
+- Build de reloj-checador: exitoso.
+- Pruebas del interceptor: 3 exitosas.
+- Sintaxis PHP: php -l exitoso en archivos modificados.
+- PHPUnit no se ejecuto localmente: el PHP disponible es 8.0.30 y no existe
+  vendor/bin/phpunit. Ejecutar las pruebas con PHP 8.2+ y dependencias instaladas.
+
+DOCUMENTACION AGRUPADA
+----------------------
+- CAMBIOS_RELOJ_CHECADOR.txt: tablas y funcionalidades de asistencia.
+- GUIA_PASSKEYS_RELOJ_CHECADOR.txt: arquitectura y flujo de invitaciones/passkeys.
+- GUIA_QR_RELOJ_CHECADOR.txt: referencia de vinculacion y seguridad QR.
+- EJEMPLO_VHUM_RelojChecadorLoginController.php.txt: ejemplo de controlador.
+- backend/GUIA_QR_RELOJ_CHECADOR.txt: copia de referencia para el backend Laravel.

@@ -8,16 +8,26 @@ import {
 } from '@angular/common/http';
 import { HttpContextToken } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { RelojApiConfigService } from './reloj-api-config.service';
 
 export const RELOJ_SKIP_AUTH = new HttpContextToken<boolean>(() => false);
 
 @Injectable()
 export class RelojAuthInterceptor implements HttpInterceptor {
+  constructor(private readonly apiConfig: RelojApiConfigService) {}
+
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+    if (!request.url.startsWith(this.apiConfig.apiUrl)) {
+      return next.handle(request);
+    }
+
     const token = sessionStorage.getItem('reloj_inside_session_code');
     const companyToken = sessionStorage.getItem('reloj_moriah_key');
     const skipAuth = request.context.get(RELOJ_SKIP_AUTH);
-    let authenticated = request.clone({ withCredentials: !skipAuth });
+    let authenticated = request.clone({
+      withCredentials: !skipAuth,
+      setHeaders: { 'X-SOS-Client-App': 'reloj-checador' }
+    });
 
     if (!skipAuth && token) {
       authenticated = authenticated.clone({

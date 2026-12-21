@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { global } from '../shared/configuracion/global_ssic';
@@ -225,13 +225,15 @@ export class EmpleadosService {
     );
   }
 
-  handlerError(error: { error: { message: string; }; status: any; message: any; }){
+  handlerError(error: unknown) {
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
-		if(error.error instanceof ErrorEvent){
+		if (error instanceof HttpErrorResponse && error.error instanceof ErrorEvent) {
 			errorMessage = `Error: ${error.error.message}`;
-		} else {
+		} else if (error instanceof HttpErrorResponse && typeof error.error?.message === 'string') {
       errorMessage = error.error.message;
+		} else if (error instanceof Error && error.message) {
+      errorMessage = error.message;
 		}
-		return throwError(errorMessage);
+		return throwError(() => errorMessage);
 	}
 }

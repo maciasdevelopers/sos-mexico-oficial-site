@@ -62,7 +62,6 @@ export class RelojInvitacionActivacionComponent implements OnInit {
 
     this.invitaciones.validarInvitacion(this.token).subscribe({
       next: invitacion => {
-        console.log(invitacion);
         this.invitacion = invitacion;
         this.cargando = false;
         this.cd.detectChanges();

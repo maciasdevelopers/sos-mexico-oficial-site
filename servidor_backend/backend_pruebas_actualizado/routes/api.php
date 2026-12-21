@@ -323,6 +323,19 @@ Route::middleware(['refresh.user','jwt.auth','activity.log'])->group(function ()
 });
 
 Route::middleware(['refresh.user','jwt.auth','refresh.moriah','moriah.context','activity.log'])->group(function () {
+  Route::get(
+    'valor_humano_catalogos_trabajador_passkeys',
+    [VHUM_RelojPasskeysController::class, 'listar']
+  );
+  Route::delete(
+    'valor_humano_catalogos_trabajador_passkeys/{id}',
+    [VHUM_RelojPasskeysController::class, 'revocar']
+  )->whereNumber('id')->middleware('throttle:10,1');
+  Route::post(
+    'valor_humano_catalogos_trabajador_passkeys_revocar_trabajador',
+    [VHUM_RelojPasskeysController::class, 'revocarTrabajador']
+  )->middleware('throttle:10,1');
+
   Route::post(
     'valor_humano_catalogos_trabajador_invitacion_enviar',
     [VHUM_RelojInvitacionesController::class, 'invitar']
