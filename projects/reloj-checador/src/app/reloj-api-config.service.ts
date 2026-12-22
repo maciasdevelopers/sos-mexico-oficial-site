@@ -3,10 +3,10 @@ import { Capacitor } from '@capacitor/core';
 import { Device } from '@capacitor/device';
 import { global } from '../../../../src/app/servicios/shared/configuracion/global_ssic';
 
-const TEST_API_URL = 'https://testsistemas.sos-mexico.com.mx/api/';
+// const TEST_API_URL = 'https://testsistemas.sos-mexico.com.mx/api/';
 
-export function relojApiUrlForDevice(isVirtual: boolean): string {
-  return isVirtual ? TEST_API_URL : global.urlApi;
+export function relojApiUrlForDevice(_isVirtual: boolean): string {
+  return global.urlApi;
 }
 
 @Injectable({ providedIn: 'root' })
