@@ -99,7 +99,7 @@ const sosRutas: Routes = [
 ];
 
 NgModule({
-  imports: [RouterModule.forRoot(sosRutas, { useHash: true }),],
+  imports: [RouterModule.forRoot(sosRutas),],
   exports: [RouterModule],
   providers: [
     AuthGuardService,

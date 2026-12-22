@@ -23,7 +23,7 @@ const assocRutas: Routes = [
 ];
 
 NgModule({
-  imports:[RouterModule.forRoot(assocRutas,{useHash:true}),],
+  imports:[RouterModule.forRoot(assocRutas),],
   exports:[RouterModule],
   providers: [
     AssocGuardService,

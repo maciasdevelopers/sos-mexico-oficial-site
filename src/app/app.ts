@@ -206,7 +206,7 @@ export class App implements OnInit {
     sessionStorage.clear();
     this.translate.use('es');
     const esActivacionPublica = isPlatformBrowser(this.platformId)
-      && (this.esActivacionRelojDirecta || window.location.hash.split('?')[0] === '#/activar');
+      && (this.esActivacionRelojDirecta || window.location.hash.split('?')[0] === 'activar');
     if (!esActivacionPublica) {
       enrutador.navigate(['./']);
     }

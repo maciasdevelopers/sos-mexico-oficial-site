@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sosmexico.relojchecador",
+      "sha256_cert_fingerprints": [
+        "0D:F3:83:F0:D1:D7:25:3B:0F:3C:C7:3E:16:70:BD:E8:CD:DB:58:41:B4:97:0F:66:B6:F0:E4:1A:F7:A2:DD:F8"
+      ]
+    }
+  }
+]

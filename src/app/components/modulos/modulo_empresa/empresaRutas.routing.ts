@@ -15,7 +15,7 @@ const empresaRutas: Routes = [
 ];
 
 NgModule({
-  imports:[RouterModule.forRoot(empresaRutas,{useHash:true}),],
+  imports:[RouterModule.forRoot(empresaRutas),],
   exports:[RouterModule],
   providers: [
     AuthGuardService,

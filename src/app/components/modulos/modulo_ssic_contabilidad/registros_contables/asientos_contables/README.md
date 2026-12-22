@@ -176,7 +176,7 @@ Además utilizan estilos globales de:
 - Se utiliza SweetAlert2 para confirmaciones y notificaciones
 - El servicio usa RxJS para manejo de observables
 - Se implementa manejo de errores en todas las peticiones HTTP
-- Las rutas usan `useHash: true` para compatibilidad
+- Las rutas usan URLs limpias, sin fragmento `#`; el servidor debe devolver `index.html` para rutas de la aplicación
 
 ## Autor
 Desarrollado para el sistema SOS-México

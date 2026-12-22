@@ -15,7 +15,7 @@ const userRutas: Routes = [
 ];
 
 NgModule({
-  imports:[RouterModule.forRoot(userRutas,{useHash:true}),],
+  imports:[RouterModule.forRoot(userRutas),],
   exports:[RouterModule],
   providers: [
     AuthGuardService,

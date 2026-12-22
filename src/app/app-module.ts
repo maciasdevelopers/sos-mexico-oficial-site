@@ -1,10 +1,8 @@
 import { APP_INITIALIZER, isDevMode, NgModule, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { LocationStrategy } from '@angular/common';
 
 import { AppRoutingModule, appRoutingProviders } from './app-routing.module';
-import { ActivationHashLocationStrategy } from './activation-hash-location.strategy';
 import { App } from './app';
 import { providePrimeNG } from 'primeng/config';
 // Módulos de PrimeNG que uses
@@ -157,7 +155,6 @@ export function iniciaSesionFactory(sessionContext:SessionContextService){
     }),
   ],
   providers: [
-    { provide: LocationStrategy, useClass: ActivationHashLocationStrategy },
     MessageService,
     {
       provide: HTTP_INTERCEPTORS,

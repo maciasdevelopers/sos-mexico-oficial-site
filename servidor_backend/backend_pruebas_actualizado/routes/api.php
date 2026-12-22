@@ -210,30 +210,14 @@ Route::withoutMiddleware(['jwt.auth','refresh.user','refresh.moriah','moriah.con
 	Route::post("usuario_login_main", [MAIN_SessionController::class, "loginUsuarioMain"])->name('login');
 	Route::post("vhum_reloj_checador/login", [VHUM_RelojChecadorLoginController::class, "login"])
 		->middleware('throttle:10,1');
-	Route::post(
-		"valor_humano_catalogos_trabajador_invitacion_validar",
-		[VHUM_RelojInvitacionesController::class, "validar"]
-	)->middleware('throttle:12,1');
-	Route::post(
-		"valor_humano_catalogos_trabajador_invitacion_registro_iniciar",
-		[VHUM_RelojInvitacionesController::class, "iniciarRegistro"]
-	)->middleware('throttle:12,1');
-	Route::post(
-		"valor_humano_catalogos_trabajador_passkey_registro_opciones",
-		[VHUM_RelojPasskeysController::class, "opcionesRegistro"]
-	)->middleware('throttle:8,1');
-	Route::post(
-		"valor_humano_catalogos_trabajador_passkey_registro_verificar",
-		[VHUM_RelojPasskeysController::class, "verificarRegistro"]
-	)->middleware('throttle:8,1');
-	Route::post(
-		"valor_humano_catalogos_trabajador_passkey_login_opciones",
-		[VHUM_RelojPasskeysController::class, "opcionesLogin"]
-	)->middleware('throttle:10,1');
-	Route::post(
-		"valor_humano_catalogos_trabajador_passkey_login_verificar",
-		[VHUM_RelojPasskeysController::class, "verificarLogin"]
-	)->middleware('throttle:10,1');
+
+	Route::post("valor_humano_catalogos_trabajador_invitacion_validar",[VHUM_RelojInvitacionesController::class, "validar"])->middleware('throttle:12,1');
+	Route::post("valor_humano_catalogos_trabajador_invitacion_registro_iniciar",[VHUM_RelojInvitacionesController::class, "iniciarRegistro"])->middleware('throttle:12,1');
+	Route::post("valor_humano_catalogos_trabajador_passkey_registro_opciones",[VHUM_RelojPasskeysController::class, "opcionesRegistro"])->middleware('throttle:8,1');
+	Route::post("valor_humano_catalogos_trabajador_passkey_registro_verificar",[VHUM_RelojPasskeysController::class, "verificarRegistro"])->middleware('throttle:8,1');
+	Route::post("valor_humano_catalogos_trabajador_passkey_login_opciones",[VHUM_RelojPasskeysController::class, "opcionesLogin"])->middleware('throttle:10,1');
+	Route::post("valor_humano_catalogos_trabajador_passkey_login_verificar",[VHUM_RelojPasskeysController::class, "verificarLogin"])->middleware('throttle:10,1');
+	
 	Route::get("landingSoluciones", [MAIN_LandingController::class, "listaServicios"]);
 	Route::get("verPublicacionesMin", [TICS_PublicacionesController::class, "listaPublicacionesHome"]);
 	Route::post("ver_publicacion_completa", [TICS_PublicacionesController::class, "verPublicacionCompleta"]);

@@ -13,7 +13,7 @@ import { DisAuthGuardService } from "../../../servicios/shared/security/disauth-
 const empRutas: Routes = [];
 
 NgModule({
-  imports:[RouterModule.forRoot(empRutas,{useHash:true}),],
+  imports:[RouterModule.forRoot(empRutas),],
   exports:[RouterModule],
   providers: [
     AuthGuardService,
