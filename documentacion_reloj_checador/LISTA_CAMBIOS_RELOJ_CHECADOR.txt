@@ -2,6 +2,14 @@ LISTA DE CAMBIOS Y ACTUALIZACION - RELOJ CHECADOR
 =================================================
 Fecha: 21/12/2026
 
+ACTUALIZACION 22/12/2026
+------------------------
+El flujo de empleado basado en teci_usuarios_catalogo.empleado y el endpoint
+VHUM_RelojChecadorLoginController son historicos. El acceso de trabajador
+vigente es mediante passkey directa, sin vincular su cuenta a teci. Los cambios
+actuales de bienvenida y separacion estan documentados en
+projects/reloj-checador/CAMBIOS_BIENVENIDA_Y_ACCESO_INDEPENDIENTE.txt.
+
 OBJETIVO
 --------
 Este documento resume los cambios implementados en el backend Laravel de

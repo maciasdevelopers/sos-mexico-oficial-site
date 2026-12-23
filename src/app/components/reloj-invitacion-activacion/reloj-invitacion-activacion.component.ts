@@ -56,8 +56,10 @@ export class RelojInvitacionActivacionComponent implements OnInit {
 
     this.invitaciones.passkeyDisponible().then(disponible => {
       this.passkeyDisponible = disponible;
+      this.cd.markForCheck();
     }).catch(() => {
       this.passkeyDisponible = false;
+      this.cd.markForCheck();
     });
 
     this.invitaciones.validarInvitacion(this.token).subscribe({
@@ -84,10 +86,12 @@ export class RelojInvitacionActivacionComponent implements OnInit {
       next: registro => {
         this.registro = registro;
         this.procesando = false;
+        this.cd.markForCheck();
       },
       error: error => {
         this.procesando = false;
         this.mostrarError(error);
+        this.cd.markForCheck();
       }
     });
   }
@@ -110,15 +114,18 @@ export class RelojInvitacionActivacionComponent implements OnInit {
           this.procesando = false;
           this.completada = true;
           this.token = '';
+          this.cd.markForCheck();
         },
         error: error => {
           this.procesando = false;
           this.mostrarError(error);
+          this.cd.markForCheck();
         }
       });
     } catch (error) {
       this.procesando = false;
       this.mostrarError(error);
+      this.cd.markForCheck();
     }
   }
 

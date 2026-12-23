@@ -1,0 +1,139 @@
+RELOJ CHECADOR: BIENVENIDA Y ACCESO INDEPENDIENTE DEL TRABAJADOR
+================================================================
+Fecha: 22/12/2026
+
+RESUMEN
+-------
+Al abrir la aplicacion con una sesion activa, se muestra una pantalla de
+bienvenida mientras el backend valida la sesion y carga el contexto. Al
+terminar, el trabajador llega a Mi asistencia y RR. HH. llega a Administracion.
+
+La autenticacion del trabajador se realiza con una passkey vinculada
+directamente al registro de vhum_empleados_catalogo y a su empresa. El flujo
+del reloj no requiere que exista un teci_usuarios_catalogo para cada trabajador.
+
+POR QUE ANTES APARECIA TECI_USUARIOS_CATALOGO
+---------------------------------------------
+La integracion heredada usaba esa tabla para dos tareas distintas:
+1. Iniciar sesion de trabajador con usuario/contrasena y resolver el vinculo
+   usuario.empleado.
+2. Obtener nombres de empleados en reportes, aunque estos pertenecen a
+   sos_personas y se relacionan desde empleado.empleado_name.
+
+Mezclar esas tareas hacia que un trabajador necesitara una cuenta general de
+usuario. El flujo actual de passkey ya entrega un JWT con empresa_id y
+empleado_id, asi que la identidad del trabajador puede validarse directamente
+contra vhum_empleados_catalogo.
+
+ALCANCE ACTUAL
+--------------
+- Trabajadores: passkey, empresa y empleado; no hay join con
+  teci_usuarios_catalogo para autenticarse, cargar asistencia, solicitar
+  permisos o asociar evidencias.
+- Nombre del trabajador: se obtiene desde empleado.empleado_name hacia
+  sos_personas y se descifra solamente en Laravel.
+- RR. HH./Administracion: conserva la autenticacion y permisos institucionales.
+  El middleware institucional valida la sesion y entrega user_auth.user_id;
+  los controladores del reloj usan ese identificador para permisos y auditoria,
+  sin consultar teci_usuarios_catalogo ni vincular RR. HH. con un empleado.
+- El login de usuario/contrasena en la pantalla queda identificado como acceso
+  de RR. HH./Administracion. Los trabajadores deben usar su passkey.
+- Se retiro la ruta dedicada antigua POST /api/vhum_reloj_checador/login,
+  que autenticaba al trabajador consultando teci_usuarios_catalogo.
+- No se elimina ni modifica la columna global teci_usuarios_catalogo.empleado:
+  otros modulos de SOS pueden depender de ella. El reloj ya no la necesita para
+  vincular el acceso del trabajador.
+- La pantalla de bienvenida es solo visual y de validacion de sesion. No cambia
+  el token, no crea una sesion nueva ni reemplaza la autenticacion passkey.
+
+CAMBIOS PRINCIPALES
+-------------------
+Angular:
+- components/layout/reloj-layout.component.html y .ts: pantalla de carga con
+  progreso, mensaje de bienvenida, validacion del estado y manejo de errores.
+- components/layout/reloj-home-redirect.component.ts: direcciona trabajadores
+  a asistencia y sesiones administrativas a su modulo.
+- components/login/reloj-login.component.html y .ts: diferencia el acceso
+  independiente de trabajador del acceso institucional de RR. HH.
+
+Laravel de referencia:
+- app/Http/Controllers/VHUM_RelojChecadorController.php: listados, reportes,
+  solicitudes y evidencias obtienen nombre directamente de sos_personas;
+  la sesion administrativa ya no necesita estar enlazada a un empleado y el
+  contexto usa user_auth.user_id del middleware, sin consultar el catalogo
+  institucional de usuarios.
+- app/Http/Controllers/VHUM_RelojInvitacionesController.php: identifica a quien
+  administra invitaciones con user_auth.user_id y conserva la validacion de
+  permisos, sin consultar el catalogo institucional de usuarios.
+- Los controladores conservan el flujo facil de localizar: validar entrada,
+  comprobar contexto/permisos, ejecutar la operacion y devolver la respuesta.
+  Los servicios se reservan para reglas compartidas o sensibles: secuencia de
+  marcaciones, transacciones del ciclo de invitacion y envio de correo.
+- routes/api.php: se quito la ruta de login dedicada que dependia de
+  teci_usuarios_catalogo.empleado.
+- Se elimino app/Http/Controllers/VHUM_RelojChecadorLoginController.php, que
+  solo implementaba esa ruta antigua.
+
+DESPLIEGUE
+----------
+Los cambios Laravel de esta carpeta son de referencia y no se publican solos.
+Antes de desplegar:
+1. Revisar la configuracion y los permisos de RR. HH. en el ambiente destino.
+2. Desplegar controlador y rutas juntos; la ruta antigua dejara de existir.
+3. La separacion de autenticacion no necesita migracion nueva.
+4. Si aun no se ha desplegado el flujo de evidencias, aplicar primero la
+   migracion 2026_12_22_000000_create_vhum_asistencia_evidencias_table.php
+   correspondiente a esa funcionalidad.
+5. Probar passkey de trabajador, sesion de RR. HH., reporte, solicitudes y
+   descarga/revision privada de evidencias.
+
+La columna teci_usuarios_catalogo.empleado se conserva para no cambiar otros
+modulos de SOS. La garantia de este cambio es que estos controladores no
+consultan teci_usuarios_catalogo: los trabajadores se identifican con su
+passkey y sus datos personales vienen de sos_personas; RR. HH. conserva el
+login institucional y se identifica por el user_id que entrega el middleware.
+
+AUTOMATIZACION DE ASISTENCIA Y NOTIFICACIONES PUSH
+=================================================
+- La entrada tiene 15 minutos de tolerancia; los 10 minutos siguientes se
+  registran como RETARDO. Despues de los 25 minutos se genera FALTA. La
+  incidencia de falta se conserva aunque el trabajador registre una entrada
+  tardia.
+- Cada minuto, el comando reloj:procesar-asistencia-automatica revisa las
+  asignaciones vigentes usando la zona horaria configurada en main_empresas.
+  Cuando existe entrada pero no salida, a la hora de salida programada mas
+  15 minutos registra una SALIDA automatica y una incidencia OLVIDO_SALIDA.
+- El recordatorio push se programa 15 minutos antes de la salida. Se cancela
+  si ya se registro la salida y vence al llegar la hora programada.
+- La migracion 2026_12_22_100000_add_reloj_automatic_attendance_and_push.php
+  permite que los registros automaticos no dependan de un usuario institucional,
+  agrega es_automatico y crea vhum_empleados_notificaciones_push. Tambien
+  amplia token_dispositivo_firebase en vhum_empleados_catalogo.
+- La app movil solicita permiso push al abrirse con una sesion de trabajador,
+  obtiene el token FCM y lo envia al endpoint autenticado
+  POST /api/vhum_reloj_checador_trabajador/notificaciones/token.
+- Android requiere el archivo google-services.json propio del proyecto en
+  projects/reloj-checador/android/app. Laravel requiere FIREBASE_CREDENTIALS
+  y FIREBASE_PROJECT_ID configurados en el servidor; nunca se deben incluir
+  credenciales de servidor en Angular o en el APK.
+- El JSON Firebase disponible registra el paquete Android sos.App01; por eso
+  se alinearon Capacitor y applicationId con ese valor. Las rutas y JWT del
+  backend no cambian. Android considera sos.App01 una identidad distinta a
+  com.sosmexico.relojchecador: el APK nuevo se instala como otra app y no
+  actualiza automaticamente una instalacion anterior. assetlinks.json conserva
+  ambos paquetes para no romper la asociacion del paquete anterior.
+
+DESPLIEGUE DE ESTA FUNCIONALIDAD
+-------------------------------
+1. Aplicar las migraciones Laravel del reloj en el backend destino.
+   Si no se pueden usar migraciones, ejecutar manualmente el SQL de
+   SQL_MANUAL_ASISTENCIA_PUSH.txt, revisando antes las columnas existentes.
+2. Configurar credenciales FCM del servidor y el proyecto Firebase; verificar
+   que el token se guarda en el registro correcto de empleado.
+3. En el host Laravel ejecutar el scheduler cada minuto mediante el mecanismo
+   de tareas del sistema operativo. La agenda ya incluye el comando.
+4. Compilar la app con npm run android:reloj-checador:debug y probar permiso,
+   registro del token, recordatorio previo a salida y salida automatica.
+5. El horario debe tener salida el mismo dia que la entrada; los turnos que
+   cruzan medianoche requieren ampliar el modelo de fecha de jornada antes de
+   habilitarlos.

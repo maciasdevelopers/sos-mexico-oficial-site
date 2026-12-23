@@ -1,3 +1,9 @@
+AVISO: EJEMPLO HISTORICO, NO USAR EN EL FLUJO VIGENTE.
+El endpoint que este ejemplo implementaba fue retirado porque relacionaba el
+login del trabajador con teci_usuarios_catalogo.empleado. Los trabajadores del
+reloj ingresan con passkey directamente vinculada a empleado_id y empresa_id.
+Consultar projects/reloj-checador/CAMBIOS_BIENVENIDA_Y_ACCESO_INDEPENDIENTE.txt.
+
 <?php
 
 // Ejemplo de backend Laravel; no es un controlador ejecutable por Angular.

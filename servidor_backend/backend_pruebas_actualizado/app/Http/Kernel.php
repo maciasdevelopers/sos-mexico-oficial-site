@@ -68,6 +68,7 @@ class Kernel extends HttpKernel{
         'refresh.user' => \App\Http\Middleware\RefreshUserTokenMiddleware::class,
         'refresh.moriah' => \App\Http\Middleware\RefreshEmpresaTokenMiddleware::class,
         'activity.log' => \App\Http\Middleware\UserActivityMiddleware::class,
+        'reloj.empleado' => \App\Http\Middleware\RelojEmpleadoMiddleware::class,
         
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         //'auth' => \App\Http\Middleware\Authenticate::class,

@@ -1,0 +1,162 @@
+CONFIGURAR EL SCHEDULER DEL RELOJ CHECADOR
+==========================================
+
+OBJETIVO
+--------
+El sistema operativo debe iniciar `php artisan schedule:run` cada minuto.
+Laravel revisa el Kernel y ejecuta los trabajos cuyo horario vence. Para el
+reloj, el comando programado es:
+
+reloj:procesar-asistencia-automatica
+
+Usa la carpeta REAL del Laravel desplegado en el servidor. La carpeta
+servidor_backend/backend_pruebas_actualizado de este proyecto es una referencia
+local; no la uses como ruta de produccion a menos que sea el Laravel que corre
+realmente en el servidor.
+
+1. LINUX: CRON
+--------------
+Edita el crontab del usuario que ejecuta PHP y tiene acceso al proyecto:
+
+crontab -e
+
+Agrega una sola linea, reemplazando la ruta del proyecto y la ruta de PHP:
+
+* * * * * cd /ruta/absoluta/de/tu/proyecto-laravel && /usr/bin/php artisan schedule:run >> /dev/null 2>&1
+
+Ejemplo solo de formato (NO copiar la ruta de ejemplo literalmente):
+
+* * * * * cd /var/www/mi-aplicacion && /usr/bin/php artisan schedule:run >> /dev/null 2>&1
+
+Para encontrar la ruta de PHP en Linux:
+
+which php
+
+La carpeta indicada despues de `cd` debe contener el archivo `artisan` y el
+`.env` del Laravel desplegado. El usuario de cron debe poder leer el proyecto,
+escribir en storage y conectarse a la base de datos.
+
+Para diagnosticar la salida de consola temporalmente, se puede cambiar el
+destino por un archivo de log:
+
+* * * * * cd /ruta/absoluta/de/tu/proyecto-laravel && /usr/bin/php artisan schedule:run >> /ruta/absoluta/de/tu/proyecto-laravel/storage/logs/scheduler.log 2>&1
+
+2. WINDOWS: TASK SCHEDULER
+--------------------------
+Cron no se instala en Windows. En Task Scheduler / Programador de tareas crea
+una tarea con estos valores:
+
+- Usuario: la cuenta que tiene permisos para ejecutar PHP, leer el proyecto,
+  escribir en storage y acceder a la base de datos.
+- Trigger: diariamente; repetir cada 1 minuto; duracion indefinida.
+- Program/script: ruta completa a php.exe, por ejemplo C:\PHP\php.exe.
+- Arguments: "C:\ruta\Laravel\artisan" schedule:run
+- Start in: C:\ruta\Laravel
+
+Tambien se puede registrar desde PowerShell como administrador. Reemplaza
+ambas rutas por las instaladas en ese servidor:
+
+schtasks.exe /Create /TN "Laravel Scheduler Reloj" /SC MINUTE /MO 1 /TR '"C:\PHP\php.exe" "C:\ruta\Laravel\artisan" schedule:run' /F
+
+La tarea debe ejecutarse con una cuenta que pueda leer el `.env`, acceder a la
+base de datos y escribir en `storage/logs`. No uses una cuenta distinta sin
+validar sus permisos.
+
+3. ENTRADA EN EL KERNEL DE LARAVEL
+----------------------------------
+Archivo:
+servidor_backend/backend_pruebas_actualizado/app/Console/Kernel.php
+
+El trabajo del reloj ya esta registrado dentro de `schedule()`:
+
+$schedule->command('reloj:procesar-asistencia-automatica')
+    ->everyMinute()
+    ->withoutOverlapping(10);
+
+`everyMinute()` configura la frecuencia dentro de Laravel. `withoutOverlapping(10)`
+evita iniciar otra copia si el proceso anterior sigue ejecutandose; el bloqueo
+vence a los 10 minutos.
+
+No agregues una segunda entrada igual al Kernel. El cron del sistema se
+configura una sola vez por servidor y llama `schedule:run`.
+
+4. CODIGO QUE EJECUTA EL TRABAJO
+--------------------------------
+
+Comando Artisan:
+servidor_backend/backend_pruebas_actualizado/app/Console/Commands/ProcesarRelojAsistenciaAutomatica.php
+
+Firma:
+
+php artisan reloj:procesar-asistencia-automatica
+
+Servicio llamado por el comando:
+servidor_backend/backend_pruebas_actualizado/app/Services/RelojAutomatizacionService.php
+
+Ese servicio revisa empresas y jornadas por su zona horaria, registra faltas
+si no hay entrada despues de los 25 minutos, completa una salida olvidada
+despues de la hora programada mas 15 minutos, y envia el recordatorio push
+programado 15 minutos antes de la salida. Usa una cola con clave unica para
+evitar recordatorios duplicados.
+
+Reglas compartidas de asistencia:
+servidor_backend/backend_pruebas_actualizado/app/Services/RelojChecadorService.php
+
+Controlador:
+servidor_backend/backend_pruebas_actualizado/app/Http/Controllers/VHUM_RelojChecadorController.php
+
+Rutas:
+servidor_backend/backend_pruebas_actualizado/routes/api.php
+
+La ruta protegida `POST /api/vhum_reloj_checador_trabajador/notificaciones/token`
+recibe y guarda el token del dispositivo. No inicia el scheduler; sirve para
+que el comando pueda enviar el push al trabajador.
+
+5. TABLAS Y PREPARACION DE BASE DE DATOS
+----------------------------------------
+Antes de habilitar el trabajo, la base desplegada debe tener las tablas del
+reloj y los cambios de asistencia/push. Como alternativa a las migraciones,
+usa el SQL manual:
+
+projects/reloj-checador/SQL_MANUAL_ASISTENCIA_PUSH.txt
+
+La tabla de cola creada por ese SQL es `vhum_empleados_notificaciones_push`.
+El comando no ejecuta migraciones ni crea tablas por si mismo.
+
+6. VERIFICAR LA CONFIGURACION
+-----------------------------
+Desde la carpeta del Laravel desplegado:
+
+php artisan list --raw
+php artisan schedule:list
+
+En `schedule:list` debe aparecer `reloj:procesar-asistencia-automatica` con
+frecuencia cada minuto.
+
+La ejecucion directa:
+
+php artisan reloj:procesar-asistencia-automatica
+
+ejecuta inmediatamente las reglas y puede insertar faltas, salidas e
+incidencias o enviar notificaciones. No la uses como prueba en produccion sin
+aceptar esos efectos. Del mismo modo, `php artisan schedule:run` puede ejecutar
+otros trabajos registrados en el Kernel cuando tambien esten vencidos.
+
+Revisa los errores de Laravel en:
+
+storage/logs/laravel.log
+
+7. ARCHIVOS DE REFERENCIA
+-------------------------
+- Cambios funcionales y despliegue:
+  projects/reloj-checador/CAMBIOS_BIENVENIDA_Y_ACCESO_INDEPENDIENTE.txt
+- SQL para crear/alterar las tablas si no se usan migraciones:
+  projects/reloj-checador/SQL_MANUAL_ASISTENCIA_PUSH.txt
+- Diseno de tablas propuesto previamente:
+  projects/reloj-checador/DISENO_TABLAS_SQL_VHUM_EMPLEADOS.txt
+- Migracion Laravel equivalente:
+  servidor_backend/backend_pruebas_actualizado/database/migrations/2026_12_22_100000_add_reloj_automatic_attendance_and_push.php
+
+Las variables Firebase del servidor ya estan configuradas. El archivo
+google-services.json del APK es configuracion Android y no sustituye la
+configuracion de Firebase del servidor.

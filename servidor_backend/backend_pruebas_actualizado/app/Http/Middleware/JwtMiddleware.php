@@ -28,6 +28,10 @@ class JwtMiddleware{
       $key = config('services.jwt.secret');
       $decoded = JWT::decode($token, new Key($key, 'HS256'));
 
+      if (($decoded->typ ?? null) === 'reloj_empleado') {
+        return response()->json(['error' => 'Este token no es una sesión de usuario del sistema'], 401);
+      }
+
       // 3️⃣ VALIDAR USUARIO
       $usuario = User::where('usuario_token', $decoded->user_token ?? null)->first();
       if (!$usuario) {

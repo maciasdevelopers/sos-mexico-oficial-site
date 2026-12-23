@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Helpers\JwtAuth;
+use Firebase\JWT\JWT;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use ParagonIE\ConstantTime\Base64UrlSafe;
@@ -24,6 +25,7 @@ class RelojPasskeysTest extends TestCase
             'reloj_webauthn.rp_name' => 'Reloj SOS',
             'reloj_webauthn.origins' => ['https://reloj.example.test'],
             'reloj_webauthn.challenge_ttl_seconds' => 180,
+            'services.jwt.secret' => 'clock-test-secret',
         ]);
         DB::setDefaultConnection('sqlite');
         DB::purge('sqlite');
@@ -32,11 +34,18 @@ class RelojPasskeysTest extends TestCase
             'database/migrations/2026_12_20_000000_create_vhum_reloj_passkey_tables.php'
         );
         $migration->up();
+        $employeeSessionMigration = require base_path(
+            'database/migrations/2026_12_21_000000_allow_independent_clock_employee_sessions.php'
+        );
+        $employeeSessionMigration->up();
 
         Schema::create('vhum_empleados_catalogo', function ($table) {
             $table->bigIncrements('id');
             $table->string('empleado_token');
             $table->unsignedBigInteger('empleado_empresa');
+            $table->boolean('status')->default(true);
+            $table->boolean('causa_baja')->default(false);
+            $table->unsignedBigInteger('empleado_name')->nullable();
         });
     }
 
@@ -131,6 +140,111 @@ class RelojPasskeysTest extends TestCase
         $this->assertSame(1, $revokedCount);
         $this->assertNotNull(DB::table('vhum_reloj_passkeys')->where('id', $ownedId)->value('revoked_at'));
         $this->assertNull(DB::table('vhum_reloj_passkeys')->where('id', $otherCompanyId)->value('revoked_at'));
+    }
+
+    public function test_employee_passkey_can_exist_without_a_system_user_id(): void
+    {
+        $id = (int) DB::table('vhum_reloj_passkeys')->insertGetId([
+            'usuario_id' => null,
+            'empresa' => 22,
+            'empleado_id' => 33,
+            'credential_id_hash' => hash('sha256', random_bytes(32)),
+            'credential_record' => 'private credential data',
+            'nombre' => 'Passkey',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->assertNull(DB::table('vhum_reloj_passkeys')->where('id', $id)->value('usuario_id'));
+    }
+
+    public function test_employee_clock_session_uses_its_own_context_without_a_system_user(): void
+    {
+        Schema::create('sos_personas', function ($table) {
+            $table->bigIncrements('id');
+            $table->text('nombre')->nullable();
+            $table->text('paterno')->nullable();
+            $table->text('materno')->nullable();
+        });
+        Schema::create('main_empresas', function ($table) {
+            $table->bigIncrements('id');
+            $table->boolean('status_empresa')->default(true);
+            $table->string('zona_horaria')->nullable();
+        });
+        Schema::create('vhum_asistencia_jornadas', function ($table) {
+            $table->bigIncrements('id');
+            $table->boolean('activa')->default(true);
+            $table->string('nombre');
+            $table->unsignedSmallInteger('tolerancia_minutos')->default(0);
+        });
+        Schema::create('vhum_asistencia_asignaciones', function ($table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('empresa');
+            $table->unsignedBigInteger('empleado_id');
+            $table->unsignedBigInteger('jornada_id');
+            $table->date('vigente_desde');
+            $table->date('vigente_hasta')->nullable();
+        });
+        Schema::create('vhum_asistencia_jornada_dias', function ($table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('jornada_id');
+            $table->unsignedTinyInteger('dia_semana');
+            $table->time('hora_entrada');
+            $table->time('hora_salida');
+            $table->time('inicio_comida')->nullable();
+            $table->time('fin_comida')->nullable();
+        });
+        Schema::create('vhum_asistencia_marcaciones', function ($table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('empresa');
+            $table->unsignedBigInteger('empleado_id');
+            $table->date('fecha_local');
+            $table->string('tipo');
+            $table->dateTime('marcado_en');
+            $table->uuid('request_token');
+            $table->unsignedBigInteger('registrado_por')->nullable();
+            $table->timestamps();
+        });
+        Schema::create('vhum_asistencia_incidencias', function ($table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('empresa');
+            $table->unsignedBigInteger('empleado_id');
+            $table->date('fecha_local');
+            $table->string('tipo');
+            $table->unsignedSmallInteger('minutos')->default(0);
+            $table->string('estado')->default('PENDIENTE');
+            $table->text('justificacion')->nullable();
+        });
+        DB::table('main_empresas')->insert([
+            'id' => 22,
+            'status_empresa' => true,
+            'zona_horaria' => 'America/Mexico_City',
+        ]);
+        DB::table('vhum_empleados_catalogo')->insert([
+            'id' => 33,
+            'empleado_token' => 'employee-token',
+            'empleado_empresa' => 22,
+            'status' => true,
+            'causa_baja' => false,
+        ]);
+        $token = JWT::encode([
+            'typ' => 'reloj_empleado',
+            'empresa_id' => 22,
+            'empleado_id' => 33,
+            'iat' => time(),
+            'exp' => time() + 1800,
+        ], 'clock-test-secret', 'HS256');
+
+        $response = $this->withToken($token)->getJson('/api/vhum_reloj_checador_trabajador/estado');
+
+        $response->assertOk()
+            ->assertJsonPath('empleado.id', 33)
+            ->assertJsonPath('puede_gestionar', false);
+        $this->withToken($token)
+            ->getJson('/api/vhum_reloj_checador/empleados')
+            ->assertUnauthorized();
+        $this->assertFalse(Schema::hasTable('teci_usuarios_catalogo'));
+        $this->assertFalse(Schema::hasTable('main_empresa_usuario'));
     }
 
     public function test_legacy_encryption_uses_the_cached_app_config_key(): void

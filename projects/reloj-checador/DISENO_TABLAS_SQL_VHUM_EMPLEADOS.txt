@@ -1,0 +1,392 @@
+DISENO SQL - JORNADAS, ASISTENCIA Y SALIDAS
+Prefijo solicitado para las tablas nuevas: vhum_empleados_
+Motor asumido: MySQL 8.0.16 o superior (InnoDB)
+
+IMPORTANTE ANTES DE EJECUTAR
+============================
+Este archivo es una propuesta; no ejecuta ni modifica la base de datos.
+
+El backend de referencia ya tiene migraciones para tablas equivalentes con el
+prefijo vhum_asistencia_ (jornadas, marcaciones, incidencias, solicitudes y
+evidencias). No se deben crear ambas versiones en la misma aplicacion sin
+actualizar antes controladores, servicios, consultas y migraciones para usar
+un solo nombre. Este documento usa vhum_empleados_ porque ese es el prefijo
+solicitado.
+
+Se reutilizan los catalogos existentes:
+- vhum_empleados_catalogo: trabajador; su centro asignado se guarda en
+  empleado.centro_de_trabajo y su identidad personal se vincula mediante
+  empleado.empleado_name -> sos_personas.id.
+- main_empresas: empresa.
+- vhum_centros_de_trabajo_catalogo: centro de trabajo.
+- sos_personas: datos personales cifrados.
+
+Las columnas empresa, empleado_id y centro_trabajo_id de este diseño son
+referencias logicas a esos catalogos. Antes de agregarles FOREIGN KEY,
+confirmar que las tablas existentes usan InnoDB, que sus IDs son UNSIGNED
+BIGINT y que no hay datos huérfanos. Las claves foraneas entre las tablas
+nuevas de este documento sí se declaran aquí.
+
+1. JORNADAS LABORALES
+=====================
+Una fila representa la jornada que la empresa puede asignar a sus trabajadores.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_jornadas (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    empresa BIGINT UNSIGNED NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    tolerancia_minutos SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    activa TINYINT(1) NOT NULL DEFAULT 1,
+    creado_por BIGINT UNSIGNED NOT NULL,
+    created_at DATETIME NULL,
+    updated_at DATETIME NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_vhem_jornadas_empresa_nombre (empresa, nombre),
+    KEY ix_vhem_jornadas_empresa_activa (empresa, activa)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+2. HORARIO DE CADA DIA DE LA JORNADA
+====================================
+dia_semana usa ISO-8601: 1=lunes, 2=martes, ... 7=domingo. Para un dia sin
+comida, inicio_comida y fin_comida se dejan en NULL.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_jornada_dias (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    jornada_id BIGINT UNSIGNED NOT NULL,
+    dia_semana TINYINT UNSIGNED NOT NULL,
+    hora_entrada TIME NOT NULL,
+    hora_salida TIME NOT NULL,
+    inicio_comida TIME NULL,
+    fin_comida TIME NULL,
+    created_at DATETIME NULL,
+    updated_at DATETIME NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_vhem_jornada_dia (jornada_id, dia_semana),
+    CONSTRAINT fk_vhem_jornada_dias_jornada
+        FOREIGN KEY (jornada_id)
+        REFERENCES vhum_empleados_jornadas (id)
+        ON DELETE CASCADE,
+    CONSTRAINT ck_vhem_jornada_dia_semana
+        CHECK (dia_semana BETWEEN 1 AND 7),
+    CONSTRAINT ck_vhem_jornada_horas
+        CHECK (hora_salida > hora_entrada),
+    CONSTRAINT ck_vhem_jornada_comida
+        CHECK (
+            (inicio_comida IS NULL AND fin_comida IS NULL)
+            OR (
+                inicio_comida IS NOT NULL
+                AND fin_comida IS NOT NULL
+                AND inicio_comida > hora_entrada
+                AND fin_comida > inicio_comida
+                AND fin_comida < hora_salida
+            )
+        )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+3. ASIGNACION DE JORNADA A CADA TRABAJADOR
+==========================================
+Guarda vigencias historicas. La aplicacion debe impedir que las vigencias del
+mismo trabajador se traslapen; hacerlo dentro de una transaccion con bloqueo.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_jornada_asignaciones (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    empresa BIGINT UNSIGNED NOT NULL,
+    empleado_id BIGINT UNSIGNED NOT NULL,
+    jornada_id BIGINT UNSIGNED NOT NULL,
+    vigente_desde DATE NOT NULL,
+    vigente_hasta DATE NULL,
+    creado_por BIGINT UNSIGNED NOT NULL,
+    created_at DATETIME NULL,
+    updated_at DATETIME NULL,
+    PRIMARY KEY (id),
+    KEY ix_vhem_asignacion_empleado_vigencia
+        (empresa, empleado_id, vigente_desde, vigente_hasta),
+    KEY ix_vhem_asignacion_jornada (empresa, jornada_id),
+    CONSTRAINT fk_vhem_asignacion_jornada
+        FOREIGN KEY (jornada_id)
+        REFERENCES vhum_empleados_jornadas (id)
+        ON DELETE RESTRICT,
+    CONSTRAINT ck_vhem_asignacion_vigencia
+        CHECK (vigente_hasta IS NULL OR vigente_hasta >= vigente_desde)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+4. UBICACION DE LOS CENTROS DE TRABAJO
+======================================
+No duplica el catalogo de centros. centro_trabajo_id corresponde a
+vhum_centros_de_trabajo_catalogo.id. El radio queda fijado a 500 metros.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_centros_trabajo_geo (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    empresa BIGINT UNSIGNED NOT NULL,
+    centro_trabajo_id BIGINT UNSIGNED NOT NULL,
+    latitud DECIMAL(10,7) NOT NULL,
+    longitud DECIMAL(10,7) NOT NULL,
+    radio_validacion_m SMALLINT UNSIGNED NOT NULL DEFAULT 500,
+    activo TINYINT(1) NOT NULL DEFAULT 1,
+    actualizado_por BIGINT UNSIGNED NULL,
+    created_at DATETIME NULL,
+    updated_at DATETIME NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_vhem_centro_geo (centro_trabajo_id),
+    KEY ix_vhem_centro_geo_empresa_activo (empresa, activo),
+    CONSTRAINT ck_vhem_centro_latitud
+        CHECK (latitud BETWEEN -90 AND 90),
+    CONSTRAINT ck_vhem_centro_longitud
+        CHECK (longitud BETWEEN -180 AND 180),
+    CONSTRAINT ck_vhem_centro_radio_500
+        CHECK (radio_validacion_m = 500)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+5. ASISTENCIAS ACEPTADAS (ENTRADAS Y SALIDAS)
+=============================================
+Se guarda una fila solamente cuando la marcacion fue aceptada dentro del radio.
+Las coordenadas, precision y distancia son una evidencia de la validacion;
+distancia_centro_m y radio_aplicado_m los calcula el backend, nunca el telefono.
+
+Tipos esperados:
+ENTRADA, SALIDA_COMIDA, REGRESO_COMIDA, SALIDA
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_asistencias (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    empresa BIGINT UNSIGNED NOT NULL,
+    empleado_id BIGINT UNSIGNED NOT NULL,
+    asignacion_id BIGINT UNSIGNED NULL,
+    centro_trabajo_id BIGINT UNSIGNED NOT NULL,
+    fecha_local DATE NOT NULL,
+    tipo VARCHAR(24) NOT NULL,
+    marcado_en_utc DATETIME(3) NOT NULL,
+    zona_horaria VARCHAR(64) NOT NULL,
+    request_token CHAR(36) NOT NULL,
+    latitud DECIMAL(10,7) NOT NULL,
+    longitud DECIMAL(10,7) NOT NULL,
+    precision_gps_m DECIMAL(8,2) NULL,
+    distancia_centro_m DECIMAL(8,2) NOT NULL,
+    radio_aplicado_m SMALLINT UNSIGNED NOT NULL DEFAULT 500,
+    registrado_por BIGINT UNSIGNED NULL,
+    created_at DATETIME NULL,
+    updated_at DATETIME NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_vhem_asistencia_request (empresa, request_token),
+    UNIQUE KEY uq_vhem_asistencia_tipo_dia (empresa, empleado_id, fecha_local, tipo),
+    KEY ix_vhem_asistencia_reporte (empresa, fecha_local, empleado_id),
+    KEY ix_vhem_asistencia_centro (empresa, centro_trabajo_id, marcado_en_utc),
+    CONSTRAINT fk_vhem_asistencia_asignacion
+        FOREIGN KEY (asignacion_id)
+        REFERENCES vhum_empleados_jornada_asignaciones (id)
+        ON DELETE SET NULL,
+    CONSTRAINT fk_vhem_asistencia_centro_geo
+        FOREIGN KEY (centro_trabajo_id)
+        REFERENCES vhum_empleados_centros_trabajo_geo (centro_trabajo_id)
+        ON DELETE RESTRICT,
+    CONSTRAINT ck_vhem_asistencia_tipo
+        CHECK (tipo IN ('ENTRADA', 'SALIDA_COMIDA', 'REGRESO_COMIDA', 'SALIDA')),
+    CONSTRAINT ck_vhem_asistencia_dentro_radio
+        CHECK (distancia_centro_m <= radio_aplicado_m AND radio_aplicado_m = 500)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+Nota: la restriccion de una marcacion por tipo y dia supone una sola jornada
+diaria. Si un trabajador puede tener mas de una jornada en el mismo dia,
+cambiar esa clave unica para incluir asignacion_id o un identificador de turno.
+
+6. INTENTOS DE MARCACION (AUDITORIA OPCIONAL, RECOMENDADA)
+=========================================================
+Registra tambien intentos rechazados por GPS, centro inactivo o distancia
+mayor a 500 m. No cuentan como asistencia. Define una politica de retencion
+limitada para las coordenadas de intentos rechazados.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_intentos_marcacion (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    empresa BIGINT UNSIGNED NOT NULL,
+    empleado_id BIGINT UNSIGNED NOT NULL,
+    centro_trabajo_id BIGINT UNSIGNED NULL,
+    asistencia_id BIGINT UNSIGNED NULL,
+    tipo VARCHAR(24) NOT NULL,
+    intento_en_utc DATETIME(3) NOT NULL,
+    request_token CHAR(36) NOT NULL,
+    latitud DECIMAL(10,7) NULL,
+    longitud DECIMAL(10,7) NULL,
+    precision_gps_m DECIMAL(8,2) NULL,
+    distancia_centro_m DECIMAL(8,2) NULL,
+    resultado VARCHAR(24) NOT NULL,
+    codigo_motivo VARCHAR(40) NULL,
+    created_at DATETIME NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_vhem_intento_request (empresa, request_token),
+    KEY ix_vhem_intento_empleado_fecha (empresa, empleado_id, intento_en_utc),
+    KEY ix_vhem_intento_resultado (empresa, resultado, intento_en_utc),
+    CONSTRAINT fk_vhem_intento_centro_geo
+        FOREIGN KEY (centro_trabajo_id)
+        REFERENCES vhum_empleados_centros_trabajo_geo (centro_trabajo_id)
+        ON DELETE SET NULL,
+    CONSTRAINT fk_vhem_intento_asistencia
+        FOREIGN KEY (asistencia_id)
+        REFERENCES vhum_empleados_asistencias (id)
+        ON DELETE SET NULL,
+    CONSTRAINT ck_vhem_intento_tipo
+        CHECK (tipo IN ('ENTRADA', 'SALIDA_COMIDA', 'REGRESO_COMIDA', 'SALIDA')),
+    CONSTRAINT ck_vhem_intento_resultado
+        CHECK (resultado IN ('ACEPTADO', 'RECHAZADO_GPS', 'RECHAZADO_RADIO', 'RECHAZADO_CENTRO'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+7. SOLICITUDES DE SALIDA
+========================
+Sirve para pedir una salida anticipada o temporal antes de que ocurra.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_solicitudes_salida (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    empresa BIGINT UNSIGNED NOT NULL,
+    empleado_id BIGINT UNSIGNED NOT NULL,
+    tipo VARCHAR(24) NOT NULL,
+    fecha_salida DATE NOT NULL,
+    hora_salida_solicitada TIME NOT NULL,
+    hora_regreso_estimada TIME NULL,
+    motivo TEXT NOT NULL,
+    estado VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+    solicitado_por_usuario_id BIGINT UNSIGNED NULL,
+    revisado_por_usuario_id BIGINT UNSIGNED NULL,
+    revisado_en DATETIME NULL,
+    resolucion TEXT NULL,
+    cancelado_en DATETIME NULL,
+    created_at DATETIME NULL,
+    updated_at DATETIME NULL,
+    PRIMARY KEY (id),
+    KEY ix_vhem_solicitud_empleado_estado_fecha
+        (empresa, empleado_id, estado, fecha_salida),
+    KEY ix_vhem_solicitud_revision (empresa, estado, fecha_salida),
+    CONSTRAINT ck_vhem_solicitud_tipo
+        CHECK (tipo IN ('SALIDA_ANTICIPADA', 'SALIDA_TEMPORAL', 'PERMISO_HORAS')),
+    CONSTRAINT ck_vhem_solicitud_estado
+        CHECK (estado IN ('PENDIENTE', 'APROBADA', 'RECHAZADA', 'CANCELADA'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+8. JUSTIFICACIONES DE SALIDA
+============================
+Una justificacion debe vincularse a una marcacion tipo SALIDA o
+SALIDA_COMIDA. La aplicacion debe validar que la marcacion pertenezca al mismo
+trabajador y empresa.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_justificaciones_salida (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    empresa BIGINT UNSIGNED NOT NULL,
+    empleado_id BIGINT UNSIGNED NOT NULL,
+    asistencia_id BIGINT UNSIGNED NOT NULL,
+    solicitud_salida_id BIGINT UNSIGNED NULL,
+    motivo TEXT NOT NULL,
+    estado VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+    solicitado_por_usuario_id BIGINT UNSIGNED NULL,
+    revisado_por_usuario_id BIGINT UNSIGNED NULL,
+    revisado_en DATETIME NULL,
+    resolucion TEXT NULL,
+    created_at DATETIME NULL,
+    updated_at DATETIME NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_vhem_justificacion_asistencia (asistencia_id),
+    KEY ix_vhem_justificacion_revision (empresa, estado, created_at),
+    KEY ix_vhem_justificacion_empleado (empresa, empleado_id, created_at),
+    CONSTRAINT fk_vhem_justificacion_asistencia
+        FOREIGN KEY (asistencia_id)
+        REFERENCES vhum_empleados_asistencias (id)
+        ON DELETE RESTRICT,
+    CONSTRAINT fk_vhem_justificacion_solicitud
+        FOREIGN KEY (solicitud_salida_id)
+        REFERENCES vhum_empleados_solicitudes_salida (id)
+        ON DELETE SET NULL,
+    CONSTRAINT ck_vhem_justificacion_estado
+        CHECK (estado IN ('PENDIENTE', 'APROBADA', 'RECHAZADA'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+9. EVIDENCIAS DE SOLICITUDES Y JUSTIFICACIONES
+==============================================
+Tabla opcional si se permitiran varios archivos por solicitud o justificacion.
+Guardar archivos en almacenamiento privado; en SQL guardar solo la ruta y
+metadatos, nunca el contenido binario.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_salidas_evidencias (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    solicitud_salida_id BIGINT UNSIGNED NULL,
+    justificacion_salida_id BIGINT UNSIGNED NULL,
+    archivo_original VARCHAR(255) NOT NULL,
+    ruta_privada VARCHAR(512) NOT NULL,
+    mime_type VARCHAR(100) NOT NULL,
+    tamano_bytes BIGINT UNSIGNED NOT NULL,
+    subido_por_empleado_id BIGINT UNSIGNED NULL,
+    created_at DATETIME NULL,
+    PRIMARY KEY (id),
+    KEY ix_vhem_evidencia_solicitud (solicitud_salida_id),
+    KEY ix_vhem_evidencia_justificacion (justificacion_salida_id),
+    CONSTRAINT fk_vhem_evidencia_solicitud
+        FOREIGN KEY (solicitud_salida_id)
+        REFERENCES vhum_empleados_solicitudes_salida (id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_vhem_evidencia_justificacion
+        FOREIGN KEY (justificacion_salida_id)
+        REFERENCES vhum_empleados_justificaciones_salida (id)
+        ON DELETE CASCADE,
+    CONSTRAINT ck_vhem_evidencia_un_solo_padre
+        CHECK (
+            (solicitud_salida_id IS NOT NULL AND justificacion_salida_id IS NULL)
+            OR (solicitud_salida_id IS NULL AND justificacion_salida_id IS NOT NULL)
+        )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+REGLAS DE VALIDACION QUE VAN EN LARAVEL
+=======================================
+1. Obtener empresa, trabajador y centro desde la sesion autenticada y los
+   catalogos; no aceptar empleado_id, empresa o centro como autoridad enviada
+   por el telefono.
+2. Obtener las coordenadas actuales del telefono y validar sus rangos. El
+   servidor lee las coordenadas guardadas del centro y calcula la distancia
+   geodesica (Haversine). Aceptar solo si distancia <= 500 metros y el centro
+   esta activo. No confiar en una distancia calculada por Angular.
+3. Rechazar o pedir reintento si el GPS no esta disponible o la precision
+   reportada no es adecuada; definir el maximo de precision en configuracion.
+4. Guardar la asistencia aceptada y su intento dentro de una transaccion,
+   usando request_token para que un reintento de red no duplique la marcacion.
+5. Mostrar las coordenadas y distancias solo a perfiles autorizados. Usar
+   HTTPS, almacenamiento privado y una politica de retencion para intentos
+   rechazados, porque son datos de ubicacion de personas.
+6. Validar en backend las transiciones PENDIENTE -> APROBADA/RECHAZADA y
+   PENDIENTE -> CANCELADA. No permitir que el solicitante apruebe su propia
+   solicitud.
+
+ORDEN SUGERIDO
+==============
+Crear las tablas en el orden numerado. Las claves logicas a catalogos legados
+se pueden convertir en FOREIGN KEY despues de verificar el tipo exacto de ID,
+ENGINE=InnoDB y la integridad de datos existente.
+
+Despues de elegir este esquema, actualizar las migraciones, controladores,
+servicios y pruebas para que todos usen los nombres vhum_empleados_*. No
+ejecutar este SQL junto con las tablas vhum_asistencia_* como si fueran tablas
+independientes: eso duplicaria jornadas y registros de asistencia.
+
+10. COLA IDEMPOTENTE PARA RECORDATORIOS PUSH
+============================================
+Esta tabla es la que usa la automatizacion Laravel que conserva las tablas
+operativas vhum_asistencia_*. La clave unica impide programar mas de un
+recordatorio por empleado y fecha de jornada; estado e intentos permiten
+reintentar el envio sin duplicar la notificacion.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_notificaciones_push (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    empresa BIGINT UNSIGNED NOT NULL,
+    empleado_id BIGINT UNSIGNED NOT NULL,
+    fecha_local DATE NOT NULL,
+    tipo VARCHAR(40) NOT NULL,
+    programada_para DATETIME NOT NULL,
+    vence_en DATETIME NOT NULL,
+    estado VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+    intentos TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    ultimo_error VARCHAR(100) NULL,
+    enviada_en DATETIME NULL,
+    created_at DATETIME NULL,
+    updated_at DATETIME NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_vhem_push_evento (empresa, empleado_id, fecha_local, tipo),
+    KEY ix_vhem_push_pendientes (estado, programada_para, vence_en)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+La migracion 2026_12_22_100000_add_reloj_automatic_attendance_and_push.php
+crea esta tabla y agrega la columna token_dispositivo_firebase a
+vhum_empleados_catalogo si todavia no existe. No ejecutar manualmente este
+CREATE TABLE si se aplico esa migracion.

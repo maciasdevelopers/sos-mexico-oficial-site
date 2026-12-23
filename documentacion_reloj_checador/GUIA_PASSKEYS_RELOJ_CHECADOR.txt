@@ -3,6 +3,16 @@ RELOJ CHECADOR: FUNCIONES EXISTENTES, INVITACION Y PASSKEYS
 
 Actualizado: 21/12/2026
 
+AVISO DE ACTUALIZACION 22/12/2026
+---------------------------------
+Las instrucciones de este archivo describen una arquitectura anterior. El
+trabajador del reloj ahora inicia sesion con una passkey vinculada directamente
+a empresa_id y empleado_id; no se debe crear ni exigir
+teci_usuarios_catalogo.empleado para ese acceso. RR. HH. conserva su
+autenticacion institucional por separado. Ver
+projects/reloj-checador/CAMBIOS_BIENVENIDA_Y_ACCESO_INDEPENDIENTE.txt antes de
+usar cualquier paso de esta guia.
+
 Este archivo es una guia de implementacion para el backend Laravel de
 referencia. No contiene cambios ejecutables en Laravel. Antes de crear
 migraciones o rutas, validar el esquema y los permisos de la base de datos real.

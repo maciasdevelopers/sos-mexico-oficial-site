@@ -1,0 +1,142 @@
+<section class="feature-heading">
+  <div class="section-title">
+    <div>
+      <p class="eyebrow">MÓDULO 2 · SOLICITUDES</p>
+      <h2>Mis solicitudes</h2>
+      <p class="muted">Solicita vacaciones o una salida y adjunta documentos para su revisión.</p>
+    </div>
+    <button class="button button-light" type="button" (click)="cargarSolicitudesPropias()">
+      Actualizar solicitudes
+    </button>
+  </div>
+</section>
+
+<p *ngIf="error" class="notice notice-error" role="alert">{{ error }}</p>
+<p *ngIf="aviso" class="notice notice-success" role="status">{{ aviso }}</p>
+
+<section class="grid request-grid">
+  <article class="card">
+    <p class="eyebrow">NUEVA SOLICITUD</p>
+    <h3>Solicitar ausencia o permiso</h3>
+    <form class="form-grid" #solicitudForm="ngForm" (ngSubmit)="crearSolicitud()">
+      <label class="full">Tipo de solicitud
+        <select name="tipoSolicitud" [(ngModel)]="tipoSolicitud"
+          (ngModelChange)="cambiarTipoSolicitud()" required>
+          <option value="VACACIONES">Vacaciones</option>
+          <option value="PERMISO">Permiso</option>
+          <option value="CITA_MEDICA">Salida por cita médica</option>
+        </select>
+      </label>
+      <label>Desde
+        <input type="date" name="fechaDesdeSolicitud" [(ngModel)]="fechaDesdeSolicitud"
+          [min]="fechaMinimaSolicitud" (ngModelChange)="cambiarFechaInicioSolicitud()" required>
+      </label>
+      <label>Hasta
+        <input type="date" name="fechaHastaSolicitud" [(ngModel)]="fechaHastaSolicitud"
+          [min]="fechaDesdeSolicitud" [readonly]="tipoSolicitud === 'CITA_MEDICA'" required>
+      </label>
+      <ng-container *ngIf="tipoSolicitud !== 'VACACIONES'">
+        <label>Hora de salida (opcional para permiso)
+          <input type="time" name="horaInicioSolicitud" [(ngModel)]="horaInicioSolicitud"
+            [required]="tipoSolicitud === 'CITA_MEDICA'">
+        </label>
+        <label>Hora de regreso
+          <input type="time" name="horaFinSolicitud" [(ngModel)]="horaFinSolicitud"
+            [required]="tipoSolicitud === 'CITA_MEDICA'">
+        </label>
+      </ng-container>
+      <label class="full" *ngIf="tipoSolicitud === 'PERMISO'">Motivo
+        <textarea name="detalleSolicitud" [(ngModel)]="detalleSolicitud" required minlength="3"
+          maxlength="1000" rows="3" placeholder="Describe brevemente el motivo del permiso"></textarea>
+      </label>
+      <p class="full privacy-hint" *ngIf="tipoSolicitud === 'CITA_MEDICA'">
+        No incluyas diagnósticos ni información clínica; solo se requiere el horario de salida y regreso.
+      </p>
+      <label class="full">Evidencias iniciales (opcional)
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png" multiple
+          (change)="seleccionarArchivosSolicitud($event)">
+        <small>Hasta 5 archivos PDF, JPG o PNG; máximo 10 MB por archivo.</small>
+      </label>
+      <label class="full" *ngIf="archivosSolicitud.length">Nota para RR. HH. (opcional)
+        <textarea name="notaEvidenciaSolicitud" [(ngModel)]="notaEvidenciaSolicitud"
+          maxlength="1000" rows="2"></textarea>
+      </label>
+      <button class="button button-primary full" type="submit"
+        [disabled]="!solicitudForm.valid || !solicitudValida || cargandoSolicitud">
+        {{ cargandoSolicitud ? 'Enviando…' : 'Enviar solicitud' }}
+      </button>
+    </form>
+  </article>
+
+  <article class="card">
+    <p class="eyebrow">SEGUIMIENTO</p>
+    <h3>Historial de solicitudes</h3>
+    <div class="request-list" *ngIf="solicitudesPropias.length; else sinSolicitudes">
+      <div class="request-row" *ngFor="let solicitud of solicitudesPropias">
+        <div>
+          <strong>{{ etiquetaSolicitud(solicitud.tipo) }}</strong>
+          <span>
+            {{ solicitud.fecha_desde }}
+            <ng-container *ngIf="solicitud.fecha_hasta !== solicitud.fecha_desde">
+              – {{ solicitud.fecha_hasta }}
+            </ng-container>
+          </span>
+          <span *ngIf="solicitud.hora_inicio && solicitud.hora_fin">
+            {{ solicitud.hora_inicio.slice(0, 5) }} – {{ solicitud.hora_fin.slice(0, 5) }}
+          </span>
+          <small *ngIf="solicitud.resolucion">{{ solicitud.resolucion }}</small>
+          <div class="evidence-list" *ngIf="evidenciasSolicitud(solicitud.id).length">
+            <div *ngFor="let evidencia of evidenciasSolicitud(solicitud.id)">
+              <span>{{ evidencia.nombre_archivo }} · {{ etiquetaEstado(evidencia.estado) }}</span>
+              <small *ngIf="evidencia.resolucion">{{ evidencia.resolucion }}</small>
+              <button class="text-button" type="button" (click)="descargarEvidencia(evidencia)">
+                Descargar
+              </button>
+            </div>
+          </div>
+          <button *ngIf="solicitud.estado === 'PENDIENTE' || solicitud.estado === 'APROBADA'"
+            class="text-button" type="button" (click)="abrirCargaEvidencia(solicitud.id)">
+            Adjuntar evidencia
+          </button>
+          <form *ngIf="solicitudEvidenciaEnEdicion === solicitud.id" class="evidence-upload"
+            (ngSubmit)="subirEvidenciasAdicionales(solicitud.id)">
+            <label>Archivos de evidencia
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png" multiple
+                (change)="seleccionarArchivosAdicionales($event)">
+            </label>
+            <label>Nota (opcional)
+              <input name="notaEvidenciaAdicional" [(ngModel)]="notaEvidenciaAdicional" maxlength="1000">
+            </label>
+            <button class="text-button" type="submit" [disabled]="!archivosAdicionales.length">
+              Enviar evidencia
+            </button>
+          </form>
+        </div>
+        <div class="request-status">
+          <span class="status" [class.status-approved]="solicitud.estado === 'APROBADA'"
+            [class.status-rejected]="solicitud.estado === 'RECHAZADA'">
+            {{ etiquetaEstado(solicitud.estado) }}
+          </span>
+          <button *ngIf="solicitud.estado === 'PENDIENTE'" class="text-button danger-text"
+            type="button" (click)="cancelarSolicitud(solicitud)">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <ng-template #sinSolicitudes><p class="muted">Aún no tienes solicitudes.</p></ng-template>
+  </article>
+</section>
+
+<section class="card" *ngIf="tieneEvidenciasIncidencia">
+  <p class="eyebrow">SEGUIMIENTO DE EVIDENCIAS</p>
+  <h3>Evidencias de incidencias</h3>
+  <div class="evidence-list">
+    <div *ngFor="let evidencia of evidenciasPropias">
+      <ng-container *ngIf="evidencia.incidencia_id">
+        <span>{{ evidencia.fecha_referencia }} · {{ evidencia.tipo_referencia }} ·
+          {{ evidencia.nombre_archivo }} · {{ etiquetaEstado(evidencia.estado) }}</span>
+        <small *ngIf="evidencia.resolucion">{{ evidencia.resolucion }}</small>
+        <button class="text-button" type="button" (click)="descargarEvidencia(evidencia)">Descargar</button>
+      </ng-container>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,4 @@
-import { TipoMarcacion, TipoSolicitud } from '../reloj-checador.service';
+import { TipoMarcacion, TipoSolicitud } from '../interfaces/reloj-checador.interface';
 
 const etiquetasMarcacion: Record<TipoMarcacion, string> = {
   ENTRADA: 'Entrada',

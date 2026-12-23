@@ -1,6 +1,13 @@
 RELOJ CHECADOR: VINCULACION DE EMPLEADOS Y CODIGOS QR
 ====================================================
 
+ACTUALIZACION 22/12/2026
+------------------------
+La ruta de login por codigo/contrasena descrita en esta guia fue retirada.
+El acceso actual del trabajador usa passkeys directamente asociadas al registro
+de empleado y no depende de teci_usuarios_catalogo.empleado. Para la arquitectura
+vigente, consultar projects/reloj-checador/CAMBIOS_BIENVENIDA_Y_ACCESO_INDEPENDIENTE.txt.
+
 LOGIN DE REFERENCIA
 -------------------
 El ejemplo Laravel esta en:

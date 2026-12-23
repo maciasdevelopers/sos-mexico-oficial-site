@@ -1,0 +1,120 @@
+SQL MANUAL - AUTOMATIZACION DE ASISTENCIA Y PUSH
+================================================
+
+Este archivo contiene el SQL equivalente a la migracion Laravel:
+2026_12_22_100000_add_reloj_automatic_attendance_and_push.php
+
+La migracion crea una tabla nueva y modifica columnas de tablas existentes.
+No se ejecuto SQL contra ninguna base de datos.
+
+ANTES DE EJECUTAR
+-----------------
+1. Selecciona la base de datos correcta y respalda la base.
+2. Confirma que las tablas vhum_asistencia_* y vhum_empleados_catalogo ya
+   existen en esa base.
+3. Ejecuta cada ALTER solo si la columna indicada no tiene ya la definicion
+   esperada. MySQL no acepta ADD COLUMN IF NOT EXISTS en todas sus versiones.
+4. No ejecutes una segunda vez un ADD COLUMN que ya exista.
+
+Inspeccion inicial:
+
+SHOW COLUMNS FROM vhum_asistencia_marcaciones;
+SHOW COLUMNS FROM vhum_asistencia_incidencias;
+SHOW COLUMNS FROM vhum_asistencia_solicitudes;
+SHOW COLUMNS FROM vhum_empleados_catalogo;
+SHOW TABLES LIKE 'vhum_empleados_notificaciones_push';
+
+1. MARCACIONES AUTOMATICAS
+--------------------------
+Si registrado_por aun es NOT NULL, permite que el sistema registre marcaciones
+sin usuario institucional:
+
+ALTER TABLE vhum_asistencia_marcaciones
+    MODIFY COLUMN registrado_por BIGINT UNSIGNED NULL;
+
+Si no existe es_automatico, agrega la columna:
+
+ALTER TABLE vhum_asistencia_marcaciones
+    ADD COLUMN es_automatico TINYINT(1) NOT NULL DEFAULT 0;
+
+2. INCIDENCIAS AUTOMATICAS
+--------------------------
+Si creado_por aun es NOT NULL:
+
+ALTER TABLE vhum_asistencia_incidencias
+    MODIFY COLUMN creado_por BIGINT UNSIGNED NULL;
+
+Si no existe es_automatico:
+
+ALTER TABLE vhum_asistencia_incidencias
+    ADD COLUMN es_automatico TINYINT(1) NOT NULL DEFAULT 0;
+
+3. SOLICITUDES CREADAS POR EL TRABAJADOR
+----------------------------------------
+Permite que una solicitud creada con la sesion independiente del trabajador
+no requiera un usuario institucional. Si la columna ya permite NULL, omite
+este ALTER:
+
+ALTER TABLE vhum_asistencia_solicitudes
+    MODIFY COLUMN creado_por BIGINT UNSIGNED NULL;
+
+4. TOKEN PUSH DEL DISPOSITIVO
+-----------------------------
+Si token_dispositivo_firebase ya existe, amplia su tipo para admitir el token
+FCM completo:
+
+ALTER TABLE vhum_empleados_catalogo
+    MODIFY COLUMN token_dispositivo_firebase TEXT NULL;
+
+Si la columna no existe, usa este ALTER en vez del anterior:
+
+ALTER TABLE vhum_empleados_catalogo
+    ADD COLUMN token_dispositivo_firebase TEXT NULL;
+
+5. COLA DE NOTIFICACIONES PUSH
+------------------------------
+Esta es la unica tabla nueva de la migracion. La clave UNIQUE evita programar
+dos recordatorios del mismo tipo para el mismo trabajador y fecha local.
+Las fechas programada_para, vence_en y enviada_en se guardan en UTC.
+
+CREATE TABLE IF NOT EXISTS vhum_empleados_notificaciones_push (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    empresa BIGINT UNSIGNED NOT NULL,
+    empleado_id BIGINT UNSIGNED NOT NULL,
+    fecha_local DATE NOT NULL,
+    tipo VARCHAR(40) NOT NULL,
+    programada_para DATETIME NOT NULL,
+    vence_en DATETIME NOT NULL,
+    estado VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+    intentos TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    ultimo_error VARCHAR(100) NULL,
+    enviada_en DATETIME NULL,
+    created_at DATETIME NULL,
+    updated_at DATETIME NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY vhum_emp_push_evento_unico
+        (empresa, empleado_id, fecha_local, tipo),
+    KEY vhum_emp_push_pendientes_idx
+        (estado, programada_para, vence_en)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+6. COMPROBACION
+---------------
+SHOW COLUMNS FROM vhum_asistencia_marcaciones LIKE 'es_automatico';
+SHOW COLUMNS FROM vhum_asistencia_incidencias LIKE 'es_automatico';
+SHOW COLUMNS FROM vhum_empleados_catalogo LIKE 'token_dispositivo_firebase';
+SHOW CREATE TABLE vhum_empleados_notificaciones_push;
+
+ESTADOS USADOS EN LA COLA
+-------------------------
+PENDIENTE: esperando envio o reintento.
+ENVIANDO: envio reclamado por el proceso programado.
+ENVIADA: Firebase acepto el envio.
+ERROR: se agotaron los intentos.
+EXPIRADA: llego la hora de salida sin poder enviar.
+CANCELADA: ya existia una marcacion de salida.
+
+Despues de crear/alterar las tablas, el servidor tambien necesita las
+variables FIREBASE_CREDENTIALS y FIREBASE_PROJECT_ID, y el scheduler Laravel
+debe ejecutarse cada minuto. El archivo google-services.json del APK no
+reemplaza las credenciales de servidor.

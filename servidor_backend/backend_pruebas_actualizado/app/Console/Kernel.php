@@ -16,6 +16,10 @@ class Kernel extends ConsoleKernel{
    * @return void
    */
   protected function schedule(Schedule $schedule){
+    $schedule->command('reloj:procesar-asistencia-automatica')
+      ->everyMinute()
+      ->withoutOverlapping(10);
+
     $schedule->call(function () {
       // Instanciamos tu Helper para usar las funciones de envío y desencriptación
       $jwtAuth = new \App\Helpers\JwtAuth();

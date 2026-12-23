@@ -6,8 +6,7 @@ use App\Services\PermisosService;
 use App\Services\RelojPasskeys;
 use Illuminate\Http\Request;
 
-class VHUM_RelojPasskeysController extends Controller
-{
+class VHUM_RelojPasskeysController extends Controller{
 	public function __construct(
 		private RelojPasskeys $relojPasskeys,
 		private PermisosService $permisosService

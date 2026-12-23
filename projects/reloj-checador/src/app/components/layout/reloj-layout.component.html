@@ -1,0 +1,67 @@
+<section *ngIf="cargando" class="reloj-startup" role="status" aria-live="polite">
+  <div class="reloj-startup-progress" role="progressbar" aria-label="Validando sesión"
+    [attr.aria-valuenow]="progreso" aria-valuemin="0" aria-valuemax="100">
+    <span [style.width.%]="progreso"></span>
+  </div>
+  <div class="reloj-startup-message">
+    <h1>USUARIO VERIFICADO, ¡BIENVENIDO!</h1>
+    <p>cargando... {{ progreso }}%</p>
+  </div>
+</section>
+
+<section *ngIf="error && !cargando" class="reloj-startup reloj-startup-error" role="alert">
+  <div class="reloj-startup-message">
+    <h1>No se pudo validar la sesión</h1>
+    <p>{{ error }}</p>
+    <div class="top-actions">
+      <button class="button button-primary" type="button" (click)="cargarEstado()">Reintentar</button>
+      <button class="button button-light" type="button" (click)="cerrarSesion()">Volver al acceso</button>
+    </div>
+  </div>
+</section>
+
+<main *ngIf="!cargando && !error" class="page">
+  <header class="topbar">
+    <div class="brand-heading">
+      <img class="brand-logo" src="assets/images/logotypo.png" alt="SOS México">
+      <div>
+        <h1>Reloj checador</h1>
+        <p class="muted">
+        {{ estado?.empleado?.nombre || auth.userName }}
+        <span *ngIf="estado?.zona_horaria"> · {{ estado?.zona_horaria }}</span>
+        </p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="button button-light" type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <div *ngIf="errorNotificaciones" class="top-actions" role="status">
+    <span class="muted">{{ errorNotificaciones }}</span>
+    <button class="button button-light" type="button" (click)="registrarNotificaciones()">Reintentar</button>
+  </div>
+
+  <nav class="module-nav" aria-label="Secciones del reloj checador">
+    <a *ngIf="auth.hasEmployeeSession" routerLink="/asistencia"
+      routerLinkActive="module-link-active" class="module-link">
+      Mi asistencia
+    </a>
+    <a *ngIf="auth.hasEmployeeSession" routerLink="/solicitudes"
+      routerLinkActive="module-link-active" class="module-link">
+      Solicitudes de salida
+    </a>
+    <a *ngIf="auth.hasEmployeeSession" routerLink="/evidencias"
+      routerLinkActive="module-link-active" class="module-link">
+      Evidencias
+    </a>
+    <a *ngIf="estado?.puede_gestionar" routerLink="/administracion"
+      routerLinkActive="module-link-active" class="module-link">
+      Administración
+    </a>
+  </nav>
+
+  <div class="feature-content">
+    <router-outlet></router-outlet>
+  </div>
+</main>

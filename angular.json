@@ -321,6 +321,11 @@
               {
                 "glob": "**/*",
                 "input": "projects/reloj-checador/public"
+              },
+              {
+                "glob": "logotypo.png",
+                "input": "src/assets/images",
+                "output": "assets/images"
               }
             ],
             "styles": [
@@ -382,6 +387,11 @@
               {
                 "glob": "**/*",
                 "input": "projects/reloj-checador/public"
+              },
+              {
+                "glob": "logotypo.png",
+                "input": "src/assets/images",
+                "output": "assets/images"
               }
             ],
             "styles": [

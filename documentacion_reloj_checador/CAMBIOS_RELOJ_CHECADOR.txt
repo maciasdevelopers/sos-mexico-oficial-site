@@ -1,6 +1,13 @@
 RELOJ CHECADOR - BACKEND LARAVEL Y APLICACION ANGULAR
 =====================================================
 
+ACTUALIZACION 22/12/2026
+------------------------
+Este documento describe una integracion anterior. Para el flujo vigente de
+passkeys independientes del trabajador y la pantalla de bienvenida, consultar
+projects/reloj-checador/CAMBIOS_BIENVENIDA_Y_ACCESO_INDEPENDIENTE.txt. El reloj
+ya no debe exigir teci_usuarios_catalogo.empleado para autenticar trabajadores.
+
 BASE DE DATOS RECOMENDADA
 -------------------------
 No crear otro schema/base de datos para esta primera integracion. Crear las

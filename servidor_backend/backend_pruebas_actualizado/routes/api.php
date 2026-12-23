@@ -100,7 +100,6 @@ use App\Http\Controllers\CONT_CuentasContablesController;
 use App\Http\Controllers\CONT_AsientosContablesController;
 use App\Http\Controllers\INGR_FacturacionSATController;
 use App\Http\Controllers\VHUM_RelojChecadorController;
-use App\Http\Controllers\VHUM_RelojChecadorLoginController;
 use App\Http\Controllers\VHUM_RelojInvitacionesController;
 use App\Http\Controllers\VHUM_RelojPasskeysController;
 use App\Http\Controllers\CONT_DeclaracionesController;
@@ -208,15 +207,36 @@ Route::withoutMiddleware(['jwt.auth','refresh.user','refresh.moriah','moriah.con
 Route::withoutMiddleware(['jwt.auth','refresh.user','refresh.moriah','moriah.context','activity.log'])->group(function () {
 	Route::get("listaPaises", [MAIN_PaisController::class, "getListaPais"]);
 	Route::post("usuario_login_main", [MAIN_SessionController::class, "loginUsuarioMain"])->name('login');
-	Route::post("vhum_reloj_checador/login", [VHUM_RelojChecadorLoginController::class, "login"])
-		->middleware('throttle:10,1');
-
 	Route::post("valor_humano_catalogos_trabajador_invitacion_validar",[VHUM_RelojInvitacionesController::class, "validar"])->middleware('throttle:12,1');
 	Route::post("valor_humano_catalogos_trabajador_invitacion_registro_iniciar",[VHUM_RelojInvitacionesController::class, "iniciarRegistro"])->middleware('throttle:12,1');
 	Route::post("valor_humano_catalogos_trabajador_passkey_registro_opciones",[VHUM_RelojPasskeysController::class, "opcionesRegistro"])->middleware('throttle:8,1');
 	Route::post("valor_humano_catalogos_trabajador_passkey_registro_verificar",[VHUM_RelojPasskeysController::class, "verificarRegistro"])->middleware('throttle:8,1');
 	Route::post("valor_humano_catalogos_trabajador_passkey_login_opciones",[VHUM_RelojPasskeysController::class, "opcionesLogin"])->middleware('throttle:10,1');
 	Route::post("valor_humano_catalogos_trabajador_passkey_login_verificar",[VHUM_RelojPasskeysController::class, "verificarLogin"])->middleware('throttle:10,1');
+
+	Route::prefix('vhum_reloj_checador_trabajador')
+		->controller(VHUM_RelojChecadorController::class)
+		->middleware('reloj.empleado')
+		->group(function () {
+			Route::get('estado', 'estado');
+			Route::post('notificaciones/token', 'registrarTokenNotificacion')
+				->middleware('throttle:10,1');
+			Route::post('marcar', 'marcar');
+			Route::get('historial', 'historial');
+			Route::get('solicitudes', 'solicitudesPropias');
+			Route::post('solicitudes', 'crearSolicitud');
+			Route::post('solicitudes/{solicitudId}/cancelar', 'cancelarSolicitud')
+				->whereNumber('solicitudId');
+			Route::post('solicitudes/{solicitudId}/evidencias', 'subirEvidenciasSolicitud')
+				->whereNumber('solicitudId');
+			Route::get('evidencias', 'evidenciasPropias');
+			Route::post('incidencias/{incidenciaId}/evidencias', 'subirEvidenciasIncidencia')
+				->whereNumber('incidenciaId');
+			Route::get('evidencias/{evidenciaId}/archivo', 'descargarEvidenciaPropia')
+				->whereNumber('evidenciaId');
+			Route::post('incidencias/{incidenciaId}/justificar', 'justificarPropiaIncidencia')
+				->whereNumber('incidenciaId');
+		});
 	
 	Route::get("landingSoluciones", [MAIN_LandingController::class, "listaServicios"]);
 	Route::get("verPublicacionesMin", [TICS_PublicacionesController::class, "listaPublicacionesHome"]);
@@ -349,6 +369,11 @@ Route::middleware(['refresh.user','jwt.auth','refresh.moriah','moriah.context','
     Route::get('solicitudes/gestion', 'solicitudesGestion');
     Route::post('solicitudes/{solicitudId}/resolver', 'resolverSolicitud')
       ->whereNumber('solicitudId');
+    Route::get('evidencias/gestion', 'evidenciasGestion');
+    Route::get('evidencias/{evidenciaId}/archivo', 'descargarEvidenciaGestion')
+      ->whereNumber('evidenciaId');
+    Route::post('evidencias/{evidenciaId}/resolver', 'resolverEvidencia')
+      ->whereNumber('evidenciaId');
     Route::post('incidencias/{incidenciaId}/justificar', 'justificarPropiaIncidencia')
       ->whereNumber('incidenciaId');
     Route::post('incidencias/{incidenciaId}/resolver', 'justificarIncidencia')

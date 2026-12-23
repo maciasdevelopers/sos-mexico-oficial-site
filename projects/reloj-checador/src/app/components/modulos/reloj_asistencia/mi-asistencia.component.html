@@ -1,0 +1,133 @@
+<section class="feature-heading">
+  <div class="section-title">
+    <div>
+      <p class="eyebrow">MÓDULO 1 · ASISTENCIA</p>
+      <h2>Mi asistencia</h2>
+      <p class="muted">Registra tu jornada y consulta tus marcaciones e incidencias personales.</p>
+    </div>
+    <button class="button button-light" type="button" (click)="cargarEstado()">Actualizar asistencia</button>
+  </div>
+</section>
+
+<p *ngIf="error" class="notice notice-error" role="alert">{{ error }}</p>
+<p *ngIf="aviso" class="notice notice-success" role="status">{{ aviso }}</p>
+
+<section class="grid">
+  <article class="card clock-card">
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">JORNADA DE HOY</p>
+        <h3>{{ estado?.empleado?.nombre || 'Cargando usuario...' }}</h3>
+      </div>
+      <span class="pill" *ngIf="estado?.zona_horaria">{{ estado?.zona_horaria }}</span>
+    </div>
+
+    <div class="shift" *ngIf="estado?.jornada as jornada; else noShift">
+      <span>Horario asignado</span>
+      <strong>{{ jornada.nombre }}</strong>
+      <span *ngIf="jornada.hora_entrada && jornada.hora_salida">
+        {{ jornada.hora_entrada.slice(0, 5) }} – {{ jornada.hora_salida.slice(0, 5) }}
+      </span>
+    </div>
+    <ng-template #noShift>
+      <p class="muted">No hay un horario programado para hoy. Si esperabas trabajar, consulta con Valor Humano.</p>
+    </ng-template>
+
+    <div class="punch-action">
+      <div>
+        <span class="muted">Siguiente registro</span>
+        <strong>{{ nombreSiguienteMarcacion }}</strong>
+      </div>
+      <button class="button button-primary" type="button"
+        [disabled]="!estado?.siguiente_marcacion || cargando"
+        (click)="registrarMarcacion()">
+        {{ cargando ? 'Registrando…' : 'Registrar ahora' }}
+      </button>
+    </div>
+
+    <div class="timeline" *ngIf="estado?.marcaciones?.length">
+      <div class="timeline-row" *ngFor="let marca of estado?.marcaciones">
+        <span class="dot"></span>
+        <span>{{ etiquetaMarcacion(marca.tipo) }}</span>
+        <time>{{ marca.hora_local }}</time>
+      </div>
+    </div>
+    <p class="muted" *ngIf="estado && estado.marcaciones.length === 0">
+      Aún no hay marcaciones registradas hoy.
+    </p>
+  </article>
+
+  <article class="card history-card">
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">CONSULTA PERSONAL</p>
+        <h3>Mis marcaciones</h3>
+      </div>
+    </div>
+    <div class="filters">
+      <label>Desde <input type="date" name="fechaDesde" [(ngModel)]="fechaDesde"></label>
+      <label>Hasta <input type="date" name="fechaHasta" [(ngModel)]="fechaHasta"></label>
+      <button class="button button-secondary" type="button" (click)="cargarHistorial()">
+        {{ cargandoHistorial ? 'Consultando…' : 'Consultar' }}
+      </button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fecha</th><th>Registro</th><th>Hora</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let marca of historial">
+            <td>{{ marca.fecha }}</td>
+            <td>{{ etiquetaMarcacion(marca.tipo) }}</td>
+            <td>{{ marca.hora_local }}</td>
+          </tr>
+          <tr *ngIf="!cargandoHistorial && historial.length === 0">
+            <td colspan="3" class="empty">No hay registros en el periodo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<section class="card" *ngIf="incidenciasPropias.length">
+  <p class="eyebrow">INCIDENCIAS · {{ fechaDesde }} A {{ fechaHasta }}</p>
+  <h3>Revisión de asistencia</h3>
+  <div class="incidence" *ngFor="let incidencia of incidenciasPropias">
+    <div>
+      <strong>{{ incidencia.fecha_local }} · {{ incidencia.tipo.replace('_', ' ') }}</strong>
+      <span>{{ incidencia.minutos }} min · {{ etiquetaEstado(incidencia.estado) }}</span>
+      <p *ngIf="incidencia.justificacion" class="muted">{{ incidencia.justificacion }}</p>
+    </div>
+    <form class="inline-form" *ngIf="incidencia.estado === 'PENDIENTE' && !incidencia.justificacion"
+      #justificacionForm="ngForm" (ngSubmit)="justificarIncidencia(incidencia, justificacion.value)">
+      <input #justificacion name="justificacion" ngModel required minlength="5"
+        placeholder="Describe el motivo" aria-label="Justificación de incidencia">
+      <button class="button button-secondary" type="submit" [disabled]="!justificacionForm.valid">
+        Enviar justificación
+      </button>
+    </form>
+    <div class="evidence-list" *ngIf="evidenciasIncidencia(incidencia.id).length">
+      <div *ngFor="let evidencia of evidenciasIncidencia(incidencia.id)">
+        <span>{{ evidencia.nombre_archivo }} · {{ etiquetaEstado(evidencia.estado) }}</span>
+        <small *ngIf="evidencia.resolucion">{{ evidencia.resolucion }}</small>
+      </div>
+    </div>
+    <button *ngIf="incidencia.estado === 'PENDIENTE'" class="text-button" type="button"
+      (click)="abrirCargaEvidencia(incidencia.id)">
+      Adjuntar evidencia
+    </button>
+    <form *ngIf="incidenciaEnEvidencia === incidencia.id" class="evidence-upload"
+      (ngSubmit)="subirEvidenciaIncidencia(incidencia.id)">
+      <label>Archivos PDF, JPG o PNG (máximo 5)
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png" multiple
+          (change)="seleccionarArchivosEvidencia($event)">
+      </label>
+      <label>Nota (opcional)
+        <input name="notaEvidencia" [(ngModel)]="notaEvidencia" maxlength="1000">
+      </label>
+      <button class="button button-secondary" type="submit" [disabled]="!archivosEvidencia.length">
+        Enviar evidencia
+      </button>
+    </form>
+  </div>
+</section>

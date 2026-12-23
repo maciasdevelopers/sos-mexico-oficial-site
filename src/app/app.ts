@@ -52,6 +52,11 @@ export class App implements OnInit {
         this.translate.use(lang);
       }
     });
+
+    if (this.esActivacionRelojDirecta) {
+      return;
+    }
+
     this.requestPermissionNotificaciones();
     this.getRamdonNotificaciones();
 
@@ -61,9 +66,7 @@ export class App implements OnInit {
       this.limpiarYSalir();
     }
 
-    if (!this.esActivacionRelojDirecta) {
-      this.inicializarRuteo();
-    }
+    this.inicializarRuteo();
   }
 
   get esActivacionRelojDirecta(): boolean {
