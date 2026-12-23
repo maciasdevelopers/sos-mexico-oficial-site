@@ -374,8 +374,7 @@
                               <tr class="forma_pago">
                                 <td *ngFor="let prvcot of inside.proveedores" class="td_editable">
                                   <datalist id="fpago_listCoti">
-                                    <option *ngFor="let fpago of lista_forma_pago" [value]="fpago.forma">{{"clave
-                                      "+fpago.clave}}</option>
+                                    <option *ngFor="let fpago of lista_forma_pago" [value]="fpago.forma">{{"clave "+fpago.clave}}</option>
                                   </datalist>
                                   <input list="fpago_listCoti" name="browser" id="reem_f_pago" type="text"
                                     (keypress)="onKeyPressAlfa($event);"
@@ -560,10 +559,8 @@
                     <select name="tipoReq" class="browser-default"
                       [disabled]="inside.requi_caracteristicas_list.length == 0 && inside.requi_caracteristicas_other == null">
                       <option value="">{{'opt_select' | translate}}</option>
-                      <option *ngFor="let carval of inside.requi_caracteristicas_list">{{carval.clave+"
-                        "+carval.valorFront}}</option>
-                      <option *ngIf="inside.requi_caracteristicas_other != null">{{"Otras características
-                        "+inside.requi_caracteristicas_other}}</option>
+                      <option *ngFor="let carval of inside.requi_caracteristicas_list">{{carval.clave+" "+carval.valorFront}}</option>
+                      <option *ngIf="inside.requi_caracteristicas_other != null">{{"Otras características"+inside.requi_caracteristicas_other}}</option>
                     </select>
                   </td>
                   <td>{{inside.requi_cantidad}}</td>
@@ -673,7 +670,7 @@
   *ngIf="url_activa == '/plataformas/ssic/egresos/compras/cotizaciones/registro'">
   <div class="contenido"><app-loader></app-loader>
     <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
-    <div class="contenidoPagina">
+    <main class="contenidoPagina">
       <div class="listas_ps revanecer">
         <div id="formCot" class="lista-div lista-divNoFlex">
           <h4>Solicitudes de cotizaci&oacute;n</h4>
@@ -1234,10 +1231,8 @@
                             <select name="tipoReq" class="browser-default"
                               [disabled]="inside.requi_caracteristicas_list.length == 0 && inside.requi_caracteristicas_other == null">
                               <option value="">{{'opt_select' | translate}}</option>
-                              <option *ngFor="let carval of inside.requi_caracteristicas_list">{{carval.clave+"
-                                "+carval.valorFront}}</option>
-                              <option *ngIf="inside.requi_caracteristicas_other != null">{{"Otras características
-                                "+inside.requi_caracteristicas_other}}</option>
+                              <option *ngFor="let carval of inside.requi_caracteristicas_list">{{carval.clave+" "+carval.valorFront}}</option>
+                              <option *ngIf="inside.requi_caracteristicas_other != null">{{"Otras características"+inside.requi_caracteristicas_other}}</option>
                             </select>
                           </td>
                           <td>{{inside.requi_cantidad}}</td>
@@ -1340,9 +1335,9 @@
           </tbody>
         </table>
       </div>
-    </div>
   </div>
 </div>
 </div>
+</main><app-footer-inside></app-footer-inside>
 </div>
 </div>

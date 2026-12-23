@@ -32,6 +32,7 @@ import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
 import { TabsModule } from 'primeng/tabs';
 import { DividerModule } from 'primeng/divider';
+import { FooterModule } from '../footerModule/footer.module';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -65,6 +66,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     PanelMenuModule,
     TabsModule,
     DividerModule,
+    FooterModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

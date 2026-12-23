@@ -1,0 +1,94 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+  <div class="contenido"><app-loader></app-loader>
+    <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    <main class="contenidoPagina">
+      <div class="listas_ps revanecer">
+        <div id="listaActivos" class="lista-div lista-divNoFlex row">
+          <h4 class="col-12">ORDENES DE RECEPCI&Oacute;N</h4>
+          <p-table #orderReceptTrue [value]="arrayOrdenesRecepcion" [globalFilterFields]="['folio_recepcion','folio_compra','fecha_registro','proveedor_folio','proveedor_nombre']"
+            showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('hoy');">
+                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                </a>
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('esta_semana');">
+                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                </a>
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('este_mes');">
+                  <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
+                </a>
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('mes_anterior');">
+                  <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                </a>
+                <a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                  <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                </a>
+                <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                  <div class="col-12 input-group">
+                    <label for="ord_recep_otras_fechas" class="activeInput">Periodo de fechas</label>
+                    <p-datepicker id="ord_recep_otras_fechas" name="ord_recep_otras_fechas" [(ngModel)]="rangoPeriodoRecepcionOrdenes" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" 
+                      selectionMode="range" (onSelect)="listGeneralReceptCompras('otras_fechas');" />
+                  </div>
+                </div>
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('all_partidas');">
+                  <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                </a>
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="orderReceptTrue.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="folio_recepcion">folio de recepci&oacute;n&nbsp;<p-sortIcon field="folio_recepcion" /></th>
+                <th pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
+                <th pSortableColumn="fecha_registro">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon field="fecha_registro" /></th>
+                <th pSortableColumn="proveedor_folio">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_folio" /></th>
+                <th pResizableColumn pSortableColumn="articulos_pendientes">articulos entregados por log&iacute;stica&nbsp;<p-sortIcon field="articulos_pendientes" /></th>
+                <th pResizableColumn pSortableColumn="articulos_pendientes">articulos en espera de recepci&oacute;n&nbsp;<p-sortIcon field="articulos_pendientes" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-ordRecept>
+              <tr>
+                <td>
+                  <a class="btn bg-blue-600"
+                    (click)="verDesgloseRecepcionYDevengacion(ordRecept.uuid_orden_recepcion,ordRecept.folio_recepcion);">
+                    <i class="fa-solid fa-info"></i>
+                  </a>
+                </td>
+                <td>{{ordRecept.folio_recepcion}}</td>
+                <td>{{ordRecept.folio_compra}}</td>
+                <td>{{ordRecept.fecha_registro}}</td>
+                <td class="name">{{ordRecept.proveedor_folio+" "+ordRecept.proveedor_nombre}}</td>
+                <td [ngClass]="ordRecept.clase_entregados" class="text-center transition-colors">{{ordRecept.articulos_entregados}}</td>
+                <td [ngClass]="ordRecept.clase_recibidos" class="text-center transition-colors">{{ordRecept.articulos_pendientes}}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+
+        </div>
+      </div>
+    </main><app-footer-inside></app-footer-inside>
+  </div>
+</div>
+
+<p-dialog [header]="'Informaci&oacute;n de compras registradas (Datos generales) '+desglose_orden_recept_folio" [modal]="true" 
+  [(visible)]="ver_seccion_orden_recept_desglose" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <invent_ordenes_recepcion_desglose
+    [recepcion_uuid]="desglose_orden_recept_uuid"
+  ></invent_ordenes_recepcion_desglose>
+</p-dialog>

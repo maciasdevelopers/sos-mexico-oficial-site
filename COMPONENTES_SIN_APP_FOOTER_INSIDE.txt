@@ -1,0 +1,228 @@
+COMPONENTES CON ESTRUCTURA DE PAGINA SIN <app-footer-inside>
+=============================================================
+
+Se revisaron recursivamente las plantillas HTML bajo:
+src/app/components/modulos
+
+CRITERIO
+--------
+Se incluyeron las plantillas que tienen un contenedor `id="vContent"` o una
+clase `marco`, ademas de `contenidoPagina`, y que no contienen una llamada de
+apertura a `<app-footer-inside>`. Se encontraron 62 plantillas.
+
+57 de las 62 tambien tienen `<bienvenido-component>` y 54 tienen `<app-loader>`.
+Las cinco que no incluyen `<bienvenido-component>` siguen teniendo el marco de
+pagina y `contenidoPagina`, por lo que se incluyen como estructura similar.
+
+La columna "Selector" identifica el componente Angular declarado junto a la
+plantilla. Hay selectores que se repiten porque diferentes pantallas usan el
+mismo componente contenedor.
+
+LISTA
+-----
+
+1. COTIZACIONES
+
+Selector: out_compras_proveedor_listado
+Plantilla: src/app/components/modulos/modulo_cotizaciones/cotizaciones_proveedores/cotizaciones_proveedores_listado/cotizaciones_proveedores_listado.component.html
+
+Selector: out_compras_proveedor_registrar
+Plantilla: src/app/components/modulos/modulo_cotizaciones/cotizaciones_proveedores/cotizaciones_proveedores_registrar/cotizaciones_proveedores_registrar.component.html
+
+2. EMPRESA
+
+Selector: app-perfil-empresa
+Plantilla: src/app/components/modulos/modulo_empresa/perfil-empresa/perfil-empresa.component.html
+
+3. PROYECTOS
+
+Selector: proy_block_calendar
+Plantilla: src/app/components/modulos/modulo_proyectos/calendar-proyectos/calendar-proyectos.component.html
+
+Selector: proy_block_gantt
+Plantilla: src/app/components/modulos/modulo_proyectos/gantt-proyectos/gantt-proyectos.component.html
+
+Selector: proy_block_lista_plantillas
+Plantilla: src/app/components/modulos/modulo_proyectos/plantillas/lista-plantillas/lista-plantillas.component.html
+
+Selector: proy_block_nueva_plantilla
+Plantilla: src/app/components/modulos/modulo_proyectos/plantillas/nueva-plantilla/nueva-plantilla.component.html
+
+Selector: proy_block_nuevo_proyecto
+Plantilla: src/app/components/modulos/modulo_proyectos/proyectos/nuevo-proyecto/nuevo-proyecto.component.html
+
+Selector: proy_block_lista_proyectos
+Plantilla: src/app/components/modulos/modulo_proyectos/proyectos/proyectos_list/proyectos_list.component.html
+
+4. CONTABILIDAD
+
+Selector: app-cont-act-diferidos-component
+Plantilla: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/cont-act-diferidos/cont-act-diferidos-component.html
+
+Selector: app-cont-act-fijos-component
+Plantilla: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/cont-act-fijos/cont-act-fijos-component.html
+
+Selector: app_contabilidad_catalogo_cuentas_contables_lista
+Plantilla: src/app/components/modulos/modulo_ssic_contabilidad/catalogos/cuentas_contables/cuentas_contables_lista/cuentas_contables_lista.component.html
+
+Selector: app-contabilidad-devengacion-servicios
+Plantilla: src/app/components/modulos/modulo_ssic_contabilidad/registros_contables/contabilidad_ordenes_devengacion/contabilidad_ordenes_devengacion.component.html
+
+5. EGRESOS Y COMPRAS
+
+Selector: app_interno_egresos_compras_cotizacion_lista
+Plantilla: src/app/components/modulos/modulo_ssic_egresos/compras/instruccion_para_orden_de_compra/compras_cotizaciones/lista/listacotizacion.component.html
+
+Selector: app_interno_egresos_compras_cotizacion_registro
+Plantilla: src/app/components/modulos/modulo_ssic_egresos/compras/instruccion_para_orden_de_compra/compras_cotizaciones/nuevo_registro/altacotizacion.component.html
+
+Selector: app_interno_egresos_compras_instruccion
+Plantilla: src/app/components/modulos/modulo_ssic_egresos/compras/instruccion_para_orden_de_compra/compras_instruccion/instruccion-compra.component.html
+
+Selector: app_interno_egresos_compras_requisicion_registro
+Plantilla: src/app/components/modulos/modulo_ssic_egresos/compras/instruccion_para_orden_de_compra/compras_requisicion/alta/altarequisicion.component.html
+
+Selector: app_interno_egresos_compras_requisicion_lista
+Plantilla: src/app/components/modulos/modulo_ssic_egresos/compras/instruccion_para_orden_de_compra/compras_requisicion/lista/listarequisicion.component.html
+
+Selector: app-interno-egresos-reportes
+Plantilla: src/app/components/modulos/modulo_ssic_egresos/reportes/reportes.component.html
+
+6. FINANZAS
+
+Selector: app-acreedores-lista
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/catalogos/acreedores/acreedores-lista/acreedores-lista.component.html
+
+Selector: app-interno-tesoreria-catalogos
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cajas/lista/tes_listacajas.component.html
+
+Selector: fnzs_cuentas_bancarias_catalogo
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/catalogos/cuentas_bancarias/cuentas_bank_lista/cuentas_bank_lista.component.html
+
+Selector: app-deudores-lista
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/catalogos/deudores/deudores-lista/deudores-lista.component.html
+
+Selector: app-interno-tesoreria-catalogos
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/catalogos/dispositivos/lista/tes_listadevices.component.html
+
+Selector: app-federacion-estados-municipios
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/catalogos/federacion-estados-municipios/federacion-estados-municipios.html
+
+Selector: app-indicadores-economicos
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/catalogos/indicadores-economicos/indicadores-economicos.component.html
+
+Selector: app-interno-tesoreria-catalogos
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/catalogos/monederos/lista/tes_listamon.component.html
+
+Selector: app-interno-tesoreria-catalogos
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/catalogos/punto_de_venta/punto_de_venta_lista/punto_de_venta_lista.component.html
+
+Selector: app-control-mov-banc
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/registro_de_movimientos_financieros/control-mov-banc/control-mov-banc.component.html
+
+Selector: app-control-mov-efect
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/registro_de_movimientos_financieros/control-mov-efect/control-mov-efect.component.html
+
+Selector: app-movimientos-cuentas-propias
+Plantilla: src/app/components/modulos/modulo_ssic_finanzas/registro_de_movimientos_financieros/movimientos-cuentas-propias/movimientos-cuentas-propias.component.html
+
+7. INGRESOS
+
+Selector: ingr_catalogos_descuentos_catalogo
+Plantilla: src/app/components/modulos/modulo_ssic_ingresos/catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component.html
+
+Selector: ingr_catalogos_promociones_catalogo
+Plantilla: src/app/components/modulos/modulo_ssic_ingresos/catalogos/promociones_ingresos/promocion_catalogo/promocion_catalogo.component.html
+
+Selector: app-new-fact
+Plantilla: src/app/components/modulos/modulo_ssic_ingresos/facturacion/new-fact-component/new-fact.component.html
+
+Selector: app-interno-ingresos-reportes
+Plantilla: src/app/components/modulos/modulo_ssic_ingresos/reportes/reportes.component.html
+
+Selector: app-interno-ingresos-ventas
+Plantilla: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta_pedidos_alta/altapedidosingresos.component.html
+
+Selector: app-seguimiento
+Plantilla: src/app/components/modulos/modulo_ssic_ingresos/ventas/seguimiento_venta/seguimiento/seguimiento.component.html
+
+Selector: app-interno-ingresos-ventas
+Plantilla: src/app/components/modulos/modulo_ssic_ingresos/ventas/seguimiento_venta/venta_pedidos_lista/listapedidosingresos.component.html
+
+Selector: app-ventas-main
+Plantilla: src/app/components/modulos/modulo_ssic_ingresos/ventas/ventas-main/ventas-main.component.html
+
+8. INVENTARIOS
+
+Selector: app-interno-egresos-catalogos-listaactivofijo
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_fijos/lista_activos_fijos/lista_activos_fijos.component.html
+
+Selector: app-interno-egresos-catalogos-listaactivointang
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_intang/listaactivointangegresos.component.html
+
+Selector: app-codigos-de-barras
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/codigos-de-barras/codigos-de-barras.component.html
+
+Selector: app-departamentos
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/departamentos/departamentos.component.html
+
+Selector: app-interno-egresos-catalogos
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/establecimientos/listaestablecimiento.component.html
+
+Selector: app-interno-egresos-catalogos-altaprod
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/gastos/alta/altagastoegresos.component.html
+
+Selector: app-interno-egresos-catalogos-listaprod
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/gastos/lista/listagastoegresos.component.html
+
+Selector: app-lineas-de-productos
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/lineas-de-productos/lineas-de-productos.component.html
+
+Selector: app-interno-egresos-catalogos-listaprod
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/lotes/lotes_cat_component.component.html
+
+Selector: app-interno-egresos-catalogos-listaprod
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/pedimentos/pedimentos_cat_component.component.html
+
+Selector: app-invent-serv-main
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/servicios/servicios-main.component.html
+
+Selector: app-unidades-medida
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/unidades-medida/unidades-medida.component.html
+
+Selector: app-kardex
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/inventarios_reportes/inventarios_kardex/inventarios_kardex.component.html
+
+Selector: invent_ordenes_recepcion
+Plantilla: src/app/components/modulos/modulo_ssic_inventarios/reg_vinc_movim_alinventario/ordenes_de_recepcion/ordenes_de_recepcion_catalogo/ordenes_de_recepcion_catalogo.component.html
+
+9. VALOR HUMANO
+
+Selector: vhumano_centros_de_trabajo_catalogo
+Plantilla: src/app/components/modulos/modulo_ssic_vhumano/catalogos/centros_de_trabajo/lista/lista_centros_de_trabajo.component.html
+
+Selector: vhumano_trabajadores_aportaciones
+Plantilla: src/app/components/modulos/modulo_ssic_vhumano/catalogos/trabajadores/trabajadores_aportaciones/trabajadores_aportaciones.component.html
+
+Selector: vhumano_trabajadores_control_asistencias
+Plantilla: src/app/components/modulos/modulo_ssic_vhumano/catalogos/trabajadores/trabajadores_control_asistencias/trabajadores_control_asistencias.component.html
+
+Selector: vhumano_trabajadores_catalogo
+Plantilla: src/app/components/modulos/modulo_ssic_vhumano/catalogos/trabajadores/trabajadores_lista/trabajadores_lista.component.html
+
+Selector: app-trabajadores_nominas
+Plantilla: src/app/components/modulos/modulo_ssic_vhumano/catalogos/trabajadores/trabajadores_nominas/trabajadores_nominas.component.html
+
+Selector: app-aportaciones-e-isn
+Plantilla: src/app/components/modulos/modulo_ssic_vhumano/registros_vinculados_a_valor_humano/aportaciones-e-isn/aportaciones-e-isn.component.html
+
+Selector: vhumano_reportes_asimilados_analisis
+Plantilla: src/app/components/modulos/modulo_ssic_vhumano/reportes/analisis_de_asimilados/analisis_de_asimilados.html
+
+Selector: vhumano_reportes_nomina_analisis
+Plantilla: src/app/components/modulos/modulo_ssic_vhumano/reportes/analisis_de_nomina/analisis_de_nomina.component.html
+
+10. USUARIO
+
+Selector: app-perfil-usuario
+Plantilla: src/app/components/modulos/modulo_usuario/perfil-usuario/perfil_usuario_main/perfil-usuario.component.html

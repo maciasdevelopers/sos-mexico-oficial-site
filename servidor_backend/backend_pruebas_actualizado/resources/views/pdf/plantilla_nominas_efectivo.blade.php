@@ -477,7 +477,7 @@
           <td>{{$nomina_totales_total_en_especie}}</td>
         </tr>
       </table>
-    </main>
+    </main><app-footer-inside></app-footer-inside>
 <script type="text/php" is-php="true">
   if (isset($pdf)) {
       $font = $fontMetrics->get_font("Helvetica", "normal");

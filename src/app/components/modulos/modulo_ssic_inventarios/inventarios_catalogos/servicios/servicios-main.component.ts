@@ -164,7 +164,7 @@ export class InventServiciosMainComponent implements OnInit {
     }
   }
 
-  onScan(event: Event): void {
+  scanBarCodeServicio(event: Event): void {
     const input = event.target as HTMLInputElement;
     const codigo = input.value.trim();
 

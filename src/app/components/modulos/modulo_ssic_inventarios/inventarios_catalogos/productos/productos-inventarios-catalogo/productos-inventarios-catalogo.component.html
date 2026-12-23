@@ -26,6 +26,13 @@
       </div>
       <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="mostrar_productos_inventario('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+      </a>      
+      <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+        [ngClass]="listaProductosInventarios.length == 0 ? 'disabled' : ''"
+        [attr.disabled]="listaProductosInventarios.length == 0 ? true : null"
+        [attr.aria-disabled]="listaProductosInventarios.length == 0 ? true : null"
+        (click)="listaProductosInventarios.length > 0 && descarga_excel_prod_inventarios();">
+        <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
       </a>
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>

@@ -555,7 +555,7 @@ class MAIN_PdfsController extends Controller{
                                     </table>
                                 </article>
                                 <article style="margin-top:20px;"><h4>desglose de productos</h4>' . $detalle_caract_ . '</article>
-                            </main>
+                            </main><app-footer-inside></app-footer-inside>
                             <footer style="display:flex;">
                                 <table width="100%"><tr>
                                 <td align="left" style="width: 50%;">sos-mexico.com.mx</td>
@@ -1018,7 +1018,7 @@ class MAIN_PdfsController extends Controller{
                                     </table>
                                 </article>
                                 <article style="margin-top:20px;"><h4>desglose de productos</h4>' . $detalle_caract_ . '</article>
-                            </main>
+                            </main><app-footer-inside></app-footer-inside>
                             <footer style="display:flex;">
                                 <table width="100%"><tr>
                                 <td align="left" style="width: 50%;">sos-mexico.com.mx</td>
@@ -1644,7 +1644,7 @@ class MAIN_PdfsController extends Controller{
 							            <tbody>' . $pagos_reem . '</tbody>
                                     </table>
                                 </article>
-                            </main>
+                            </main><app-footer-inside></app-footer-inside>
                             
                             <footer style="display:flex;">
                                 <table width="100%">' . $thml_docs_asoc . '<tr>
@@ -2278,7 +2278,7 @@ class MAIN_PdfsController extends Controller{
                 SOS-M&eacute;xico no se hace responsable por el uso de la informaci&oacute;n obtenida mediante esta herramienta.
               </p>
             </div>
-          </main>
+          </main><app-footer-inside></app-footer-inside>
         </body>
       </html>';
     $dompdf = \PDF::loadHtml($html);

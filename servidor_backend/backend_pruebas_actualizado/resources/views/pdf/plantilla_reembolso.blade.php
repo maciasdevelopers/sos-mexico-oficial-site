@@ -495,7 +495,7 @@
 							            <tbody>' . $pagos_reem . '</tbody>
                                     </table>
                                 </article>
-                            </main>
+                            </main><app-footer-inside></app-footer-inside>
                             
                             <footer style="display:flex;">
                                 <table width="100%">' . $thml_docs_asoc . '<tr>

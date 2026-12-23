@@ -173,7 +173,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     }
   }
 
-  onScan(event: Event): void {
+  scanBarCodeProducto(event: Event): void {
     const input = event.target as HTMLInputElement;
     const codigo = input.value.trim();
 

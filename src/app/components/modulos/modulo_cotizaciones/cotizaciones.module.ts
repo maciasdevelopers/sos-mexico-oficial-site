@@ -42,6 +42,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { TableModule } from 'primeng/table';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
+import { FooterModule } from '../footerModule/footer.module';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -74,6 +75,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     TableModule,
     IconFieldModule,
     InputIconModule,
+    FooterModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

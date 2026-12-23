@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InventariosOrdenesRecepcionComponent } from './inventarios_ordenes_recepcion.component';
+import { InventariosOrdenesRecepcionComponent } from './ordenes_de_recepcion_catalogo.component';
 
 describe('InventariosOrdenesRecepcionComponent', () => {
   let component: InventariosOrdenesRecepcionComponent;

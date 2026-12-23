@@ -9,15 +9,12 @@
     </div>
 
     <div class="col-12">
-      <div class="modal fade bd-example-modal-lg" id="windowRequisicion" tabindex="-1" role="dialog"
-        aria-labelledby="windowRequisicionLabel" aria-hidden="true">
+      <div class="modal fade bd-example-modal-lg" id="windowRequisicion" tabindex="-1" role="dialog" aria-labelledby="windowRequisicionLabel" aria-hidden="true">
         <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
           <div class="modal-content">
             <div class="modal-header">
-              <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowRequisicionLabel">Informaci&oacute;n de
-                requisici&oacute;n</h1>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
-                style="background-color: transparent !important;"></button>
+              <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowRequisicionLabel">Informaci&oacute;n de requisici&oacute;n</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
             </div>
             <div class="modal-body" *ngFor="let lReq of requisicionModal">
               <ul class="list-group">
@@ -35,22 +32,13 @@
                             [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
                             <ng-template pTemplate="header">
                               <tr>
-                                <th pSortableColumn="requi_tipo_front">tipo de requisici&oacute;n&nbsp;<p-sortIcon
-                                    field="requi_tipo_front" /></th>
-                                <th class="concepto" pSortableColumn="requi_necesidad">concepto&nbsp;<p-sortIcon
-                                    field="requi_necesidad" /></th>
-                                <th pSortableColumn="requi_caracteristicas_list"><i class="fa-solid fa-list-check"></i>
-                                  caracter&iacute;sticas&nbsp;<p-sortIcon field="requi_caracteristicas_list" /></th>
-                                <th pSortableColumn="requi_cantidad"><i class="fas fa-sort-numeric-down-alt"></i>
-                                  cantidad&nbsp;<p-sortIcon field="requi_cantidad" /></th>
-                                <th pSortableColumn="requi_cantidad_autorizada"><i
-                                    class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada&nbsp;<p-sortIcon
-                                    field="requi_cantidad_autorizada" /></th>
-                                <th pSortableColumn="requi_unidad_medida_name_small"><i
-                                    class="fas fa-balance-scale-right"></i> unidad de medida&nbsp;<p-sortIcon
-                                    field="requi_unidad_medida_name_small" /></th>
-                                <th pSortableColumn="requi_marca">marca sugerida&nbsp;<p-sortIcon field="requi_marca" />
-                                </th>
+                                <th pSortableColumn="requi_tipo_front">tipo de requisici&oacute;n&nbsp;<p-sortIcon field="requi_tipo_front" /></th>
+                                <th class="concepto" pSortableColumn="requi_necesidad">concepto&nbsp;<p-sortIcon field="requi_necesidad" /></th>
+                                <th pSortableColumn="requi_caracteristicas_list"><i class="fa-solid fa-list-check"></i> caracter&iacute;sticas&nbsp;<p-sortIcon field="requi_caracteristicas_list" /></th>
+                                <th pSortableColumn="requi_cantidad"><i class="fas fa-sort-numeric-down-alt"></i> cantidad&nbsp;<p-sortIcon field="requi_cantidad" /></th>
+                                <th pSortableColumn="requi_cantidad_autorizada"><i class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada&nbsp;<p-sortIcon field="requi_cantidad_autorizada" /></th>
+                                <th pSortableColumn="requi_unidad_medida_name_small"><i class="fas fa-balance-scale-right"></i> unidad de medida&nbsp;<p-sortIcon field="requi_unidad_medida_name_small" /></th>
+                                <th pSortableColumn="requi_marca">marca sugerida&nbsp;<p-sortIcon field="requi_marca" /></th>
                                 <th><i class="fa-solid fa-file"></i> {{'doc_an' | translate}}</th>
                                 <th class="ultimo">
                                   <a class="btn btn_extend text-bg-success rounded-3"
@@ -133,10 +121,8 @@
                                 <td>{{reqrow.char_requi_autorizacion == 'A' ? ['yes' | translate] :
                                   (reqrow.char_requi_autorizacion == 'D' ? 'No' : '---')}}</td>
 
-                                <td
-                                  *ngIf="reqrow.bool_requi_autorizacion == true && reqrow.char_requi_autorizacion == 'A' && reqrow.cotizacion_rows == true">
-                                  <div class="col-12"
-                                    style="display: flex!important;justify-content: flex-start;align-content: flex-start;align-items: flex-start;">
+                                <td *ngIf="reqrow.bool_requi_autorizacion == true && reqrow.char_requi_autorizacion == 'A' && reqrow.cotizacion_rows == true">
+                                  <div class="col-12" style="display: flex!important;justify-content: flex-start;align-content: flex-start;align-items: flex-start;">
                                     <p style="width:fit-content!important;">{{'auth_by' | translate}}</p>
                                     <p style="width:fit-content!important;margin-left: 3px!important;">{{"
                                       "+reqrow.requi_persona_autoriza+" ("+reqrow.date_requi_autorizacion+") "}}</p>
@@ -147,8 +133,7 @@
                                       "+reqrow.requi_autorizacion_coments_done}}</p>
                                   </div>
                                 </td>
-                                <td
-                                  *ngIf="reqrow.bool_requi_autorizacion == true && reqrow.char_requi_autorizacion == 'A' && reqrow.cotizacion_rows == false">
+                                <td *ngIf="reqrow.bool_requi_autorizacion == true && reqrow.char_requi_autorizacion == 'A' && reqrow.cotizacion_rows == false">
                                   <div class="col-12"
                                     style="display: flex!important;justify-content: flex-start;align-content: flex-start;align-items: flex-start;">
                                     <p style="width:fit-content!important;">{{'auth_by' | translate}}</p>
@@ -159,8 +144,7 @@
                                       "+reqrow.requi_autorizacion_coments_done}}</p>
                                   </div>
                                 </td>
-                                <td
-                                  *ngIf="reqrow.bool_requi_autorizacion == true && reqrow.char_requi_autorizacion == 'D'">
+                                <td *ngIf="reqrow.bool_requi_autorizacion == true && reqrow.char_requi_autorizacion == 'D'">
                                   <div class="col-12"
                                     style="display: flex!important;justify-content: flex-start;align-content: flex-start;align-items: flex-start;">
                                     <p style="width:fit-content!important;">{{'rechas_by' | translate}}</p>
@@ -543,7 +527,7 @@
   *ngIf="url_activa == '/plataformas/ssic/egresos/compras/requisiciones/catalogo'">
   <div class="contenido"><app-loader></app-loader>
     <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
-    <div class="contenidoPagina">
+    <main class="contenidoPagina">
       <div class="listas_ps revanecer">
         <div class="lista-div lista-divNoFlex">
           <h4>CATALOGO DE REQUISICIONES</h4>
@@ -1101,6 +1085,6 @@
           </div>
         </div>
       </div>
-    </div>
+    </main><app-footer-inside></app-footer-inside>
   </div>
 </div>

@@ -204,7 +204,7 @@
         </tfoot>
       </table>
 
-    </main>
+    </main><app-footer-inside></app-footer-inside>
     <footer style="position: fixed; bottom: -30px; left: 0px; right: 0px; height: 50px;">
       <table width="100%" style="border-top: 1px solid #e2e8f0; padding-top: 10px;">
         <tr>

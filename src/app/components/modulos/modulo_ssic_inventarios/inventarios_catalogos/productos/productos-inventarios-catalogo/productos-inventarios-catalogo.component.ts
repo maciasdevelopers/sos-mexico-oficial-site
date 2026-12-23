@@ -6,6 +6,8 @@ import { ProductosService } from '../../../../../../servicios/modulo_ssic_invent
 import Swal from 'sweetalert2';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { Subject, takeUntil } from 'rxjs';
+import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 
 @Component({
   selector: 'app_productos_inventarios_catalogo',
@@ -28,6 +30,7 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
     private cd: ChangeDetectorRef,
     private validator:ValidatorServService,
     private translate:TranslateService,
+    private servXlsx:DescargaExcel,
     private productoServ: ProductosService
   ){
   }
@@ -145,6 +148,33 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
     this.loading = false;
     console.error('Error al cargar compras:', error);
     this.listaProductosInventarios = [];
+  }
+
+  descarga_excel_prod_inventarios(){
+    const columnas:ExcelColumnas[] = [
+      {label: "Folio", field: "folio_prod", align: "center"},
+      {label: "Producto", field: "producto", align: "center"},
+      {label: "Familia", field: "familia", align: "center"},
+      {label: "Clasificación", field: "clasificacion", align: "center"},
+      {label: "Genero", field: "genero", align: "center"},
+      {label: "Marca", field: "marca", align: "center"},
+      {label: "Stock actual", field: "stock_actual", align: "center"},
+      {label: "Stock mínimo registrado", field: "stock_minimo_registrado", align: "center"},
+      {label: "Stock máximo registrado", field: "stock_maximo_registrado", align: "center"},
+      {label: "Método de costeo", field: "metodo_costeo", align: "center"},
+      {label: "Unidad de medida de entrada", field: "unidad_medida_entrada_clave", align: "center"},
+      {label: "Unidad de medida de salida", field: "unidad_medida_salida_clave", align: "center"},
+      {label: "Moneda", field: "moneda_aplicable_clave", align: "center"},
+      {label: "Uso del producto", field: "uso_producto", align: "center"},
+      {label: "Clasificación en almacen por serie", field: "num_serie", align: "center",translate: true},
+      {label: "Clasificación en almacen por lote", field: "num_lote", align: "center",translate: true},
+      {label: "Clasificación en almacen por pedimento aduanal", field: "importado", align: "center",translate: true},
+      {label: "Catálogo de sat", field: "sat_clave_code", align: "center"},
+      {label: "Costo aplicable", field: "costo_aplicable", align: "center"},
+      {label: "Cuenta contable", field: "cuenta-contable", align: "center"},
+      {label: "Módulo", field: "modulo_destino", align: "center",translate: true},
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.listaProductosInventarios,columnas,'Productos para inventarios','catálogo de productos.xlsx');
   }
 
   verGeneralesProd(token_cat_productos:any){

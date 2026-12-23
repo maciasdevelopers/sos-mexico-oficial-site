@@ -6,14 +6,11 @@
       <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
     </header>
     <main class="contenidoPagina">
-      <article class="listas_ps revanecer">
+      <div class="listas_ps revanecer">
         <div class="lista-div lista-divNoFlex row">
           <h4 class="col-12">CAT&Aacute;LOGO DE PRODUCTOS</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <!--<a class="btn btn_extend bg-indigo-600" (click)="lista_general_productos();lista_productos_eliminados();">
-                <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
-              </a>-->
               <a class="btn btn_extend bg-indigo-600" (click)="verWindowProdCategorias();">
                 <i class="fa-solid fa-plus"></i>&nbsp;Categor&iacute;as de productos
               </a>
@@ -26,19 +23,12 @@
               <a class="btn btn_extend bg-indigo-600" (click)="lista_productos_eliminados();">
                 <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;productos eliminados
               </a>
-              <a class="btn btn_extend bg-green-600 descarga_lista_excel"
-                [ngClass]="listaProductosTRUE.length == 0 ? 'disabled' : ''"
-                [attr.disabled]="listaProductosTRUE.length == 0 ? true : null"
-                [attr.aria-disabled]="listaProductosTRUE.length == 0 ? true : null"
-                (click)="listaProductosTRUE.length > 0 && descarga_excel_lgeneral();">
-                <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
-              </a>
               <p-iconfield iconPosition="left">
                 <p-inputicon styleClass="pi pi-barcode" />
                 <input 
                   pInputText 
                   type="text" 
-                  (keydown.enter)="onScan($event)" 
+                  (keydown.enter)="scanBarCodeProducto($event)" 
                   placeholder="Escanea el código..." 
                   style="height: 25px !important; width: 200px; line-height: 25px !important; padding-left: 2rem;" 
                 />
@@ -93,6 +83,13 @@
                       </div>
                       <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('all_partidas');">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+                        [ngClass]="listaProductosTRUE.length == 0 ? 'disabled' : ''"
+                        [attr.disabled]="listaProductosTRUE.length == 0 ? true : null"
+                        [attr.aria-disabled]="listaProductosTRUE.length == 0 ? true : null"
+                        (click)="listaProductosTRUE.length > 0 && descarga_excel_lgeneral();">
+                        <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -227,8 +224,8 @@
             </p-tabpanels>
           </p-tabs>
         </div>
-      </article>
-    </main>
+      </div>
+    </main><app-footer-inside></app-footer-inside>
     <app-footer-inside></app-footer-inside>
   </div>
 </div>

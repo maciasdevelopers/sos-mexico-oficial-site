@@ -23,7 +23,8 @@ import { App } from '../../../app';
 import { DashboardModule } from '../dashboard.module';
 
 
-import { InventariosOrdenesRecepcionComponent } from './reg_vinc_movim_alinventario/ordenes_de_recepcion/inventarios_ordenes_recepcion.component';
+import { InventariosOrdenesRecepcionComponent } from './reg_vinc_movim_alinventario/ordenes_de_recepcion/ordenes_de_recepcion_catalogo/ordenes_de_recepcion_catalogo.component';
+import { InventOrdenesRecepDesgloseComponent } from './reg_vinc_movim_alinventario/ordenes_de_recepcion/ordenes_de_recepcion_desglose/ordenes_de_recepcion_desglose.component';
 
 //productos
 import { ProductosInventariosMainComponent } from './inventarios_catalogos/productos/productos_main/productos_main.component';
@@ -136,6 +137,7 @@ export function HttpLoaderFactory(http: HttpClient) {
   declarations: [
     //ordenes de recepcion
     InventariosOrdenesRecepcionComponent,
+    InventOrdenesRecepDesgloseComponent,
     //productos
     ProductosInventariosMainComponent,
     ProductosVmostradorCatalogoComponent,

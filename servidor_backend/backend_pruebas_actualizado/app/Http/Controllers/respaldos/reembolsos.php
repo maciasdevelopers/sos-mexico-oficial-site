@@ -7557,7 +7557,7 @@ class TERC_EmployeesController extends Controller{
                                     </table>
                                 </article>
                                 <article style="margin-top:20px;"><h4>Listado de solicitudes</h4>' . $desglose . '</article>
-                            </main>
+                            </main><app-footer-inside></app-footer-inside>
                             <footer style="display:flex;">
                                 <table width="100%"><tr>
                                 <td align="left" style="width: 50%;">sos-mexico.com.mx</td>

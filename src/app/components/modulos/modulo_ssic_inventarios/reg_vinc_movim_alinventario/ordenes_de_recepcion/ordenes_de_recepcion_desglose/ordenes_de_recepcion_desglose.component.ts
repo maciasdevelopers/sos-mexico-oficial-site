@@ -1,44 +1,52 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
+import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { NgxFileDropEntry } from 'ngx-file-drop';
-import { EstablecimientosService } from '../../../../../servicios/modulo_establecimientos/establecimientos';
-import { ActFijosService } from '../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
+import { EstablecimientosService } from '../../../../../../servicios/modulo_establecimientos/establecimientos';
+import { ActFijosService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
 import { Subject, takeUntil } from 'rxjs';
-import { OrdenesRecepcionService } from '../../../../../servicios/modulo_ssic_inventarios/ordenes-recepcion-service';
+import { OrdenesRecepcionService } from '../../../../../../servicios/modulo_ssic_inventarios/ordenes-recepcion-service';
 
 @Component({
-  selector: 'app_interno_egresos_compras_ordenes_recepcion',
+  selector: 'invent_ordenes_recepcion_desglose',
   standalone: false,
-  templateUrl: './inventarios_ordenes_recepcion.component.html',
+  templateUrl: './ordenes_de_recepcion_desglose.component.html',
   styleUrls: [
-    '../../../../../styles/datatable.css',
-    '../../../../../styles/input_group.css',
-    '../../../../../styles/buttons.css',
-    '../../../../../styles/modals.css',
-    '../../../../../styles/proveedores.css',
-    '../../../../../styles/collapsible.css',
-    '../../../../../styles/row.css',
-    '../../../../../styles/cards.css',
-    '../../../../../styles/encabezados.css',
-    '../../../../../styles/buscador.css',
-    '../../../../../styles/radioButtons.css',
-    '../../../../../styles/paginador.css',
-    '../../../../../styles/tabs.css',
-    '../../../../../styles/loading.css',
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/landing.css',
-    '../../../../../styles/colores.css',
-    '../../../../../styles/field_header.css',
-    '../../../../../styles/switches.css',
-    '../../../../../styles/ubicaciones.css',
-    '../../../../../styles/navegador.css',
-    '../../inventarios.css',
-    './inventarios_ordenes_recepcion.component.css'
+    '../../../../../../styles/datatable.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/proveedores.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/row.css',
+    '../../../../../../styles/cards.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/buscador.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/loading.css',
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/landing.css',
+    '../../../../../../styles/colores.css',
+    '../../../../../../styles/field_header.css',
+    '../../../../../../styles/switches.css',
+    '../../../../../../styles/ubicaciones.css',
+    '../../../../../../styles/navegador.css',
+    '../../../inventarios.css',
+    './ordenes_de_recepcion_desglose.component.css'
   ]
 })
-export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
+export class InventOrdenesRecepDesgloseComponent implements OnInit, OnDestroy {
+  public ordenRecepcionUuid:string = "";
+  arrayDetalleCompra:any = [];
+  productos_lista:any = [];
+  activos_fijos_lista:any = [];
+  
+  servicios_lista:any = [];
+  activos_diferidos_lista:any = [];
+
   //recepción de articulos
   indicadorRecepcionOrdenes:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoRecepcionOrdenes: Date[] | undefined;
@@ -46,13 +54,8 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
 
   public desglose_orden_recept_folio:string = "";
   public ver_seccion_orden_recept_desglose:boolean = false;
-  arrayDetalleCompra:any = [];
   establecimientos_registrados:any = [];
   establecimiento_ngm = null;
-  productos_lista:any = [];
-  servicios_lista:any = [];
-  activos_fijos_lista:any = [];
-  activos_diferidos_lista:any = [];
 
   public filesDevengacion: NgxFileDropEntry[] = [];
   public docsDevengacionAnexos:any [] = [];
@@ -72,59 +75,15 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.listGeneralReceptCompras('hoy');
     this.recargaEstablecimientos();
   }
 
-  listGeneralReceptCompras(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorRecepcionOrdenes = filtro;
-    let periodo_inicio = '';
-    let periodo_fin = '';
-
-    if (filtro == 'otras_fechas') {
-      var ord_recep_otras_fechas = document.getElementById("ord_recep_otras_fechas");
-      if (this.rangoPeriodoRecepcionOrdenes && this.rangoPeriodoRecepcionOrdenes.length === 2) {
-        const dateInicio = this.rangoPeriodoRecepcionOrdenes[0];
-        const dateFin = this.rangoPeriodoRecepcionOrdenes[1];
-        if (dateInicio && dateFin) {
-          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
-          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
-          if (validacionInicio && validacionFin) {
-            periodo_inicio = dateInicio.toISOString().split('T')[0];
-            periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(ord_recep_otras_fechas);
-          } else {
-            this.validator.errorInputRow(ord_recep_otras_fechas);
-            return;
-          }
-        } else {
-          this.validator.errorInputRow(ord_recep_otras_fechas);
-          return;
-        }
-      } else {
-        this.validator.errorInputRow(ord_recep_otras_fechas);
-        return;
-      }
+  @Input() set recepcion_uuid(valor: string){
+    if (valor) {
+      this.ordenRecepcionUuid = valor;
+      this.arrayDetalleCompra = [];
+      this.compraDesgloseRecepcion();
     }
-    
-    this.recepcionServ.listaComprasRecepcionOrden(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
-      next: (response) => this.procesar_respuesta_ordrecep(response),
-      error: (err) => this.error_alerta_ordrecep(err)
-    });
-  }
-
-  procesar_respuesta_ordrecep(response: any){
-    if (response.status === 'success') {
-      this.arrayOrdenesRecepcion = response.ordenes;
-      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-    } else {
-      this.arrayOrdenesRecepcion = []; // O manejar mensaje de "sin datos"
-    }
-  }
-
-  error_alerta_ordrecep(error: any){
-    console.error('Error al cargar ordesnes de recepción:', error);
-    this.arrayOrdenesRecepcion = [];
   }
 
   recargaEstablecimientos(){
@@ -142,16 +101,9 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
     )
   }
 
-  verDesgloseRecepcionYDevengacion(uuid_orden_recepcion:any,folio_recepcion:any){
-    this.ver_seccion_orden_recept_desglose = true;
-    this.desglose_orden_recept_folio = folio_recepcion;
+  compraDesgloseRecepcion(){
     this.arrayDetalleCompra = [];
-    this.compraDesgloseRecepcion(uuid_orden_recepcion);
-  }
-
-  compraDesgloseRecepcion(uuid_orden_recepcion:any){
-    this.arrayDetalleCompra = [];
-    this.recepcionServ.detalleOrdenRecepcion(uuid_orden_recepcion).subscribe(
+    this.recepcionServ.detalleOrdenRecepcion(this.ordenRecepcionUuid).subscribe(
       response => {
         if (response.status == 'success') {
           this.arrayDetalleCompra = response.compras;
@@ -216,7 +168,6 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
     const validacion = opcion.estab_folio != '' && this.validator.filtroAlfaNumerico(opcion.estab_folio) && typeof estab !== 'undefined'; 
     prodList.establecimiento = validacion ? estab.token_establecimiento : '';
     validacion ? this.validator.correctoSelectBrowser(recept_estab) : this.validator.errorSelectBrowser(recept_estab);
-    //console.log(prodList)
   }
 
   productoValidaRegistroRecep(prodList:any): boolean {
@@ -246,7 +197,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
                 showConfirmButton:false,
                 timer: 3000
               })
-              this.compraDesgloseRecepcion(uuid_orden_recepcion);
+              this.compraDesgloseRecepcion();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -359,7 +310,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
                 showConfirmButton:false,
                 timer: 3000
               })
-              this.compraDesgloseRecepcion(uuid_orden_recepcion);
+              this.compraDesgloseRecepcion();
             }
             if (response.status == 'error') {
               Swal.fire({

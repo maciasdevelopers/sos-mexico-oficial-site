@@ -2,7 +2,7 @@
 <div id="vContent" class="marco" #vContent>
   <div class="contenido"><app-loader></app-loader>
     <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
-    <div class="contenidoPagina">
+    <main class="contenidoPagina">
       <div class="listas_ps revanecer">
         <div id="listaServ" class="lista-div lista-divNoFlex row">
           <h4 class="col-12">SERVICIOS</h4>
@@ -36,7 +36,7 @@
                 <input 
                   pInputText 
                   type="text" 
-                  (keydown.enter)="onScan($event)" 
+                  (keydown.enter)="scanBarCodeServicio($event)" 
                   placeholder="Escanea el código..." 
                   style="height: 25px !important; width: 200px; line-height: 25px !important; padding-left: 2rem;" 
                 />
@@ -148,7 +148,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </main><app-footer-inside></app-footer-inside>
   </div>
 </div>
 

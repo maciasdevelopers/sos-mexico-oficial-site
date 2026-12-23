@@ -50,7 +50,7 @@ import { EstablecimientosInventariosComponent } from './inventarios_catalogos/es
 //unidades de medida
 import { UnidadesMedidaComponent } from './inventarios_catalogos/unidades-medida/unidades-medida.component';
 import { InventKardexComponent } from "./inventarios_reportes/inventarios_kardex/inventarios_kardex.component";
-import { InventariosOrdenesRecepcionComponent } from "./reg_vinc_movim_alinventario/ordenes_de_recepcion/inventarios_ordenes_recepcion.component";
+import { InventariosOrdenesRecepcionComponent } from "./reg_vinc_movim_alinventario/ordenes_de_recepcion/ordenes_de_recepcion_catalogo/ordenes_de_recepcion_catalogo.component";
 import { InventariosGuard } from "../../../servicios/modulo_ssic_inventarios/guards/inventarios-guard";
 
 //import { ListaGastoEgresosComponent } from "./gastos/lista/listagastoegresos.component";
