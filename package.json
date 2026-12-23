@@ -46,7 +46,6 @@
     "@capacitor/core": "^7.4.3",
     "@capacitor/device": "^7.0.5",
     "@capacitor/geolocation": "^7.1.8",
-    "@capacitor/push-notifications": "^7.0.7",
     "@date-fns/tz": "^1.5.0",
     "@emailjs/browser": "^4.4.1",
     "@fullcalendar/angular": "^6.1.19",

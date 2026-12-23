@@ -1,7 +1,7 @@
 import { HttpBackend, HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of, switchMap, throwError } from 'rxjs';
-import { RelojPasskeyService, type PasskeyOptions } from '../../../../projects/reloj-checador/src/app/reloj-passkey.service';
+import { RelojPasskeyService, type PasskeyOptions } from './reloj-passkey.service';
 import { global } from '../shared/configuracion/global_ssic';
 
 interface ApiResponse {

@@ -1,6 +1,6 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { RelojPasskeyService } from '../../../../projects/reloj-checador/src/app/reloj-passkey.service';
+import { RelojPasskeyService } from './reloj-passkey.service';
 import { global } from '../shared/configuracion/global_ssic';
 import { RelojInvitacionService } from './reloj-invitacion.service';
 

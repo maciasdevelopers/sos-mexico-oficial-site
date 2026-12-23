@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { Device } from '@capacitor/device';
-import { global } from '../../../../../src/app/servicios/shared/configuracion/global_ssic';
 
-// const TEST_API_URL = 'https://testsistemas.sos-mexico.com.mx/api/';
+const WEB_API_URL = 'https://testsistemas.sos-mexico.com.mx/api/';
 const PRODUCTION_API_URL = 'https://backend.sos-mexico.com.mx/api/';
 
 export function relojApiUrlForDevice(_isVirtual: boolean): string {
@@ -23,7 +22,7 @@ export class RelojApiConfigService {
 
     this.resolvedApiUrl = ['localhost', '127.0.0.1'].includes(location.hostname)
       ? '/api/'
-      : global.urlApi;
+      : WEB_API_URL;
   }
 
   get apiUrl(): string {
