@@ -42,6 +42,7 @@ import { PaginacionModule } from '../paginacionModule/paginacion/paginacion.modu
 import { BienvenidoModule } from '../bienvenidoModule/bienvenido.module';
 import { TooltipModule } from 'primeng/tooltip';
 import { InputTextModule } from 'primeng/inputtext';
+import { FooterModule } from '../footerModule/footer.module';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -80,6 +81,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgbModule,
     TooltipModule,
     InputTextModule,
+    FooterModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
