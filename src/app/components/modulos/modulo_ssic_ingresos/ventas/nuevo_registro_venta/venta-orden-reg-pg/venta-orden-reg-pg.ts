@@ -228,8 +228,6 @@ export class VentaOrdenRegPg implements OnInit {
       response => {
         if (response.status == 'success') {
           this.articulosParaVentaLista = response.listaArticulos || [];
-
-
           this.articulosParaVentaLista = (this.articulosParaVentaLista || []).map((art: any) => ({
             ...art,
             //seriesSeleccionadas: [],
@@ -240,6 +238,17 @@ export class VentaOrdenRegPg implements OnInit {
       },
       error => console.log(error)
     );
+  }
+  
+  scanBarCodeArticuloVenta(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const codigo = input.value.trim();
+
+    if (codigo) {
+      console.log('Código escaneado:', codigo);
+      input.value = ''; // Limpia para el siguiente escaneo
+      //this.leerProductoByBarCODE(codigo);
+    }
   }
 
   //Series

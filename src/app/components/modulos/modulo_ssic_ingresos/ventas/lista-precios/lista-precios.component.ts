@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef } from '@angular/core';
+import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef, NgZone } from '@angular/core';
 import { ListaPreciosServiceService } from '../../../../../servicios/modulo_ssic_ingresos/lista-precios-service.service';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { ImpuestosServService } from '../../../../../servicios/shared/catalogos/impuestos-serv.service';
@@ -7,6 +7,8 @@ import Swal from 'sweetalert2';
 import numeral from 'numeral';
 import { MonedasService } from '../../../../../servicios/shared/catalogos/monedas.service';
 import { Popover } from 'primeng/popover';
+import { Subject } from 'rxjs';
+import { Html5Qrcode } from 'html5-qrcode';
 
 @Component({
   selector: 'ingresos_ventas_lista_precios',
@@ -59,6 +61,23 @@ export class ListaPreciosComponent implements OnInit {
   catalogo_monedas_api: any = [];
   moneda_selected = null;
   @ViewChild('popOverImpuestos') popOverImpuestos!: Popover;
+  
+  private destruir$ = new Subject<void>();
+
+  //escaneo
+  codigoLeido = '';
+  error = '';
+  buscando = false;
+  escaneando = false;
+  //articulo: ArticuloPorCodigo | null = null;
+
+  private lectorQr: Html5Qrcode | null = null;
+  private procesandoLectura = false;
+  
+  private buffer = '';
+  private lastKeyTime = 0;
+  public scan$ = new Subject<string>();
+  private keydownListener = (e: KeyboardEvent) => this.handleKey(e);
 
   constructor(
     private _monedasServ: MonedasService,
@@ -66,8 +85,12 @@ export class ListaPreciosComponent implements OnInit {
     private validator:ValidatorServService,
     private _catImp: ImpuestosServService,
     private translate:TranslateService,
+    private ngZone: NgZone,
     private cd: ChangeDetectorRef
   ) {
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('keydown', this.keydownListener);
+    });
   }
 
   ngOnInit(): void {
@@ -77,6 +100,29 @@ export class ListaPreciosComponent implements OnInit {
     this.catalogoGralListaPrecios();
     this.catalogoProductosListaPrecios();
     this.catalogoServiciosListaPrecios();
+  }
+
+  private handleKey(event: KeyboardEvent): void {
+    console.log("probando...");
+    const now = Date.now();
+    // Si pasan más de 50ms entre teclas, fue escritura manual; reinicia el buffer
+    if (now - this.lastKeyTime > 50) {
+      this.buffer = '';
+    }
+    this.lastKeyTime = now;
+
+    if (event.key === 'Enter') {
+      if (this.buffer.length > 2) {
+        const code = this.buffer;
+        this.buffer = '';
+        this.ngZone.run(() => this.scan$.next(code));
+      }
+      return;
+    }
+
+    if (event.key.length === 1) {
+      this.buffer += event.key;
+    }
   }
 
   listarMonedas() {
@@ -133,32 +179,15 @@ export class ListaPreciosComponent implements OnInit {
     );
   }
 
-  catalogoProductosListaPrecios(){
-    this.precServ.getProductosListaPrecios().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.lista_precios_mercancias = response.price_list;
-          //console.log(this.lista_precios_mercancias);
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
-  }
+  scanBarCodeArticuloPriceListGral(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const codigo = input.value.trim();
 
-  catalogoServiciosListaPrecios(){
-    this.precServ.getServiciosListaPrecios().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.lista_precios_servicios = response.price_list;
-          //console.log(this.lista_precios_servicios);
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+    if (codigo) {
+      console.log('Código escaneado:', codigo);
+      input.value = ''; // Limpia para el siguiente escaneo
+      //this.leerProductoByBarCODE(codigo);
+    }
   }
   
   listaPreciosActualizacion(articulo:any){
@@ -523,6 +552,31 @@ export class ListaPreciosComponent implements OnInit {
   }
 
   //mercancias
+    catalogoProductosListaPrecios(){
+      this.precServ.getProductosListaPrecios().subscribe(
+        response => {
+          if (response.status == 'success') {
+            this.lista_precios_mercancias = response.price_list;
+            //console.log(this.lista_precios_mercancias);
+          }
+        },
+        error => {
+          console.log(error);
+        }
+      );
+    }
+    
+    scanBarCodeArticuloPriceListMerc(event: Event): void {
+      const input = event.target as HTMLInputElement;
+      const codigo = input.value.trim();
+  
+      if (codigo) {
+        console.log('Código escaneado:', codigo);
+        input.value = ''; // Limpia para el siguiente escaneo
+        //this.leerProductoByBarCODE(codigo);
+      }
+    }
+
     registraProdListaPrecios(articulo:any){
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
@@ -644,6 +698,31 @@ export class ListaPreciosComponent implements OnInit {
     }
 
   //servicios
+    catalogoServiciosListaPrecios(){
+      this.precServ.getServiciosListaPrecios().subscribe(
+        response => {
+          if (response.status == 'success') {
+            this.lista_precios_servicios = response.price_list;
+            //console.log(this.lista_precios_servicios);
+          }
+        },
+        error => {
+          console.log(error);
+        }
+      );
+    }
+
+    scanBarCodeArticuloPriceListServ(event: Event): void {
+      const input = event.target as HTMLInputElement;
+      const codigo = input.value.trim();
+  
+      if (codigo) {
+        console.log('Código escaneado:', codigo);
+        input.value = ''; // Limpia para el siguiente escaneo
+        //this.leerProductoByBarCODE(codigo);
+      }
+    }
+  
     registraServListaPrecios(articulo:any){
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
@@ -763,4 +842,11 @@ export class ListaPreciosComponent implements OnInit {
         }
       });
     }
+
+  ngOnDestroy() {
+    window.removeEventListener('keydown', this.keydownListener);
+    this.scan$.complete();
+    this.destruir$.next();
+    this.destruir$.complete();
+  }
 }

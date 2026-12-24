@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
@@ -7,13 +7,13 @@ import { EstablecimientosService } from '../../../../../../servicios/modulo_esta
 import { ActFijosService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
 import { Subject, takeUntil } from 'rxjs';
 import { OrdenesRecepcionService } from '../../../../../../servicios/modulo_ssic_inventarios/ordenes-recepcion-service';
+import { Html5Qrcode } from 'html5-qrcode';
 
 @Component({
   selector: 'invent_ordenes_recepcion_desglose',
   standalone: false,
   templateUrl: './ordenes_de_recepcion_desglose.component.html',
   styleUrls: [
-    '../../../../../../styles/datatable.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/buttons.css',
     '../../../../../../styles/modals.css',
@@ -63,6 +63,21 @@ export class InventOrdenesRecepDesgloseComponent implements OnInit, OnDestroy {
   public reem_saved:boolean = false;
 
   private destruir$ = new Subject<void>();
+  
+  //escaneo
+  codigoLeido = '';
+  error = '';
+  buscando = false;
+  escaneando = false;
+  //articulo: ArticuloPorCodigo | null = null;
+
+  private lectorQr: Html5Qrcode | null = null;
+  private procesandoLectura = false;
+  
+  private buffer = '';
+  private lastKeyTime = 0;
+  public scan$ = new Subject<string>();
+  private keydownListener = (e: KeyboardEvent) => this.handleKey(e);
 
   constructor(
     private recepcionServ: OrdenesRecepcionService,
@@ -70,12 +85,39 @@ export class InventOrdenesRecepDesgloseComponent implements OnInit, OnDestroy {
     private translate:TranslateService,
     private actFijo: ActFijosService,
     private estabServ:EstablecimientosService,
+    private ngZone: NgZone,
     private cd: ChangeDetectorRef
   ){
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('keydown', this.keydownListener);
+    });
   }
 
   ngOnInit(): void {
     this.recargaEstablecimientos();
+  }
+
+  private handleKey(event: KeyboardEvent): void {
+    console.log("probando...");
+    const now = Date.now();
+    // Si pasan más de 50ms entre teclas, fue escritura manual; reinicia el buffer
+    if (now - this.lastKeyTime > 50) {
+      this.buffer = '';
+    }
+    this.lastKeyTime = now;
+
+    if (event.key === 'Enter') {
+      if (this.buffer.length > 2) {
+        const code = this.buffer;
+        this.buffer = '';
+        this.ngZone.run(() => this.scan$.next(code));
+      }
+      return;
+    }
+
+    if (event.key.length === 1) {
+      this.buffer += event.key;
+    }
   }
 
   @Input() set recepcion_uuid(valor: string){
@@ -123,8 +165,19 @@ export class InventOrdenesRecepDesgloseComponent implements OnInit, OnDestroy {
       }
     );
   }
+  
+  //productos
+  scanBarCodeArticuloOrdRecep(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const codigo = input.value.trim();
 
-//productos
+    if (codigo) {
+      console.log('Código escaneado:', codigo);
+      input.value = ''; // Limpia para el siguiente escaneo
+      //this.leerProductoByBarCODE(codigo);
+    }
+  }
+  
   productoFechaCont(event:any,prodList:any){
     const validacion = event.value != '' && this.validator.filtroFecha(event.value) && prodList;
     prodList.prod_recep_fecha_contabilizacion = validacion ? event.value : '';
@@ -218,6 +271,17 @@ export class InventOrdenesRecepDesgloseComponent implements OnInit, OnDestroy {
   }
   
 //activos fijos
+  scanBarCodeActivoFijoOrdRecep(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const codigo = input.value.trim();
+
+    if (codigo) {
+      console.log('Código escaneado:', codigo);
+      input.value = ''; // Limpia para el siguiente escaneo
+      //this.leerProductoByBarCODE(codigo);
+    }
+  }
+
   activoFijoFechaCont(event:any,actfList:any){
     const validacion = event.value != '' && this.validator.filtroFecha(event.value) && actfList;
     actfList.act_ivo_recep_fecha_contabilizacion = validacion ? event.value : '';
@@ -331,6 +395,8 @@ export class InventOrdenesRecepDesgloseComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    window.removeEventListener('keydown', this.keydownListener);
+    this.scan$.complete();
     this.destruir$.next();
     this.destruir$.complete();
   }

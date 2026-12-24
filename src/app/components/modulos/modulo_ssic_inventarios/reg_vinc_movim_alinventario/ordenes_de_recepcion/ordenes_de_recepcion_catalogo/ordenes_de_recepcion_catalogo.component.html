@@ -6,9 +6,21 @@
       <div class="listas_ps revanecer">
         <div id="listaActivos" class="lista-div lista-divNoFlex row">
           <h4 class="col-12">ORDENES DE RECEPCI&Oacute;N</h4>
+          
           <p-table #orderReceptTrue [value]="arrayOrdenesRecepcion" [globalFilterFields]="['folio_recepcion','folio_compra','fecha_registro','proveedor_folio','proveedor_nombre']"
             showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
+              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;margin-bottom: 5px;">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon styleClass="pi pi-barcode" />
+                  <input 
+                    pInputText 
+                    type="text" 
+                    (keydown.enter)="scanBarCodeArticuloOrdRecep($event)" 
+                    placeholder="Escanea el código..." 
+                  />
+                </p-iconfield>
+              </div>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                 <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('hoy');">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
@@ -79,7 +91,6 @@
               </tr>
             </ng-template>
           </p-table>
-
         </div>
       </div>
     </main>
@@ -87,9 +98,9 @@
   </div>
 </div>
 
-<p-dialog [header]="'Informaci&oacute;n de compras registradas (Datos generales) '+desglose_orden_recept_folio" [modal]="true" 
-  [(visible)]="ver_seccion_orden_recept_desglose" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <invent_ordenes_recepcion_desglose
-    [recepcion_uuid]="desglose_orden_recept_uuid"
-  ></invent_ordenes_recepcion_desglose>
+<p-dialog [header]="'Ordenes de recepci&oacute;n '+desglose_orden_recept_folio" [modal]="true" [(visible)]="ver_seccion_orden_recept_desglose" 
+  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (ver_seccion_orden_recept_desglose) {
+    <invent_ordenes_recepcion_desglose [recepcion_uuid]="desglose_orden_recept_uuid"></invent_ordenes_recepcion_desglose>
+  }
 </p-dialog>

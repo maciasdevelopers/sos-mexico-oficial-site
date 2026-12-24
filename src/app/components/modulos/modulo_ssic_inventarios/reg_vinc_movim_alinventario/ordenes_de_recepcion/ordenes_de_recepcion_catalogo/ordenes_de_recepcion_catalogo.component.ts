@@ -1,19 +1,14 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
-import { TranslateService } from '@ngx-translate/core';
-import Swal from 'sweetalert2';
-import { NgxFileDropEntry } from 'ngx-file-drop';
-import { EstablecimientosService } from '../../../../../../servicios/modulo_establecimientos/establecimientos';
-import { ActFijosService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
 import { Subject, takeUntil } from 'rxjs';
 import { OrdenesRecepcionService } from '../../../../../../servicios/modulo_ssic_inventarios/ordenes-recepcion-service';
+import { Html5Qrcode } from 'html5-qrcode';
 
 @Component({
   selector: 'invent_ordenes_recepcion',
   standalone: false,
   templateUrl: './ordenes_de_recepcion_catalogo.component.html',
   styleUrls: [
-    '../../../../../../styles/datatable.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/buttons.css',
     '../../../../../../styles/modals.css',
@@ -50,18 +45,68 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
 
   private destruir$ = new Subject<void>();
 
+  //escaneo
+  codigoLeido = '';
+  error = '';
+  buscando = false;
+  escaneando = false;
+  //articulo: ArticuloPorCodigo | null = null;
+
+  private lectorQr: Html5Qrcode | null = null;
+  private procesandoLectura = false;
+  
+  private buffer = '';
+  private lastKeyTime = 0;
+  public scan$ = new Subject<string>();
+  private keydownListener = (e: KeyboardEvent) => this.handleKey(e);
+
   constructor(
     private recepcionServ: OrdenesRecepcionService,
     private validator:ValidatorServService,
-    private translate:TranslateService,
-    private actFijo: ActFijosService,
-    private estabServ:EstablecimientosService,
+    private ngZone: NgZone,
     private cd: ChangeDetectorRef
   ){
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('keydown', this.keydownListener);
+    });
   }
 
   ngOnInit(): void {
     this.listGeneralReceptCompras('hoy');
+  }
+
+  private handleKey(event: KeyboardEvent): void {
+    console.log("probando...");
+    const now = Date.now();
+    // Si pasan más de 50ms entre teclas, fue escritura manual; reinicia el buffer
+    if (now - this.lastKeyTime > 50) {
+      this.buffer = '';
+    }
+    this.lastKeyTime = now;
+
+    if (event.key === 'Enter') {
+      if (this.buffer.length > 2) {
+        const code = this.buffer;
+        this.buffer = '';
+        this.ngZone.run(() => this.scan$.next(code));
+      }
+      return;
+    }
+
+    if (event.key.length === 1) {
+      this.buffer += event.key;
+    }
+  }
+
+  scanBarCodeArticuloOrdRecep(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const codigo = input.value.trim();
+
+    if (codigo) {
+      console.log('Código escaneado:', codigo);
+      input.value = ''; // Limpia para el siguiente escaneo
+      //this.leerProductoByBarCODE(codigo);
+    }
   }
 
   listGeneralReceptCompras(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
@@ -122,6 +167,8 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    window.removeEventListener('keydown', this.keydownListener);
+    this.scan$.complete();
     this.destruir$.next();
     this.destruir$.complete();
   }

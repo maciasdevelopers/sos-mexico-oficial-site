@@ -657,11 +657,9 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnDestroy() {
-    this.destruir$.next();
-    this.destruir$.complete();
-    
+  ngOnDestroy() {    
     window.removeEventListener('keydown', this.keydownListener);
+    this.scan$.complete();
     this.destruir$.next();
     this.destruir$.complete();
   }

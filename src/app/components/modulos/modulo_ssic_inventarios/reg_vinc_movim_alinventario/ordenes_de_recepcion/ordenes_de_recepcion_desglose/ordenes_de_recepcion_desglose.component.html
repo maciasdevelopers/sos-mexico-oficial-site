@@ -45,7 +45,26 @@
       </p-accordion-header>
       <p-accordion-content>
         <div class="col-12 row">
-          <p-table [value]="productos_lista" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table #prodListSearch [value]="productos_lista" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" 
+            [globalFilterFields]="['folio_articulo','articulo','cantidad','unidad_medida','fecha_recep','folio_recep','unidad_observaciones']">
+            <ng-template #caption>
+              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;margin-bottom: 5px;">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon styleClass="pi pi-barcode" />
+                  <input 
+                    pInputText 
+                    type="text" 
+                    (keydown.enter)="scanBarCodeArticuloOrdRecep($event)" 
+                    placeholder="Escanea el código..." 
+                  />
+                </p-iconfield>
+                
+                <p-iconfield iconPosition="left" class="ml-auto" style="margin-left: 5px!important;">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="prodListSearch.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
             <ng-template #header>
               <tr>
                 <th rowspan="2" class="ultimo"></th>
@@ -242,8 +261,25 @@
       </p-accordion-header>
       <p-accordion-content>
         <div class="col-12 row">
-          <p-table [value]="activos_fijos_lista" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
-            [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table #activFijListSearch [value]="activos_fijos_lista" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;margin-bottom: 5px;">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon styleClass="pi pi-barcode" />
+                  <input 
+                    pInputText 
+                    type="text" 
+                    (keydown.enter)="scanBarCodeActivoFijoOrdRecep($event)" 
+                    placeholder="Escanea el código..." 
+                  />
+                </p-iconfield>
+                
+                <p-iconfield iconPosition="left" class="ml-auto" style="margin-left: 5px!important;">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="activFijListSearch.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
             <ng-template #header>
               <tr>
                 <th rowspan="2" class="ultimo"></th>

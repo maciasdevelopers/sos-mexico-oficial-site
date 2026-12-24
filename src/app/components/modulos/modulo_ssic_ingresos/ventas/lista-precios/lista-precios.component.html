@@ -7,19 +7,71 @@
   </p-tablist>
   <p-tabpanels>
     <p-tabpanel value="0">
-      <p-table [value]="lista_precios_general" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <p-table #priceListGralTable [value]="lista_precios_general" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        [globalFilterFields]="['concepto','lp_moneda_homologada','lp_precio_base_format','lp_pub_gen_precio_format','lp_medio_mayoreo_precio_format','lp_mayoreo_distribuidor_precio_format','lp_esp_corpo_precio_format','lp_promo_liquida_precio_format']">
+        <ng-template #caption>
+          <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+            <!--<a class="btn btn_extend" [ngClass]="indicadorProductosList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('hoy');">
+              <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+            </a>
+            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('esta_semana');">
+              <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+            </a>
+            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('este_mes');">
+              <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
+            </a>
+            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('mes_anterior');">
+              <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+            </a>
+            <a id="menuDropProdRangos" class="btn btn_extend" [ngClass]="indicadorProductosList == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+              <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+            </a>
+            <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProdRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+              <div class="col-12 input-group">
+                <label for="prod_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                <p-datepicker id="prod_gral_otras_fechas" name="prod_gral_otras_fechas"
+                  [(ngModel)]="rangoPeriodoProductos" appendTo="body" dateFormat="dd/mm/yy"
+                  placeholder="dd/mm/aaaa" selectionMode="range"
+                  (onSelect)="listProductosGeneral('otras_fechas');" />
+              </div>
+            </div>
+            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('all_partidas');">
+              <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+            </a>
+            <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+              [ngClass]="listaProductosTRUE.length == 0 ? 'disabled' : ''"
+              [attr.disabled]="listaProductosTRUE.length == 0 ? true : null"
+              [attr.aria-disabled]="listaProductosTRUE.length == 0 ? true : null"
+              (click)="listaProductosTRUE.length > 0 && descarga_excel_lgeneral();">
+              <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
+            </a>-->
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon styleClass="pi pi-barcode" />
+              <input 
+                pInputText 
+                type="text" 
+                (keydown.enter)="scanBarCodeArticuloPriceListGral($event)" 
+                placeholder="Escanea el código..." 
+              />
+            </p-iconfield>
+            <p-iconfield iconPosition="left" class="ml-auto" style="margin-left: 5px!important;">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="priceListGralTable.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}"/>
+            </p-iconfield>
+          </div>
+        </ng-template>
         <ng-template #header>
           <tr>
             <th class="ultimo"></th>
             <th pSortableColumn="concepto">Articulo&nbsp;<p-sortIcon field="concepto" /></th>
-            <th pSortableColumn="selectKardesx">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
-            <th pSortableColumn="selectKardesx">{{'menu_sales_taxes' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Precio base&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">P&uacute;blico General (Menudeo)&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Medio Mayoreo / Comercial&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Mayoreo / Distribuidor&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Precio Especial / Corporativo&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Precio Promocional / Liquidación&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="lp_moneda_homologada">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="lp_moneda_homologada" /></th>
+            <th>{{'menu_sales_taxes' | translate}}</th>
+            <th pSortableColumn="lp_precio_base_format">Precio base&nbsp;<p-sortIcon field="lp_precio_base_format" /></th>
+            <th pSortableColumn="lp_pub_gen_precio_format">P&uacute;blico General (Menudeo)&nbsp;<p-sortIcon field="lp_pub_gen_precio_format" /></th>
+            <th pSortableColumn="lp_medio_mayoreo_precio_format">Medio Mayoreo / Comercial&nbsp;<p-sortIcon field="lp_medio_mayoreo_precio_format" /></th>
+            <th pSortableColumn="lp_mayoreo_distribuidor_precio_format">Mayoreo / Distribuidor&nbsp;<p-sortIcon field="lp_mayoreo_distribuidor_precio_format" /></th>
+            <th pSortableColumn="lp_esp_corpo_precio_format">Precio Especial / Corporativo&nbsp;<p-sortIcon field="lp_esp_corpo_precio_format" /></th>
+            <th pSortableColumn="lp_promo_liquida_precio_format">Precio Promocional / Liquidación&nbsp;<p-sortIcon field="lp_promo_liquida_precio_format" /></th>
             <th class="ultimo"></th>
           </tr>
         </ng-template>
@@ -184,19 +236,37 @@
       </p-table>
     </p-tabpanel>
     <p-tabpanel value="1">
-      <p-table [value]="lista_precios_mercancias" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <p-table #priceListMercTable [value]="lista_precios_mercancias" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        [globalFilterFields]="['concepto','lp_moneda_homologada','lp_precio_base_format','lp_pub_gen_precio_format','lp_medio_mayoreo_precio_format','lp_mayoreo_distribuidor_precio_format','lp_esp_corpo_precio_format','lp_promo_liquida_precio_format']">
+        <ng-template #caption>
+          <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon styleClass="pi pi-barcode" />
+              <input 
+                pInputText 
+                type="text" 
+                (keydown.enter)="scanBarCodeArticuloPriceListMerc($event)" 
+                placeholder="Escanea el código..." 
+              />
+            </p-iconfield>
+            <p-iconfield iconPosition="left" class="ml-auto" style="margin-left: 5px!important;">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="priceListMercTable.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}"/>
+            </p-iconfield>
+          </div>
+        </ng-template>
         <ng-template #header>
           <tr>
             <th class="ultimo"></th>
             <th pSortableColumn="concepto">Articulo&nbsp;<p-sortIcon field="concepto" /></th>
-            <th pSortableColumn="selectKardesx">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
-            <th pSortableColumn="selectKardesx">{{'menu_sales_taxes' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Precio base&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">P&uacute;blico General (Menudeo)&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Medio Mayoreo / Comercial&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Mayoreo / Distribuidor&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Precio Especial / Corporativo&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Precio Promocional / Liquidación&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="lp_moneda_homologada">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="lp_moneda_homologada" /></th>
+            <th>{{'menu_sales_taxes' | translate}}</th>
+            <th pSortableColumn="lp_precio_base_format">Precio base&nbsp;<p-sortIcon field="lp_precio_base_format" /></th>
+            <th pSortableColumn="lp_pub_gen_precio_format">P&uacute;blico General (Menudeo)&nbsp;<p-sortIcon field="lp_pub_gen_precio_format" /></th>
+            <th pSortableColumn="lp_medio_mayoreo_precio_format">Medio Mayoreo / Comercial&nbsp;<p-sortIcon field="lp_medio_mayoreo_precio_format" /></th>
+            <th pSortableColumn="lp_mayoreo_distribuidor_precio_format">Mayoreo / Distribuidor&nbsp;<p-sortIcon field="lp_mayoreo_distribuidor_precio_format" /></th>
+            <th pSortableColumn="lp_esp_corpo_precio_format">Precio Especial / Corporativo&nbsp;<p-sortIcon field="lp_esp_corpo_precio_format" /></th>
+            <th pSortableColumn="lp_promo_liquida_precio_format">Precio Promocional / Liquidación&nbsp;<p-sortIcon field="lp_promo_liquida_precio_format" /></th>
             <th class="ultimo"></th>
           </tr>
         </ng-template>
@@ -361,20 +431,37 @@
       </p-table>
     </p-tabpanel>
     <p-tabpanel value="2">
-      <p-table [value]="lista_precios_servicios" [paginator]="true" [rows]="10"
-        [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <p-table #priceListServTable [value]="lista_precios_servicios" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        [globalFilterFields]="['concepto','lp_moneda_homologada','lp_precio_base_format','lp_pub_gen_precio_format','lp_medio_mayoreo_precio_format','lp_mayoreo_distribuidor_precio_format','lp_esp_corpo_precio_format','lp_promo_liquida_precio_format']">
+        <ng-template #caption>
+          <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon styleClass="pi pi-barcode" />
+              <input 
+                pInputText 
+                type="text" 
+                (keydown.enter)="scanBarCodeArticuloPriceListServ($event)" 
+                placeholder="Escanea el código..." 
+              />
+            </p-iconfield>
+            <p-iconfield iconPosition="left" class="ml-auto" style="margin-left: 5px!important;">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="priceListServTable.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}"/>
+            </p-iconfield>
+          </div>
+        </ng-template>
         <ng-template #header>
           <tr>
             <th class="ultimo"></th>
             <th pSortableColumn="concepto">Articulo&nbsp;<p-sortIcon field="concepto" /></th>
-            <th pSortableColumn="selectKardesx">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
-            <th pSortableColumn="selectKardesx">{{'menu_sales_taxes' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Precio base&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">P&uacute;blico General (Menudeo)&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Medio Mayoreo / Comercial&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Mayoreo / Distribuidor&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Precio Especial / Corporativo&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Precio Promocional / Liquidación&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="lp_moneda_homologada">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="lp_moneda_homologada" /></th>
+            <th>{{'menu_sales_taxes' | translate}}</th>
+            <th pSortableColumn="lp_precio_base_format">Precio base&nbsp;<p-sortIcon field="lp_precio_base_format" /></th>
+            <th pSortableColumn="lp_pub_gen_precio_format">P&uacute;blico General (Menudeo)&nbsp;<p-sortIcon field="lp_pub_gen_precio_format" /></th>
+            <th pSortableColumn="lp_medio_mayoreo_precio_format">Medio Mayoreo / Comercial&nbsp;<p-sortIcon field="lp_medio_mayoreo_precio_format" /></th>
+            <th pSortableColumn="lp_mayoreo_distribuidor_precio_format">Mayoreo / Distribuidor&nbsp;<p-sortIcon field="lp_mayoreo_distribuidor_precio_format" /></th>
+            <th pSortableColumn="lp_esp_corpo_precio_format">Precio Especial / Corporativo&nbsp;<p-sortIcon field="lp_esp_corpo_precio_format" /></th>
+            <th pSortableColumn="lp_promo_liquida_precio_format">Precio Promocional / Liquidación&nbsp;<p-sortIcon field="lp_promo_liquida_precio_format" /></th>
             <th class="ultimo"></th>
           </tr>
         </ng-template>
