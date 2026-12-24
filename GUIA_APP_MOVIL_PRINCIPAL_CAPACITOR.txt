@@ -121,3 +121,14 @@ npx cap sync android
 npx cap run android
 
 npx cap open android
+
+compialr el APK principal
+npm run android:principal:debug
+
+Ese comando compila el APK de depuración. Al terminar, lo encontrarás en:
+android\app\build\outputs\apk\debug\app-debug.apk
+
+Si solo quieres sincronizar los últimos cambios web con Android antes de compilar, ejecuta primero:
+npm run android:principal:sync
+
+Los comandos están definidos en package.json; la guía completa está en GUIA_APP_MOVIL_PRINCIPAL_CAPACITOR.txt.

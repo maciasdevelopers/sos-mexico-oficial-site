@@ -1,6 +1,6 @@
 export var global = {
-  urlApi: 'https://testsistemas.sos-mexico.com.mx/api/',
-  //urlApi: 'https://backend.sos-mexico.com.mx/api/',
+  //urlApi: 'https://testsistemas.sos-mexico.com.mx/api/',
+  urlApi: 'https://backend.sos-mexico.com.mx/api/',
   //urlApi: 'http://localhost:8000/api/',
   tokenUsuario: '',
   options: {},
