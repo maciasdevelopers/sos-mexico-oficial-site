@@ -1,0 +1,123 @@
+GUIA PARA EJECUTAR LA APP PRINCIPAL EN ANDROID CON CAPACITOR
+============================================================
+
+PROYECTO
+--------
+Raiz del proyecto Angular/Capacitor:
+C:\sistemas\sos_entorno\sos-mexico-oficial-site
+
+La app movil principal usa:
+- Configuracion Capacitor: capacitor.config.ts
+- Identificador Android: com.sosmexico.principal
+- Proyecto nativo Android: android\
+- Icono fuente: src\assets\images\logotypo.png
+
+REQUISITOS
+----------
+- Node.js y npm instalados.
+- Android Studio y Android SDK instalados.
+- Un emulador Android o telefono Android con Depuracion USB habilitada.
+- En Windows, JDK instalado/configurado para la version de Gradle del proyecto.
+
+PRIMERA INSTALACION DE DEPENDENCIAS
+-----------------------------------
+Desde PowerShell, abre la carpeta raiz del proyecto y ejecuta:
+
+cd C:\sistemas\sos_entorno\sos-mexico-oficial-site
+npm ci
+
+No copies node_modules entre computadoras ni los subas a GitHub.
+Se reconstruyen usando package-lock.json.
+
+EJECUTAR EN UN TELEFONO O EMULADOR
+----------------------------------
+1. Inicia el emulador desde Android Studio o conecta el telefono por USB.
+2. Activa Opciones de desarrollador y Depuracion USB en el telefono.
+3. Desde la raiz del proyecto ejecuta:
+
+npm run android:principal:run
+
+El comando compila Angular, sincroniza los archivos con Android y despliega la
+app en el dispositivo disponible. Acepta en el telefono la autorizacion de
+depuracion USB si Android la solicita.
+
+GENERAR EL APK DEBUG
+--------------------
+Desde la raiz del proyecto:
+
+npm run android:principal:debug
+
+APK resultante:
+android\app\build\outputs\apk\debug\app-debug.apk
+
+Se puede instalar el APK en un dispositivo de prueba. La compilacion debug
+usa la firma de depuracion; no es una version firmada para publicar en tienda.
+
+ABRIR ANDROID STUDIO
+--------------------
+Desde la raiz del proyecto:
+
+npx cap open android
+
+O abre manualmente la carpeta:
+
+C:\sistemas\sos_entorno\sos-mexico-oficial-site\android
+
+Cada vez que se cambie el codigo web de Angular, vuelve a compilar/sincronizar
+con `npm run android:principal:run` o `npm run android:principal:debug`.
+No es suficiente con volver a abrir el APK anterior.
+
+LOGOTIPO DEL ICONO EN LA LISTA DEL TELEFONO
+-------------------------------------------
+El icono del launcher se genero desde:
+
+src\assets\images\logotypo.png
+
+Los PNG por densidad estan en:
+
+android\app\src\main\res\mipmap-mdpi\
+android\app\src\main\res\mipmap-hdpi\
+android\app\src\main\res\mipmap-xhdpi\
+android\app\src\main\res\mipmap-xxhdpi\
+android\app\src\main\res\mipmap-xxxhdpi\
+
+Los iconos adaptables de Android 8 o posterior usan:
+
+android\app\src\main\res\mipmap-anydpi-v26\ic_launcher.xml
+android\app\src\main\res\mipmap-anydpi-v26\ic_launcher_round.xml
+
+El nombre que Android muestra bajo el icono se configura en:
+
+android\app\src\main\res\values\strings.xml
+
+Si el launcher conserva temporalmente el icono anterior por cache, instala
+nuevamente el APK; si no se actualiza, desinstala la app de prueba anterior y
+despues instala el APK nuevo.
+
+GIT Y OTRA COMPUTADORA
+----------------------
+Incluye en Git:
+- capacitor.config.ts
+- android\
+- package.json y package-lock.json
+
+No incluyas node_modules, dist ni los resultados temporales de compilacion.
+Al clonar en otra computadora, instala dependencias con `npm ci` y genera la
+app otra vez con uno de los comandos anteriores.
+
+No cambies `appId`/`applicationId` despues de publicar la app: Android tratara
+el nuevo identificador como otra aplicacion. Este proyecto usa
+com.sosmexico.principal; es distinto al Reloj Checador, que usa sos.App01.
+
+
+cd C:\sistemas\sos_entorno\sos-mexico-oficial-site
+
+npx cap init "SOS México" "com.sosmexico.principal" --web-dir dist/browser
+npx cap add android
+
+
+npm run build
+npx cap sync android
+npx cap run android
+
+npx cap open android
