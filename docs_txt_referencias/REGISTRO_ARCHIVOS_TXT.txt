@@ -139,9 +139,9 @@ ORIGEN: src/app/components/modulos/modulo_ssic_ingresos/ventas/lista-precios/old
 COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_ingresos/ventas/lista-precios
 DESTINO: docs_txt_referencias/modulos/modulo_ssic_ingresos/ventas/lista-precios/old_txt.txt
 
-ORIGEN: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg.txt
-COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg
-DESTINO: docs_txt_referencias/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg.txt
+ORIGEN: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-mostrador/venta-orden-reg-mostrador.txt
+COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-mostrador
+DESTINO: docs_txt_referencias/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-mostrador/venta-orden-reg-mostrador.txt
 
 ORIGEN: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_intang/lista/html.txt
 COMPONENTE / DIRECTORIO: src/app/components/modulos/modulo_ssic_inventarios/inventarios_catalogos/act_intang/lista

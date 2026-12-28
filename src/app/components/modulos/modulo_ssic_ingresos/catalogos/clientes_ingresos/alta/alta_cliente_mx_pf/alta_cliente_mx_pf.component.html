@@ -5,37 +5,43 @@
       <span>{{ message.message }}</span>
       <div class="flex items-center gap-2 mt-4">
         <p-button id="popUpAccept" class="accept" (onClick)="cp.onAccept()" [label]="popUpAccept" size="small" />
-        <p-button id="popUpReject" class="reject" (onClick)="cp.onReject()" [label]="popUpReject" [text]="true" size="small" severity="secondary" />
+        <p-button id="popUpReject" class="reject" (onClick)="cp.onReject()" [label]="popUpReject" [text]="true"
+          size="small" severity="secondary" />
       </div>
     </div>
   </ng-template>
 </p-confirmpopup>
 
-<div class="form data-reg row" style="margin-top:10px!important;">
-  @if (validateFoundClient) {
-    <div class="col-12 seccion_form">
-      <div class="col-12">
-        <h6 class="header_text">Cliente extranjero</h6>
-        <ul class="list-group list_opciones">
-          <li id="extFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientFisica','extFisBtn');">
-            <i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica
-          </li>
-          <li id="extMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientMoral','extMorBtn');">
-            <i class="fa-solid fa-people-group"></i>&nbsp;Persona moral
-          </li>
-        </ul>
-      </div>
-      <div class="col-12 formulario_verificacion">
-        <div class="col-12 input-group rfcMayus">
-          <label class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente *</label>
-          <input id="verifNameClienteExt_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [disabled]="vSubClasificacionClient == ''" (keyup)="checkNombreClient($event.target);">
+<div class="form data-reg row">
+  @if (!validateFoundClient) {
+    <div class="col-12 formulario_verificacion">
+      <div class="col-12" style="padding:0!important;">
+        <div class="input-group rfcMayus">
+          @if (modeloCliente.subtipoClient == '') {
+            <label for="verif_rfcClient" class="activeInput">Escriba su rfc con Homoclave</label>
+            <input id="verif_rfcClient" class="validate" name="verif_rfcClientMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
+          } @else {
+            <label for="verif_rfcClient" class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+            <input id="verif_rfcClient" class="verif_rfc validate inputWthPass" name="verif_rfcClientMx" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="keyupverif_rfcClient($event.target);">
+          }
         </div>
-        <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
-          <a class="btn btn_extend text-bg-success rounded-3" id="btnBuscaClientDBExt"
-            [ngClass]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.name_client == '' ? 'disabled' : ''"
-            [attr.disabled]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.name_client == '' ? true : null"
-            [attr.aria-disabled]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.name_client == '' ? true : null"
-            (click)="modeloCliente.tipoClient != '' || modeloCliente.subtipoClient != '' && modeloCliente.rfc != '' ? funtcBuscaClientDBExt() : null">
+      </div>
+      <div class="col-12" style="padding:0!important;">
+        <div class="input-group rfcMayus">
+          <label for="verifNameCliente_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
+          <input id="verifNameCliente_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off"
+            [disabled]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == ''"
+            (keyup)="checkNombreClient($event.target);">
+        </div>
+      </div>
+      <div class="col-12 row" style="padding:0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;display:flex;justify-content:end;">
+          <a class="btn btn_extend bg-blue-300" id="btnBuscaClientDB"
+            [ngClass]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? 'disabled' : ''"
+            [attr.disabled]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
+            [attr.aria-disabled]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
+            (click)="modeloCliente.tipoClient != '' || modeloCliente.subtipoClient != '' && modeloCliente.name_client != '' && modeloCliente.rfc != '' ? funtcBuscaClientDBNac() : null">
             Comprobar registro
           </a>
         </div>
@@ -48,11 +54,11 @@
           <div class="col-12 row" style="padding: 0;">
             <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
               <h6 class="title">Clasificaci&oacute;n del cliente</h6>
-              <h6 class="content">{{vSubClasificacionClient == 'clientFisica' ? 'Persona física' : 'Persona moral'}}</h6>
+              <h6 class="content">Persona f&iacute;sica</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
               <h6 class="title">Rfc</h6>
-              <h6 class="content">{{modeloCliente.rfc != '' ? modeloCliente.rfc : 'xexx010101000'}}</h6>
+              <h6 class="content">{{modeloCliente.rfc != '' ? modeloCliente.rfc : '---'}}</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
               <h6 class="title">idTax</h6>
@@ -66,17 +72,21 @@
             </div>
             @if (decisionEditNombre) {
               <div class="col-12 row" style="padding:0!important;">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group rfcMayus" style="padding-left: 0;">
-                  <label class="activeInput">Nombre completo / raz&oacute;n social del cliente</label>
-                  <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreClient($event.target);">
-                </div>
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group rfcMayus">
-                  <label class="activeInput">Escriba Tax ID del cliente</label>
-                  <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_rfcClientMx" type="text" minlength="9" maxlength="40" autocomplete="off" (keyup)="validaNewTaxIdClient($event.target);">
+                <div class="col-12 col-sm-12 col-md-11 col-lg-11 col-xl-11 col-xxl-11 row" style="padding: 0;">
+                  <div class="input-group rfcMayus col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
+                    <label class="activeInput">Nombre completo / raz&oacute;n social del cliente</label>
+                    <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreClient($event.target);">
+                  </div>
+                  <div class="input-group rfcMayus col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
+                    @if (modeloCliente.subtipoClient == 'clientFisica') {
+                      <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+                      <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="validaNewRfcClient($event.target);">
+                    }
+                  </div>
                 </div>
 
-                <div class="col-12 row" style="display: flex;justify-content: end;">
-                  @if ((modeloCliente.name_client_back != '' && modeloCliente.name_client != modeloCliente.name_client_back) || (modeloCliente.id_tax_back != '' && modeloCliente.id_tax != modeloCliente.id_tax_back)) {
+                <div class="col-12 col-sm-12 col-md-1 col-lg-1 col-xl-1 col-xxl-1" style="padding: 0;margin-left: -10px;">
+                  @if ((modeloCliente.name_client_back != '' && modeloCliente.name_client != modeloCliente.name_client_back) || (modeloCliente.rfc_back != '' && modeloCliente.rfc != modeloCliente.rfc_back)) {
                     <a class="btn btn_extend text-bg-success rounded-3" (click)="guardaNew_DataCliente();">
                       <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                     </a>
@@ -97,54 +107,23 @@
               </a>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-            <div class="col-12 field_header"><h6 class="title">DATOS GENERALES</h6></div>
-            
-            <div class="input-group rfcMayus col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
-              @switch (modeloCliente.subtipoClient) {
-                @case ('clientFisica') {
-                  <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
-                  <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="validaExtRfcClient($event.target);">
-                }
-                @case ('clientMoral') {
-                  <label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
-                  <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="validaExtRfcClient($event.target);">
-                }
-                @default {
-                  <div></div>
-                }
-              }
+            <div class="col-12 field_header">
+              <h6 class="title">DATOS GENERALES</h6>
             </div>
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
-              <label class="activeInput">Escriba Tax ID del cliente *</label>
-              <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_idTaxClient" type="text" minlength="9" maxlength="40" autocomplete="off" (keyup)="validaExtTaxIdClient($event.target);">
-            </div>
-            <p-divider/>
 
             <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-              <label for="txtnomCom_regPF" class="activeInput">Nombre comercial</label>
+              <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial</label>
               <input class="validate" name="txtNomComercialPF" type="text" (keyup)="keyupComercialName($event.target);" id="txtnomCom_regPF">
             </div>
             <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-              <label for="selPaisExtPF_reg" class="activeInput"><span class="obligatorio">Pa&iacute;s *</span></label>
-              <p-select [options]="arraYpais" id="selPaisExtPF_reg" name="selPaisExtPF_reg" optionLabel="pais" [filter]="true" filterBy="pais" optionValue="token_pais"
-                appendTo="body" [showClear]="true" placeholder="Seleccione País" class="w-full md:w-56" (onChange)="changePais($event.value);">
-                <ng-template #selectedItem let-selPais>
-                  <div class="flex items-center gap-2">
-                    <div>{{selPais.pais}}</div>
-                  </div>
-                </ng-template>
-                <ng-template let-ltpais #item>
-                  <div class="flex items-center gap-2">
-                    <div>{{ltpais.pais}}</div>
-                  </div>
-                </ng-template>
-              </p-select>
+              <label for="txtcurpPF_reg" class="activeInput">CURP</label>
+              <input id="txtcurpPF_reg" class="validate" name="txtcurpPF_reg" type="text" (keyup)="keyupCurp($event.target);">
             </div>
             <div class="input-group input-field-website col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-              <label for="txtsitWebPF_reg" class="activeInput">Sitio web</label>
+              <label for="txtsitWebPF_reg" class="activeInput" id="lblSitioWeb">Sitio web</label>
               <input id="txtsitWebPF_reg" class="validate" name="txtSitioWebPF" type="text" (change)="changeSitioWeb($event.target);">
             </div>
 
@@ -167,42 +146,19 @@
 
             <div class="input-group col-12">
               <label for="selRegimenFiscal" class="activeInput"><span class="obligatorio">{{'reg_fis' | translate}}</span></label>
-              @switch (vSubClasificacionClient) {
-                @case ('clientFisica') {
-                  <p-select [options]="PfAllRegFisArray" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
-                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value);">
-                    <ng-template #selectedItem let-selRegFis>
-                      <div class="flex items-center gap-2">
-                        <div>{{selRegFis.regimen}}</div>
-                      </div>
-                    </ng-template>
-                    <ng-template let-ltrfis #item>
-                      <div class="flex items-center gap-2">
-                        <div>{{ltrfis.regimen}}</div>
-                      </div>
-                    </ng-template>
-                  </p-select>
-                }
-                @case ('clientMoral') {
-                  <p-select [options]="PmAllRegFisArray" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
-                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value);">
-                    <ng-template #selectedItem let-selRegFis>
-                      <div class="flex items-center gap-2">
-                        <div>{{selRegFis.regimen}}</div>
-                      </div>
-                    </ng-template>
-                    <ng-template let-ltrfis #item>
-                      <div class="flex items-center gap-2">
-                        <div>{{ltrfis.regimen}}</div>
-                      </div>
-                    </ng-template>
-                  </p-select>
-                }
-                @default {
-                  <p-select [options]="PmAllRegFisArray" id="selRegimenFiscal" class="disabled" disabled name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" 
-                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56"></p-select>
-                }
-              }
+              <p-select [options]="PfAllRegFisArray" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal"
+                appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value);">
+                <ng-template #selectedItem let-selRegFis>
+                  <div class="flex items-center gap-2">
+                    <div>{{selRegFis.regimen}}</div>
+                  </div>
+                </ng-template>
+                <ng-template let-ltrfis #item>
+                  <div class="flex items-center gap-2">
+                    <div>{{ltrfis.regimen}}</div>
+                  </div>
+                </ng-template>
+              </p-select>
             </div>
 
             <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
@@ -210,7 +166,7 @@
               <input id="cuentaContableProv" name="cuentaContableProv" class="validate" type="text" disabled [value]="cuenta_contable_preliminar">
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- SECCION DATOS DE CONTACTO MEJORADA -->
           <div class="col-12 row" style="padding:0!important;">
@@ -228,23 +184,23 @@
                 <div class="grid p-fluid row">
                   <div class="col-12 col-md-4 mb-2 input-group">
                     <label class="activeInput">Apellido Paterno *</label>
-                    <input pInputText id="contPersClientPaterno" class="p-inputtext p-component" type="text" placeholder="Ej. Smith" (keyup)="keyupPersContPaterno($event.target);">
+                    <input pInputText id="contPersClientPaterno" class="p-inputtext p-component" type="text" placeholder="Ej. Pérez" (keyup)="keyupPersContPaterno($event.target);">
                   </div>
                   <div class="col-12 col-md-4 mb-2 input-group">
                     <label class="activeInput">Apellido Materno *</label>
-                    <input pInputText id="contPersClientMaterno" class="p-inputtext p-component" type="text" placeholder="Ej. Doe" (keyup)="keyupPersContMaterno($event.target);">
+                    <input pInputText id="contPersClientMaterno" class="p-inputtext p-component" type="text" placeholder="Ej. López" (keyup)="keyupPersContMaterno($event.target);">
                   </div>
                   <div class="col-12 col-md-4 mb-2 input-group">
                     <label class="activeInput">Nombre(s) *</label>
-                    <input pInputText id="contPersClientNombres" class="p-inputtext p-component" type="text" placeholder="Ej. John" (keyup)="keyupPersContNombres($event.target);">
+                    <input pInputText id="contPersClientNombres" class="p-inputtext p-component" type="text" placeholder="Ej. Juan" (keyup)="keyupPersContNombres($event.target);">
                   </div>
                   <div class="col-12 col-md-6 mb-2 input-group">
                     <label class="activeInput">&Aacute;rea / Departamento *</label>
-                    <input pInputText id="contPersClientArea" class="p-inputtext p-component" type="text" placeholder="Ej. Purchasing" (keyup)="keyupPersContArea($event.target);">
+                    <input pInputText id="contPersClientArea" class="p-inputtext p-component" type="text" placeholder="Ej. Ventas / Facturación" (keyup)="keyupPersContArea($event.target);">
                   </div>
                   <div class="col-12 col-md-6 mb-2 input-group">
                     <label class="activeInput">Cargo *</label>
-                    <input pInputText id="contPersClientCargo" class="p-inputtext p-component" type="text" placeholder="Ej. Manager" (keyup)="keyupPersContCargo($event.target);">
+                    <input pInputText id="contPersClientCargo" class="p-inputtext p-component" type="text" placeholder="Ej. Gerente de Compras" (keyup)="keyupPersContCargo($event.target);">
                   </div>
                 </div>
 
@@ -356,14 +312,16 @@
                   <tr>
                     <td colspan="8" class="text-center py-4">
                       <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">Sin contactos agregados</p>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
                     </td>
                   </tr>
                 </ng-template>
               </p-table>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- DOCUMENTOS FISCALES -->
           <div class="col-12 row" style="padding:0!important;">
@@ -383,14 +341,18 @@
                     <th>{{'file_name' | translate}}</th>
                     <th class="ultimo">Escanear</th>
                     <th class="ultimo">Ver</th>
-                    <th class="ultimo">Eliminar</th>
+                    <th class="ultimo">{{'delete_row' | translate}}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr id="trDocSitFiscal">
                     <td>Constancia de situaci&oacute;n fiscal</td>
                     <td><input class="form-control" type="file" id="file_situacion_fiscal" (change)="cargaDocssitfiscal($event);"></td>
-                    <td class="ultimo"><a class="btn text-bg-primary disabled" disabled (click)="clickEscannersitfiscal();"><i class="fa-solid fa-qrcode"></i></a></td>
+                    <td class="ultimo">
+                      <a class="btn text-bg-primary disabled" disabled (click)="clickEscannersitfiscal();">
+                        <i class="fa-solid fa-qrcode"></i>
+                      </a>
+                    </td>
                     <td class="ultimo">
                       <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
                         [ngClass]="(!modeloCliente.htmlSituacionFiscalPdf && !modeloCliente.htmlSituacionFiscalImg) ? 'disabled' : ''" 
@@ -457,7 +419,7 @@
               </table>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- LINEA DE CREDITO -->
           <div class="col-12 row" style="padding:0!important;">
@@ -476,7 +438,7 @@
                   [options]="catalogo_monedas_api" 
                   id="creditoMonedaClient" 
                   name="creditoMonedaClient" 
-                  [(ngModel)]="prorrateo_moneda_opcion" 
+                  [(ngModel)]="credito_moneda_opcion" 
                   optionLabel="_filtro_busqueda" 
                   [filter]="true" 
                   filterBy="_filtro_busqueda" 
@@ -484,11 +446,21 @@
                   appendTo="body" 
                   [placeholder]="'opt_select' | translate" 
                   class="w-full md:w-56" 
-                  (onChange)="monedaChange($event.value);"
-                ></p-select>
+                  (onChange)="monedaChange($event.value);">
+                  <ng-template #selectedItem let-selectedOption>
+                    <div class="flex items-center gap-2">
+                      <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+                    </div>
+                  </ng-template>
+                  <ng-template let-mon #item>
+                    <div class="flex items-center gap-2">
+                      <div>{{mon.code+" "+mon.langEN}}</div>
+                    </div>
+                  </ng-template>
+                </p-select>
               </div>
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-                <label for="creditoLimiteClient" class="activeInput">L&iacute;mite de crédito</label>
+                <label for="creditoLimiteClient" class="activeInput">L&iacute;mite de cr&eacute;dito</label>
                 <input id="creditoLimiteClient" class="validate" name="creditoLimiteClient" type="number" (keyup)="keyupLimiteCredito($event.target);">
               </div>
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
@@ -502,15 +474,28 @@
                   id="creditoComiCompDeDiasDeCredClient" 
                   name="creditoComiCompDeDiasDeCredClient" 
                   optionLabel="clave" 
-                  optionValue="valor"
-                  appendTo="body"  
-                  class="w-full md:w-56" 
-                  (onChange)="changeComienzaPagoClient($event.value);"
-                ></p-select>
+                  [filter]="true" 
+                  filterBy="clave" 
+                  optionValue="valor" 
+                  appendTo="body" 
+                  [showClear]="true" 
+                  [placeholder]="'opt_select' | translate" 
+                  (onChange)="changeComienzaPagoClient($event.value);">
+                  <ng-template #selectedItem let-selComi>
+                    <div class="flex items-center gap-2">
+                      <div>{{selComi.clave}}</div>
+                    </div>
+                  </ng-template>
+                  <ng-template let-ltComi #item>
+                    <div class="flex items-center gap-2">
+                      <div>{{ltComi.clave}}</div>
+                    </div>
+                  </ng-template>
+                </p-select>
               </div>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- FORMA DE COBRO -->
           <div class="col-12 row" style="padding:0!important;">
@@ -533,21 +518,18 @@
                 <table class="centered white" style="width: 100%!important;">
                   <thead>
                     <tr>
-                      <th>Estado de cuenta reciente</th>
-                      <th class="ultimo">Escanear</th>
-                      <th class="ultimo">Ver</th>
-                      <th class="ultimo">Eliminar</th>
+                      <th colspan="4">Estado de cuenta reciente</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td>
                         <div class="mb-3" style="margin: 0!important;">
-                          <input class="form-control" type="file" id="file_estado_cuenta" (change)="cargaDocsEstadoCuenta($event);">
+                          <input class="form-control" type="file" id="file_estado_cuenta" (change)="cargaDocsEstadoCuenta($event);" placeholder="ESTADO DE CUENTA" style="padding: 0;line-height: 30px;width: 100%!important;">
                         </div>
                       </td>
                       <td class="ultimo">
-                        <a class="btn text-bg-primary disabled" disabled (click)="clickEscannerEstadoCuenta();">
+                        <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" (click)="clickEscannerEstadoCuenta();" data-bs-target="#scannerEstadoCuentaProv">
                           <i class="fa-solid fa-qrcode"></i>
                         </a>
                       </td>
@@ -622,13 +604,12 @@
                     <label class="activeInput" style="font-size: 20px;font-weight: bold;width: 20px;color: #353535;text-align: center;">-</label>
                     <input class="validate" name="txtClabeIntBanc" type="text" style="border-radius: 8px!important;width: 60px;" (keyup)="keyupClabeIntBanc_control($event.target)" (keypress)="keypressClabeIntBanc($event);" maxlength="1">
                   </div>
-                  <h6 class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4"
-                    style="margin: 0;height: 30px;line-height: 30px;">{{modeloCliente.clabeInterbancariaPago}}</h6>
+                  <h6 class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin: 0;height: 30px;line-height: 30px;">{{modeloCliente.clabeInterbancariaPago}}</h6>
                 </div>
               }
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- FACTURACIÓN -->
           <div class="col-12 row" style="padding:0!important;">
@@ -641,17 +622,108 @@
               <label class="form-check-label" for="flexSwitchCheckReverse">Antes</label>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
-          <!-- DIRECCION EXTRANJERA -->
+          <!-- DIRECCIONES / UBICACION -->
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 field_header"><h6 class="title">DIRECCI&Oacute;N (UBICACI&Oacute;N)</h6></div>
-            <div class="col-12 row">
-              <label class="activeInput"><span class="obligatorio">Direcci&oacute;n completa *</span></label>
-              <textarea class="validate form-control" name="txtCodPostalSucExt" (keyup)="keyupUbicaciontxtCodPostalExt($event.target);" id="txtCodPostalUbicacionExt" minlength="5" rows="3" placeholder="Escriba la dirección completa de la empresa extranjera"></textarea>
+            <div class="col-12 field_header">
+              <h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6>
+            </div>
+
+            <div class="col-12 row" style="padding: 0;">
+              <ul class="list-group collection_postales" style="margin-top: 0;">
+                <li class="list-group-item">
+                  <div class="busqueda row">
+                    <div class="col-6" style="display: flex;align-items: center;"><h6>C&oacute;digo postal:</h6></div>
+                    <div class="col-6 field_buscar"><input class="validate" type="text" placeholder="Buscar CP" (keyup)="buscaCodPostalDipomex($event.target);"></div>
+                  </div>
+                </li>
+                <li class="list-group-item">Estado: {{modeloCliente.dipomex_cod_postal_estado}}</li>
+                <li class="list-group-item">Municipio: {{modeloCliente.dipomex_cod_postal_municipio}}</li>
+                <li class="list-group-item">C&oacute;digo postal: {{modeloCliente.dipomex_cod_postal_cp}}</li>
+                @if (modeloCliente.dipomex_cod_postal_colonias.length == 0) {
+                  <li class="list-group-item">Colonias: --- </li>
+                } @else {
+                  <li class="list-group-item itemFor">Colonias: 
+                    @for (col of modeloCliente.dipomex_cod_postal_colonias; track $index) {
+                      <p (click)="seleccionaColoniaCPDipomex(col);">{{col}}</p>
+                    }
+                  </li>
+                }
+                @if (modeloCliente.dipomex_cod_postal_colonia_vinculada != '') {
+                  <li class="list-group-item itemColoniaSeleted">Colonia seleccionada:{{modeloCliente.dipomex_cod_postal_colonia_vinculada}}</li>
+                }
+              </ul>
+
+              @if (modeloCliente.dipomex_cod_postal_cp != '' && modeloCliente.dipomex_cod_postal_cp == ('unk_nown' | translate)) {
+                <div class="col-12">
+                  <p-table id="newdireccionNac_nuevo_registro" [value]="modeloCliente.newdireccionNac_nuevo_registro">
+                    <ng-template #header>
+                      <tr>
+                        <th>Estado</th>
+                        <th>Municipio</th>
+                        <th>C&oacute;digo postal</th>
+                        <th>Colonia</th>
+                        <th class="ultimo"></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-impVig let-i="rowIndex">
+                      <tr>
+                        <td><input id="newDipoMexEstado" class="validate" type="text" (keyup)="keyupCPostal_EstName($event.target);"></td>
+                        <td><input id="newDipoMexMunicipio" class="validate" type="text" (keyup)="keyupCPostal_Municipio($event.target);"></td>
+                        <td><input id="newDipoMexCP" class="validate" type="text" (keyup)="keyupCPostal_CP($event.target);"></td>
+                        <td><input id="newDipoMexColonia" class="validate" type="text" (keyup)="keyupCPostal_Colonia($event.target);"></td>
+                        <td class="ultimo">
+                          <a class="btn btn_extend text-bg-success rounded-3"
+                            [ngClass]="!validateCPostalDesconocido ? 'disabled' : ''"
+                            [attr.disabled]="!validateCPostalDesconocido ? true : null"
+                            [attr.aria-disabled]="!validateCPostalDesconocido ? true : null"
+                            (click)="validateCPostalDesconocido && addListPostalPrime($event);">
+                            <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                          </a>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  <p-table id="listnewdireccionNac" [value]="modeloCliente.listnewdireccionNac" responsiveLayout="scroll" class="w-100">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th>Estado</th>
+                        <th>Municipio</th>
+                        <th>Código postal</th>
+                        <th>Colonia</th>
+                        <th class="ultimo"></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-newCP let-pos="rowIndex">
+                      <tr>
+                        <td>{{ newCP.estado }}</td>
+                        <td>{{ newCP.municipio }}</td>
+                        <td>{{ newCP.codigo_postal }}</td>
+                        <td>{{ newCP.colonia }}</td>
+                        <td class="ultimo">
+                          <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteListCPostal($event,pos);">
+                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          </a>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="5" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </div>
+              }
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- BOTON REGISTRAR -->
           <div class="col-12 row" style="display: flex;justify-content: end;">
@@ -680,7 +752,7 @@
             </ng-template>
             <ng-template #header>
               <tr>
-                <th>Correo Registrado</th>
+                <th>{{'email' | translate}}</th>
                 <th class="ultimo"></th>
               </tr>
             </ng-template>

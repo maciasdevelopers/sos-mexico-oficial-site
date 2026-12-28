@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AltaClienteMxComponent } from './alta_cliente_mx.component';
+import { AltaClienteMxPMComponent } from './alta_cliente_mx_pm.component';
 
-describe('AltaClienteMxComponent', () => {
-  let component: AltaClienteMxComponent;
-  let fixture: ComponentFixture<AltaClienteMxComponent>;
+describe('AltaClienteMxPMComponent', () => {
+  let component: AltaClienteMxPMComponent;
+  let fixture: ComponentFixture<AltaClienteMxPMComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AltaClienteMxComponent ]
+      declarations: [ AltaClienteMxPMComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(AltaClienteMxComponent);
+    fixture = TestBed.createComponent(AltaClienteMxPMComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

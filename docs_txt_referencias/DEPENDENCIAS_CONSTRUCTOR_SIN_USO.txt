@@ -712,14 +712,14 @@ ARCHIVO TS: src/app/components/modulos/modulo_ssic_gerencia/monitoreo/comisiones
 PLANTILLA: src/app/components/modulos/modulo_ssic_gerencia/monitoreo/comisiones/comisiones_reapertura/comisiones_reapertura.component.html
   Linea 54: empServ (EmpresasServService)
 
-COMPONENTE: AltaClienteExtComponent
+COMPONENTE: AltaClienteExtPFComponent
 ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/alta/alta_cliente_ext/alta_cliente_ext.component.ts
 PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/alta/alta_cliente_ext/alta_cliente_ext.component.html
   Linea 116: renderer (Renderer2)
   Linea 118: _metPago (MetodoPagoServService)
   Linea 127: confirmationService (ConfirmationService)
 
-COMPONENTE: AltaClienteMxComponent
+COMPONENTE: AltaClienteMxPFComponent
 ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/alta/alta_cliente_mx/alta_cliente_mx.component.ts
 PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/catalogos/clientes_ingresos/alta/alta_cliente_mx/alta_cliente_mx.component.html
   Linea 116: _pais (PaisService)
@@ -809,9 +809,9 @@ ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registr
 PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta_pedidos_alta/altapedidosingresos.component.html
   Linea 122: ubicaServ (UbicacionServService)
 
-COMPONENTE: VentaOrdenRegPg
-ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg.ts
-PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg.html
+COMPONENTE: VentaOrdenRegMostrador
+ARCHIVO TS: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-mostrador/venta-orden-reg-mostrador.ts
+PLANTILLA: src/app/components/modulos/modulo_ssic_ingresos/ventas/nuevo_registro_venta/venta-orden-reg-mostrador/venta-orden-reg-mostrador.html
   Linea 136: renderer (Renderer2)
   Linea 140: _fcobro (FormaPagoService)
   Linea 141: _metPago (MetodoPagoServService)

@@ -62,9 +62,9 @@ export interface PagoMonederoItem {
 }
 
 @Component({
-  selector: 'ingresos_ventas_registro_orden_publico_general',
+  selector: 'ingresos_ventas_registro_orden_mostrador',
   standalone: false,
-  templateUrl: './venta-orden-reg-pg.html',
+  templateUrl: './venta-orden-reg-mostrador.html',
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/datatable.css',
@@ -93,11 +93,11 @@ export interface PagoMonederoItem {
     '../../../../../../styles/dirpostales.css',
     '../../../../../../styles/totales.css',
     '../../../ingresos.css',
-    './venta-orden-reg-pg.css',
+    './venta-orden-reg-mostrador.css',
   ],
   providers: [ConfirmationService]
 })
-export class VentaOrdenRegPg implements OnInit {
+export class VentaOrdenRegMostrador implements OnInit {
   //modelos
   public modelPventa: puntoVentaUserModelo;
   public modelClienteVenta: clienteVentaModelo;

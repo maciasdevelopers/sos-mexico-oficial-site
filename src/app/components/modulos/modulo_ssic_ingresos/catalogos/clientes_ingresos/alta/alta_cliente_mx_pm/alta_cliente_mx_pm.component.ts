@@ -24,8 +24,8 @@ import { contactoDatosModelo } from "../../../../../../../modelos/clientes/conta
 import { ListaPreciosServiceService } from "../../../../../../../servicios/modulo_ssic_ingresos/lista-precios-service.service";
 
 @Component({
-  selector: 'ingresos_registro_de_clientes_alta_nacional',
-  templateUrl: './alta_cliente_mx.component.html',
+  selector: 'ingresos_clientes_registro_nacionales_pm',
+  templateUrl: './alta_cliente_mx_pm.component.html',
   standalone: false,
   styleUrls: [
     '../../../../../../../styles/input_group.css',
@@ -45,12 +45,12 @@ import { ListaPreciosServiceService } from "../../../../../../../servicios/modul
     '../../../../../../../styles/ubicaciones.css',
     '../../../../../../../styles/field_header.css',
     '../../../../ingresos.css',
-    './alta_cliente_mx.component.css'
+    './alta_cliente_mx_pm.component.css'
   ],
   encapsulation: ViewEncapsulation.None,
   providers: [ConfirmationService]
 })
-export class AltaClienteMxComponent implements OnInit {
+export class AltaClienteMxPMComponent implements OnInit {
   public usuario: Usuarios;
   public modeloCliente: clienteModelo;
 
@@ -70,8 +70,8 @@ export class AltaClienteMxComponent implements OnInit {
   public cuenta_contable_preliminar: string = "";
   public cuenta_clave_anticipos_preliminar: string = "";
 
-  public vClasificacionClient: string = "";
-  public vSubClasificacionClient: string = "";
+  public vClasificacionClient: string = "nacional";
+  public vSubClasificacionClient: string = "clientMoral";
   public validatePersonales: boolean = false;
   public validateUbicacion: boolean = false;
 
@@ -131,7 +131,7 @@ export class AltaClienteMxComponent implements OnInit {
     this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
     this.modeloCliente = new clienteModelo(
       //datos generales
-      "nacional", "", "", "", "", "", "", "", "",
+      "nacional", "clientMoral", "xax010101000", "", "", "", "", "", "",
       //datos comerciales
       "", "", "", "", "", "", "",
       //contacto
@@ -276,54 +276,12 @@ export class AltaClienteMxComponent implements OnInit {
     this.validateUbicacion = validacion ? true : false;
   }
 
-  tipoNacionalidadSelectClient(event: any, tipoClient: any, subtipoClient: any, botonAction: any) {
-    $("#nacFisBtn").removeClass("active_chip");
-    $("#nacMorBtn").removeClass("active_chip");
-    $("#nacFisBtn").prop("disabled", false);
-    $("#nacMorBtn").prop("disabled", false);
-
-    $("#" + botonAction).addClass("active_chip");
-    $("#" + botonAction).prop("disabled", true);
-
-    var verif_rfcClient = document.getElementById("verif_rfcClient");
-    this.validator.limpiaInput(verif_rfcClient);
-    var verifNameCliente_reg = document.getElementById("verifNameCliente_reg");
-    this.validator.limpiaInput(verifNameCliente_reg);
-
-    this.vClasificacionClient = "nacional";
-    this.modeloCliente.tipoClient = "nacional";
-
-    if (subtipoClient == "clientFisica") {
-      this.vSubClasificacionClient = "clientFisica";
-      this.modeloCliente.subtipoClient = "clientFisica";
-      this.modeloCliente.rfc_generico = this.rfcGenericoPF;
-    } else if (subtipoClient == "clientMoral") {
-      this.vSubClasificacionClient = "clientMoral";
-      this.modeloCliente.subtipoClient = "clientMoral";
-      this.modeloCliente.rfc_generico = this.rfcGenericoPM;
-    }
-
-    this.modeloCliente.rfc = "";
-    this.modeloCliente.id_tax = "";
-    this.modeloCliente.name_client = "";
-  }
-
   keyupverif_rfcClient(event: any) {
-    if (this.vSubClasificacionClient == "clientFisica") {
-      const validacion_pfis = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13;
-      this.modeloCliente.rfc = validacion_pfis ? event.value : "";
-      validacion_pfis ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "rfc del cliente no es correcto");
-      if (event.value == "") {
-        this.validator.errorInput(event, "Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
-      }
-    }
-    if (this.vSubClasificacionClient == "clientMoral") {
-      const validacion_pfis = event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12;
-      this.modeloCliente.rfc = validacion_pfis ? event.value : "";
-      validacion_pfis ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "rfc del cliente no es correcto");
-      if (event.value == "") {
-        this.validator.errorInput(event, "Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
-      }
+    const validacion_pfis = event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12;
+    this.modeloCliente.rfc = validacion_pfis ? event.value : "";
+    validacion_pfis ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "rfc del cliente no es correcto");
+    if (event.value == "") {
+      this.validator.errorInput(event, "Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
     }
   }
 
@@ -335,13 +293,8 @@ export class AltaClienteMxComponent implements OnInit {
 
   especificacionesInputRfcClient() {
     if (this.modeloCliente.tipoClient != "" && this.modeloCliente.subtipoClient != "") {
-      if (this.modeloCliente.subtipoClient == "clientFisica") {
-        $("#lbl_cliente").html("Escriba su rfc con Homoclave (13 caracteres Ej. ABCD000000XXX)");
-        $("#verif_rfcClient").attr("data-length", "13").attr("placeholder", "Ej. ABCD000000XXX").attr("maxlength", "13");
-      } else if (this.modeloCliente.subtipoClient == "clientMoral") {
-        $("#lbl_cliente").html("");
-        $("#verif_rfcClient").attr("data-length", "12").attr("placeholder", "Ej. ABC000000XXX").attr("maxlength", "12");
-      }
+      $("#lbl_cliente").html("Escriba su rfc con Homoclave (12 caracteres Ej. ABC000000XXX)");
+      $("#verif_rfcClient").attr("data-length", "12").attr("placeholder", "Ej. ABC000000XXX").attr("maxlength", "12");
       $("#btnBuscaClientDB").removeClass("noneView");
     }
   }
@@ -352,7 +305,6 @@ export class AltaClienteMxComponent implements OnInit {
     var rfcKlient: any = this.modeloCliente.rfc != "" ? this.modeloCliente.rfc : this.modeloCliente.rfc_generico;
 
     const name_client_validacion = this.modeloCliente.name_client != "" && this.validator.filtroAlfaNumerico(this.modeloCliente.name_client) && this.modeloCliente.name_client.length >= 4;
-    const name_frc_fisica = this.vSubClasificacionClient == "clientFisica" && this.validator.filtroRfcPersFisica(rfcKlient) && rfcKlient.length == 13;
     const name_frc_moral = this.vSubClasificacionClient == "clientMoral" && this.validator.filtroRfcPersMoral(rfcKlient) && rfcKlient.length == 12;
 
     if (this.vSubClasificacionClient == "") {
@@ -361,11 +313,11 @@ export class AltaClienteMxComponent implements OnInit {
     }
 
     if (this.vClasificacionClient != "" && this.vSubClasificacionClient != "" && this.vClasificacionClient == "nacional") {
-      const valida_rfc_gral = rfcKlient != "" && (name_frc_fisica || name_frc_moral);
+      const valida_rfc_gral = rfcKlient != "" && name_frc_moral;
       if (name_client_validacion && valida_rfc_gral) {
         Swal.fire({
           title: this.translate.instant("swal_attenc"),
-          text: this.vSubClasificacionClient == "clientFisica" ? "¿Su cliente es Persona Física?" : "¿Su cliente es Persona Moral?",
+          text: "¿Su cliente es Persona Moral?",
           icon: "warning",
           confirmButtonColor: "#388E3C",
           confirmButtonText: "Sí, verificar si se encuentra registrado",
@@ -384,10 +336,6 @@ export class AltaClienteMxComponent implements OnInit {
         if (this.modeloCliente.rfc == "") {
           this.validator.errorInput(verif_rfcClient, "Inserta Rfc de su cliente");
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar rfc', life: 3000 });
-        }
-        if (!name_frc_fisica) {
-          this.validator.errorInput(verif_rfcClient, "Su rfc debe contener 13 caracteres");
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
         }
         if (!name_frc_moral) {
           this.validator.errorInput(verif_rfcClient, "Su rfc debe contener 12 caracteres");
@@ -428,17 +376,9 @@ export class AltaClienteMxComponent implements OnInit {
   }
 
   validaNewRfcClient(event: any) {
-    if (this.vSubClasificacionClient == "clientFisica") {
-      const validacion = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13
-      this.modeloCliente.rfc_back = validacion ? event.value : "";
-      validacion ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
-    } 
-    
-    if (this.vSubClasificacionClient == "clientMoral") {
-      const validacion = event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12;
-      this.modeloCliente.rfc_back = validacion ? event.value : "";
-      validacion ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "Rfc incorrecto (12 caracteres Ej. ABC000000XXX)");
-    }
+    const validacion = event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12;
+    this.modeloCliente.rfc_back = validacion ? event.value : "";
+    validacion ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "Rfc incorrecto (12 caracteres Ej. ABC000000XXX)");
   }
 
   guardaNew_DataCliente() {
@@ -560,14 +500,6 @@ export class AltaClienteMxComponent implements OnInit {
       this.validator.errorInputRow(txtComercial_name);
       this.validatePersonales = false;
       return;
-    }
-
-    if (this.modeloCliente.subtipoClient == "clientFisica" && this.modeloCliente.curp) {
-      const OKCurp = /^[a-zA-Z0-9]+$/.test(this.modeloCliente.curp) && this.modeloCliente.curp.length == 18;
-      if (!OKCurp) {
-        this.validator.errorInputRow(txt_curp);
-        this.validatePersonales = false;
-      }
     }
 
     if (this.modeloCliente.sitio_web && !this.validator.filtroUrl("https://" + this.modeloCliente.sitio_web)) {

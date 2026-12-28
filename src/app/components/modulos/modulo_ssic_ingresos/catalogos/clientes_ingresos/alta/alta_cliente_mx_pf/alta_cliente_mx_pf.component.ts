@@ -1,9 +1,9 @@
-import { ChangeDetectorRef, Component, OnInit, Renderer2, ViewChild, ViewEncapsulation } from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ViewEncapsulation } from "@angular/core";
 import { Usuarios } from "../../../../../../../modelos/Usuarios";
 import { global } from "../../../../../../../servicios/shared/configuracion/global_ssic";
 import { ClientesService } from "../../../../../../../servicios/modulo_ssic_ingresos/clientes.service";
 import { InterfPais } from "../../../../../../../interfaces/interf-pais";
-import { PaisService } from "../../../../../../../servicios/shared/catalogos/pais.service";
+import { DireccionesService } from "../../../../../../../servicios/shared/catalogos/direcciones.service";
 import { MonedasService } from "../../../../../../../servicios/shared/catalogos/monedas.service";
 import { InterfPagoForma } from "../../../../../../../interfaces/interf-pago-forma";
 import { FormaPagoService } from "../../../../../../../servicios/shared/catalogos/forma-pago.service";
@@ -24,8 +24,8 @@ import { contactoDatosModelo } from "../../../../../../../modelos/clientes/conta
 import { ListaPreciosServiceService } from "../../../../../../../servicios/modulo_ssic_ingresos/lista-precios-service.service";
 
 @Component({
-  selector: 'ingresos_registro_de_clientes_alta_extranjeros',
-  templateUrl: './alta_cliente_ext.component.html',
+  selector: 'ingresos_clientes_registro_nacionales_pf',
+  templateUrl: './alta_cliente_mx_pf.component.html',
   standalone: false,
   styleUrls: [
     '../../../../../../../styles/input_group.css',
@@ -45,12 +45,12 @@ import { ListaPreciosServiceService } from "../../../../../../../servicios/modul
     '../../../../../../../styles/ubicaciones.css',
     '../../../../../../../styles/field_header.css',
     '../../../../ingresos.css',
-    './alta_cliente_ext.component.css'
+    './alta_cliente_mx_pf.component.css'
   ],
   encapsulation: ViewEncapsulation.None,
   providers: [ConfirmationService]
 })
-export class AltaClienteExtComponent implements OnInit {
+export class AltaClienteMxPFComponent implements OnInit {
   public usuario: Usuarios;
   public modeloCliente: clienteModelo;
 
@@ -61,7 +61,7 @@ export class AltaClienteExtComponent implements OnInit {
   PmAllRegFisArray: any = [];
   arraYpais: InterfPais[] = [];
   catalogo_monedas_api: any = [];
-  prorrateo_moneda_opcion = null;
+  credito_moneda_opcion = null;
   cred_comienza_cobro: any = [];
 
   public validateRfcExtBool: boolean = true;
@@ -70,8 +70,8 @@ export class AltaClienteExtComponent implements OnInit {
   public cuenta_contable_preliminar: string = "";
   public cuenta_clave_anticipos_preliminar: string = "";
 
-  public vClasificacionClient: string = "";
-  public vSubClasificacionClient: string = "";
+  public vClasificacionClient: string = "nacional";
+  public vSubClasificacionClient: string = "clientFisica";
   public validatePersonales: boolean = false;
   public validateUbicacion: boolean = false;
 
@@ -89,7 +89,7 @@ export class AltaClienteExtComponent implements OnInit {
   preferredCountries: CountryISO[] = [CountryISO.Mexico, CountryISO.UnitedStates];
   phoneForm: FormGroup;
   tipos_telefonos: any = [];
-  
+
   public viewMailContModal: boolean = false;
   public viewTelefonoContModal: boolean = false;
   public modeloContactoCL: contactoDatosModelo;
@@ -112,17 +112,18 @@ export class AltaClienteExtComponent implements OnInit {
   @ViewChild('popOverPhone') popOverPhone!: Popover;
 
   constructor(
-    private _fcobro: FormaPagoService,
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private _client: ClientesService,
-    private _pais: PaisService,
+    private dirServ: DireccionesService,
     private _monedasServ: MonedasService,
-    private _regimen: RegimenFiscalService,
+    private _fcobro: FormaPagoService,
     private sanitizer: DomSanitizer,
-    private fb: FormBuilder,
-    private precServ:ListaPreciosServiceService,
+    private _client: ClientesService,
+    private _regimen: RegimenFiscalService,
     private relInterna: ComunicacionInternaService,
+    private fb: FormBuilder,
+    private confirmationService: ConfirmationService,
+    private precServ:ListaPreciosServiceService,
     private cd: ChangeDetectorRef,
     private messageService: MessageService
   ) {
@@ -130,7 +131,7 @@ export class AltaClienteExtComponent implements OnInit {
     this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
     this.modeloCliente = new clienteModelo(
       //datos generales
-      "nacional", "", "", "", "", "", "", "", "",
+      "nacional", "clientFisica", "xaxx010101000", "", "", "", "", "", "",
       //datos comerciales
       "", "", "", "", "", "", "",
       //contacto
@@ -172,26 +173,21 @@ export class AltaClienteExtComponent implements OnInit {
       { clave: 'El producto salga de nuestras bodegas', valor: 'producto.sale.nuestras.bodegas' },
       { clave: 'El producto es entregado en las bodegas del cliente', valor: 'producto.entregado.bodegas.cliente' },
     ];
-
-    this.listarPaises();
     this.listandoRegimenFiscal();
     this.catalogoListaPrecios();
-  }
-
-  listarPaises() {
-    this._pais.getListaPais().subscribe((data: InterfPais[]) => {
-      this.arraYpais = data;
-    });
   }
 
   listarMonedas() {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
+          //console.log(response.monedas);
           this.catalogo_monedas_api = response.monedas;
         }
       },
-      error => console.log(error)
+      error => {
+        console.log(error);
+      }
     );
   }
 
@@ -213,50 +209,80 @@ export class AltaClienteExtComponent implements OnInit {
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
+      //console.log(this.AllRegFisArray);
     });
 
     this._regimen.getPfRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
+      //console.log(this.PfAllRegFisArray);
     });
 
     this._regimen.getPmRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
+      //console.log(this.PmAllRegFisArray);
     });
   }
 
-  tipoNacionalidadSelectClient(event: any, tipoClient: any, subtipoClient: any, botonAction: any) {
-    $("#extFisBtn").removeClass("active_chip");
-    $("#extMorBtn").removeClass("active_chip");
+  buscaCodPostalDipomex(event: any) {
+    if (event.value != "" && event.value.length == 5) {
+      this.validator.correctoInputRow(event);
+      this.modeloCliente.dipomex_cod_postal_colonias = [];
+      this.modeloCliente.dipomex_cod_postal_estado = "";
+      this.modeloCliente.dipomex_cod_postal_municipio = "";
+      this.modeloCliente.dipomex_cod_postal_cp = "";
+      this.modeloCliente.dipomex_cod_postal_colonia_vinculada = "";
 
-    $("#extFisBtn").prop("disabled", false);
-    $("#extMorBtn").prop("disabled", false);
-
-    $("#" + botonAction).addClass("active_chip");
-    $("#" + botonAction).prop("disabled", true);
-
-    //var verifNameClienteExt_reg = document.getElementById("verifNameClienteExt_reg");
-    //this.validator.limpiaInput(verifNameClienteExt_reg);
-    this.vClasificacionClient = "extranjero";
-    this.modeloCliente.tipoClient = "extranjero";
-    this.modeloCliente.rfc_generico = this.rfcGenericoExt;
-
-    if (subtipoClient == "clientFisica") {
-      this.vSubClasificacionClient = "clientFisica";
-      this.modeloCliente.subtipoClient = "clientFisica";
-    } 
-    
-    if (subtipoClient == "clientMoral") {
-      this.vSubClasificacionClient = "clientMoral";
-      this.modeloCliente.subtipoClient = "clientMoral";
+      this.dirServ.postCodPostalDipomex(event.value).subscribe(
+        response => {
+          if (response.status == "success") {
+            //console.log(response.cod_postal);
+            this.modeloCliente.dipomex_cod_postal_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
+            this.modeloCliente.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
+            this.modeloCliente.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
+            this.modeloCliente.dipomex_cod_postal_colonias = response.cod_postal["colonias"];
+            if (response.cod_postal["colonias"].length == 1) {
+              this.modeloCliente.dipomex_cod_postal_colonia_vinculada = response.cod_postal["colonias"][0];
+              this.validateUbicacion = true;
+            } else {
+              this.validateUbicacion = false;
+            }
+          } else {
+            this.validateUbicacion = false;
+            Swal.fire({ position: "top-end", icon: "warning", title: this.translate.instant(response.message), showConfirmButton: false, timer: 3000, customClass: { popup: 'my-swal-zindex' } })
+            if (response.message == "postal_empty") {
+              this.modeloCliente.dipomex_cod_postal_estado = this.translate.instant("unk_nown");
+              this.modeloCliente.dipomex_cod_postal_municipio = this.translate.instant("unk_nown");
+              this.modeloCliente.dipomex_cod_postal_cp = this.translate.instant("unk_nown");
+            }
+          }
+        },
+        error => {
+          console.log(error);
+        }
+      )
+    } else {
+      this.validator.errorInputRow(event)
     }
+  }
 
-    this.modeloCliente.rfc = "";
-    this.modeloCliente.id_tax = "";
-    this.modeloCliente.name_client = "";
+  seleccionaColoniaCPDipomex(colonia_name: any) {
+    const col_vinc = this.modeloCliente.dipomex_cod_postal_colonias.find((col: any) => col === colonia_name);
+    const validacion = colonia_name != "" && this.validator.filtroAlfaNumerico(colonia_name) && typeof col_vinc !== 'undefined';
+    this.modeloCliente.dipomex_cod_postal_colonia_vinculada = validacion ? colonia_name : '';
+    this.validateUbicacion = validacion ? true : false;
+  }
+
+  keyupverif_rfcClient(event: any) {
+    const validacion_pfis = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13;
+    this.modeloCliente.rfc = validacion_pfis ? event.value : "";
+    validacion_pfis ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "rfc del cliente no es correcto");
+    if (event.value == "") {
+      this.validator.errorInput(event, "Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
+    }
   }
 
   checkNombreClient(valor: any) {
@@ -265,60 +291,72 @@ export class AltaClienteExtComponent implements OnInit {
     validacion ? this.validator.correctoInput(valor, "Nombre completo / razón social del cliente") : this.validator.errorInput(valor, "Ingresa nombre completo / razón social del cliente");
   }
 
-  funtcBuscaClientDBExt() {
-    let verifNameClienteExt_reg: any = document.getElementById("verifNameClienteExt_reg");
-    const valida_rfc_generico = this.modeloCliente.rfc_generico != "" && this.modeloCliente.rfc_generico.length >= 9 && this.modeloCliente.rfc_generico.length <= 40;
-    const valida_name_prov = this.modeloCliente.name_client != "" && this.validator.strFilter(this.modeloCliente.name_client) && this.modeloCliente.name_client.length >= 4;
-
-    if (this.vClasificacionClient == "") {
-      this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione cliente extranjero', life: 3000 });
-      return;
+  especificacionesInputRfcClient() {
+    if (this.modeloCliente.tipoClient != "" && this.modeloCliente.subtipoClient != "") {
+      $("#lbl_cliente").html("Escriba su rfc con Homoclave (13 caracteres Ej. ABCD000000XXX)");
+      $("#verif_rfcClient").attr("data-length", "13").attr("placeholder", "Ej. ABCD000000XXX").attr("maxlength", "13");
+      $("#btnBuscaClientDB").removeClass("noneView");
     }
+  }
+
+  funtcBuscaClientDBNac() {
+    let verifNameCliente_reg: any = document.getElementById("verifNameCliente_reg");
+    let verif_rfcClient: any = document.getElementById("verif_rfcClient");
+    var rfcKlient: any = this.modeloCliente.rfc != "" ? this.modeloCliente.rfc : this.modeloCliente.rfc_generico;
+
+    const name_client_validacion = this.modeloCliente.name_client != "" && this.validator.filtroAlfaNumerico(this.modeloCliente.name_client) && this.modeloCliente.name_client.length >= 4;
+    const name_frc_fisica = this.vSubClasificacionClient == "clientFisica" && this.validator.filtroRfcPersFisica(rfcKlient) && rfcKlient.length == 13;
 
     if (this.vSubClasificacionClient == "") {
       this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione persona física o moral', life: 3000 });
       return;
     }
 
-    if (valida_rfc_generico && valida_name_prov) {
-      this.validator.correctoInput(verifNameClienteExt_reg, "Nombre completo / razón social del cliente");
-      Swal.fire({
-        title: this.translate.instant("swal_attenc"),
-        text: "¿Su cliente es extranjero?",
-        icon: "warning",
-        confirmButtonColor: "#388E3C",
-        confirmButtonText: this.translate.instant("swal_yes_insert"),
-        showCancelButton: true,
-        cancelButtonColor: "#D32F2F",
-      }).then((result) => {
-        if (result.isConfirmed) {
-          this.validaClientMySQL(this.modeloCliente.rfc_generico, this.modeloCliente.name_client);
+    if (this.vClasificacionClient != "" && this.vSubClasificacionClient != "" && this.vClasificacionClient == "nacional") {
+      const valida_rfc_gral = rfcKlient != "" && name_frc_fisica;
+      if (name_client_validacion && valida_rfc_gral) {
+        Swal.fire({
+          title: this.translate.instant("swal_attenc"),
+          text: "¿Su cliente es Persona Física?",
+          icon: "warning",
+          confirmButtonColor: "#388E3C",
+          confirmButtonText: "Sí, verificar si se encuentra registrado",
+          showCancelButton: true,
+          cancelButtonColor: "#D32F2F",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            this.validaClientMySQL(this.modeloCliente.rfc_generico, this.modeloCliente.rfc, this.modeloCliente.name_client);
+          }
+        });
+      } else {
+        if (!name_client_validacion) {
+          this.validator.errorInput(verifNameCliente_reg, "Ingresa nombre completo / razón social del cliente");
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Ingresa nombre del cliente', life: 3000 });
         }
-      });
-    } else {
-      if (this.modeloCliente.rfc_generico == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar Tax ID', life: 3000 });
-
-      if (this.modeloCliente.rfc_generico.length < 9 || this.modeloCliente.rfc_generico.length > 40) {
-        this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
-      }
-      if (!valida_name_prov) {
-        this.validator.errorInput(verifNameClienteExt_reg, "Ingresa nombre completo / razón social del cliente");
-        this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Ingresa nombre completo / razón social del cliente', life: 3000 });
+        if (this.modeloCliente.rfc == "") {
+          this.validator.errorInput(verif_rfcClient, "Inserta Rfc de su cliente");
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar rfc', life: 3000 });
+        }
+        if (!name_frc_fisica) {
+          this.validator.errorInput(verif_rfcClient, "Su rfc debe contener 13 caracteres");
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
+        }
       }
     }
   }
 
-  validaClientMySQL(rfc_generico:any,nombre:any) {
-    this._client.comprobarRegistroClienteEXTByAllData(this.vClasificacionClient, this.vSubClasificacionClient, rfc_generico, nombre).subscribe(
+  validaClientMySQL(rfc_generico:string,rfc:string,nombre:string) {
+    this._client.comprobarRegistroClienteMXAllData(this.vClasificacionClient, this.vSubClasificacionClient, rfc_generico, rfc, nombre).subscribe(
       response => {
         let translate_response = this.translate.instant(response.message);
         if (response.status == "success") {
           Swal.fire({ position: "center", icon: "success", title: translate_response, showConfirmButton: false, timer: 3000 });
           this.validateFoundClient = true;
-          this.modeloCliente.rfc = "xexx010101000";
           this.modeloCliente.name_client = nombre;
+          this.modeloCliente.rfc_back = rfc;
           this.modeloCliente.name_client_back = nombre;
           this.cuenta_contable_preliminar = response.cuenta_clave_preliminar;
+          this.listandoRegimenFiscal();
         } else {
           Swal.fire({ position: "top-end", icon: "warning", title: translate_response, showConfirmButton: false, timer: 3000 });
         }
@@ -337,16 +375,10 @@ export class AltaClienteExtComponent implements OnInit {
     validacion ? this.validator.correctoInput(valor, "Nombre completo / razón social del cliente") : this.validator.errorInput(valor, "Ingresa nombre completo / razón social del cliente");
   }
 
-  validaNewTaxIdClient(event: any) {
-    if (event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value)) {
-      this.validator.correctoInput(event, "Escriba Tax ID del cliente");
-      this.validateIdTaxBool = true;
-      this.modeloCliente.id_tax_back = event.value;
-    } else {
-      this.validator.errorInput(event, "Tax ID del cliente no es correcto");
-      this.validateIdTaxBool = false;
-      this.modeloCliente.id_tax_back = "";
-    }
+  validaNewRfcClient(event: any) {
+    const validacion = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13
+    this.modeloCliente.rfc_back = validacion ? event.value : "";
+    validacion ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
   }
 
   guardaNew_DataCliente() {
@@ -361,19 +393,22 @@ export class AltaClienteExtComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._client.comprobarRegistroClienteEXTByAllData(this.vClasificacionClient, this.vSubClasificacionClient, this.modeloCliente.rfc_generico, this.modeloCliente.name_client_back).subscribe(
+        this._client.comprobarRegistroClienteMXAllData(this.vClasificacionClient, this.vSubClasificacionClient, this.modeloCliente.rfc_generico, this.modeloCliente.rfc_back, this.modeloCliente.name_client_back).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
               Swal.fire({ position: "center", icon: "success", title: translate_response, showConfirmButton: false, timer: 3000 });
               this.modeloCliente.name_client = this.modeloCliente.name_client_back;
+              this.modeloCliente.rfc = this.modeloCliente.rfc_back;
               this.decisionEditNombre = false;
               this.cuenta_contable_preliminar = response.cuenta_clave_preliminar;
             } else {
               Swal.fire({ position: "top-end", icon: "warning", title: translate_response, showConfirmButton: false, timer: 3000 });
             }
           },
-          error => console.log(error)
+          error => {
+            console.log(error);
+          }
         );
       }
     });
@@ -381,9 +416,10 @@ export class AltaClienteExtComponent implements OnInit {
 
   comeBackPrincipalMenu() {
     this.validateFoundClient = false;
-    this.vClasificacionClient = "";
+    this.vClasificacionClient = "nacional";
     this.vSubClasificacionClient = "";
-    this.rfcGenericoExt = "xexx010101000";
+    this.rfcGenericoPF = "xaxx010101000";
+    this.rfcGenericoPM = "xax010101000";
     this.validatePersonales = false;
     this.validateUbicacion = false;
 
@@ -413,27 +449,6 @@ export class AltaClienteExtComponent implements OnInit {
   }
 
   // personales
-  validaExtRfcClient(event: any) {
-    if (this.vSubClasificacionClient == "clientFisica") {
-      const validacion = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13
-      this.modeloCliente.rfc = validacion ? event.value : "xexx010101000";
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    } 
-    
-    if (this.vSubClasificacionClient == "clientMoral") {
-      const validacion = event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12;
-      this.modeloCliente.rfc = validacion ? event.value : "xexx010101000";
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    }
-  }
-
-  validaExtTaxIdClient(event: any) {
-    const validacion = event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value);
-    this.validateIdTaxBool = validacion ? true : false;
-    this.modeloCliente.id_tax = validacion ? event.value : "";
-    validacion ? this.validator.correctoInput(event, "Escriba Tax ID del cliente") : this.validator.errorInput(event, "Tax ID del cliente no es correcto");
-  }
-
   keyupComercialName(event: any) {
     const validacion = event.value != "" && this.validator.strFilEmp(event.value);
     this.modeloCliente.comercial_nombre = validacion ? event.value : '';
@@ -441,12 +456,10 @@ export class AltaClienteExtComponent implements OnInit {
     this.validateAllPersonales();
   }
 
-  changePais(token_pais: any) {
-    var selPaisExtPF_reg = document.getElementById("selPaisExtPF_reg");
-    const country = this.arraYpais.find((row: any) => row.token_pais === token_pais);
-    const validacion = token_pais != "" && this.validator.filtroAlfaNumerico(country?.pais) && typeof country !== 'undefined';
-    this.modeloCliente.paistoken = validacion ? country.token_pais : '';
-    validacion ? this.validator.correctoSelectBrowser(selPaisExtPF_reg) : this.validator.errorSelectBrowser(selPaisExtPF_reg);
+  keyupCurp(event: any) {
+    const validacion = event.value != "" && /^[a-zA-Z0-9]+$/.test(event.value) && event.value.length == 18;
+    this.modeloCliente.curp = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validateAllPersonales();
   }
 
@@ -475,20 +488,11 @@ export class AltaClienteExtComponent implements OnInit {
     this.validateAllPersonales();
   }
 
-  keyupValidateCuentaContableClient(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.modeloCliente.cuenta_contable = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    this.validateAllPersonales();
-  }
-
   validateAllPersonales() {
     var txtComercial_name: any = document.getElementById("txtnomCom_regPF");
-    var selPaisExtPF_reg: any = document.getElementById("selPaisExtPF_reg");
+    var txt_curp: any = document.getElementById("txtcurpPF_reg");
     var txtsitWebPF_reg: any = document.getElementById("txtsitWebPF_reg");
-    var selListaPrecios: any = document.getElementById("selListaPrecios");
     var selRegimenFiscal: any = document.getElementById("selRegimenFiscal");
-    //var cuentaContableClient: any = document.getElementById("cuentaContableClient");
 
     this.validatePersonales = true;
 
@@ -498,18 +502,16 @@ export class AltaClienteExtComponent implements OnInit {
       return;
     }
 
-    if (!this.modeloCliente.paistoken) {
-      this.validator.errorSelectBrowser(selPaisExtPF_reg);
-      this.validatePersonales = false;
+    if (this.modeloCliente.subtipoClient == "clientFisica" && this.modeloCliente.curp) {
+      const OKCurp = /^[a-zA-Z0-9]+$/.test(this.modeloCliente.curp) && this.modeloCliente.curp.length == 18;
+      if (!OKCurp) {
+        this.validator.errorInputRow(txt_curp);
+        this.validatePersonales = false;
+      }
     }
 
     if (this.modeloCliente.sitio_web && !this.validator.filtroUrl("https://" + this.modeloCliente.sitio_web)) {
       this.validator.errorInputRow(txtsitWebPF_reg);
-      this.validatePersonales = false;
-    }
-
-    if (!this.modeloCliente.listaPreciosVinculada) {
-      this.validator.errorSelectBrowser(selListaPrecios);
       this.validatePersonales = false;
     }
 
@@ -608,7 +610,6 @@ export class AltaClienteExtComponent implements OnInit {
         this.validaFormContacto();
       }
     });
-    this.validaFormContacto();
   }
 
   verModalContTelefono() {
@@ -702,7 +703,6 @@ export class AltaClienteExtComponent implements OnInit {
         this.validaFormContacto();
       }
     });
-    this.validaFormContacto();
   }
 
   validaFormContacto() {
@@ -831,10 +831,10 @@ export class AltaClienteExtComponent implements OnInit {
         this.modeloCliente.typoSituacionFiscal = "";
         this.modeloCliente.htmlSituacionFiscalPdf = null;
         this.modeloCliente.htmlSituacionFiscalImg = null;
-        if (e.target.files[0].size > 2000000) {
+        if (archivoSitFiscal.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
-        if (this.validator.filtroTipoArchivo(archivoSitFiscal.type) == false) {
+        if (!this.validator.filtroTipoArchivo(archivoSitFiscal.type)) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
@@ -863,7 +863,7 @@ export class AltaClienteExtComponent implements OnInit {
     var file_situacion_fiscal = document.getElementById("file_situacion_fiscal");
     this.modeloCliente.htmlSituacionFiscalPdf = null;
     this.modeloCliente.htmlSituacionFiscalImg = null;
-    this.modeloCliente.docSituacionFiscal = "";
+    this.modeloCliente.docSituacionFiscal = null;
     this.validator.limpiaTR("#trDocSitFiscal");
     this.validator.limpiaInputRow(file_situacion_fiscal);
   }
@@ -905,6 +905,9 @@ export class AltaClienteExtComponent implements OnInit {
         if (archivoCumpObFisc.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
+        if (!this.validator.filtroTipoArchivo(archivoCumpObFisc.type)) {
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+        }
       }
     }
   }
@@ -930,7 +933,7 @@ export class AltaClienteExtComponent implements OnInit {
     var file_cumplimiento_obfisc = document.getElementById("file_cumplimiento_obfisc");
     this.modeloCliente.htmlCumplimientoObFiscalesPdf = null;
     this.modeloCliente.htmlCumplimientoObFiscalesImg = null;
-    this.modeloCliente.docCumplimientoObFiscales = "";
+    this.modeloCliente.docCumplimientoObFiscales = null;
     this.validator.limpiaTR("#trDocCumplimientoObFiscales");
     this.validator.limpiaInputRow(file_cumplimiento_obfisc);
   }
@@ -954,13 +957,15 @@ export class AltaClienteExtComponent implements OnInit {
   }
 
   cargaDocsContratos(e: any) {
+    var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
       const archivoContratos = e.target.files[i];
-      if (archivoContratos.size <= 2000000 && this.validator.filtroTipoArchivo(archivoContratos.type) == true) {
+      if (archivoContratos.size <= 2000000 && this.validator.filtroTipoArchivo(archivoContratos.type)) {
         this.modeloCliente.typoContratos = archivoContratos.type;
         this.validator.correctoTR("#trDocContratos");
         this.modeloCliente.docContratos = archivoContratos;
         const objectUrl = URL.createObjectURL(archivoContratos);
+        
         setTimeout(() => {
           this.regresaHtmlContratos(objectUrl);
         });
@@ -970,6 +975,9 @@ export class AltaClienteExtComponent implements OnInit {
         this.modeloCliente.htmlContratosImg = null;
         if (archivoContratos.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+        }
+        if (!this.validator.filtroTipoArchivo(archivoContratos.type)) {
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
     }
@@ -996,7 +1004,7 @@ export class AltaClienteExtComponent implements OnInit {
     var file_contratos = document.getElementById("file_contratos");
     this.modeloCliente.htmlContratosPdf = null;
     this.modeloCliente.htmlContratosImg = null;
-    this.modeloCliente.docContratos = "";
+    this.modeloCliente.docContratos = null;
     this.validator.limpiaTR("#trDocContratos");
     this.validator.limpiaInputRow(file_contratos);
   }
@@ -1073,7 +1081,7 @@ export class AltaClienteExtComponent implements OnInit {
     this.modeloCliente.moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(creditoMonedaClient) : this.validator.errorSelectBrowser(creditoMonedaClient);
   }
-  
+
   keyupLimiteCredito(event: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
     this.modeloCliente.limite_credito = validacion ? event.value : 0;
@@ -1140,10 +1148,10 @@ export class AltaClienteExtComponent implements OnInit {
         this.modeloCliente.typoEstadoCuenta = "";
         this.modeloCliente.htmlEstadoCuentaPdf = null;
         this.modeloCliente.htmlEstadoCuentaImg = null;
-        if (e.target.files[0].size > 2000000) {
+        if (archivoEstadoCuenta.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
-        if (archivoEstadoCuenta.type != 'image/jpeg' && archivoEstadoCuenta.type != 'image/jpg' && archivoEstadoCuenta.type != 'image/png') {
+        if (!this.validator.filtroTipoArchivo(archivoEstadoCuenta.type)) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
@@ -1171,7 +1179,7 @@ export class AltaClienteExtComponent implements OnInit {
     var file_estado_cuenta = document.getElementById("file_estado_cuenta");
     this.modeloCliente.htmlEstadoCuentaPdf = null;
     this.modeloCliente.htmlEstadoCuentaImg = null;
-    this.modeloCliente.docEstadoCuenta = "";
+    this.modeloCliente.docEstadoCuenta = null;
     this.validator.limpiaTR("#trDocCumplimientoObFiscales");
     this.validator.limpiaInputRow(file_estado_cuenta);
   }
@@ -1269,16 +1277,135 @@ export class AltaClienteExtComponent implements OnInit {
     this.modeloCliente.classEntregaArtPago = event.checked == true;
   }
 
-  // ubicacion extranjera
-  keyupUbicaciontxtCodPostalExt(event: any) {
-    const validacion = event.value != "" && this.validator.filtroDom(event.value);
-    this.modeloCliente.cod_postal = validacion ? event.value : "";
-    this.validateUbicacion = validacion ? true : false;
+  // ubicacion nacional
+  keyupCPostal_EstName(event: any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    this.modeloCliente.new_cod_postal_estado_name = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  keyupCPostal_Municipio(event: any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    this.modeloCliente.new_cod_postal_municipio = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  keyupCPostal_CP(event: any) {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && event.value.length == 5;
+    this.modeloCliente.new_cod_postal_cp = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  keyupCPostal_Colonia(event: any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    this.modeloCliente.new_cod_postal_colonia_vinculada = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validateCPostalDesconocido(): boolean {
+    const validanewcp_estado = this.modeloCliente.new_cod_postal_estado_name != "" && this.validator.filtroAlfaNumerico(this.modeloCliente.new_cod_postal_estado_name);
+    const validanewcp_municipio = this.modeloCliente.new_cod_postal_municipio != "" && this.validator.filtroAlfaNumerico(this.modeloCliente.new_cod_postal_municipio);
+    const validanewcp_cpostal = this.modeloCliente.new_cod_postal_cp != "" && this.validator.filtroNum(this.modeloCliente.new_cod_postal_cp) && this.modeloCliente.new_cod_postal_cp.length == 5;
+    const validanewcp_colonia = this.modeloCliente.new_cod_postal_colonia_vinculada != "" && this.validator.filtroAlfaNumerico(this.modeloCliente.new_cod_postal_colonia_vinculada);
+
+    return validanewcp_estado && validanewcp_municipio && validanewcp_cpostal && validanewcp_colonia;
+  }
+
+  addListPostalPrime(event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_insert");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    this.confirmationService.confirm({
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_insert"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: { label: 'Cancel', severity: 'secondary', outlined: true },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.messageService.add({ severity: 'info', summary: 'Confirmed', detail: 'You have accepted', life: 3000 });
+        this.modeloCliente.listnewdireccionNac.push({
+          "estado": this.modeloCliente.new_cod_postal_estado_name,
+          "municipio": this.modeloCliente.new_cod_postal_municipio,
+          "codigo_postal": this.modeloCliente.new_cod_postal_cp,
+          "colonia": this.modeloCliente.new_cod_postal_colonia_vinculada
+        });
+        this.validateUbicacion = true;
+        this.validator.limpiaInputRow(document.getElementById("newDipoMexEstado"));
+        this.validator.limpiaInputRow(document.getElementById("newDipoMexMunicipio"));
+        this.validator.limpiaInputRow(document.getElementById("newDipoMexCP"));
+        this.validator.limpiaInputRow(document.getElementById("newDipoMexColonia"));
+        this.modeloCliente.new_cod_postal_estado_name = "";
+        this.modeloCliente.new_cod_postal_municipio = "";
+        this.modeloCliente.new_cod_postal_cp = "";
+        this.modeloCliente.new_cod_postal_colonia_vinculada = "";
+      }
+    });
+  }
+
+  deleteListCPostal(event: Event, posicion: any) {
+    this.popUpAccept = this.translate.instant("swal_yes_delete");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    this.confirmationService.confirm({
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_delete"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: { label: 'Cancel', severity: 'secondary', outlined: true },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.modeloCliente.listnewdireccionNac.splice(posicion, 1);
+        if (this.modeloCliente.listnewdireccionNac.length == 0) {
+          this.validateUbicacion = false;
+        }
+      }
+    });
+  }
+
   // registro final
-  get validateToRegistro(): Boolean {
+  //get validateToRegistro(): Boolean {
+  //  const v_contacto = !this.modeloCliente.decideinfocontacto || (this.modeloCliente.decideinfocontacto && this.modeloCliente.listaContactoPersonal.length > 0);
+  //  const v_fiscales = !this.modeloCliente.tiene_docs_fiscales || (this.modeloCliente.tiene_docs_fiscales && this.modeloCliente.docSituacionFiscal != null && this.modeloCliente.docCumplimientoObFiscales != null);
+  //  const v_credito = !this.modeloCliente.decideaceptcredito || (this.modeloCliente.decideaceptcredito && this.modeloCliente.moneda_code != "" && this.modeloCliente.limite_credito > 0 && this.modeloCliente.dias_pago_credito != 0 && this.validator.filtroNum(this.modeloCliente.dias_pago_credito));
+  //  const v_fpag = !this.modeloCliente.decideformacobro || (this.modeloCliente.decideformacobro && this.modeloCliente.tknFormaCobroClient != "" && this.modeloCliente.docEstadoCuenta != null && this.modeloCliente.docSituacionFiscal != null && this.modeloCliente.tipoReferenciaPago != '' && this.validator.strFilEmp(this.modeloCliente.tipoReferenciaPago));
+  //  return this.validatePersonales && v_contacto && v_fiscales && v_credito && v_fpag && this.validateUbicacion;
+  //}
+  /*get validateToRegistro(): Boolean {
+    if (!this.validatePersonales) {
+      return false;
+    }
+
+    if (this.modeloCliente.decideinfocontacto && this.modeloCliente.listaContactoPersonal.length == 0) {
+      return false;
+    }
+
+    if (this.modeloCliente.tiene_docs_fiscales && !this.modeloCliente.docSituacionFiscal && !this.modeloCliente.docCumplimientoObFiscales && !this.modeloCliente.docContratos) {
+      return false;
+    }
+
+    if (this.modeloCliente.decideaceptcredito && (this.modeloCliente.moneda_code == "" || this.modeloCliente.limite_credito == 0 || this.modeloCliente.dias_pago_credito == 0 || !this.validator.filtroNum(this.modeloCliente.dias_pago_credito))) {
+      return false;
+    }
+
+    if (this.modeloCliente.decideformacobro && this.modeloCliente.tknFormaCobroClient == "") {
+      return false;
+    }
+
+    if (this.modeloCliente.decideformacobro && this.modeloCliente.tknFormaCobroClient == "RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4") {
+      const tipoReferencia = this.modeloCliente.tipoReferenciaPago != '' && this.validator.strFilEmp(this.modeloCliente.tipoReferenciaPago);
+      //this.modeloCliente.clabeInterbancariaPago = "000-000-00000000000-0";
+      if (!this.modeloCliente.docEstadoCuenta || !tipoReferencia) {
+        return false;
+      }
+      if (this.modeloCliente.tipoReferenciaPago == 'ci' && this.modeloCliente.clabeInterbancariaPago == '') {
+        return false;
+      }
+    }
+
+    if (!this.validateUbicacion) {
+      return false;
+    }
+
+    return true;
+  }*/
+  get validateToRegistro(): boolean {
     // 1. Validaciones base generales
     const baseValido = this.validatePersonales && this.validateUbicacion;
     if (!baseValido) return false;
@@ -1286,7 +1413,7 @@ export class AltaClienteExtComponent implements OnInit {
     // 2. Bloque de contacto
     const v_contacto = !this.modeloCliente.decideinfocontacto || 
       (this.modeloCliente.listaContactoPersonal.length > 0);
-
+  
     // 3. Bloque fiscal (incluyendo docContratos que estaba en la opción 2)
     const v_fiscales = !this.modeloCliente.tiene_docs_fiscales ||  (
       this.modeloCliente.docSituacionFiscal != null || 
@@ -1301,7 +1428,7 @@ export class AltaClienteExtComponent implements OnInit {
       this.modeloCliente.dias_pago_credito !== 0 && 
       this.validator.filtroNum(this.modeloCliente.dias_pago_credito)
     );
-
+  
     // 5. Bloque de forma de cobro / pago (con la regla especial del token)
     let v_fpag = true;
     if (this.modeloCliente.decideformacobro) {
@@ -1314,14 +1441,14 @@ export class AltaClienteExtComponent implements OnInit {
         const clabeValida = this.modeloCliente.tipoReferenciaPago !== 'ci' || 
           this.modeloCliente.clabeInterbancariaPago !== '';
   
-        v_fpag = Boolean(this.modeloCliente.docEstadoCuenta) && tipoReferenciaValido && clabeValida;
+        v_fpag = tipoReferenciaValido && clabeValida;
       }
     }
   
     // Resultado final consolidado
     return v_contacto && v_fiscales && v_credito && v_fpag;
   }
-
+  
   solicitaRegistroCliente(form:{reset:() => void;}): void {
     if (this.validatePersonales && this.validateUbicacion) {
       Swal.fire({
@@ -1334,20 +1461,19 @@ export class AltaClienteExtComponent implements OnInit {
         cancelButtonColor: "#D32F2F",
       }).then((result) => {
         if (result.isConfirmed) {
-          this._client.clienteEXTRegistrar(
+          this._client.clienteMXRegistrar(
             this.modeloCliente.rfc_generico,
             this.modeloCliente.rfc,
-            this.modeloCliente.id_tax,
             this.vClasificacionClient,
             this.vSubClasificacionClient,
             this.modeloCliente.name_client,
-
+            
             this.modeloCliente.comercial_nombre,
-            this.modeloCliente.paistoken,
+            this.modeloCliente.curp,
             this.modeloCliente.sitio_web,
             this.modeloCliente.listaPreciosVinculada,
             this.modeloCliente.tknRegimenFiscal,
-
+            
             this.modeloCliente.decideinfocontacto,
             this.modeloCliente.listaContactoPersonal,
 
@@ -1378,9 +1504,14 @@ export class AltaClienteExtComponent implements OnInit {
             this.modeloCliente.emitirFactura,
             this.modeloCliente.classEntregaArtPago,
 
-            this.modeloCliente.cod_postal
+            this.modeloCliente.dipomex_cod_postal_estado,
+            this.modeloCliente.dipomex_cod_postal_municipio,
+            this.modeloCliente.dipomex_cod_postal_cp,
+            this.modeloCliente.dipomex_cod_postal_colonia_vinculada,
+            this.modeloCliente.listnewdireccionNac
           ).subscribe(
             response => {
+              //console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
                 this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
@@ -1388,8 +1519,9 @@ export class AltaClienteExtComponent implements OnInit {
                 form.reset();
                 this.frmAddClient.resetForm();
                 this.relInterna.mensajeClienteRegistro("registro aprobado");
-              } else {
-                Swal.fire({ position: "top-end", icon: "warning", title: translate_response, showConfirmButton: false, timer: 3000 });
+              }
+              if (response.status == "error") {
+                this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
               }
             },
             error => console.log(error)

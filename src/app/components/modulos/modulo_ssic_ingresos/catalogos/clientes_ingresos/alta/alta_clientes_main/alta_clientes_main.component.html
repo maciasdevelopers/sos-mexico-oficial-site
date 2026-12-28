@@ -1,27 +1,58 @@
-<div class="col-12 row">
-  <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-2 col-xxl-2 seccion_buttons" style="padding: 0;">
-    <div class="col-12">
-      <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'nacional' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('nacional');">
-        <img src="../assets/images/mx_logo.png" alt="MX">
-        Cliente nacional
-      </a>
-    </div>
-    <div class="col-12">
-      <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'extranjero' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('extranjero');">
-        <i class="fa-solid fa-globe"></i>
-        Cliente extranjero
-      </a>
-    </div>
+<div class="col-12">
+  <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'nacional_pf' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('nacional_pf');">
+      Cliente nacional persona física
+    </a>
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'nacional_pm' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('nacional_pm');">
+      Cliente nacional persona moral
+    </a>
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'extranjero_pf' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('extranjero_pf');">
+      Cliente extranjero persona física
+    </a>
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'extranjero_pm' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('extranjero_pm');">
+      Cliente extranjero persona moral
+    </a>
   </div>
-  <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-10 col-xxl-10 seccion_forms">
-    @if (window_cliente_tipo === 'nacional') {
-      <ingresos_registro_de_clientes_alta_nacional></ingresos_registro_de_clientes_alta_nacional>
-    } @else if (window_cliente_tipo === 'extranjero') {
-      <ingresos_registro_de_clientes_alta_extranjeros></ingresos_registro_de_clientes_alta_extranjeros>
-    } @else {
-      <p class="client_no_selected"><!-- style="text-align: center; padding: 50px; font-size: 1.2rem; color: #6b7280;"-->
-        Seleccione clasificaci&oacute;n del cliente
-      </p>
-    }
+</div>
+<!--<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-2 col-xxl-2 seccion_buttons" style="padding: 0;">
+  <div class="col-12">
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'nacional' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('nacional');">
+      <img src="../assets/images/mx_logo.png" alt="MX">
+      Cliente nacional
+    </a>
   </div>
+  <div class="col-12">
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'extranjero' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('extranjero');">
+      <i class="fa-solid fa-globe"></i>
+      Cliente extranjero
+    </a>
+  </div>
+</div>-->
+
+<div class="col-12 seccion_forms">
+  @if (window_cliente_tipo === 'nacional_pf') {
+    <div class="seccion_form">
+      <h6 class="header_text">Cliente nacional</h6>
+    </div>
+    <ingresos_clientes_registro_nacionales_pf></ingresos_clientes_registro_nacionales_pf>
+  } @else if (window_cliente_tipo === 'nacional_pm') {
+    <div class="seccion_form">
+      <h6 class="header_text">Cliente nacional</h6>
+    </div>
+    <ingresos_clientes_registro_nacionales_pm></ingresos_clientes_registro_nacionales_pm>
+  } @else if (window_cliente_tipo === 'extranjero_pf') {
+    <div class="seccion_form">
+      <h6 class="header_text">Cliente extranjero</h6>
+    </div>
+    <ingresos_clientes_registro_extranjeros_pf></ingresos_clientes_registro_extranjeros_pf>
+  } @else if (window_cliente_tipo === 'extranjero_pm') {
+    <div class="seccion_form">
+      <h6 class="header_text">Cliente extranjero</h6>
+    </div>
+    <ingresos_clientes_registro_extranjeros_pm></ingresos_clientes_registro_extranjeros_pm>
+  } @else {
+    <p class="client_no_selected"><!-- style="text-align: center; padding: 50px; font-size: 1.2rem; color: #6b7280;"-->
+      Seleccione clasificaci&oacute;n del cliente
+    </p>
+  }
 </div>

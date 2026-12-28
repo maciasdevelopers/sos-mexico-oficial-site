@@ -56,7 +56,7 @@ export class VentasMainComponent implements OnInit {
             {
               label: 'Nuevo registro',
               items: [
-                { label: 'Venta directa a público general', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo_publico_general')},
+                { label: 'Venta directa a público general', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo_mostrador')},
                 { label: 'Venta directa a clientes seleccionados', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo_clientes_selected')},
                 { label: 'Nueva nota de mostrador', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('ventas_registro_mostrador')},
               ]

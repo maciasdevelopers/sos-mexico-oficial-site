@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VentaOrdenRegPg } from './venta-orden-reg-pg';
+import { VentaOrdenRegMostrador } from './venta-orden-reg-mostrador';
 
-describe('VentaOrdenRegPg', () => {
-  let component: VentaOrdenRegPg;
-  let fixture: ComponentFixture<VentaOrdenRegPg>;
+describe('VentaOrdenRegMostrador', () => {
+  let component: VentaOrdenRegMostrador;
+  let fixture: ComponentFixture<VentaOrdenRegMostrador>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [VentaOrdenRegPg]
+      declarations: [VentaOrdenRegMostrador]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(VentaOrdenRegPg);
+    fixture = TestBed.createComponent(VentaOrdenRegMostrador);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

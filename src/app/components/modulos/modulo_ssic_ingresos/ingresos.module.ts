@@ -28,8 +28,10 @@ import { AltaPromocionesIngresosComponent } from './catalogos/promociones_ingres
 //ListaProdIngresosComponent
 import { ListaClientesIngresosComponent } from './catalogos/clientes_ingresos/clientes_catalogo/clientes_catalogo.component';
 import { AltaClientesIngresosMAINComponent } from './catalogos/clientes_ingresos/alta/alta_clientes_main/alta_clientes_main.component';
-import { AltaClienteMxComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_mx/alta_cliente_mx.component';
-import { AltaClienteExtComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_ext/alta_cliente_ext.component';
+import { AltaClienteExtPFComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_ext_pf/alta_cliente_ext_pf.component';
+import { AltaClienteExtPMComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_ext_pm/alta_cliente_ext_pm.component';
+import { AltaClienteMxPFComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_mx_pf/alta_cliente_mx_pf.component';
+import { AltaClienteMxPMComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_mx_pm/alta_cliente_mx_pm.component';
 
 import { VentasMainComponent } from './ventas/ventas-main/ventas-main.component';
 import { ListaPedidosIngresosComponent } from './ventas/seguimiento_venta/venta_pedidos_lista/listapedidosingresos.component'; 
@@ -93,7 +95,7 @@ import { ClienteInfoDocFiscales } from './catalogos/clientes_ingresos/cliente-in
 import { ClienteInfoCreditos } from './catalogos/clientes_ingresos/cliente-info/cliente-info-creditos/cliente-info-creditos';
 import { ClienteInfoCobro } from './catalogos/clientes_ingresos/cliente-info/cliente-info-cobro/cliente-info-cobro';
 import { ClienteInfoLocation } from './catalogos/clientes_ingresos/cliente-info/cliente-info-location/cliente-info-location';
-import { VentaOrdenRegPg } from './ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg';
+import { VentaOrdenRegMostrador } from './ventas/nuevo_registro_venta/venta-orden-reg-mostrador/venta-orden-reg-mostrador';
 import { VentaOrdenRegCls } from './ventas/nuevo_registro_venta/venta-orden-reg-cls/venta-orden-reg-cls';
 import { ListaPreciosComponent } from './ventas/lista-precios/lista-precios.component';
 import { BadgeModule } from 'primeng/badge';
@@ -113,8 +115,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     AltaPromocionesIngresosComponent,
     ListaClientesIngresosComponent,
     AltaClientesIngresosMAINComponent,
-    AltaClienteMxComponent,
-    AltaClienteExtComponent,
+    AltaClienteExtPFComponent,
+    AltaClienteExtPMComponent,
+    AltaClienteMxPFComponent,
+    AltaClienteMxPMComponent,
 
     VentasMainComponent,
     ListaPedidosIngresosComponent,
@@ -140,7 +144,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ClienteInfoCreditos,
     ClienteInfoCobro,
     ClienteInfoLocation,
-    VentaOrdenRegPg,
+    VentaOrdenRegMostrador,
     VentaOrdenRegCls,
     ListaPreciosComponent
   ],
