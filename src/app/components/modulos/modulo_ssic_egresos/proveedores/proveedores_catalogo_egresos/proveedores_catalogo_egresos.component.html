@@ -9,7 +9,9 @@
 
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="buscarScannRfcProv();">buscar por codigo QR</a>
+              <a class="btn btn_extend bg-indigo-600" href="javascript:void(0)" (click)="verModalEscaneoQR();">
+                <i class="fa-solid fa-qrcode"></i>&nbsp;buscar por c&oacute;digo QR
+              </a>
               <a class="btn btn_extend bg-indigo-600" (click)="provAuthSoliVer();"><i class="fa-solid fa-plus"></i>&nbsp;Autorizaci&oacute;n de proveedores</a>
               <a class="btn btn_extend bg-indigo-600" (click)="provUserVincVer();"><i class="fa-solid fa-plus"></i>&nbsp;Vinculaci&oacute;n a usuarios</a>
               <a class="btn btn_extend bg-indigo-600"(click)="lista_proveedores(indicador_proveedores_general);lista_proveedores_mx(indicador_proveedores_mx);lista_proveedores_ext(indicador_proveedores_ext);">
@@ -75,6 +77,7 @@
                   <ng-template #header>
                     <tr>
                       <th class="ultimo"></th>
+                      <th class="ultimo"></th>
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
                       <th pResizableColumn pSortableColumn="nombre">{{'prov' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
                       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
@@ -93,6 +96,11 @@
                       <td class="ultimo">
                         <a class="btn bg-blue-600" (click)="infoProvDetalle(row_prov.token_cat_proveedores);">
                           <i class="fa-solid fa-info"></i>
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" (click)="cargarEImprimirQr(row_prov.token_cat_proveedores);">
+                          <i class="fa-solid fa-qrcode"></i>
                         </a>
                       </td>
                       <td>{{row_prov.folio}}</td>
@@ -346,14 +354,58 @@
   </div>
 </div>
 
-<p-dialog header="Identificación de proveedor por QR" [modal]="true" [(visible)]="window_prov_by_qr_view" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <div class="grid formgrid">
-    <div class="col-12 flex justify-content-center">
-      <!-- Contenedor del escáner QR -->
-      <div id="viewScannerQrRfcProv" style="width: 100%; max-width: 400px; min-height: 350px; background-color: #353535; border-radius: 8px; overflow: hidden;">
+<p-dialog
+  header="Escaneo de QR para proveedores"
+  class="window_qr_data"
+  [(visible)]="windowQRScanToViewProv"
+  [modal]="true"
+  [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+  [maximizable]="false"
+  (onShow)="onAbrirModalQrProv()"
+  (onHide)="onCerrarModalQrProv()"
+>
+  <div class="qr-scanner-panel">
+    <div class="qr-actions">
+      <a
+        *ngIf="qrScanner"
+        href="javascript:void(0)"
+        class="btn btn_extend btn-outline-secondary"
+        (click)="limpiarScanner()"
+      >
+        Cerrar cámara
+      </a>
+    </div>
+
+    <!-- Contenedor obligatorio para Html5QrcodeScanner -->
+    <div
+      id="viewScannerQrRfcProv"
+      class="qr-scanner-box"
+      [class.d-none]="windowInfoProv"
+    ></div>
+
+    <div *ngIf="procesandoQrProv" class="qr-status">
+      Validando firma del QR y consultando proveedor...
+    </div>
+
+    <div *ngIf="windowInfoProv && validateQRcodeProv" class="qr-cliente-card">
+      <div class="qr-actions">
+        <a
+          href="javascript:void(0)"
+          class="btn btn-sm btn-primary"
+          (click)="reintentarEscaneoProv()"
+        >
+          Escanear otro QR
+        </a>
       </div>
     </div>
   </div>
+</p-dialog>
+
+<p-dialog header="Informaci&oacute;n del proveedor" class="window_qr_data" [(visible)]="windowProvViewQRGenerado" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+  @if (windowProvViewQRGenerado) {
+    <img [src]="qrUrl()" alt="QR del proveedor" />
+  }
 </p-dialog>
 
 <p-dialog header="AUTORIZACI&Oacute;N DE PROVEEDORES" [modal]="true" [(visible)]="window_prov_auth_soli_view" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">

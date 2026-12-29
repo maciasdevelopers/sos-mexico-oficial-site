@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef, signal } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { InterfUmedida } from '../../../../../interfaces/interf-umedida';
@@ -14,7 +14,7 @@ import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-interno-egresos-catalogos-proveedores-lista',
-  templateUrl: './listaprovegresos.component.html',
+  templateUrl: './proveedores_catalogo_egresos.component.html',
   standalone: false,
   styleUrls: [
     '../../../../../styles/input_group.css',
@@ -38,27 +38,11 @@ import { Subject, takeUntil } from 'rxjs';
     '../../../../../styles/ubicaciones.css',
     '../../../../../styles/field_header.css',
     '../../egresos.css',
-    './listaprovegresos.component.css'
+    './proveedores_catalogo_egresos.component.css'
   ]
 })
 
 export class ListaProvEgresosComponent implements OnInit, OnDestroy {
-  declare Instascan: any;
-  options = {};
-  public usuario: Usuarios;
-  arrayCatUMedida: InterfUmedida[] = [];
-  classifmedidaArray: any = [];
-
-  public window_prov_by_qr_view: boolean = false;
-  public window_prov_auth_soli_view: boolean = false;
-  public window_prov_user_vinc_view: boolean = false;
-  public window_prov_detalle_view: boolean = false;
-  public token_proveedor_info: string = "";
-
-  public validateQRcodeProv: boolean = false;
-  arraybitacoraProv: any = [];
-  public window_prov_bitacora_view: boolean = false;
-
   list_proveedores_general: any = [];
   indicador_proveedores_general:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoProveedoresGeneral: Date[] | undefined;
@@ -71,8 +55,27 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   indicador_proveedores_ext:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoProveedoresEXT: Date[] | undefined;
 
+  arraybitacoraProv: any = [];
+  public window_prov_bitacora_view: boolean = false;
+
   arrayCatProvDeleted: any = [];
   public window_prov_deleted_view: boolean = false;
+
+  windowQRScanToViewProv: boolean = false;
+  windowProvViewQRGenerado: boolean = false;
+  windowInfoProv: boolean = false;
+  validateQRcodeProv: boolean = false;
+  procesandoQrProv = false;
+
+  public window_prov_auth_soli_view: boolean = false;
+  public window_prov_user_vinc_view: boolean = false;
+  public window_prov_detalle_view: boolean = false;
+  public token_proveedor_info: string = "";
+
+  readonly qrUrl = signal<string | null>(null);
+  qrScanner?: Html5QrcodeScanner;
+
+  private abrirModalTimer?: ReturnType<typeof setTimeout>;
 
   private destruir$ = new Subject<void>();
 
@@ -84,7 +87,6 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
   }
 
   ngOnInit(): void {
@@ -93,6 +95,119 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
     this.lista_proveedores('hoy');
     this.lista_proveedores_mx('hoy');
     this.lista_proveedores_ext('hoy');
+  }
+
+  verModalEscaneoQR(): void {
+    this.resetEstadoQrProv();
+    this.windowQRScanToViewProv = true;
+  }
+  
+  onAbrirModalQrProv(): void {
+    this.cancelarTimerApertura();
+    this.resetEstadoQrProv();
+
+    this.abrirModalTimer = setTimeout(() => {
+      this.buscarScannRfcProv();
+    }, 0);
+  }
+
+  onCerrarModalQrProv(): void {
+    this.cancelarTimerApertura();
+    this.limpiarScanner();
+    this.procesandoQrProv = false;
+  }
+
+  buscarScannRfcProv(){
+    this.limpiarScanner();
+    this.procesandoQrProv = false;
+
+    const config: any = {
+      fps: 10,
+      qrbox: { width: 250, height: 250 },
+      rememberLastUsedCamera: true,
+    };
+
+    this.qrScanner = new Html5QrcodeScanner('viewScannerQrRfcProv', config, false);
+
+    this.qrScanner.render(
+      (decodedText: string, decodedResult: any) =>
+        this.scanYesRfcProv(decodedText, decodedResult),
+      (errorMessage: string) => this.onScanErrorRfcProv(errorMessage)
+    );
+  }
+  
+  limpiarScanner(): void {
+    if (this.qrScanner) {
+      this.qrScanner.clear().catch(() => {});
+      this.qrScanner = undefined;
+    }
+  }
+
+  scanYesRfcProv(decodedText:any, decodedResult:any) {
+    const payload = String(decodedText ?? '').trim();
+    if (!payload || this.procesandoQrProv) {
+      return;
+    }
+
+    this.procesandoQrProv = true;
+    this.limpiarScanner();
+    
+    this.proveedorServ.verificarQrProv(payload).subscribe({
+      next: (res: any) => {
+        const tokenProv = res?.data?.token_cat_proveedores;
+        if (res?.status === 'success' && tokenProv) {
+          this.validateQRcodeProv = true;
+          this.token_proveedor_info = tokenProv;
+          this.procesandoQrProv = false;
+          this.windowQRScanToViewProv = false;
+          this.windowInfoProv = true;
+        } else {
+          this.resetEstadoQrProv();
+          this.notificarErrorQr('No se pudo validar el código QR del proveedor.');
+        }
+      },
+      error: (err: any) => {
+        this.resetEstadoQrProv();
+        const msg =
+          err?.error?.message ||
+          'El código QR no es válido, fue alterado o el proveedor no está autorizado.';
+        this.notificarErrorQr(msg);
+      },
+    });
+  }
+
+  onScanErrorRfcProv(errorMessage:any) {
+    console.log(`Code scan error = ${errorMessage}`);
+  }
+
+  reintentarEscaneoProv(): void {
+    this.windowInfoProv = false;
+    this.resetEstadoQrProv();
+    this.windowQRScanToViewProv = true;
+    this.onAbrirModalQrProv();
+  }
+
+  private resetEstadoQrProv(): void {
+    this.validateQRcodeProv = false;
+    this.windowInfoProv = false;
+    this.token_proveedor_info = "";
+    this.procesandoQrProv = false;
+  }
+
+  private cancelarTimerApertura(): void {
+    if (this.abrirModalTimer) {
+      clearTimeout(this.abrirModalTimer);
+      this.abrirModalTimer = undefined;
+    }
+  }
+
+  private notificarErrorQr(mensaje: string): void {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Validación QR',
+      text: mensaje,
+      confirmButtonText: 'Aceptar',
+    });
   }
 
   getRespuestaRegistroProveed() {
@@ -335,58 +450,6 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
     this.servXlsx.descarga_xlsx_documento(this.list_proveedores_general, columnas, 'proveedores', 'Catálogo de proveedores.xlsx');
   }
 
-  async buscarScannRfcProv() {
-    this.window_prov_by_qr_view = true;
-    
-    // Usamos setTimeout o aseguramos que el elemento del DOM ("viewScannerQrRfcProv") ya esté renderizado
-    setTimeout(async () => {
-      try {
-        const devices = await Html5Qrcode.getCameras();
-        if (!devices || devices.length === 0) {
-          console.warn('No se encontraron cámaras disponibles.');
-          return;
-        }
-  
-        // Seleccionamos la primera cámara (o puedes dar a elegir si hay varias)
-        const cameraId = devices[0].id;
-        //console.log('Cámara seleccionada:', cameraId);
-  
-        const html5QrCode = new Html5Qrcode("viewScannerQrRfcProv");
-        
-        const config = { fps: 10, qrbox: { width: 250, height: 250 } };
-  
-        await html5QrCode.start(
-          cameraId, 
-          config, 
-          (decodedText, decodedResult) => {
-            // Éxito en el escaneo
-            this.scanYesRfcProv(decodedText, decodedResult);
-            
-            // Opcional: detener el escáner automáticamente tras una lectura exitosa
-            html5QrCode.stop().catch(err => console.error("Error al detener el escáner:", err));
-          }, 
-          (errorMessage) => {
-            // Error de escaneo en tiempo real (se ejecuta continuamente si no hay QR en vista, puedes omitirlo o usarlo para logs menores)
-            // this.onScanErrorRfcProv(errorMessage);
-          }
-        );
-      } catch (err) {
-        console.error('Error al inicializar el lector QR:', err);
-      }
-    }, 100);
-  }
-
-  scanYesRfcProv(decodedText: any, decodedResult: any) {
-    //console.log(`Scan result: ${decodedText}`, decodedResult);
-    this.validateQRcodeProv = true;
-    this.window_prov_detalle_view = true;
-    this.token_proveedor_info = decodedText;
-  }
-
-  onScanErrorRfcProv(errorMessage: any) { 
-    console.log(`Code scan error = ${errorMessage}`); 
-  }
-
   solicita_auth_prov(token_proveedor: any) {
     //console.log(token_proveedor);
     Swal.fire({
@@ -427,6 +490,18 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
         );
       }
     })
+  }
+  
+  cargarEImprimirQr(tokenCliente: string): void {
+    this.windowProvViewQRGenerado = false;
+    this.proveedorServ.getQrProvImagen(tokenCliente).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        this.qrUrl.set(url);
+        this.windowProvViewQRGenerado = true;
+      },
+      error: (err) => console.error(err),
+    });
   }
 
   infoProvDetalle(token_cat_proveedores: any) {

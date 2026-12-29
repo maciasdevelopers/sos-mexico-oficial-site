@@ -876,6 +876,21 @@ p-dialog.window_cancelacion div.ng-trigger{
   height: auto!important;
 }
 
+p-dialog.window_qr_data div.ng-trigger{
+  width: 20rem!important;
+  /*height: 95%!important;*/
+  height: auto!important;
+}
+
+p-dialog.window_qr_data .p-dialog-content {
+	display: flex!important;
+	justify-content: center!important;
+	flex-wrap: wrap!important;
+	flex-direction: row!important;
+	align-content: center!important;
+	align-items: center!important;
+}
+
 p-dialog.responsive div.ng-trigger{
     width: 50vw!important;
     height: auto!important;

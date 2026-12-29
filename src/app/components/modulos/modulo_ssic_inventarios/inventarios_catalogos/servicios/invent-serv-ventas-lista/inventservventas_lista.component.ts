@@ -6,7 +6,7 @@ import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
-  selector: 'app-invent-serv-ventas-lista',
+  selector: 'inventarios_serv_ventas_lista',
   templateUrl: './inventservventas_lista.component.html',
   standalone:false,
   styleUrls: [

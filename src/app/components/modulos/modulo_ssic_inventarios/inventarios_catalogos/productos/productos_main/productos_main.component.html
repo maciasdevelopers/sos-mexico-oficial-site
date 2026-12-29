@@ -11,6 +11,9 @@
           <h4 class="col-12">CAT&Aacute;LOGO DE PRODUCTOS</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+              <a class="btn btn_extend bg-indigo-600" href="javascript:void(0)" (click)="verModalEscaneoQR();">
+                <i class="fa-solid fa-qrcode"></i>&nbsp;buscar por c&oacute;digo QR
+              </a>
               <a class="btn btn_extend bg-indigo-600" (click)="verWindowProdCategorias();">
                 <i class="fa-solid fa-plus"></i>&nbsp;Categor&iacute;as de productos
               </a>
@@ -35,13 +38,6 @@
               </p-iconfield>
             </div>
           </div>
-
-          <!--<button type="button" (click)="iniciarLector()" [disabled]="buscando">
-            Leer QR / codigo de barras
-          </button>
-          <button type="button" (click)="detenerLector()" [disabled]="!escaneando">
-            Detener camara
-          </button>-->
 
           <p-tabs value="0">
             <p-tablist>
@@ -99,6 +95,7 @@
                   <ng-template #header>
                     <tr>
                       <th class="ultimo"></th>
+                      <th class="ultimo"></th>
                       <th pSortableColumn="folio_prod">Folio &nbsp;<p-sortIcon field="Folio"/></th>
                       <th pSortableColumn="producto" class="name">Producto &nbsp;<p-sortIcon field="Producto"/></th>
                       <th pSortableColumn="familia">Familia &nbsp;<p-sortIcon field="familia"/></th>
@@ -131,6 +128,11 @@
                     <tr>
                       <td class="img_dat">
                         <div class="col-12"><img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_producto.jpg" alt=""></div>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" (click)="cargarEImprimirQr(rowProd.token_cat_productos);">
+                          <i class="fa-solid fa-qrcode"></i>
+                        </a>
                       </td>
                       <td>{{rowProd.folio_prod}}</td>
                       <td class="name">{{rowProd.producto}}</td>
@@ -228,6 +230,60 @@
     <app-footer-inside></app-footer-inside>
   </div>
 </div>
+
+<p-dialog
+  header="Escaneo de QR para productos"
+  class="window_qr_data"
+  [(visible)]="windowQRScanToViewProd"
+  [modal]="true"
+  [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+  [maximizable]="false"
+  (onShow)="onAbrirModalQrProd()"
+  (onHide)="onCerrarModalQrProd()"
+>
+  <div class="qr-scanner-panel">
+    <div class="qr-actions">
+      <a
+        *ngIf="qrScanner"
+        href="javascript:void(0)"
+        class="btn btn_extend btn-outline-secondary"
+        (click)="limpiarScanner()"
+      >
+        Cerrar cámara
+      </a>
+    </div>
+
+    <!-- Contenedor obligatorio para Html5QrcodeScanner -->
+    <div
+      id="viewScannerQrProd"
+      class="qr-scanner-box"
+      [class.d-none]="prodGeneralesWindow"
+    ></div>
+
+    <div *ngIf="procesandoQrProd" class="qr-status">
+      Validando firma del QR y consultando cliente...
+    </div>
+
+    <div *ngIf="prodGeneralesWindow && validateQRcodeProd" class="qr-cliente-card">
+      <div class="qr-actions">
+        <a
+          href="javascript:void(0)"
+          class="btn btn-sm btn-primary"
+          (click)="reintentarEscaneoProd()"
+        >
+          Escanear otro QR
+        </a>
+      </div>
+    </div>
+  </div>
+</p-dialog>
+
+<p-dialog header="Informaci&oacute;n del producto" class="window_qr_data" [(visible)]="windowProdViewQRGenerado" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+  @if (windowProdViewQRGenerado) {
+    <img [src]="qrUrl()" alt="QR del producto" />
+  }
+</p-dialog>
 
 <p-dialog header="Informaci&oacute;n de producto registrado {{prodGeneralesFolio}} (Inventarios)" [(visible)]="prodGeneralesWindow" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (prodGeneralesWindow) {

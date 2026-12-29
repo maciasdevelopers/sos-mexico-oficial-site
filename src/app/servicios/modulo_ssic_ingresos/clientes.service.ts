@@ -273,6 +273,24 @@ export class ClientesService {
     .pipe(catchError(this.handlerError))
   }
 
+  getQrClienteImagen(token_clientes:any):Observable<Blob>{
+    let data = {"token_clientes":token_clientes};
+    console.log(data);
+    return this._httpClient.post(this.url+'ingresos_catalogos_qr_cliente',data, { responseType: 'blob' })
+    .pipe(catchError(this.handlerError))
+  }
+  
+  verificarQrCliente(
+    payload: string,
+    contexto: string = 'cliente',
+    evento: string = 'consulta'
+  ): Observable<any> {
+    const data = { payload, contexto, evento };
+    return this._httpClient
+      .post(this.url + 'ingresos_catalogos_verificar_qr_cliente', data)
+      .pipe(catchError(this.handlerError));
+  }
+
   getViewcliente(token_clientes:any):Observable<any>{
     let data = {"token_clientes":token_clientes};
     //console.log(data);

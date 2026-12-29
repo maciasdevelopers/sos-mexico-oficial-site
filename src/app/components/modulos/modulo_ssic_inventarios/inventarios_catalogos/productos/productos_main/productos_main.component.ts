@@ -10,7 +10,7 @@ import { Table } from 'primeng/table';
 import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { Subject, takeUntil } from 'rxjs';
-import { Html5Qrcode } from 'html5-qrcode';
+import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 
 @Component({
   selector: 'app-interno-egresos-catalogos-listaprod',
@@ -73,6 +73,17 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   listaProductosFALSE:any = [];
   public listaPrdDeletedWindow:boolean = false;
   @ViewChild('productosTrueList') table_prod_gral!: Table;
+  
+  // Estado de modales QR y detalle de cliente
+  windowQRScanToViewProd = false;
+  windowProdViewQRGenerado = false;
+  validateQRcodeProd = false;
+  procesandoQrProd = false;
+
+  readonly qrUrl = signal<string | null>(null);
+  qrScanner?: Html5QrcodeScanner;
+
+  private abrirModalTimer?: ReturnType<typeof setTimeout>;
   
   private destruir$ = new Subject<void>();
 
@@ -200,90 +211,120 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
       }
     )
   }
+  
+  verModalEscaneoQR(): void {
+    this.resetEstadoQrProd();
+    this.windowQRScanToViewProd = true;
+  }
+  
+  onAbrirModalQrProd(): void {
+    this.cancelarTimerApertura();
+    this.resetEstadoQrProd();
 
-  async iniciarLector(): Promise<void> {
-    if (!this.lectorQr || this.lectorQr.isScanning || this.buscando) {
+    this.abrirModalTimer = setTimeout(() => {
+      this.buscarScannProd();
+    }, 0);
+  }
+
+  onCerrarModalQrProd(): void {
+    this.cancelarTimerApertura();
+    this.limpiarScanner();
+    this.procesandoQrProd = false;
+  }
+
+  buscarScannProd(){
+    this.limpiarScanner();
+    this.procesandoQrProd = false;
+
+    const config: any = {
+      fps: 10,
+      qrbox: { width: 250, height: 250 },
+      rememberLastUsedCamera: true,
+    };
+
+    this.qrScanner = new Html5QrcodeScanner('viewScannerQrProd', config, false);
+
+    this.qrScanner.render(
+      (decodedText: string, decodedResult: any) =>
+        this.scanYesProd(decodedText, decodedResult),
+      (errorMessage: string) => this.onScanErrorProd(errorMessage)
+    );
+  }
+  
+  limpiarScanner(): void {
+    if (this.qrScanner) {
+      this.qrScanner.clear().catch(() => {});
+      this.qrScanner = undefined;
+    }
+  }
+
+  scanYesProd(decodedText:any, decodedResult:any) {
+    const payload = String(decodedText ?? '').trim();
+    if (!payload || this.procesandoQrProd) {
       return;
     }
 
-    this.error = '';
-    //this.productoDetalleInfo = null;
-
-    try {
-      await this.lectorQr.start(
-        { facingMode: 'environment' },
-        { fps: 10 },
-        (textoDecodificado: string) => {
-          void this.alLeerCodigo(textoDecodificado);
-        },
-        () => {
-          // Los fallos de lectura de un fotograma son normales mientras enfoca.
+    this.procesandoQrProd = true;
+    this.limpiarScanner();
+    
+    this.productoServ.verificarQrProducto(payload).subscribe({
+      next: (res: any) => {
+        const tokenProducto = res?.data?.token_cat_productos;
+        const folioProducto = res?.data?.folio_prod;
+        if (res?.status === 'success' && tokenProducto) {
+          this.validateQRcodeProd = true;
+          this.prodGeneralesToken = tokenProducto;
+          this.prodGeneralesFolio = folioProducto;
+          this.procesandoQrProd = false;
+          this.windowQRScanToViewProd = false;
+          this.prodGeneralesWindow = true;
+        } else {
+          this.resetEstadoQrProd();
+          this.notificarErrorQr('No se pudo validar el código QR del producto.');
         }
-      );
-      this.escaneando = true;
-    } catch (error) {
-      console.error('No se pudo iniciar la camara:', error);
-      this.error = 'No se pudo iniciar la camara. Revisa el permiso del navegador.';
-    }
-  }
-
-  async detenerLector(): Promise<void> {
-    if (!this.lectorQr) {
-      return;
-    }
-
-    try {
-      if (this.lectorQr.isScanning) {
-        await this.lectorQr.stop();
-      }
-      this.lectorQr.clear();
-      this.escaneando = false;
-    } catch (error) {
-      console.error('No se pudo detener el lector:', error);
-      this.error = 'No se pudo detener la camara.';
-    }
-  }
-
-  private async alLeerCodigo(texto: string): Promise<void> {
-    if (this.procesandoLectura) {
-      return;
-    }
-
-    const codigo = texto.trim();
-    if (!codigo) {
-      return;
-    }
-
-    this.procesandoLectura = true;
-    this.codigoLeido = codigo;
-    await this.detenerLector();
-    if (this.lectorQr?.isScanning) {
-      this.procesandoLectura = false;
-      return;
-    }
-    this.buscarEnBackend(codigo);
-  }
-
-  private buscarEnBackend(codigo: string): void {
-    this.buscando = true;
-    this.error = '';
-
-    /*this.productoServ.inventariosDetalleProducto(codigo).subscribe({
-      next: (respuesta) => {
-        this.productoDetalleInfo = respuesta.item; //this.articulo = respuesta.item;
-        this.buscando = false;
-        this.procesandoLectura = false;
       },
-      error: (error: HttpErrorResponse) => {
-        this.productoDetalleInfo = null; //this.articulo = null;
-        this.error =
-          error.status === 404
-            ? 'No se encontro un producto o servicio con ese codigo.'
-            : 'No se pudo consultar el codigo. Intenta de nuevo.';
-        this.buscando = false;
-        this.procesandoLectura = false;
+      error: (err: any) => {
+        this.resetEstadoQrProd();
+        const msg =
+          err?.error?.message ||
+          'El código QR no es válido, fue alterado o el producto no está autorizado.';
+        this.notificarErrorQr(msg);
       },
-    });*/
+    });
+  }
+
+  onScanErrorProd(errorMessage:any) {
+    console.log(`Code scan error = ${errorMessage}`);
+  }
+
+  reintentarEscaneoProd(): void {
+    this.prodGeneralesWindow = false;
+    this.resetEstadoQrProd();
+    this.windowQRScanToViewProd = true;
+    this.onAbrirModalQrProd();
+  }
+
+  private resetEstadoQrProd(): void {
+    this.validateQRcodeProd = false;
+    this.prodGeneralesWindow = false;
+    this.prodGeneralesToken = "";
+    this.procesandoQrProd = false;
+  }
+
+  private cancelarTimerApertura(): void {
+    if (this.abrirModalTimer) {
+      clearTimeout(this.abrirModalTimer);
+      this.abrirModalTimer = undefined;
+    }
+  }
+
+  private notificarErrorQr(mensaje: string): void {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Validación QR',
+      text: mensaje,
+      confirmButtonText: 'Aceptar',
+    });
   }
 
   verWindowProdCategorias(){
@@ -445,7 +486,21 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     ];
     this.servXlsx.descarga_xlsx_documento(this.listaProductosTRUE,columnas,'Productos','catálogo de productos.xlsx');
   }
-//ssic_menu_inven
+
+
+//ssic_menu_inven  
+  cargarEImprimirQr(token_cat_productos: string): void {
+    this.windowProdViewQRGenerado = false;
+    this.productoServ.getQrProductoImagen(token_cat_productos).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        this.qrUrl.set(url);
+        this.windowProdViewQRGenerado = true;
+      },
+      error: (err) => console.error(err),
+    });
+  }
+
   verGeneralesProd(rowProd:any){
     this.prodGeneralesWindow = true;
     this.prodGeneralesToken = rowProd.token_cat_productos;

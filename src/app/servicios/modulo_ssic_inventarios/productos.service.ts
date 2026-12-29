@@ -93,6 +93,24 @@ export class ProductosService {
       return this._httpClient.post(this.url+'inventarios_catalogos_producto_detalle_cod_barras', data)
       .pipe(catchError(this.handlerError));
     }
+    
+    getQrProductoImagen(token_cat_productos:any):Observable<Blob>{
+      let data = {"token_cat_productos":token_cat_productos};
+      console.log(data);
+      return this._httpClient.post(this.url+'inventarios_catalogos_qr_producto',data, { responseType: 'blob' })// ingresos_catalogos_qr_cliente
+      .pipe(catchError(this.handlerError))
+    }
+    
+    verificarQrProducto(
+      payload: string,
+      contexto: string = 'producto',
+      evento: string = 'consulta'
+    ): Observable<any> {
+      const data = { payload, contexto, evento };
+      return this._httpClient
+        .post(this.url + 'inventarios_catalogos_verificar_qr_producto', data)
+        .pipe(catchError(this.handlerError));
+    }
 
     inventariosDetalleProducto(dattknprod:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras

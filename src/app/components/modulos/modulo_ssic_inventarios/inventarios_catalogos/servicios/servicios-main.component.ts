@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, NgZone} from '@angular/core';
+import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, NgZone, signal} from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ServiciosService } from '../../../../../servicios/modulo_ssic_inventarios/servicios.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -15,7 +15,7 @@ import { Table } from 'primeng/table';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
-import { Html5Qrcode } from 'html5-qrcode';
+import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 @Component({
   selector: 'app-invent-serv-main',
   templateUrl: './servicios-main.component.html',
@@ -86,14 +86,27 @@ export class InventServiciosMainComponent implements OnInit {
   buscando = false;
   escaneando = false;
   //articulo: ArticuloPorCodigo | null = null;
-
-  private lectorQr: Html5Qrcode | null = null;
-  private procesandoLectura = false;
   
   private buffer = '';
   private lastKeyTime = 0;
   public scan$ = new Subject<string>();
   private keydownListener = (e: KeyboardEvent) => this.handleKey(e);
+  
+  // Estado de modales QR y detalle de cliente
+  windowQRScanToViewServ = false;
+  windowServViewQRGenerado = false;
+  validateQRcodeServ = false;
+  procesandoQrServ = false;
+  windowInfoServCompras = false;
+  windowInfoServVentas = false;
+  windowInfoServMostradorVent = false;
+  tokenInfoServ: string = "";
+  folioInfoServ: string = "";
+
+  readonly qrUrl = signal<string | null>(null);
+  qrScanner?: Html5QrcodeScanner;
+
+  private abrirModalTimer?: ReturnType<typeof setTimeout>;
 
   constructor(
     private translate:TranslateService,
@@ -163,6 +176,14 @@ export class InventServiciosMainComponent implements OnInit {
       this.buffer += event.key;
     }
   }
+  
+  hayVentanaServicioAbierta(): boolean {
+    return (
+      this.windowInfoServCompras ||
+      this.windowInfoServVentas ||
+      this.windowInfoServMostradorVent
+    );
+  }
 
   scanBarCodeServicio(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -190,6 +211,126 @@ export class InventServiciosMainComponent implements OnInit {
         console.log(error);
       }
     );
+  }
+  
+  verModalEscaneoQR(): void {
+    this.resetEstadoQrServ();
+    this.windowQRScanToViewServ = true;
+  }
+  
+  onAbrirModalQrServ(): void {
+    this.cancelarTimerApertura();
+    this.resetEstadoQrServ();
+
+    this.abrirModalTimer = setTimeout(() => {
+      this.buscarScannServ();
+    }, 0);
+  }
+
+  onCerrarModalQrServ(): void {
+    this.cancelarTimerApertura();
+    this.limpiarScanner();
+    this.procesandoQrServ = false;
+  }
+
+  buscarScannServ(){
+    this.limpiarScanner();
+    this.procesandoQrServ = false;
+
+    const config: any = {
+      fps: 10,
+      qrbox: { width: 250, height: 250 },
+      rememberLastUsedCamera: true,
+    };
+
+    this.qrScanner = new Html5QrcodeScanner('viewScannerQrRfcClient', config, false);
+
+    this.qrScanner.render(
+      (decodedText: string, decodedResult: any) =>
+        this.scanYesServicio(decodedText, decodedResult),
+      (errorMessage: string) => this.onScanErrorServicio(errorMessage)
+    );
+  }
+  
+  limpiarScanner(): void {
+    if (this.qrScanner) {
+      this.qrScanner.clear().catch(() => {});
+      this.qrScanner = undefined;
+    }
+  }
+
+  scanYesServicio(decodedText:any, decodedResult:any) {
+    const payload = String(decodedText ?? '').trim();
+    if (!payload || this.procesandoQrServ) {
+      return;
+    }
+
+    this.procesandoQrServ = true;
+    this.limpiarScanner();
+    
+    this._servicioServ.verificarQrServ(payload).subscribe({
+      next: (res: any) => {
+        const tokenServicio = res?.data?.token_cat_servicios;
+        const objetoServicio = res?.data;
+        if (res?.status === 'success' && tokenServicio) {
+          this.validateQRcodeServ = true;
+          this.tokenInfoServ = tokenServicio;
+          this.procesandoQrServ = false;
+          this.windowQRScanToViewServ = false;
+          this.verServicioDesglose(objetoServicio);
+        } else {
+          this.resetEstadoQrServ();
+          this.notificarErrorQr('No se pudo validar el código QR del servicio.');
+        }
+      },
+      error: (err: any) => {
+        this.resetEstadoQrServ();
+        const msg =
+          err?.error?.message ||
+          'El código QR no es válido, fue alterado o el servicio no está autorizado.';
+        this.notificarErrorQr(msg);
+      },
+    });
+  }
+
+  onScanErrorServicio(errorMessage:any) {
+    console.log(`Code scan error = ${errorMessage}`);
+  }
+
+  cerrarDesglose(){
+    this.windowInfoServCompras = false;
+    this.windowInfoServVentas = false;
+    this.windowInfoServMostradorVent = false;
+  }
+
+  reintentarEscaneoServ(): void {
+    this.cerrarDesglose();
+    this.resetEstadoQrServ();
+    this.windowQRScanToViewServ = true;
+    this.onAbrirModalQrServ();
+  }
+
+  private resetEstadoQrServ(): void {
+    this.validateQRcodeServ = false;
+    this.cerrarDesglose();
+    this.tokenInfoServ = "";
+    this.procesandoQrServ = false;
+  }
+
+  private cancelarTimerApertura(): void {
+    if (this.abrirModalTimer) {
+      clearTimeout(this.abrirModalTimer);
+      this.abrirModalTimer = undefined;
+    }
+  }
+
+  private notificarErrorQr(mensaje: string): void {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Validación QR',
+      text: mensaje,
+      confirmButtonText: 'Aceptar',
+    });
   }
 
   verSeccionServiciosInventarioComprasReg(){
@@ -221,7 +362,7 @@ export class InventServiciosMainComponent implements OnInit {
         //console.log(mensaje)
         this.relInterna.token_cat_servicios_compras$.subscribe(
           (mensaje_serv:any) => {
-            this.verServicioCompras(mensaje_serv);
+            //this.verServicioCompras(mensaje_serv);
           }
         );
       }
@@ -234,7 +375,7 @@ export class InventServiciosMainComponent implements OnInit {
         //console.log(mensaje)
         this.relInterna.token_cat_servicios_ventas$.subscribe(
           (mensaje_serv:any) => {
-            this.verServicioVentasAll(mensaje_serv);
+            //this.verServicioVentasAll(mensaje_serv);
           }
         );
       }
@@ -247,7 +388,7 @@ export class InventServiciosMainComponent implements OnInit {
         //console.log(mensaje)
         this.relInterna.token_cat_servicios_mostrador$.subscribe(
           (mensaje_serv:any) => {
-            this.verServicioVentasMostrador(mensaje_serv);
+            //this.verServicioVentasMostrador(mensaje_serv);
           }
         );
       }
@@ -332,90 +473,35 @@ export class InventServiciosMainComponent implements OnInit {
     this.servXlsx.descarga_xlsx_documento(this.listaGeneralServiciosTRUE,columnas,'Servicios','catálogo de servicios.xlsx');
   }
 
-  verServicioCompras(token_cat_servicios:any){
-    this._servicioServ.viewServEgresosVigentes(token_cat_servicios).subscribe(
-      response => {
-        if (response.status == 'success') {
-          //console.log(response.datosServicio);
-          this.datosDetalleServCompras = response.datosServicio;
-          this.datosDetalleServCompras.forEach((row:any) => {
-            this.servicioModelo.concepto = row.servicio;
-            this.servicioModelo.clasificacion = row.clasificacion_token;
-            this.servicioModelo.genero = row.genero_token;
-            //console.log(this.servicioModelo.genero);
-            this.servicioModelo.unidad_medida_clave = row.unidad_medida_clave;
+  verServicioDesglose(servicio:any){
+    this.windowInfoServCompras = false;
+    this.windowInfoServVentas = false;
+    this.windowInfoServMostradorVent = false;
 
-            this.infoForm.patchValue({serv_medida_unidad: row.unidad_medida_clave});
-            //this.infoForm = this.fb.group({
-            //  serv_medida_unidad: [this.modeloTrab.contratacion_tipo || null],
-            //});
-            
-            this.servicioModelo.unidad_medida_homologada = row.unidad_medida_homologada;
-            this.servicioModelo.clave_sat = row.sat_clave_code;
-            this.servicioModelo.proveedor = row.proveedores;
-            //console.log(this.catProvLista);
-          });
-          this.llenarProvClavesNuevasList();
-        }
-      },
-      error => {
-        console.log(error);
+    if (servicio.proceso == 'compra') {
+      this.windowInfoServCompras = true;
+    } else {
+      if (!servicio.modulo_mostrador) {
+        this.windowInfoServVentas = true;
+      } else {
+        this.windowInfoServMostradorVent = true;
       }
-    )
+    }
+
+    this.tokenInfoServ = servicio.token_cat_servicios;
+    this.folioInfoServ = servicio.folio_sistema;
   }
 
-  verServicioVentasAll(token_cat_servicios:any){
-    this._servicioServ.viewServEgresosVigentes(token_cat_servicios).subscribe(
-      response => {
-        if (response.status == 'success') {
-          //console.log(response.datosServicio);
-          this.datosDetalleServVentas = response.datosServicio;
-          this.datosDetalleServVentas.forEach((row:any) => {
-            this.servicioModelo.concepto = row.servicio;
-            this.servicioModelo.clasificacion = row.clasificacion_token;
-            this.servicioModelo.genero = row.genero_token;
-            //console.log(this.servicioModelo.genero);
-            this.servicioModelo.unidad_medida_clave = row.unidad_medida_clave;
-            this.servicioModelo.unidad_medida_homologada = row.unidad_medida_homologada;
-            this.servicioModelo.clave_sat = row.sat_clave_code;
-            this.servicioModelo.proveedor = row.proveedores;
-            //console.log(this.catProvLista);
-          });
-          this.llenarProvClavesNuevasList();
-        }
+  cargarEImprimirQr(tokenServicios: string): void {
+    this.windowServViewQRGenerado = false;
+    this._servicioServ.getQrServImagen(tokenServicios).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        this.qrUrl.set(url);
+        this.windowServViewQRGenerado = true;
       },
-      error => {
-        console.log(error);
-      }
-    )
-  }
-
-  verServicioVentasMostrador(token_cat_servicios:any){
-    this._servicioServ.InventariosCatalogosMostradorServicioPerfil(token_cat_servicios).subscribe(
-      response => {
-        if (response.status == 'success') {
-          //console.log(response.datosServicio);
-          this.datosDetalleServMostrador = response.datosServicio;
-          this.modelServ.concepto = response.datosServicio[0]['servicio'];
-          this.modelServ.fechaAlta = response.datosServicio[0]['fechaAlta'];
-          this.modelServ.precio_aplicable = response.datosServicio[0]['precioBase'];          
-          this.modelServ.unidad_medida_clave = response.datosServicio[0]['unidad_medida_clave'];
-          this.modelServ.moneda_codigo = response.datosServicio[0]['moneda_clave_code'];
-          this.modelServBack.moneda_codigo = response.datosServicio[0]['moneda_clave_code'];
-          this.modelServBack.concepto = response.datosServicio[0]['servicio'];
-          this.modelServBack.fechaAlta = response.datosServicio[0]['fechaAlta'];
-          this.modelServBack.precio_aplicable = response.datosServicio[0]['precioBase'];
-          this.modelServBack.unidad_medida_clave = response.datosServicio[0]['unidad_medida_clave'];
-
-          const persona = this.catalogoMonedasApi.find((p:any) => p.code === 'MXN');
-          this.data_moneda = persona.langEN;
-          this.data_moneda_back = persona.langEN;
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    )
+      error: (err) => console.error(err),
+    });
   }
 
   conceptoKeyup(event:any){
@@ -594,7 +680,7 @@ export class InventServiciosMainComponent implements OnInit {
                 showConfirmButton:false,
                 timer: 3000
               })
-              this.verServicioCompras(token_cat_servicios);
+              //this.verServicioCompras(token_cat_servicios);
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -682,9 +768,9 @@ export class InventServiciosMainComponent implements OnInit {
                 timer: 3000
               });
               this.listaGeneralServicios();
-              this.verServicioCompras(token_cat_servicios);
-              this.verServicioVentasAll(token_cat_servicios);
-              this.verServicioVentasMostrador(token_cat_servicios);
+              //this.verServicioCompras(token_cat_servicios);
+              //this.verServicioVentasAll(token_cat_servicios);
+              //this.verServicioVentasMostrador(token_cat_servicios);
             }
             if (response.status == 'error') {
               Swal.fire({

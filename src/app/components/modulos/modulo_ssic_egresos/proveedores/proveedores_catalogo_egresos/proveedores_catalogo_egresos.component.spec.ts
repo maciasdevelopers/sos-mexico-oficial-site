@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListaProvEgresosComponent } from './listaprovegresos.component';
+import { ListaProvEgresosComponent } from './proveedores_catalogo_egresos.component';
 
 describe('ListaProvEgresosComponent', () => {
   let component: ListaProvEgresosComponent;

@@ -153,6 +153,24 @@ export class ProveedoresService {
     return peticion$;
   }
 
+  getQrProvImagen(token_proveedor:any):Observable<Blob>{
+    let data = {"token_proveedor":token_proveedor};
+    console.log(data);
+    return this.httpClient.post(this.url+'egresos_catalogos_qr_proveedor',data, { responseType: 'blob' })// ingresos_catalogos_qr_cliente
+    .pipe(catchError(this.handlerError))
+  }
+  
+  verificarQrProv(
+    payload: string,
+    contexto: string = 'proveedor',
+    evento: string = 'consulta'
+  ): Observable<any> {
+    const data = { payload, contexto, evento };
+    return this.httpClient
+      .post(this.url + 'egresos_catalogos_verificar_qr_proveedor', data)
+      .pipe(catchError(this.handlerError));
+  }
+
   verDetalleProveedor(token_proveedor:any):Observable<any>{
     let data = {"token_proveedor":token_proveedor};
     //console.log(data);

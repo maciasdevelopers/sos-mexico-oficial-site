@@ -324,6 +324,24 @@ export class ServiciosService {
     .pipe(catchError(this.errorHandler));
   }
 
+  getQrServImagen(token_cat_servicios:any):Observable<Blob>{
+    let data = {"token_cat_servicios":token_cat_servicios};
+    console.log(data);
+    return this._httpClient.post(this.url+'inventarios_catalogos_qr_servicio',data, { responseType: 'blob' })// ingresos_catalogos_qr_cliente
+    .pipe(catchError(this.errorHandler))
+  }
+  
+  verificarQrServ(
+    payload: string,
+    contexto: string = 'servicio',
+    evento: string = 'consulta'
+  ): Observable<any> {
+    const data = { payload, contexto, evento };
+    return this._httpClient
+      .post(this.url + 'inventarios_catalogos_verificar_qr_servicio', data)
+      .pipe(catchError(this.errorHandler));
+  }
+
   viewServEgresosVigentes(tknServicio: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "servdata": tknServicio });

@@ -125,6 +125,9 @@ import { ProductoInfoGeneral } from './inventarios_catalogos/productos/producto-
 import { ProductoInfoAlmacen } from './inventarios_catalogos/productos/producto-info-almacen/producto-info-almacen';
 import { ProductoInfoMostradorGenerales } from './inventarios_catalogos/productos/producto-info-mostrador-generales/producto-info-mostrador-generales';
 import { ProductoInfoKardex } from './inventarios_catalogos/productos/producto-info-kardex/producto-info-kardex';
+import { InventServInfoVentas } from './inventarios_catalogos/servicios/invent-serv-info/invent-serv-info-ventas/invent-serv-info-ventas';
+import { InventServInfoMostradorVent } from './inventarios_catalogos/servicios/invent-serv-info/invent-serv-info-mostrador-vent/invent-serv-info-mostrador-vent';
+import { InventServInfoCompras } from './inventarios_catalogos/servicios/invent-serv-info/invent-serv-info-compras/invent-serv-info-compras';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -190,7 +193,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     ProductoInfoGeneral,
     ProductoInfoAlmacen,
     ProductoInfoMostradorGenerales,
-    ProductoInfoKardex
+    ProductoInfoKardex,
+    InventServInfoVentas,
+    InventServInfoMostradorVent,
+    InventServInfoCompras
   ],
   imports: [
     //BrowserModule,

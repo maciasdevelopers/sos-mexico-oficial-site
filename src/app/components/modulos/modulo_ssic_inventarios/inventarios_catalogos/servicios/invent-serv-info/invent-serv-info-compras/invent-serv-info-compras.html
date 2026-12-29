@@ -1,0 +1,249 @@
+<!--<div class="col-12" *ngFor="let srv of datosDetalleServCompras">
+  <div class="col-12 field_header">
+    <h6 class="title">folio</h6>
+    <h6 class="content">{{srv.folio_sistema}}</h6>
+  </div>
+  <form class="row formPerfilServCat" #formPerfilServCat="ngForm" autocomplete="off" [formGroup]="infoForm" name="formPerfilServCat" enctype="multipart/form-data" (ngSubmit)="servicioValidate && actualizaGeneralesServ(formPerfilServCat,srv.token_cat_servicios);">
+    <div class="col-12 row" style="padding: 0!important;">
+      <div class="col-12 input-group conceptoServ">
+        <label class="activeInput">Concepto / Descripci&oacute;n</label>
+        <input class="validate" name="servicio_regCat" type="text" [value]="srv.servicio" required
+          (keyup)="conceptoKeyup($event.target);">
+      </div>
+      <div class="col-12 col-sm-6 col-md-6 col-ld-6 col-xl-6 col-xxl-6 input-group">
+        <label class="activeInput">Clasificaci&oacute;n</label>
+        <select name="txtGeneroAltaServ" required class="browser-default"
+          (change)="selectGeneroServ($event.target);">
+          <option value="">{{'opt_select' | translate}}</option>
+          <option *ngFor="let clase of listaServClasificacion" [value]="clase.token_genero"
+            [attr.disabled]="servicioModelo.genero == clase.token_genero ? true : null"
+            [attr.selected]="servicioModelo.genero == clase.token_genero ? true : null">{{clase.concepto}}
+          </option>
+        </select>
+      </div>
+      <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+        <label class="activeInput">Vinculaci&oacute;n al cat&aacute;logo de unidades de medida</label>
+        <!-_-<datalist id="dtListUnidadMedidaSAT"><option *ngFor="let medU of catalogoUnidadesMedINVENT" [value]="medU.nombre">{{medU.simbolo+" ("+medU.categoria+")"}}</option></datalist>
+        <input class="validate" type="text" name="medida_servicio" list="dtListUnidadMedidaSAT" [value]="servicioModelo.unidad_medida_clave" (change)="keyupUnidadMedidaSalidaApiServ($event.target);">-_->
+        <p-select [options]="catalogoUnidadesMedINVENT" id="selectedInfoUnidadMedidaSAT"
+          formControlName="serv_medida_unidad" optionValue="nombre" optionLabel="nombre" [filter]="true"
+          filterBy="nombre,simbolo,categoria" [showClear]="true" [placeholder]="'opt_select' | translate"
+          class="w-full md:w-56" (onChange)="keyupUnidadMedidaSalidaApiServ($event.value);">
+          <ng-template #selectedItem let-selectedOption>
+            <div class="flex items-center gap-2">
+              <div>{{ selectedOption.nombre }}</div>
+            </div>
+          </ng-template>
+          <ng-template let-medU #item>
+            <div class="flex items-center gap-2">
+              <div>{{medU.nombre+" "+medU.simbolo+" ("+medU.categoria+")"}}</div>
+            </div>
+          </ng-template>
+        </p-select>
+      </div>
+      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-10 col-xxl-11 input-group">
+        <label for="" class="activeInput">C&oacute;digo de vinculaci&oacute;n al catalogo del SAT</label>
+        <input class="validate" type="text" name="Servicio_regCat" maxlength="8"
+          [value]="servicioModelo.clave_sat" (keypress)="keyPressNumerico($event)" required
+          (keyup)="keyupSat($event.target);">
+      </div>
+      <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-2 col-xxl-1"
+        style="padding-left: 0!important;display:flex;align-items: center;justify-content: end;height: 30px;">
+        <a class="btn btn_extend bg-blue-600" href="http://pys.sat.gob.mx/PyS/catPyS.aspx" target="_blank">
+          <i class="fa-solid fa-globe"></i> Sitio web del sat
+        </a>
+      </div>
+      <p-divider />
+      <h6 style="height: 30px;font-weight: bold;">Vinculaci&oacute;n a proveedores</h6>
+
+      <p-tabs value="0">
+        <p-tablist>
+          <p-tab value="0">Proveedores vinculados</p-tab>
+          <p-tab value="1">Proveedores para vincular</p-tab>
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <div class="col-12">
+              <p-table #srvProvVinc [value]="srv.proveedores" dataKey="id" [paginator]="true" [rows]="10"
+                [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="buscarSRVPrvVinc">
+                <ng-template #caption>
+                  <div class="flex">
+                    <p-iconfield iconPosition="left" class="ml-auto">
+                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                      <input pInputText type="text"
+                        (input)="srvProvVinc.filterGlobal($event.target.value, 'contains')"
+                        placeholder="{{'bus_car' | translate}}" />
+                    </p-iconfield>
+                  </div>
+                </ng-template>
+                <ng-template #header>
+                  <tr>
+                    <th pSortableColumn="folio">Folio&nbsp;<p-sortIcon field="folio" /></th>
+                    <th pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
+                    <th pSortableColumn="nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="nombre" /></th>
+                    <th pSortableColumn="tiene_clave">cuenta con clave alterna&nbsp;<p-sortIcon
+                        field="tiene_clave" /></th>
+                    <th pSortableColumn="asigned_clave">clave alterna (asignada por el
+                      proveedor)&nbsp;<p-sortIcon field="asigned_clave" /></th>
+                    <th class="ultimo"><i class="fa-solid fa-eraser"></i></th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-prv>
+                  <tr>
+                    <td>{{prv.folio}}</td>
+                    <td>{{prv.rfc_prov}}</td>
+                    <td class="name">{{prv.nombre}}</td>
+                    <td>
+                      <div class="form-check form-switch form-check-reverse switch_primario"
+                        style="justify-content: center;flex-direction: column;">
+                        <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                        <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
+                          type="checkbox" [checked]="prv.tiene_clave == 'true'"
+                          [ngClass]="prv.eliminacion_proceso ? 'disabled' : ''"
+                          [attr.disabled]="prv.eliminacion_proceso ? true : null"
+                          [attr.aria-disabled]="prv.eliminacion_proceso ? true : null"
+                          (click)="!prv.eliminacion_proceso && habilitarClave_vinc($event.target,prv.token_serv_claves);"
+                          style="width: 80%!important;">
+                        <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' |
+                          translate}}</label>
+                      </div>
+                    </td>
+                    <td>
+                      <p
+                        *ngIf="prv.encendido == false || (prv.encendido == true && prv.tiene_clave == '') || (prv.encendido == true && prv.tiene_clave != '' && prv.tiene_clave == 'false')">
+                        ---</p>
+                      <input class="claveServProvAlta txtClave validate" type="text"
+                        [ngClass]="prv.eliminacion_proceso ? 'disabled' : ''"
+                        [attr.disabled]="prv.eliminacion_proceso ? true : null"
+                        [attr.aria.disabled]="prv.eliminacion_proceso ? true : null"
+                        *ngIf="prv.encendido == true && prv.tiene_clave != '' && prv.tiene_clave == 'true'"
+                        [value]="prv.asigned_clave"
+                        (keyup)="ediClav_asigVinc($event.target,prv.token_serv_claves);"
+                        (keypress)="keypressProvServClave($event);">
+                    </td>
+                    <td>
+                      <div class="form-check form-switch form-check-reverse switch_primario switch_delete"
+                        style="justify-content: center;flex-direction: column;">
+                        <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
+                          type="checkbox" [checked]="prv.eliminacion_proceso == true"
+                          (click)="actionBotonVinc($event.target,prv.token_serv_claves);"
+                          style="width: 80%!important;">
+                      </div>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="6" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </p-tabpanel>
+          <p-tabpanel value="1">
+            <div class="col-12">
+              <div class="buscador row" style="margin-top: 10px!important">
+                <div class="content content_light">
+                  <div class="col-12 col-sm-6 col-md-3 col-lg-2 btn-group lista_botones">
+                    <a class="btn btn_extend bg-indigo-600" (click)="llenarProvClavesNuevasList();">
+                      <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' |
+                      translate}}
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <p-table #servProvNewClav [value]="catProvNewClaves" [globalFilterFields]="buscarSRVPrvList"
+                dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                <ng-template #caption>
+                  <div class="flex">
+                    <p-iconfield iconPosition="left" class="ml-auto">
+                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                      <input pInputText type="text"
+                        (input)="servProvNewClav.filterGlobal($event.target.value, 'contains')"
+                        placeholder="{{'bus_car' | translate}}" />
+                    </p-iconfield>
+                  </div>
+                </ng-template>
+                <ng-template #header>
+                  <tr>
+                    <th pSortableColumn="folio">Folio&nbsp;<p-sortIcon field="folio" /></th>
+                    <th pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
+                    <th pSortableColumn="nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="nombre" /></th>
+                    <th class="">activar vinculaci&oacute;n a proveedor</th>
+                    <th>cuenta con clave alterna</th>
+                    <th>clave alterna (asignada por el proveedor)</th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-prv_row>
+                  <tr>
+                    <td>{{prv_row.folio}}</td>
+                    <td>{{prv_row.rfc_prov}}</td>
+                    <td class="name">{{prv_row.nombre}}</td>
+                    <td class="ultimo">
+                      <div class="form-check form-switch form-check-reverse switch_primario"
+                        style="justify-content: center;flex-direction: column;">
+                        <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                        <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
+                          type="checkbox" [checked]="prv_row.encendido == true"
+                          (click)="apagar_encender($event.target,prv_row.token_cat_proveedores);"
+                          style="width: 80%!important;">
+                        <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' |
+                          translate}}</label>
+                      </div>
+                    </td>
+                    <td>
+                      <div *ngIf="prv_row.encendido == true"
+                        class="form-check form-switch form-check-reverse switch_primario"
+                        style="justify-content: center;flex-direction: column;">
+                        <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                        <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
+                          type="checkbox" [checked]="prv_row.tiene_clave == 'true'"
+                          (click)="decideHabilitaClave($event.target,prv_row.token_cat_proveedores);"
+                          style="width: 80%!important;">
+                        <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' |
+                          translate}}</label>
+                      </div>
+                      <p *ngIf="prv_row.encendido == false">---</p>
+                    </td>
+                    <td>
+                      <input class="claveServProvAlta txtClave validate" type="text"
+                        *ngIf="prv_row.encendido == true && prv_row.tiene_clave != '' && prv_row.tiene_clave == 'true'"
+                        (keyup)="keyupProvServClave($event.target,prv_row.token_cat_proveedores);"
+                        (keypress)="keypressProvServClave($event);">
+                      <p
+                        *ngIf="prv_row.encendido == false || (prv_row.encendido == true && prv_row.tiene_clave == '') || (prv_row.encendido == true && prv_row.tiene_clave != '' && prv_row.tiene_clave == 'false')">
+                        ---</p>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="6" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+
+      <div class="col-12" style="display: flex;justify-content: end;">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!servicioValidate ? 'disabled' : ''"
+          [attr.disabled]="!servicioValidate ? true :null"
+          [attr.aria-disabled]="!servicioValidate ? true : null" type="submit" name="btnCompraDetalleC">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>-->

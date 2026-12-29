@@ -9,7 +9,9 @@
 
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600 disabled" disabled aria-disabled="true" (click)="buscarScannRfcCliente();">buscar por codigo QR</a>
+              <a class="btn btn_extend bg-indigo-600" href="javascript:void(0)" (click)="verModalEscaneoQR();">
+                <i class="fa-solid fa-qrcode"></i>&nbsp;buscar por c&oacute;digo QR
+              </a>
               <a class="btn btn_extend bg-indigo-600" (click)="listaGeneralClientes();listaMXClientes();listaEXTClientes();listaClientesEliminados();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
@@ -73,6 +75,7 @@
                   <ng-template #header>
                     <tr>
                       <th class="ultimo"></th>
+                      <th class="ultimo"></th>
                       <th pResizableColumn pSortableColumn="folio_client">Folio&nbsp;<p-sortIcon field="folio_client" /></th>
                       <th pResizableColumn pSortableColumn="nombre">{{'client' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
                       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
@@ -91,6 +94,11 @@
                       <td class="ultimo">
                         <a class="btn bg-blue-600" (click)="functViewClienteData(clientGen);">
                           <i class="fa-solid fa-info"></i>
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" (click)="cargarEImprimirQr(clientGen.token_cat_clientes);">
+                          <i class="fa-solid fa-qrcode"></i>
                         </a>
                       </td>
                       <td>{{clientGen.folio_client}}</td>
@@ -355,6 +363,65 @@
             </p-tabpanels>
           </p-tabs>
           
+          <p-dialog
+            header="Escaneo de QR para clientes"
+            class="window_qr_data"
+            [(visible)]="windowQRScanToViewCliente"
+            [modal]="true"
+            [style]="{ width: '50rem' }"
+            [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+            [maximizable]="false"
+            (onShow)="onAbrirModalQrCliente()"
+            (onHide)="onCerrarModalQrCliente()"
+          >
+            <div class="qr-scanner-panel">
+              <div class="qr-actions">
+                <a
+                  *ngIf="qrScanner"
+                  href="javascript:void(0)"
+                  class="btn btn_extend btn-outline-secondary"
+                  (click)="limpiarScanner()"
+                >
+                  Cerrar cámara
+                </a>
+              </div>
+
+              <!-- Contenedor obligatorio para Html5QrcodeScanner -->
+              <div
+                id="viewScannerQrRfcClient"
+                class="qr-scanner-box"
+                [class.d-none]="windowInfoCliente"
+              ></div>
+          
+              <div *ngIf="procesandoQrCliente" class="qr-status">
+                Validando firma del QR y consultando cliente...
+              </div>
+          
+              <div *ngIf="windowInfoCliente && validateQRcodeCliente" class="qr-cliente-card">
+                <div class="qr-cliente-header">
+                  <strong>Cliente validado</strong>
+                  <span class="badge">{{ tokenInfoCliente }}</span>
+                </div>
+          
+                <div class="qr-actions">
+                  <a
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-primary"
+                    (click)="reintentarEscaneoCliente()"
+                  >
+                    Escanear otro QR
+                  </a>
+                </div>
+              </div>
+            </div>
+          </p-dialog>
+          
+          <p-dialog header="Informaci&oacute;n del cliente" class="window_qr_data" [(visible)]="windowClienteViewQRGenerado" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+            @if (windowClienteViewQRGenerado) {
+              <img [src]="qrUrl()" alt="QR del cliente" />
+            }
+          </p-dialog>
+
           <p-dialog header="Informaci&oacute;n del cliente" [(visible)]="windowInfoCliente" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
             @if (windowInfoCliente) {
               <ingresos_cliente_info [desglose_info_cliente]="tokenInfoCliente"></ingresos_cliente_info>

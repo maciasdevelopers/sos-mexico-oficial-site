@@ -9,7 +9,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 import { App } from "../../../app";
 //catalogos
 //proveedores
-import { ListaProvEgresosComponent } from "./proveedores/lista/listaprovegresos.component";
+import { ListaProvEgresosComponent } from "./proveedores/proveedores_catalogo_egresos/proveedores_catalogo_egresos.component";
 //Impuestos aplicables a las compras
 //Encargos o comisiones
 //import { TercComisionesListasComponent } from "./seccion_empleados/terc_comi_listas/terc_comi_listas.component";

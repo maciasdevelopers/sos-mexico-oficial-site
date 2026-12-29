@@ -22,7 +22,7 @@ import { App } from '../../../app';
 //import { ErrorComponent } from '../error/error.component';
 import { DashboardModule } from '../dashboard.module';
 
-import { ListaProvEgresosComponent } from './proveedores/lista/listaprovegresos.component';
+import { ListaProvEgresosComponent } from './proveedores/proveedores_catalogo_egresos/proveedores_catalogo_egresos.component';
 import { ValidacionProvEgresosComponent } from "./proveedores/validacion/validacionprovegresos.component";
 import { AltaProvEgresosMAINComponent } from './proveedores/alta_for_egresos/alta_for_egresos_main/alta_for_egresos_main.component';
 import { AltaProvEgresosNacionalComponent } from './proveedores/alta_for_egresos/alta_proveedor_mx/alta_proveedor_mx.component';

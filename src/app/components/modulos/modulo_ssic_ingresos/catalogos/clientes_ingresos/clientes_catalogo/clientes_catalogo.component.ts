@@ -1,4 +1,4 @@
-import { Component,OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component,OnInit, OnDestroy, ChangeDetectorRef, signal } from '@angular/core';
 import { ClientesService } from '../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
 import Swal from 'sweetalert2';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
@@ -39,7 +39,6 @@ import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-ex
 })
 
 export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
-  public validateQRcodeCliente:boolean = false;
   list_clientes_general:any = [];
   indicador_clientes_general:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoClientesGeneral: Date[] | undefined;
@@ -51,9 +50,19 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
   list_clientes_ext:any = [];
   indicador_clientes_ext:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoClientesEXT: Date[] | undefined;
+  
+  // Estado de modales QR y detalle de cliente
+  windowQRScanToViewCliente = false;
+  windowClienteViewQRGenerado = false;
+  windowInfoCliente = false;
+  validateQRcodeCliente = false;
+  procesandoQrCliente = false;
+  tokenInfoCliente: string = "";
 
-  public windowInfoCliente:boolean = false;
-  public tokenInfoCliente:string = "";
+  readonly qrUrl = signal<string | null>(null);
+  qrScanner?: Html5QrcodeScanner;
+
+  private abrirModalTimer?: ReturnType<typeof setTimeout>;
 
   public view_bool_deleted_catalogos:boolean = false;
   catClientEliminados:any = [];
@@ -74,6 +83,119 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     this.verMXClientes('hoy');
     this.verEXTClientes('hoy');
     this.listaClientesEliminados();
+  }
+
+  verModalEscaneoQR(): void {
+    this.resetEstadoQrCliente();
+    this.windowQRScanToViewCliente = true;
+  }
+  
+  onAbrirModalQrCliente(): void {
+    this.cancelarTimerApertura();
+    this.resetEstadoQrCliente();
+
+    this.abrirModalTimer = setTimeout(() => {
+      this.buscarScannRfcCliente();
+    }, 0);
+  }
+
+  onCerrarModalQrCliente(): void {
+    this.cancelarTimerApertura();
+    this.limpiarScanner();
+    this.procesandoQrCliente = false;
+  }
+
+  buscarScannRfcCliente(){
+    this.limpiarScanner();
+    this.procesandoQrCliente = false;
+
+    const config: any = {
+      fps: 10,
+      qrbox: { width: 250, height: 250 },
+      rememberLastUsedCamera: true,
+    };
+
+    this.qrScanner = new Html5QrcodeScanner('viewScannerQrRfcClient', config, false);
+
+    this.qrScanner.render(
+      (decodedText: string, decodedResult: any) =>
+        this.scanYesRfcCliente(decodedText, decodedResult),
+      (errorMessage: string) => this.onScanErrorRfcCliente(errorMessage)
+    );
+  }
+  
+  limpiarScanner(): void {
+    if (this.qrScanner) {
+      this.qrScanner.clear().catch(() => {});
+      this.qrScanner = undefined;
+    }
+  }
+
+  scanYesRfcCliente(decodedText:any, decodedResult:any) {
+    const payload = String(decodedText ?? '').trim();
+    if (!payload || this.procesandoQrCliente) {
+      return;
+    }
+
+    this.procesandoQrCliente = true;
+    this.limpiarScanner();
+    
+    this._clientServ.verificarQrCliente(payload).subscribe({
+      next: (res: any) => {
+        const tokenCliente = res?.data?.token_cat_clientes;
+        if (res?.status === 'success' && tokenCliente) {
+          this.validateQRcodeCliente = true;
+          this.tokenInfoCliente = tokenCliente;
+          this.procesandoQrCliente = false;
+          this.windowQRScanToViewCliente = false;
+          this.windowInfoCliente = true;
+        } else {
+          this.resetEstadoQrCliente();
+          this.notificarErrorQr('No se pudo validar el código QR del cliente.');
+        }
+      },
+      error: (err: any) => {
+        this.resetEstadoQrCliente();
+        const msg =
+          err?.error?.message ||
+          'El código QR no es válido, fue alterado o el cliente no está autorizado.';
+        this.notificarErrorQr(msg);
+      },
+    });
+  }
+
+  onScanErrorRfcCliente(errorMessage:any) {
+    console.log(`Code scan error = ${errorMessage}`);
+  }
+
+  reintentarEscaneoCliente(): void {
+    this.windowInfoCliente = false;
+    this.resetEstadoQrCliente();
+    this.windowQRScanToViewCliente = true;
+    this.onAbrirModalQrCliente();
+  }
+
+  private resetEstadoQrCliente(): void {
+    this.validateQRcodeCliente = false;
+    this.windowInfoCliente = false;
+    this.tokenInfoCliente = "";
+    this.procesandoQrCliente = false;
+  }
+
+  private cancelarTimerApertura(): void {
+    if (this.abrirModalTimer) {
+      clearTimeout(this.abrirModalTimer);
+      this.abrirModalTimer = undefined;
+    }
+  }
+
+  private notificarErrorQr(mensaje: string): void {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Validación QR',
+      text: mensaje,
+      confirmButtonText: 'Aceptar',
+    });
   }
 
   listaGeneralClientes(){
@@ -244,39 +366,24 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     console.error('Error al cargar la lista de clientes:', error);
     this.list_clientes_ext = [];
   }
-
-  buscarScannRfcCliente(){
-    var cameraId:any = '';
-    Html5Qrcode.getCameras().then(devices => {
-      if (devices && devices.length) {
-        cameraId = devices[0].id;
-        //console.log(cameraId);
-      }
-    }).catch(err => {
-      // handle err
+  
+  cargarEImprimirQr(tokenCliente: string): void {
+    this.windowClienteViewQRGenerado = false;
+    this._clientServ.getQrClienteImagen(tokenCliente).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        this.qrUrl.set(url);
+        this.windowClienteViewQRGenerado = true;
+      },
+      error: (err) => console.error(err),
     });
-    let config:any = {fps:10,qrbox: { width: 250, height: 250 }};
-    let codeQrstfiscal:any = new Html5QrcodeScanner("viewScannerQrRfcProv",config,false);
-    codeQrstfiscal.render(this.scanYesRfcCliente,this.onScanErrorRfcCliente);
-  }
-
-  scanYesRfcCliente(decodedText:any, decodedResult:any) {
-    //let funciones:any = this;
-    //console.log(`Scan result: ${decodedText}`, decodedResult);
-    this.validateQRcodeCliente = true;
-    this.windowInfoCliente = true;
-    this.tokenInfoCliente = decodedText;
-  }
-
-  onScanErrorRfcCliente(errorMessage:any) {
-    console.log(`Code scan error = ${errorMessage}`);
   }
 
   functViewClienteData(clienteData:any){
     this.windowInfoCliente = true;
     this.tokenInfoCliente = clienteData.token_cat_clientes;
   }
-
+  
   solicitarValidacionCliente(clienteData:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
