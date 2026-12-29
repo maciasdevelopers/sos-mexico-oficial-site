@@ -15,15 +15,8 @@
               <a class="btn btn_extend bg-indigo-600" (click)="listaGeneralClientes();listaMXClientes();listaEXTClientes();listaClientesEliminados();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="listaClientesEliminados();"><i class="fa-solid fa-trash"></i>&nbsp;Clientes eliminados</a>
+              <a class="btn btn_extend bg-indigo-600" (click)="verClientesEliminados();"><i class="fa-solid fa-trash"></i>&nbsp;Clientes eliminados</a>
               <a class="btn btn_extend bg-indigo-600" (click)="verBitacoraCliente();"><i class="fa-solid fa-timeline"></i>&nbsp;bitacora de actividad</a>
-              <a class="btn btn_extend bg-green-600 descarga_lista_excel"
-                [ngClass]="list_clientes_general.length == 0 ? 'disabled' : ''"
-                [attr.disabled]="list_clientes_general.length == 0 ? true : null"
-                [attr.aria-disabled]="list_clientes_general.length == 0 ? true : null"
-                 (click)="list_clientes_general.length > 0 && descarga_excel_clientes_general();">
-                <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
-              </a>
             </div>
           </div>
 
@@ -38,7 +31,7 @@
               <p-tabpanel value="0">
                 <p-table #prvGralList [value]="list_clientes_general" showGridlines [resizableColumns]="true"
                   columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','autorizado','auth_fecha']">
+                  [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                       <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('hoy');">
@@ -65,6 +58,13 @@
                       </div>
                       <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('all_partidas');">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+                        [ngClass]="list_clientes_general.length == 0 ? 'disabled' : ''"
+                        [attr.disabled]="list_clientes_general.length == 0 ? true : null"
+                        [attr.aria-disabled]="list_clientes_general.length == 0 ? true : null"
+                         (click)="list_clientes_general.length > 0 && descarga_excel_clientes_general();">
+                        <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -137,7 +137,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="12" class="text-center py-4">
+                      <td colspan="13" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}
@@ -151,7 +151,7 @@
                 <p-table #mxListProvs [value]="list_clientes_mx" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','rfc_generico','rfc_client','cuenta_contable','autorizado','auth_fecha']">
+                  [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','rfc_generico','rfc_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                       <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('hoy');">
@@ -178,6 +178,13 @@
                       </div>
                       <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('all_partidas');">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+                        [ngClass]="list_clientes_mx.length == 0 ? 'disabled' : ''"
+                        [attr.disabled]="list_clientes_mx.length == 0 ? true : null"
+                        [attr.aria-disabled]="list_clientes_mx.length == 0 ? true : null"
+                         (click)="list_clientes_mx.length > 0 && descarga_excel_clientes_mx();">
+                        <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -254,7 +261,7 @@
                 <p-table #extListProvs [value]="list_clientes_ext" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','autorizado','auth_fecha']">
+                  [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                       <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('hoy');">
@@ -281,6 +288,13 @@
                       </div>
                       <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('all_partidas');">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>                      
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+                        [ngClass]="list_clientes_ext.length == 0 ? 'disabled' : ''"
+                        [attr.disabled]="list_clientes_ext.length == 0 ? true : null"
+                        [attr.aria-disabled]="list_clientes_ext.length == 0 ? true : null"
+                         (click)="list_clientes_ext.length > 0 && descarga_excel_clientes_ext();">
+                        <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -362,122 +376,115 @@
               </p-tabpanel>
             </p-tabpanels>
           </p-tabs>
-          
-          <p-dialog
-            header="Escaneo de QR para clientes"
-            class="window_qr_data"
-            [(visible)]="windowQRScanToViewCliente"
-            [modal]="true"
-            [style]="{ width: '50rem' }"
-            [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
-            [maximizable]="false"
-            (onShow)="onAbrirModalQrCliente()"
-            (onHide)="onCerrarModalQrCliente()"
-          >
-            <div class="qr-scanner-panel">
-              <div class="qr-actions">
-                <a
-                  *ngIf="qrScanner"
-                  href="javascript:void(0)"
-                  class="btn btn_extend btn-outline-secondary"
-                  (click)="limpiarScanner()"
-                >
-                  Cerrar cámara
-                </a>
-              </div>
-
-              <!-- Contenedor obligatorio para Html5QrcodeScanner -->
-              <div
-                id="viewScannerQrRfcClient"
-                class="qr-scanner-box"
-                [class.d-none]="windowInfoCliente"
-              ></div>
-          
-              <div *ngIf="procesandoQrCliente" class="qr-status">
-                Validando firma del QR y consultando cliente...
-              </div>
-          
-              <div *ngIf="windowInfoCliente && validateQRcodeCliente" class="qr-cliente-card">
-                <div class="qr-cliente-header">
-                  <strong>Cliente validado</strong>
-                  <span class="badge">{{ tokenInfoCliente }}</span>
-                </div>
-          
-                <div class="qr-actions">
-                  <a
-                    href="javascript:void(0)"
-                    class="btn btn-sm btn-primary"
-                    (click)="reintentarEscaneoCliente()"
-                  >
-                    Escanear otro QR
-                  </a>
-                </div>
-              </div>
-            </div>
-          </p-dialog>
-          
-          <p-dialog header="Informaci&oacute;n del cliente" class="window_qr_data" [(visible)]="windowClienteViewQRGenerado" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
-            @if (windowClienteViewQRGenerado) {
-              <img [src]="qrUrl()" alt="QR del cliente" />
-            }
-          </p-dialog>
-
-          <p-dialog header="Informaci&oacute;n del cliente" [(visible)]="windowInfoCliente" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-            @if (windowInfoCliente) {
-              <ingresos_cliente_info [desglose_info_cliente]="tokenInfoCliente"></ingresos_cliente_info>
-            }
-          </p-dialog>
-                                    
-          <div class="modal fade bd-example-modal-lg" id="modalClientesEliminados" tabindex="-1" role="dialog" aria-labelledby="modalClientesEliminadosEQLabel" aria-hidden="true">
-            <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="modalClientesEliminadosEQLabel">Clientes eliminados</h1>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
-                </div>
-          
-                <div class="modal-body">
-                  <div class="col-12 row" *ngIf="view_bool_deleted_catalogos == true">
-                    <table id="table_ing_client_deleted" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
-                      <thead>
-                        <tr>
-                          <th>Folio</th>
-                          <th>pais</th>
-                          <th>rfc / idTax</th>
-                          <th>Cliente</th>
-                          <th class="ultimo"></th>
-                          <th class="ultimo"></th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr *ngFor="let delClient of catClientEliminados">
-                          <td>{{delClient.folio_client}}</td>
-                          <td>{{delClient.pais}}</td>
-                          <td>{{delClient.rfc}}</td>
-                          <td>{{delClient.nombre}}</td>
-                          <td class="ultimo">
-                            <a class="btn btn_extend text-bg-success rounded-3" (click)="restauraCliente(delClient.token_cat_clientes);">
-                              <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
-                            </a>
-                          </td>
-                          <td class="ultimo">
-                            <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPermCliente(delClient.token_cat_clientes);">
-                              <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                            </a>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-                <div class="modal-footer"></div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </main>
     <app-footer-inside></app-footer-inside>
   </div>
 </div>
+
+<p-dialog header="Escaneo de QR para clientes" class="window_qr_data" [(visible)]="windowQRScanToViewCliente" [modal]="true" [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false" (onShow)="onAbrirModalQrCliente()" (onHide)="onCerrarModalQrCliente()">
+  <div class="qr-scanner-panel">
+    <div class="qr-actions">
+      <a *ngIf="qrScanner" href="javascript:void(0)" class="btn btn_extend btn-outline-secondary" (click)="limpiarScanner()">
+        Cerrar cámara
+      </a>
+    </div>
+
+    <!-- Contenedor obligatorio para Html5QrcodeScanner -->
+    <div id="viewScannerQrRfcClient" class="qr-scanner-box" [class.d-none]="windowInfoCliente"></div>
+
+    <div *ngIf="procesandoQrCliente" class="qr-status">
+      Validando firma del QR y consultando cliente...
+    </div>
+
+    <div *ngIf="windowInfoCliente && validateQRcodeCliente" class="qr-cliente-card">
+      <div class="qr-cliente-header">
+        <strong>Cliente validado</strong>
+        <span class="badge">{{ tokenInfoCliente }}</span>
+      </div>
+
+      <div class="qr-actions">
+        <a href="javascript:void(0)" class="btn btn-sm btn-primary" (click)="reintentarEscaneoCliente()">
+          Escanear otro QR
+        </a>
+      </div>
+    </div>
+  </div>
+</p-dialog>
+
+<p-dialog header="Informaci&oacute;n del cliente" class="window_qr_data" [(visible)]="windowClienteViewQRGenerado" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+  @if (windowClienteViewQRGenerado) {
+    <img [src]="qrUrl()" alt="QR del cliente" />
+  }
+</p-dialog>
+
+<p-dialog header="Informaci&oacute;n del cliente" [(visible)]="windowInfoCliente" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (windowInfoCliente) {
+    <ingresos_cliente_info [desglose_info_cliente]="tokenInfoCliente"></ingresos_cliente_info>
+  }
+</p-dialog>
+                          
+<p-dialog header="Clientes eliminados" [(visible)]="view_bool_deleted_catalogos" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <p-table #prvDeletedList [value]="catClientEliminados" showGridlines [resizableColumns]="true"
+    columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+    [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']">
+    <ng-template #caption>
+      <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="prvDeletedList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th pResizableColumn pSortableColumn="folio_client">Folio&nbsp;<p-sortIcon field="folio_client" /></th>
+        <th pResizableColumn pSortableColumn="nombre">{{'client' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
+        <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
+        <th pResizableColumn pSortableColumn="pais">Pais&nbsp;<p-sortIcon field="pais" /></th>
+        <th pResizableColumn pSortableColumn="rfc_generico">Rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
+        <th pResizableColumn pSortableColumn="rfc_client">Rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
+        <th pResizableColumn pSortableColumn="tax_id_client">IdTax&nbsp;<p-sortIcon field="tax_id_client" /></th>
+        <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+        <th pResizableColumn pSortableColumn="cuenta_contable_anticipos">Cuenta contable de anticipos &nbsp;<p-sortIcon field="cuenta_contable_anticipos" /></th>
+        <th class="ultimo"></th>
+        <th class="ultimo"></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-delClient>
+      <tr>
+        <td>{{delClient.folio_client}}</td>
+        <td class="name">{{delClient.nombre}}</td>
+        <td class="name">{{delClient.nombre_comercial}}</td>
+        <td>{{delClient.pais}}</td>
+        <td>{{delClient.rfc_generico}}</td>
+        <td>{{delClient.rfc_client}}</td>
+        <td>{{delClient.tax_id_client}}</td>
+        <td>{{delClient.cuenta_contable}}</td>
+        <td>{{delClient.cuenta_contable_anticipos}}</td>
+        <td class="ultimo">
+          <a class="btn btn_extend text-bg-success rounded-3" (click)="restauraCliente(delClient.token_cat_clientes);">
+            <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
+          </a>
+        </td>
+        <td class="ultimo">
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPermCliente(delClient.token_cat_clientes);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="17" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>

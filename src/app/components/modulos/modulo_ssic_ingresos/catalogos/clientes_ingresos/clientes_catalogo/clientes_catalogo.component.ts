@@ -234,25 +234,38 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     }
 
     this._clientServ.catalogoClientesGeneral(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
-      next: (response) => this.procesarRespuestaGralClient(response),
-      error: (err) => this.manejarErrorGralClient(err)
+      next: (response) => {
+        if (response.status === 'success') {
+          response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+          this.list_clientes_general = response.clientes;
+          this.cd.detectChanges();
+        } else {
+          this.list_clientes_general = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista de clientes:', err);
+        this.list_clientes_general = [];
+      }
     });
   }
 
-  private procesarRespuestaGralClient(response: any) {
-    if (response.status === 'success') {
-      response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
-      this.list_clientes_general = response.clientes;
-      //console.log(this.list_clientes_general)
-      this.cd.detectChanges();
-    } else {
-      this.list_clientes_general = [];
-    }
-  }
-
-  private manejarErrorGralClient(error: any) {
-    console.error('Error al cargar la lista de clientes:', error);
-    this.list_clientes_general = [];
+  descarga_excel_clientes_general() {
+    const columnas: ExcelColumnas[] = [
+      { label: "Folio", field: "folio_client", align: "center" },
+      { label: this.translate.instant("client"), field: "nombre", align: "left" },
+      { label: this.translate.instant("comercial_name"), field: "nombre_comercial", align: "left" },
+      { label: "Pais", field: "pais", align: "center" },
+      { label: "Rfc generico", field: "rfc_generico", align: "center" },
+      { label: "Rfc", field: "rfc_client", align: "center" },
+      { label: "IdTax", field: "tax_id_client", align: "center" },
+      { label: "Cuenta contable", field: "cuenta_contable", align: "center" },
+      { label: "Cuenta contable de anticipos", field: "cuenta_contable_anticipos", align: "center" },
+      { label: this.translate.instant("yes_auth"), field: "autorizado_translate", align: "center", translate: true },
+      { label: "Fecha de autorización", field: "auth_fecha", align: "center" }
+    ];
+    // TODO: Implementar servicio de descarga de Excel para clientes
+    this.servXlsx.descarga_xlsx_documento(this.list_clientes_general, columnas, 'clientes', 'Catálogo de clientes.xlsx');
   }
 
   listaMXClientes(){
@@ -291,24 +304,36 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     }
 
     this._clientServ.catalogoClientesMX(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
-      next: (response) => this.procesarRespuestaMXClientList(response),
-      error: (err) => this.manejarErrorMXClientList(err)
+      next: (response) => {
+        if (response.status === 'success') {
+          response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+          this.list_clientes_mx = response.clientes;
+          this.cd.detectChanges();
+        } else {
+          this.list_clientes_mx = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista de clientes:', err);
+        this.list_clientes_mx = [];
+      }
     });
   }
 
-  private procesarRespuestaMXClientList(response: any) {
-    if (response.status === 'success') {
-      response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
-      this.list_clientes_mx = response.clientes;
-      this.cd.detectChanges();
-    } else {
-      this.list_clientes_mx = [];
-    }
-  }
-
-  private manejarErrorMXClientList(error: any) {
-    console.error('Error al cargar la lista de clientes:', error);
-    this.list_clientes_mx = [];
+  descarga_excel_clientes_mx() {
+    const columnas: ExcelColumnas[] = [
+      { label: "Folio", field: "folio_client", align: "center" },
+      { label: this.translate.instant("client"), field: "nombre", align: "left" },
+      { label: this.translate.instant("comercial_name"), field: "nombre_comercial", align: "left" },
+      { label: "Rfc generico", field: "rfc_generico", align: "center" },
+      { label: "Rfc", field: "rfc_client", align: "center" },
+      { label: "Cuenta contable", field: "cuenta_contable", align: "center" },
+      { label: "Cuenta contable de anticipos", field: "cuenta_contable_anticipos", align: "center" },
+      { label: this.translate.instant("yes_auth"), field: "autorizado_translate", align: "center", translate: true },
+      { label: "Fecha de autorización", field: "auth_fecha", align: "center" }
+    ];
+    // TODO: Implementar servicio de descarga de Excel para clientes
+    this.servXlsx.descarga_xlsx_documento(this.list_clientes_mx, columnas, 'clientes', 'Catálogo de clientes.xlsx');
   }
 
   listaEXTClientes(){
@@ -347,24 +372,38 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     }
 
     this._clientServ.catalogoClientesExtranjeros(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
-      next: (response) => this.procesarRespuestaEXTClientList(response),
-      error: (err) => this.manejarErrorEXTClientList(err)
+      next: (response) => {
+        if (response.status === 'success') {
+          response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+          this.list_clientes_ext = response.clientes;
+          this.cd.detectChanges();
+        } else {
+          this.list_clientes_ext = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista de clientes:', err);
+        this.list_clientes_ext = [];
+      }
     });
   }
 
-  private procesarRespuestaEXTClientList(response: any) {
-    if (response.status === 'success') {
-      response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
-      this.list_clientes_ext = response.clientes;
-      this.cd.detectChanges();
-    } else {
-      this.list_clientes_ext = [];
-    }
-  }
-
-  private manejarErrorEXTClientList(error: any) {
-    console.error('Error al cargar la lista de clientes:', error);
-    this.list_clientes_ext = [];
+  descarga_excel_clientes_ext() {
+    const columnas: ExcelColumnas[] = [
+      { label: "Folio", field: "folio_client", align: "center" },
+      { label: this.translate.instant("client"), field: "nombre", align: "left" },
+      { label: this.translate.instant("comercial_name"), field: "nombre_comercial", align: "left" },
+      { label: "Pais", field: "pais", align: "center" },
+      { label: "Rfc generico", field: "rfc_generico", align: "center" },
+      { label: "Rfc", field: "rfc_client", align: "center" },
+      { label: "IdTax", field: "tax_id_client", align: "center" },
+      { label: "Cuenta contable", field: "cuenta_contable", align: "center" },
+      { label: "Cuenta contable de anticipos", field: "cuenta_contable_anticipos", align: "center" },
+      { label: this.translate.instant("yes_auth"), field: "autorizado_translate", align: "center", translate: true },
+      { label: "Fecha de autorización", field: "auth_fecha", align: "center" }
+    ];
+    // TODO: Implementar servicio de descarga de Excel para clientes
+    this.servXlsx.descarga_xlsx_documento(this.list_clientes_ext, columnas, 'clientes', 'Catálogo de clientes.xlsx');
   }
   
   cargarEImprimirQr(tokenCliente: string): void {
@@ -454,6 +493,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
               this.listaGeneralClientes();
               this.listaMXClientes();
               this.listaEXTClientes();
+              this.cd.detectChanges();
             }
             if (response.status == "error") {
               Swal.fire({
@@ -473,15 +513,18 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     })
   }
 
+  verClientesEliminados(){
+    this.view_bool_deleted_catalogos = true;
+    if(this.catClientEliminados.length === 0) this.listaClientesEliminados();
+  }
+
   listaClientesEliminados(){
-    this.view_bool_deleted_catalogos = false;
     this._clientServ.catalogoEliminadosClientes().subscribe(
       response => {
         //console.log(response.status);
         if (response.status == 'success') {
-          this.view_bool_deleted_catalogos = true;
           this.catClientEliminados = response.clientes;
-          //console.log(response.clientes);
+          this.cd.detectChanges();
         }
       },
       error => {
@@ -517,6 +560,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
               },1000);
               this.listaGeneralClientes();
               this.listaClientesEliminados();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -563,6 +607,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
               },1000);
               this.listaGeneralClientes();
               this.listaClientesEliminados();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -586,32 +631,9 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     window.open(event, '_blank');
   }
 
-  verClientesEliminados(){
-    this.view_bool_deleted_catalogos = true;
-    this.listaClientesEliminados();
-  }
-
   verBitacoraCliente(){
     // TODO: Implementar vista de bitácora de cliente
     //console.log("Ver bitácora de cliente");
-  }
-
-  descarga_excel_clientes_general() {
-    const columnas: ExcelColumnas[] = [
-      { label: "Folio", field: "folio_client", align: "center" },
-      { label: this.translate.instant("client"), field: "nombre", align: "left" },
-      { label: this.translate.instant("comercial_name"), field: "nombre_comercial", align: "left" },
-      { label: "Pais", field: "pais", align: "center" },
-      { label: "Rfc generico", field: "rfc_generico", align: "center" },
-      { label: "Rfc", field: "rfc_client", align: "center" },
-      { label: "IdTax", field: "tax_id_client", align: "center" },
-      { label: "Cuenta contable", field: "cuenta_contable", align: "center" },
-      { label: "Cuenta contable de anticipos", field: "cuenta_contable_anticipos", align: "center" },
-      { label: this.translate.instant("yes_auth"), field: "autorizado_translate", align: "center", translate: true },
-      { label: "Fecha de autorización", field: "auth_fecha", align: "center" }
-    ];
-    // TODO: Implementar servicio de descarga de Excel para clientes
-    this.servXlsx.descarga_xlsx_documento(this.list_clientes_general, columnas, 'clientes', 'Catálogo de clientes.xlsx');
   }
 
   ngOnDestroy() {

@@ -1,21 +1,19 @@
-<!--<div class="col-12" *ngFor="let srv of datosDetalleServVentas">
+<div class="col-12" *ngFor="let srv of datosDetalleServVentas">
   <div class="col-12 field_header">
     <h6 class="title">folio</h6>
     <h6 class="content">{{srv.folio_sistema}}</h6>
   </div>
-  <form class="row formPerfilServCat" #formPerfilServCat="ngForm" autocomplete="off" name="formPerfilServCat"
-    enctype="multipart/form-data"
-    (ngSubmit)="servicioValidate && actualizaGeneralesServ(formPerfilServCat,srv.token_cat_servicios);">
+  <form class="row formPerfilServCat" #formPerfilServCat="ngForm" autocomplete="off" name="formPerfilServCat" enctype="multipart/form-data" (ngSubmit)="servicioValidate(srv) && actualizaGeneralesServ(formPerfilServCat,srv);">
     <div class="col-12 row" style="padding: 0!important;">
       <div class="col-12 input-group conceptoServ">
         <label class="activeInput">Concepto / Descripci&oacute;n</label>
         <input class="validate" name="servicio_regCat" type="text" [value]="srv.servicio" required
-          (keyup)="conceptoKeyup($event.target);">
+          (keyup)="conceptoKeyup($event.target,srv);">
       </div>
       <div class="col-12 col-sm-6 col-md-6 col-ld-6 col-xl-6 col-xxl-6 input-group">
         <label class="activeInput">Clasificaci&oacute;n</label>
         <select name="txtGeneroAltaServ" required class="browser-default"
-          (change)="selectGeneroServ($event.target);">
+          (change)="selectGeneroServ($event.target,srv);">
           <option value="">{{'opt_select' | translate}}</option>
           <option *ngFor="let clase of listaServClasificacion" [value]="clase.token_genero"
             [attr.disabled]="servicioModelo.genero == clase.token_genero ? true : null"
@@ -37,7 +35,7 @@
         <label for="" class="activeInput">C&oacute;digo de vinculaci&oacute;n al catalogo del SAT</label>
         <input class="validate" type="text" name="Servicio_regCat" maxlength="8"
           [value]="servicioModelo.clave_sat" (keypress)="keyPressNumerico($event)" required
-          (keyup)="keyupSat($event.target);">
+          (keyup)="keyupSat($event.target,srv);">
       </div>
       <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-2 col-xxl-1"
         style="padding-left: 0!important;display:flex;align-items: center;justify-content: end;height: 30px;">
@@ -73,10 +71,8 @@
                     <th pSortableColumn="folio">Folio&nbsp;<p-sortIcon field="folio" /></th>
                     <th pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
                     <th pSortableColumn="nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="nombre" /></th>
-                    <th pSortableColumn="tiene_clave">cuenta con clave alterna&nbsp;<p-sortIcon
-                        field="tiene_clave" /></th>
-                    <th pSortableColumn="asigned_clave">clave alterna (asignada por el
-                      proveedor)&nbsp;<p-sortIcon field="asigned_clave" /></th>
+                    <th pSortableColumn="tiene_clave">cuenta con clave alterna&nbsp;<p-sortIcon field="tiene_clave" /></th>
+                    <th pSortableColumn="asigned_clave">clave alterna (asignada por el proveedor)&nbsp;<p-sortIcon field="asigned_clave" /></th>
                     <th class="ultimo"><i class="fa-solid fa-eraser"></i></th>
                   </tr>
                 </ng-template>
@@ -94,7 +90,7 @@
                           [ngClass]="prv.eliminacion_proceso ? 'disabled' : ''"
                           [attr.disabled]="prv.eliminacion_proceso ? true : null"
                           [attr.aria-disabled]="prv.eliminacion_proceso ? true : null"
-                          (click)="!prv.eliminacion_proceso && habilitarClave_vinc($event.target,prv.token_serv_claves);"
+                          (click)="!prv.eliminacion_proceso && habilitarClave_vinc($event.target,prv.token_serv_claves,srv);"
                           style="width: 80%!important;">
                         <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' |
                           translate}}</label>
@@ -110,7 +106,7 @@
                         [attr.aria.disabled]="prv.eliminacion_proceso ? true : null"
                         *ngIf="prv.encendido == true && prv.tiene_clave != '' && prv.tiene_clave == 'true'"
                         [value]="prv.asigned_clave"
-                        (keyup)="ediClav_asigVinc($event.target,prv.token_serv_claves);"
+                        (keyup)="ediClav_asigVinc($event.target,prv.token_serv_claves,srv);"
                         (keypress)="keypressProvServClave($event);">
                     </td>
                     <td>
@@ -118,7 +114,7 @@
                         style="justify-content: center;flex-direction: column;">
                         <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
                           type="checkbox" [checked]="prv.eliminacion_proceso == true"
-                          (click)="actionBotonVinc($event.target,prv.token_serv_claves);"
+                          (click)="actionBotonVinc($event.target,prv.token_serv_claves,srv);"
                           style="width: 80%!important;">
                       </div>
                     </td>
@@ -184,8 +180,7 @@
                           type="checkbox" [checked]="prv_row.encendido == true"
                           (click)="apagar_encender($event.target,prv_row.token_cat_proveedores);"
                           style="width: 80%!important;">
-                        <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' |
-                          translate}}</label>
+                        <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                       </div>
                     </td>
                     <td>
@@ -197,8 +192,7 @@
                           type="checkbox" [checked]="prv_row.tiene_clave == 'true'"
                           (click)="decideHabilitaClave($event.target,prv_row.token_cat_proveedores);"
                           style="width: 80%!important;">
-                        <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' |
-                          translate}}</label>
+                        <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                       </div>
                       <p *ngIf="prv_row.encendido == false">---</p>
                     </td>
@@ -230,12 +224,12 @@
       </p-tabs>
 
       <div class="col-12" style="display: flex;justify-content: end;">
-        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!servicioValidate ? 'disabled' : ''"
-          [attr.disabled]="!servicioValidate ? true :null"
-          [attr.aria-disabled]="!servicioValidate ? true : null" type="submit" name="btnCompraDetalleC">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!servicioValidate(srv) ? 'disabled' : ''"
+          [attr.disabled]="!servicioValidate(srv) ? true :null"
+          [attr.aria-disabled]="!servicioValidate(srv) ? true : null" type="submit" name="btnCompraDetalleC">
           <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
         </button>
       </div>
     </div>
   </form>
-</div>-->
+</div>
