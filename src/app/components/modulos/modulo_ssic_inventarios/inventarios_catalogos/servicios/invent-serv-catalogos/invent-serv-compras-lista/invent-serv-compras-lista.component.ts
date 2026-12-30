@@ -1,37 +1,37 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, OnDestroy, ChangeDetectorRef} from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ServiciosComprasService } from '../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
+import { Usuarios } from '../../../../../../../modelos/Usuarios';
+import { ServiciosComprasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Subject, takeUntil } from 'rxjs';
-import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 @Component({
   selector: 'app-invent-serv-compras-lista',
   templateUrl: './invent-serv-compras-lista.component.html',
   standalone:false,
   styleUrls: [
-    '../../../../../../styles/listas_ps.css',
-    '../../../../../../styles/dropdown.css',
-    '../../../../../../styles/tabs.css',
-    '../../../../../../styles/input_group.css',
-    '../../../../../../styles/file_input.css',
-    '../../../../../../styles/buttons.css',
-    '../../../../../../styles/modals.css',
-    '../../../../../../styles/cabecera.css',
-    '../../../../../../styles/cards.css',
-    '../../../../../../styles/clientes.css',
-    '../../../../../../styles/collapsible.css',
-    '../../../../../../styles/row.css',
-    '../../../../../../styles/encabezados.css',
-    '../../../../../../styles/buscador.css',
-    '../../../../../../styles/radioButtons.css',
-    '../../../../../../styles/paginador.css',
-    '../../../../../../styles/landing.css',
-    '../../../../../../styles/loading.css',
-    '../../../../../../styles/listas_ps.css',
-    '../../../../../../styles/colores.css',
-    '../../../inventarios.css',
+    '../../../../../../../styles/listas_ps.css',
+    '../../../../../../../styles/dropdown.css',
+    '../../../../../../../styles/tabs.css',
+    '../../../../../../../styles/input_group.css',
+    '../../../../../../../styles/file_input.css',
+    '../../../../../../../styles/buttons.css',
+    '../../../../../../../styles/modals.css',
+    '../../../../../../../styles/cabecera.css',
+    '../../../../../../../styles/cards.css',
+    '../../../../../../../styles/clientes.css',
+    '../../../../../../../styles/collapsible.css',
+    '../../../../../../../styles/row.css',
+    '../../../../../../../styles/encabezados.css',
+    '../../../../../../../styles/buscador.css',
+    '../../../../../../../styles/radioButtons.css',
+    '../../../../../../../styles/paginador.css',
+    '../../../../../../../styles/landing.css',
+    '../../../../../../../styles/loading.css',
+    '../../../../../../../styles/listas_ps.css',
+    '../../../../../../../styles/colores.css',
+    '../../../../inventarios.css',
     './invent-serv-compras-lista.component.css'
   ],
 })

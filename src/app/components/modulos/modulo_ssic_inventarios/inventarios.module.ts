@@ -34,11 +34,11 @@ import { ProductosCategoriasComponent } from './inventarios_catalogos/productos/
 
 //servicios
 import { InventServiciosMainComponent } from './inventarios_catalogos/servicios/servicios-main.component';
-import { InventServComprasListaComponent } from './inventarios_catalogos/servicios/invent-serv-compras-lista/invent-serv-compras-lista.component';
+import { InventServComprasListaComponent } from './inventarios_catalogos/servicios/invent-serv-catalogos/invent-serv-compras-lista/invent-serv-compras-lista.component';
 import { InventServVentasRegistroComponent } from './inventarios_catalogos/servicios/invent-serv-ventas-registro/invent-serv-ventas-registro.component';
-import { InventServVentasListaComponent } from './inventarios_catalogos/servicios/invent-serv-ventas-lista/inventservventas_lista.component';
+import { InventServVentasListaComponent } from './inventarios_catalogos/servicios/invent-serv-catalogos/invent-serv-ventas-lista/inventservventas_lista.component';
 import { InventServVentasMostradorRegistroComponent } from './inventarios_catalogos/servicios/invent-serv-ventas-mostrador-registro/invent-serv-ventas-mostrador-registro.component';
-import { InventServVentasMostradorListaComponent } from './inventarios_catalogos/servicios/invent-serv-ventas-lista-mostrador/invent-serv-ventas-lista-mostrador.component';
+import { InventServVentasMostradorListaComponent } from './inventarios_catalogos/servicios/invent-serv-catalogos/invent-serv-ventas-lista-mostrador/invent-serv-ventas-lista-mostrador.component';
 //import { InventServComprasDetalleComponent } from './servicios_compras/invent-serv-compras-detalle/invent-serv-compras-detalle.component';
 //import { InventServVentasDetalleComponent } from './servicios_ventas/detalle/inventservventas_detalle.component';
 //import { InventServVentasMostradorDetalleComponent } from './servicios_ventas/detalle-mostrador/inventservventas_mostrador_detalle.component';
@@ -128,6 +128,7 @@ import { ProductoInfoKardex } from './inventarios_catalogos/productos/producto-i
 import { InventServInfoVentas } from './inventarios_catalogos/servicios/invent-serv-info/invent-serv-info-ventas/invent-serv-info-ventas';
 import { InventServInfoMostradorVent } from './inventarios_catalogos/servicios/invent-serv-info/invent-serv-info-mostrador-vent/invent-serv-info-mostrador-vent';
 import { InventServInfoCompras } from './inventarios_catalogos/servicios/invent-serv-info/invent-serv-info-compras/invent-serv-info-compras';
+import { InventServGeneralLista } from './inventarios_catalogos/servicios/invent-serv-catalogos/invent-serv-general-lista/invent-serv-general-lista';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -196,7 +197,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ProductoInfoKardex,
     InventServInfoVentas,
     InventServInfoMostradorVent,
-    InventServInfoCompras
+    InventServInfoCompras,
+    InventServGeneralLista
   ],
   imports: [
     //BrowserModule,
