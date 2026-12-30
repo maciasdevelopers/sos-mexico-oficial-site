@@ -3,21 +3,23 @@
     <div class="col-12 row">
       <div class="col-12 input-group conceptoServ">
         <label class="activeInput">Concepto / Descripci&oacute;n</label>
-        <input class="validate" name="servicio_regCat" type="text" required [value]="modelServ.concepto"
-          (keyup)="conceptoMostradorKeyup($event.target);">
+        <input class="validate" name="servicio_regCat" type="text" required [value]="modelServ.concepto" (keyup)="conceptoMostradorKeyup($event.target);">
       </div>
       <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
         <label for="stockmax_regCat" id="lblStockmax" class="activeInput">Precio sin impuestos</label>
-        <input id="textStockmax" class="validate" name="stockmax_regCat" type="number"
-          [value]="modelServ.precio_aplicable" (keyup)="keyupPrecioAplicableServ($event.target);">
+        <input id="textStockmax" class="validate" name="stockmax_regCat" type="number" [value]="modelServ.precio_aplicable" (keyup)="keyupPrecioAplicableServ($event.target);">
       </div>
       <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
         <label class="activeInput">{{'mon_name' | translate}}</label><!-- {{reem_moneda_entrante_nombre}}-->
-        <datalist id="inputListMonServ">
-          <option *ngFor="let arraMon of catalogoMonedasApi" [value]="arraMon.langEN">{{"código "+arraMon.code+", "+arraMon.decimales+" decimales"}}</option>
-        </datalist>
-        <input class="validate" list="inputListMonServ" type="text" id="reem_moneda_entrante"
-          [value]="data_moneda" (change)="keyupValidateMoneda($event.target);">
+        <p-select [options]="catalogoMonedasApi" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" 
+          [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="validaMonedaServicio($event.value);">
+          <ng-template #selectedItem let-selectedOption>
+            <div class="flex items-center gap-2"><div>{{selectedOption.code+" "+selectedOption.langEN}}</div></div>
+          </ng-template>
+          <ng-template let-mon #item>
+            <div class="flex items-center gap-2"><div>{{mon.code+" "+mon.langEN}}</div></div>
+          </ng-template>
+        </p-select>
       </div>
       <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
         <label class="activeInput">Vinculaci&oacute;n al cat&aacute;logo de unidades de medida</label>
@@ -28,18 +30,13 @@
         <input class="validate" type="text" list="dtListUnidadMedidaSAT" [value]="modelServ.unidad_medida_clave"
           (change)="keyupUnidadMedidaServMostrador($event.target);">
       </div>
-      <div class="col-12 row">
-        <div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
-        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-          <button class="btn btnRow text-bg-success rounded-3" type="submit" name="btnAltaServicio2"
-            style="padding: 0!important;" [ngClass]="!servicioMostradorValidate ? 'disabled' : ''"
-            [attr.disabled]="!servicioMostradorValidate ? true : null"
-            [attr.aria-disabled]="!servicioMostradorValidate ? true : null">
-            <i class="fa-solid fa-floppy-disk"
-              style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam'
-            | translate}}</button>
-        </div>
-        <div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
+      <div class="col-12" style="display: flex;justify-content: end;">
+        <button class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaServicio2"
+          [ngClass]="!servicioMostradorValidate ? 'disabled' : ''"
+          [attr.disabled]="!servicioMostradorValidate ? true : null"
+          [attr.aria-disabled]="!servicioMostradorValidate ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
       </div>
     </div>
   </form>

@@ -130,11 +130,14 @@ export class InventServInfoMostradorVent implements OnInit{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupValidateMoneda(event:any){
-    const monData = this.catalogoMonedasApi.find((row:any) => row.langEN === event.value || row.code === event.value);
-    this.modelServBack.moneda_codigo = monData.code;
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && typeof monData !== 'undefined' && this.modelServBack.moneda_codigo != this.modelServ.moneda_codigo;
-    validacion && monData ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  validaMonedaServicio(opcion:any){
+    //console.log(opcion._filtro_busqueda);
+    var selectedMonedaCode = document.getElementById("selectedMonedaCode");
+    const mnd = this.catalogoMonedasApi.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
+    this.modelServBack.moneda_codigo = mnd.code;
+    const validar = opcion._filtro_busqueda != '' && this.validator.filtroAlfaNumerico(opcion._filtro_busqueda) && typeof mnd !== 'undefined';
+    const validacion = validar && this.modelServBack.moneda_codigo != this.modelServ.moneda_codigo;
+    validacion ? this.validator.correctoSelectBrowser(selectedMonedaCode) : this.validator.errorSelectBrowser(selectedMonedaCode);
   }
 
   keyupUnidadMedidaServMostrador(event:any){

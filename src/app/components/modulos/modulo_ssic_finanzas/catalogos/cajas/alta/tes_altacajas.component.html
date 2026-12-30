@@ -23,7 +23,7 @@
 		</div>
 
 		<div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
-			<label class="activeInput">Moneda</label>
+			<label class="activeInput">{{'mon_name' | translate}}</label>
 			<p-select [options]="catalogoMonedasApi" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" 
         [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="validaMonedaCaja($event.value);">
         <ng-template #selectedItem let-selectedOption>

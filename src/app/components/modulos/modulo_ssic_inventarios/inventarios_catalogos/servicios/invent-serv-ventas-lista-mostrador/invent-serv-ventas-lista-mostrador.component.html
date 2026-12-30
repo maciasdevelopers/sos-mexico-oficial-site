@@ -22,8 +22,7 @@
   <ng-template #body let-srv>
     <tr>
       <td class="ultimo">
-        <a class="btn bg-blue-600" data-bs-toggle="modal" data-bs-target="#windowServicioMostradorVentasDetalle"
-          (click)="verServicioMostrador(srv.token_cat_servicios);">
+        <a class="btn bg-blue-600" (click)="verServicioMostrador(srv);">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
@@ -62,3 +61,9 @@
     </tr>
   </ng-template>
 </p-table>
+
+<p-dialog header="Informaci&oacute;n de servicios para ventas de mostrador {{folioInfoServ}}" [(visible)]="windowInfoServMostradorVent" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (windowInfoServMostradorVent) {
+    <inventarios_serv_ventas_mostrador_desglose [desglose_servicio_mostrador_ventas]="tokenInfoServ"></inventarios_serv_ventas_mostrador_desglose>
+  }
+</p-dialog>

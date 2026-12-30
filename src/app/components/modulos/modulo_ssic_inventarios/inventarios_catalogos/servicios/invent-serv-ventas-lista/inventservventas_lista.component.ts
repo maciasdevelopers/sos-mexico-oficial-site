@@ -41,6 +41,9 @@ export class InventServVentasListaComponent implements OnInit {
   //buscadores
   //public usuario: Usuarios;
   listaServTrueVentas:any = [];
+  windowInfoServVentas = false;
+  tokenInfoServ: string = "";
+  folioInfoServ: string = "";
 
   constructor(
     private translate:TranslateService,
@@ -69,8 +72,13 @@ export class InventServVentasListaComponent implements OnInit {
     );
   }
 
-  verServicioVentas(token_cat_servicios:any){
-    this.relInterna.mensajeVerServVentas("ver servicio",token_cat_servicios);
+  verServicioVentas(servicio:any){
+    //this.relInterna.mensajeVerServVentas("ver servicio",token_cat_servicios);
+    this.windowInfoServVentas = true;
+  
+    // Asignar datos del servicio
+    this.tokenInfoServ = servicio.token_cat_servicios;
+    this.folioInfoServ = servicio.folio_sistema;
   }
 
   solicita_auth_servicio(token_cat_servicios:any){

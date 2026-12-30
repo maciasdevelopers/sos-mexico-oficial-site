@@ -57,7 +57,7 @@
   </div>
   <div class="col-12 row mt-2">
     <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 input-group">
-      <label class="activeInput">Moneda</label>
+      <label class="activeInput">{{'mon_name' | translate}}</label>
       <p-select [options]="catalogo_monedas_api" [(ngModel)]="venta_moneda_opcion"
         name="venta_moneda_opcion" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true"
         filterBy="_filtro_busqueda" [showClear]="true" appendTo="body" [placeholder]="'opt_select' | translate"

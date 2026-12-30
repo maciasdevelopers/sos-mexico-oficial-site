@@ -41,6 +41,10 @@ export class InventServComprasListaComponent implements OnInit, OnDestroy {
   indicadorServiciosCompras:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoServBuy: Date[] | undefined;
   loading = false;
+
+  windowInfoServCompras = false;
+  tokenInfoServ: string = "";
+  folioInfoServ: string = "";
     
   private destruir$ = new Subject<void>();
 
@@ -119,8 +123,13 @@ export class InventServComprasListaComponent implements OnInit, OnDestroy {
   //  token_cat_servicios$ = this.respuestaVerServToken.asObservable();
   //}
 
-  verServicioCompras(token_cat_servicios:any){
-    this.relInterna.mensajeVerServCompras("ver servicio",token_cat_servicios);
+  verServicioCompras(servicio:any){
+    //this.relInterna.mensajeVerServCompras("ver servicio",token_cat_servicios);
+    this.windowInfoServCompras = true;
+  
+    // Asignar datos del servicio
+    this.tokenInfoServ = servicio.token_cat_servicios;
+    this.folioInfoServ = servicio.folio_sistema;
   }
 
   funcDeleteServEgr(token_cat_servicios:any){

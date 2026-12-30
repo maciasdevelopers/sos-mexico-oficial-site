@@ -237,19 +237,19 @@
   }
 </p-dialog>
 
-<p-dialog header="Informaci&oacute;n de servicios para compras" [(visible)]="windowInfoServCompras" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Informaci&oacute;n de servicios para compras {{folioInfoServ}}" [(visible)]="windowInfoServCompras" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowInfoServCompras) {
     <inventarios_serv_desglose_compras [desglose_servicio_compras]="tokenInfoServ"></inventarios_serv_desglose_compras>
   }
 </p-dialog>
 
-<p-dialog header="Informaci&oacute;n de servicios para ventas" [(visible)]="windowInfoServVentas" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Informaci&oacute;n de servicios para ventas {{folioInfoServ}}" [(visible)]="windowInfoServVentas" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowInfoServVentas) {
     <inventarios_serv_desglose_ventas [desglose_servicio_ventas]="tokenInfoServ"></inventarios_serv_desglose_ventas>
   }
 </p-dialog>
 
-<p-dialog header="Informaci&oacute;n de servicios para ventas de mostrador" [(visible)]="windowInfoServMostradorVent" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Informaci&oacute;n de servicios para ventas de mostrador {{folioInfoServ}}" [(visible)]="windowInfoServMostradorVent" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowInfoServMostradorVent) {
     <inventarios_serv_ventas_mostrador_desglose [desglose_servicio_mostrador_ventas]="tokenInfoServ"></inventarios_serv_ventas_mostrador_desglose>
   }

@@ -42,6 +42,9 @@ export class InventServVentasMostradorListaComponent implements OnInit {
   //public usuario: Usuarios;
   buscarServTrueMostrador:any;
   listaServTrueMostrador:any = [];
+  windowInfoServMostradorVent = false;
+  tokenInfoServ: string = "";
+  folioInfoServ: string = "";
 
   constructor(
     private translate:TranslateService,
@@ -77,8 +80,13 @@ export class InventServVentasMostradorListaComponent implements OnInit {
     );
   }
 
-  verServicioMostrador(token_cat_servicios:any){
-    this.relInterna.mensajeVerServMostrador("ver servicio",token_cat_servicios);
+  verServicioMostrador(servicio:any){
+    //this.relInterna.mensajeVerServMostrador("ver servicio",token_cat_servicios);
+    this.windowInfoServMostradorVent = true;
+  
+    // Asignar datos del servicio
+    this.tokenInfoServ = servicio.token_cat_servicios;
+    this.folioInfoServ = servicio.folio_sistema;
   }
   
   solicita_auth_servicio(token_cat_servicios:any){

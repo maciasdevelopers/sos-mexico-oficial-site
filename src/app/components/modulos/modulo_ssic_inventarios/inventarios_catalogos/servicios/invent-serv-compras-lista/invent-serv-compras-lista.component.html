@@ -54,8 +54,7 @@
   <ng-template #body let-srv>
     <tr>
       <td class="ultimo">
-        <a class="btn bg-blue-600" data-bs-toggle="modal" data-bs-target="#windowServicioDetalle"
-          (click)="verServicioCompras(srv.token_cat_servicios);">
+        <a class="btn bg-blue-600" (click)="verServicioCompras(srv);">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
@@ -84,3 +83,9 @@
     </tr>
   </ng-template>
 </p-table>
+
+<p-dialog header="Informaci&oacute;n de servicios para compras {{folioInfoServ}}" [(visible)]="windowInfoServCompras" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (windowInfoServCompras) {
+    <inventarios_serv_desglose_compras [desglose_servicio_compras]="tokenInfoServ"></inventarios_serv_desglose_compras>
+  }
+</p-dialog>
