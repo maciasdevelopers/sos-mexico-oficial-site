@@ -39,7 +39,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 
 export class ListaDescuentosIngresosComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
 
   listaDescuentos:any = [];
   indicadorDescuentosEnabled:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -61,7 +61,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
     private translate:TranslateService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
@@ -119,7 +119,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar descuentos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listaDescuentos = [];
       }
     });
@@ -168,7 +168,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar descuentos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listaDescuentosDeshabilitados = [];
       }
     });
@@ -196,7 +196,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar descuentos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listaDescuentosEliminados = [];
       }
     });

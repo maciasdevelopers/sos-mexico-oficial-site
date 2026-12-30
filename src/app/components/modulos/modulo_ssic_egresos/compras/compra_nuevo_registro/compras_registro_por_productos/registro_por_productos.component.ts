@@ -68,7 +68,7 @@ import { Subject } from 'rxjs';
 })
 export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   //generales
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   public compra_by_prods: boolean = false;
   public mostrarSelectsCompra: boolean = true;
@@ -225,7 +225,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     private primeAlerts: MessageService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
     this.fcontab_compra_modelo = new comprasModeloFContabilizacion('', false);
     this.modelLote = new loteAngularModelo('', '', '', '');
@@ -514,7 +514,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   error_alerta_activo(error: any){
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listActivosFijos = [];
   }
 
@@ -569,7 +569,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   error_alerta_diferido_activo(error: any){
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listActivosIntangibles = [];
   }
 
@@ -686,7 +686,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorRetImp(error: any) {
-    console.error('Error al cargar el catálogo de impuestos retenidos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.impRetencionesCatalogo = [];
   }
 
@@ -741,7 +741,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorTrasImp(error: any) {
-    console.error('Error al cargar el catálogo de impuestos trasladados:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.impTrasladosCatalogo = [];
   }
 

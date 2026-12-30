@@ -194,7 +194,7 @@ export class OpAnticiposListAutorizar implements OnInit{
         }
       },
       error: (err) => {
-        console.error('Error al cargar anticipos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.anticipos_autorizar_list = [];
       }
     });

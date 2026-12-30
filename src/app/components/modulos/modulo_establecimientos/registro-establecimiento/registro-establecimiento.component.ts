@@ -48,7 +48,7 @@ import { ComunicacionInternaService } from '../../../../servicios/shared/communi
 })
 
 export class RegistroEstablecimientoComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   tipos_establecimiento:any = [];
   secciones_de_trabajo:any = [];
   listaEmpleados:any = [];
@@ -71,7 +71,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
     private relInterna:ComunicacionInternaService,
     private fb: FormBuilder
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","",null,null);
     this.phoneForm = this.fb.group({
       telefono: ['', Validators.required]

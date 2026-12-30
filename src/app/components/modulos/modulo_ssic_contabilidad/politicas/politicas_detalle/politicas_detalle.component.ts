@@ -39,7 +39,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 })
 
 export class ContabPoliticDetalleComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public tokenPolitica:any;
   list_politicas_cont_detalle:any = [];
 
@@ -59,7 +59,7 @@ export class ContabPoliticDetalleComponent implements OnInit {
     private act_rute:ActivatedRoute,
     private sanitizer:DomSanitizer
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

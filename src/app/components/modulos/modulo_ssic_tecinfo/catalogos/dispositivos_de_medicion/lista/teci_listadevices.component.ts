@@ -37,7 +37,7 @@ export class TECIListaDeviceComponent implements OnInit {
   searchDeletedDisp:any;
   pageDeletedDisp: number = 1;
 
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public dispositiv:dispositivosAngularModelo;
   public perfDispositiv:dispositivosAngularModelo;
 
@@ -51,7 +51,7 @@ export class TECIListaDeviceComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.dispositiv = new dispositivosAngularModelo('','','','','','','','');
     this.perfDispositiv = new dispositivosAngularModelo('','','','','','','','');
   }

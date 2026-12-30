@@ -208,7 +208,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   }
 
   private manejarErrorListImssAport(error: any) {
-    console.error('Error al cargar la lista de aportaciones de seguridad social:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.catalogo_aportaciones_de_imss = [];
   }
 

@@ -141,7 +141,7 @@ export class OpAnticiposListGralComponent implements OnInit{
         }
       },
       error: (err) => {
-        console.error('Error al cargar anticipos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.anticipos_cat_autorizados = [];
       }
     });

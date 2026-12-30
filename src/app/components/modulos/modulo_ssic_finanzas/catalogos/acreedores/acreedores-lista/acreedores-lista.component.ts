@@ -224,7 +224,7 @@ export class AcreedoresListaComponent implements OnInit{
   }
 
   private manejarErrorAcree(error: any) {
-    console.error('Error al cargar acreedores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_acreedores_general = [];
   }
 
@@ -278,7 +278,7 @@ export class AcreedoresListaComponent implements OnInit{
   }
 
   private manejarErrorMXAcree(error: any) {
-    console.error('Error al cargar acreedores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_acreedores_mx = [];
   }
 
@@ -332,7 +332,7 @@ export class AcreedoresListaComponent implements OnInit{
   }
 
   private manejarErrorExtAcree(error: any) {
-    console.error('Error al cargar acreedores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_acreedores_ext = [];
   }
 

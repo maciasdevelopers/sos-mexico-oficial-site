@@ -44,7 +44,7 @@ import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
   ]
 })
 export class DispersionNominasPendientes implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   searchPagoPendientes: any = [];
@@ -67,7 +67,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -163,7 +163,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
   }
 
   private manejarErrorDispersionPend(error: any) {
-    console.error('Error al cargar la lista de ordenes de dispersión de nómina pendientes:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.ordenes_disper_pendientes = [];
   }
   

@@ -34,7 +34,7 @@ import { TranslateService } from '@ngx-translate/core';
     './cont_alta_digital_plataform.component.css']
 })
 export class ContAltaDigitalPlataformComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public monderoElect:monderoElectAngularModelo;
 
   arrayListMonederos:any = [];
@@ -63,7 +63,7 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
     private translate:TranslateService,
     private encryptor:ServEncryptService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.monderoElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');;
     this.txtMonedaMonedero = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';
     this.manejoMonedero = '';

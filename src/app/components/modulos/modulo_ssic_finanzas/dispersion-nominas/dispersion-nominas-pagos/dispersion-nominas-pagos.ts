@@ -45,7 +45,7 @@ import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCanc
   ]
 })
 export class DispersionNominasPagos implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   //pagos realizados
@@ -74,7 +74,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef
   ) {
     this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -159,7 +159,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   }
 
   private manejarErrorPagos(error: any) {
-    console.error('Error al cargar pagos realizados:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_pagos_done_general = [];
   }
   

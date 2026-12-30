@@ -38,7 +38,7 @@ import { EstablecimientosService } from '../../../../../../servicios/modulo_esta
 })
 export class AltaCajasTesoreriaComponent implements OnInit {
   public caja:cajaAngularModelo;
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   arrayEstablecimientos:any = [];
   arrayListRespons:any = [];
   catalogoMonedasApi:any = [];
@@ -59,7 +59,7 @@ export class AltaCajasTesoreriaComponent implements OnInit {
     private estabServ:EstablecimientosService
   ) {
     this.caja = new cajaAngularModelo('','','','','','','',false,false,false,false,false,false,'');
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.txtMonedaCaja = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';
   }
 

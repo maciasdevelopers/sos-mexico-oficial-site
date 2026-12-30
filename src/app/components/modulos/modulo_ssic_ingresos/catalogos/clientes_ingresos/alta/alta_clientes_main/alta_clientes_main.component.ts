@@ -28,11 +28,11 @@ import { Usuarios } from '../../../../../../../modelos/Usuarios';
   encapsulation: ViewEncapsulation.None
 })
 export class AltaClientesIngresosMAINComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public window_cliente_tipo: string = "";
 
   constructor() {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {}

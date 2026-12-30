@@ -43,7 +43,7 @@ import { ComunicacionInternaService } from '../../../../../servicios/shared/comm
   ]
 })
 export class OpCatalogoConcluidas implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   searchPagoConcluidas: any = [];
   ordenes_pago_concluidas_lista: any = [];
@@ -67,7 +67,7 @@ export class OpCatalogoConcluidas implements OnInit, OnDestroy {
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -152,7 +152,7 @@ export class OpCatalogoConcluidas implements OnInit, OnDestroy {
   }
 
   private manejarErrorConcluidas(error: any) {
-    console.error('Error al cargar ordenes de pago concluidas:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.ordenes_pago_concluidas_lista = [];
   }
 

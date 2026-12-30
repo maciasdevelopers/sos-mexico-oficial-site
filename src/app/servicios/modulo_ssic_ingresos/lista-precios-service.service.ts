@@ -101,15 +101,6 @@ export class ListaPreciosServiceService {
       .pipe(catchError(this.handlerError));
     }
 
-    simulaprecioservicio(token_cat_servicios:any,precio_base:any):Observable<any>{
-      let data = {
-        "token_cat_servicios":token_cat_servicios,
-        "precio_base":precio_base
-      };
-      return this._httpClient.post(this.url+'ingresos_catalogos_simulaprecioservicio',data)
-      .pipe(catchError(this.handlerError));
-    }
-
     registraListaPreciosServ(
       token_articulo:string,
       moneda_homologada:string,

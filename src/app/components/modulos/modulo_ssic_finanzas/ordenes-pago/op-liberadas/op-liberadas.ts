@@ -43,7 +43,7 @@ import { NgForm } from '@angular/forms';
   ]
 })
 export class OpLiberadas implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   
   searchPagoLiberadas: any = [];
@@ -80,7 +80,7 @@ export class OpLiberadas implements OnInit, OnDestroy {
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -210,7 +210,7 @@ export class OpLiberadas implements OnInit, OnDestroy {
   }
 
   private manejarErrorOPLib(error: any) {
-    console.error('Error al cargar lista de ordenes de pago liberadas:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.ordenes_pago_lista_liberadas = [];
   }
 

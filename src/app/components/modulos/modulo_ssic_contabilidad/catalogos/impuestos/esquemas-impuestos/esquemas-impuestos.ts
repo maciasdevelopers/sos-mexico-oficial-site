@@ -39,7 +39,7 @@ import { Subject, takeUntil } from 'rxjs';
   ],
 })
 export class EsquemasImpuestos implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   
   public impuestosListaEnabled:any = [];
@@ -61,7 +61,7 @@ export class EsquemasImpuestos implements OnInit, OnDestroy {
     private sentinela: SentinelArkManager,
     private relInterna: ComunicacionInternaService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 

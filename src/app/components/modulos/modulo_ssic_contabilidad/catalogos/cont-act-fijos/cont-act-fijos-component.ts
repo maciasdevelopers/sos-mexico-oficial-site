@@ -133,7 +133,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
 
   error_alerta_activo(error: any){
     this.loading = false;
-    console.error('Error al cargar el catálogo de activos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listActivosCont = [];
   }
 

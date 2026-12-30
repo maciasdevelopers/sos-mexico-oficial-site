@@ -35,7 +35,7 @@ import { TranslateService } from '@ngx-translate/core';
     './cont_lista_digital_plataform.component.css']
 })
 export class ContListaDigitalPlataformComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public perfMonElect:monderoElectAngularModelo;
   public validateQRcodeMonedero:boolean;
   pageMonederoVig:number = 1;
@@ -64,7 +64,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
     private translate:TranslateService,
     private encryptor:ServEncryptService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.perfMonElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');;
     this.txtMonedaMonedero = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';
     this.validateQRcodeMonedero = false;

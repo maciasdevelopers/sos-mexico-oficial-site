@@ -199,7 +199,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorEXTPRVList(error: any) {
-    console.error('Error al cargar la lista de proveedores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_movimientos_registrados = [];
   }
   

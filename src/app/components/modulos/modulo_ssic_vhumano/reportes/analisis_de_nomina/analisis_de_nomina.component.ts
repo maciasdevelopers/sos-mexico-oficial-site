@@ -179,7 +179,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.loading = false;
-        console.error('Error al cargar compras:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.list_nomina_reportes = [];
       }
     });

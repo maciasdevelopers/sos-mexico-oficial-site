@@ -42,7 +42,7 @@ import { TranslateService } from '@ngx-translate/core';
   ]
 })
 export class DispersionNominasLiberadas implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   searchPagoLiberadas: any = [];
@@ -70,7 +70,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -166,7 +166,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
   }
 
   private manejarErrorDispersionLiberadas(error: any) {
-    console.error('Error al cargar la lista de ordenes de dispersión de nómina liberadas:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.ordenes_disper_liberadas = [];
   }
   

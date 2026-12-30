@@ -33,7 +33,7 @@ import '../../../../../../../assets/js/zxcvbn.js';
   ]
 })
 export class GerenciaComisionesReaperturaComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   optionTool = {
@@ -49,7 +49,7 @@ export class GerenciaComisionesReaperturaComponent implements OnInit {
     private comi_serv: SsicComisionesService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

@@ -156,7 +156,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   }
 
   error_alerta_ordrecep(error: any){
-    console.error('Error al cargar ordesnes de recepción:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.arrayOrdenesRecepcion = [];
   }
 

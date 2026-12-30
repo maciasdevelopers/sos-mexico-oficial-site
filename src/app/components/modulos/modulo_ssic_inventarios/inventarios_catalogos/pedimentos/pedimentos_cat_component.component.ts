@@ -56,7 +56,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
   listaPedimentosTrue:any = [];
   pedimentoSelected:any;
   listaPedimentosDeleted:any = [];
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public modelPedim: pedimentoAngularModelo;
   public modelDetailPedim: pedimentoDetailAngularModelo;
   imagenAltaPdfevidenciapedim:any;
@@ -68,7 +68,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
     private pedimServ:PedimentosService,
     private translate:TranslateService
   ) {
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+      //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.modelPedim = new pedimentoAngularModelo('','','','','');
       this.modelDetailPedim = new pedimentoDetailAngularModelo('','','','','',[]);
   }

@@ -56,7 +56,7 @@ import { SessionContextService } from '../../../../../servicios/shared/security/
   ]
 })
 export class CotizacionesProveedoresRegistrarComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   optionTool = {"placement":"top"};
 
@@ -175,7 +175,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     private provServ: ProveedoresService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.provModelo = new provRfcTipoModelo("","","","","","","","","");
   }
 

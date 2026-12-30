@@ -51,7 +51,7 @@ import { ListaPreciosServiceService } from "../../../../../../../servicios/modul
   providers: [ConfirmationService]
 })
 export class AltaClienteExtPMComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public modeloCliente: clienteModelo;
 
   // nuevo registro
@@ -126,7 +126,7 @@ export class AltaClienteExtPMComponent implements OnInit {
     private cd: ChangeDetectorRef,
     private messageService: MessageService
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
     this.modeloCliente = new clienteModelo(
       //datos generales

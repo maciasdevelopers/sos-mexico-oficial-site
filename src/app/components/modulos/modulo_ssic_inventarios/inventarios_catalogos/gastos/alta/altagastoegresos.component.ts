@@ -42,7 +42,7 @@ export class AltaGastoEgresosComponent implements OnInit {
 
   declare Instascan: any;
   options = {};
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public modelLote: loteAngularModelo;
   public imagenAltaPdfevidencialote:any;
 
@@ -50,7 +50,7 @@ export class AltaGastoEgresosComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     private loteServ:LotesServService) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelLote = new loteAngularModelo('','','','');
   }
 

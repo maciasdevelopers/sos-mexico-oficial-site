@@ -49,7 +49,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
   ];
 
   public descuentosModelo: descuentosAngularModelo;
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
 
   @ViewChild('buscaClaveSat') buscaClaveSat: ElementRef = {} as ElementRef;
 
@@ -57,7 +57,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _descServ: DescuentosService) {
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+      //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.descuentosModelo = new descuentosAngularModelo('','','','','','','','');
     }
 

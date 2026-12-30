@@ -57,7 +57,7 @@ import { SessionContextService } from '../../../../../../servicios/shared/securi
   providers: [ConfirmationService]
 })
 export class VHTrabajadoresListaComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   catalogo_trabajadores_list: any = [];
   catalogo_empleados_detalle: any = [];
@@ -137,7 +137,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
     private fb: FormBuilder
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modeloTrab = new trabajadoresModelo('', '', '', 0, '', '', [], '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', [], [], '', '', '', [], [], '', false, '', '', '', '', '', 0, false, [], [], '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 2, '', '', '', '');
     this.bajaModeloTrab = new trabajadoresBajaModelo('', '', '');
     this.phoneForm = this.fb.group({

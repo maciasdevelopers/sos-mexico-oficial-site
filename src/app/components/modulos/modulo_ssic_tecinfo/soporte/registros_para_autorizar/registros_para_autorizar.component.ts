@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { ProductosService } from '../../../../../servicios/modulo_ssic_inventarios/productos.service';
-import { ServiciosService } from '../../../../../servicios/modulo_ssic_inventarios/servicios.service';
+import { ServiciosService } from '../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios.service';
 import Swal from 'sweetalert2';
 
 @Component({

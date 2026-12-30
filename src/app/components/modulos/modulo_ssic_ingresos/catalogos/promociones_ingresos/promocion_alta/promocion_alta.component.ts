@@ -42,7 +42,7 @@ export class AltaPromocionesIngresosComponent implements OnInit {
   options = {};
   public ver_form_registro: boolean = true;
   public promocionesModelo: promocionesAngularModelo;
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
 
   public formas_aplicacion: any = [
     { forma_view: 'Cuota', forma_db: "cuota" },
@@ -59,7 +59,7 @@ export class AltaPromocionesIngresosComponent implements OnInit {
     private translate:TranslateService,
     private _promoServ: PromocionesService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.promocionesModelo = new promocionesAngularModelo('','','','','','','','');
   }
 

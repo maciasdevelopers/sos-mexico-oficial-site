@@ -46,7 +46,7 @@ export class ListaGastoEgresosComponent implements OnInit {
   options = {};
   pageLote:number = 1;
   loteDeletedPage:number = 1;
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public modelLote: loteDetailAngularModelo;
 
   arrayGastosVig:any = [];
@@ -60,7 +60,7 @@ export class ListaGastoEgresosComponent implements OnInit {
     private validator:ValidatorServService,
     private gastoServ:GastosService,
     private translate:TranslateService) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelLote = new loteDetailAngularModelo('','','','',[]);
   }
 

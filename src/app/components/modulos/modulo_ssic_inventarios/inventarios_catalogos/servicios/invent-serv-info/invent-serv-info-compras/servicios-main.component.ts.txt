@@ -47,7 +47,7 @@ import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
   ],
 })
 export class InventServiciosMainComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public servicioModelo: servicioAngularModelo;
   public modelServ: servicioAngularModelo;
   public modelServBack: servicioAngularModelo;
@@ -117,7 +117,7 @@ export class InventServiciosMainComponent implements OnInit {
     private _provServ: ProveedoresService,
     private ngZone: NgZone,
     private fb: FormBuilder) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.servicioModelo = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
     this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','','',[],0.00,'','','');
     this.modelServBack = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','','',[],0.00,'','','');
@@ -514,7 +514,7 @@ export class InventServiciosMainComponent implements OnInit {
   }
 
   verServicioVentasMostrador(token_cat_servicios:any){
-    this._servicioServ.InventariosCatalogosMostradorServicioPerfil(token_cat_servicios).subscribe(
+    this._servicioServ.servicioMostradorVentasDesglose(token_cat_servicios).subscribe(
       response => {
         if (response.status == 'success') {
           //console.log(response.datosServicio);

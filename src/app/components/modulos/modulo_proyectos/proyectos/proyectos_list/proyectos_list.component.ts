@@ -53,7 +53,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     'showDelay': 500
   };
 
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   //personal
   searchPersonal: any;
   pagePersonal: number = 1;
@@ -136,7 +136,7 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     private _persServ: EmpleadosService,
     private translate: TranslateService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.edit_proyecto = new proyectosUpdateModelo("", "", "", "", "", "", "", "", false, false, "", [], [], []);
     this.tareasModelo = new tareasModelo("", "", "", "", [], []);
     this.tareasUpdateModelo = new tareasUpdateModelo("", "", "", "", "", [], [], "");

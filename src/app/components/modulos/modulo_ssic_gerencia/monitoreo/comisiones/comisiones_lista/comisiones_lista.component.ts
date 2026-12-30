@@ -40,7 +40,7 @@ declare var zxcvbn: any;
   ]
 })
 export class GerenciaComisionesListaComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   searchComi: any = [];
 
@@ -108,7 +108,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
     private _monedasServ: MonedasService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

@@ -238,7 +238,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorDecIsnList(error: any) {
-    console.error('Error al cargar la lista de declaraciones de impuestos sobre nómina:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.catalogo_declaraciones_isn = [];
   }
 

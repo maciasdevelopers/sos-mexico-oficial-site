@@ -55,7 +55,7 @@ import { ComunicacionInternaService } from '../../../../../../../servicios/share
   //providers: [RequisicionesService,LoginService]
 })
 export class AltaCotizacionComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   lista_proveedores: any = [];
   lista_proveedor_seleccionado: any = [];
@@ -98,7 +98,7 @@ export class AltaCotizacionComponent implements OnInit {
     private translate: TranslateService,
     protected readonly sessionContext: SessionContextService,
     private router: Router) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 

@@ -1,6 +1,7 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ServiciosService } from '../../../../../../servicios/modulo_ssic_inventarios/servicios.service';
+import { ServiciosService } from '../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios.service';
+import { ServiciosVentasService } from '../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-ventas-service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
@@ -38,15 +39,16 @@ import { ComunicacionInternaService } from '../../../../../../servicios/shared/c
 
 export class InventServVentasListaComponent implements OnInit {
   //buscadores
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   listaServTrueVentas:any = [];
 
   constructor(
     private translate:TranslateService,
     private relInterna:ComunicacionInternaService,
-    private _servicioServ:ServiciosService
+    private _servicioServ:ServiciosService,
+    private ventServServ:ServiciosVentasService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
@@ -54,7 +56,7 @@ export class InventServVentasListaComponent implements OnInit {
   }
 
   listaServiciosGeneral(){
-    this._servicioServ.InventariosCatalogosGeneralCatalogoServ().subscribe(
+    this.ventServServ.servicioVentasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
           this.listaServTrueVentas = response.datosServicio;
@@ -126,7 +128,7 @@ export class InventServVentasListaComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._servicioServ.moveToPapServEgresos(token_cat_servicios).subscribe(
+        this.ventServServ.servicioVentasEliminar(token_cat_servicios).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

@@ -48,7 +48,7 @@ import { NgForm } from '@angular/forms';
   ]
 })
 export class TercProvRegistroComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   AllRegFisArray: any = [];
@@ -109,7 +109,7 @@ export class TercProvRegistroComponent implements OnInit {
     private dirServ: DireccionesService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.provModelo = new provRfcTipoModelo("", "", "", "", "", "", "", "", "");
   }
 

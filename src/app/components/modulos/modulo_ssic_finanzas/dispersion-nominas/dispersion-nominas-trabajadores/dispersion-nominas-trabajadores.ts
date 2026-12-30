@@ -51,7 +51,7 @@ interface EstadoCuentaTrabajadorExport {
   ]
 })
 export class DispersionNominasTrabajadores {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   //trabajadores
@@ -73,7 +73,7 @@ export class DispersionNominasTrabajadores {
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -141,7 +141,7 @@ export class DispersionNominasTrabajadores {
   }
 
   private manejarErrorTrabajadores(error: any) {
-    console.error('Error al cargar catálogo de trabajadores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.catalogo_trabajadores_list = [];
   }
 

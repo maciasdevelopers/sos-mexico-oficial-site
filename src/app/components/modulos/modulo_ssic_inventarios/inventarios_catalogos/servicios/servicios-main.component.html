@@ -66,7 +66,33 @@
                     dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
                     [globalFilterFields]="['proceso','modulo_mostrador','token_cat_servicios','folio_sistema','servicio','catalogo_sat','cuenta_contable','utilizado']">
                     <ng-template #caption>
-                      <div class="flex">
+                      <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                        <a class="btn btn_extend" [ngClass]="indicadorServiciosGeneral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosGralList('hoy');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicadorServiciosGeneral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosGralList('esta_semana');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicadorServiciosGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosGralList('este_mes');">
+                          <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicadorServiciosGeneral == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosGralList('mes_anterior');">
+                          <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                        </a>
+                        <a id="menuDropRangosServGral" class="btn btn_extend" [ngClass]="indicadorServiciosGeneral == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                          <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                        </a>
+                        <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropRangosServGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                          <div class="col-12 input-group">
+                            <label for="servicios_otras_fechas" class="activeInput">Periodo de fechas</label>
+                            <p-datepicker id="servicios_otras_fechas" name="servicios_otras_fechas" [(ngModel)]="rangoPeriodoServicios"
+                              appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
+                              (onSelect)="verServiciosGralList('otras_fechas');" />
+                          </div>
+                        </div>
+                        <a class="btn btn_extend" [ngClass]="indicadorServiciosGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosGralList('all_partidas');">
+                          <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                        </a>
                         
                         <a class="btn btn_extend bg-green-600 descarga_lista_excel" (click)="descarga_excel_servicios();">
                           <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
@@ -211,21 +237,21 @@
   }
 </p-dialog>
 
-<p-dialog header="Informaci&oacute;n de servicios registrados" [(visible)]="windowInfoServCompras" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Informaci&oacute;n de servicios para compras" [(visible)]="windowInfoServCompras" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowInfoServCompras) {
-    <inventarios_serv_desglose_compras  [desglose_servicio_compras]="tokenInfoServ"></inventarios_serv_desglose_compras>
+    <inventarios_serv_desglose_compras [desglose_servicio_compras]="tokenInfoServ"></inventarios_serv_desglose_compras>
   }
 </p-dialog>
 
 <p-dialog header="Informaci&oacute;n de servicios para ventas" [(visible)]="windowInfoServVentas" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowInfoServVentas) {
-    <inventarios_serv_desglose_ventas></inventarios_serv_desglose_ventas>
+    <inventarios_serv_desglose_ventas [desglose_servicio_ventas]="tokenInfoServ"></inventarios_serv_desglose_ventas>
   }
 </p-dialog>
 
 <p-dialog header="Informaci&oacute;n de servicios para ventas de mostrador" [(visible)]="windowInfoServMostradorVent" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowInfoServMostradorVent) {
-    <inventarios_serv_ventas_mostrador_desglose></inventarios_serv_ventas_mostrador_desglose>
+    <inventarios_serv_ventas_mostrador_desglose [desglose_servicio_mostrador_ventas]="tokenInfoServ"></inventarios_serv_ventas_mostrador_desglose>
   }
 </p-dialog>
 

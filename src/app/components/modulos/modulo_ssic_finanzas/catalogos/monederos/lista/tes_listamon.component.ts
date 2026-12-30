@@ -48,7 +48,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
     './tes_listamon.component.css']
 })
 export class ListaMonederoTesoreriaComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public monderoElect:monderoElectAngularModelo;
   listMonederoElectro:any = [];
   indicadorMonederoElectro:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -91,7 +91,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
     private cd: ChangeDetectorRef,
     private fb: FormBuilder
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.monderoElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');;
     this.infoForm = this.fb.group({
       plataforma_electronica: [this.monderoElect.plataforma_electronica || null],
@@ -256,7 +256,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   }
 
   private manejarErrorMonedElect(error: any) {
-    console.error('Error al cargar monederos electrónicos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listMonederoElectro = [];
   }
 

@@ -35,7 +35,7 @@ import Swal from "sweetalert2";
 })
 
 export class ContabPoliticReemComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   list_politicas_cont_reem:any = [];
 
   public new_politica_reem_concepto:string = "";
@@ -49,7 +49,7 @@ export class ContabPoliticReemComponent implements OnInit {
     private validator: ValidatorServService,
     private poli_serv: ContabilidadPoliticasService,
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

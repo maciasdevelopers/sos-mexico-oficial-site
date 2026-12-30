@@ -367,7 +367,7 @@ export class PuntoDeVentaInfo implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar la lista de cajas:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listaCajasRegistradas = [];
       }
     });
@@ -469,7 +469,7 @@ export class PuntoDeVentaInfo implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar cuentas bancarias:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.arrayCuentBanc = [];
       }
     });
@@ -615,7 +615,7 @@ export class PuntoDeVentaInfo implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar monederos electrónicos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listMonederoElectro = [];
       }
     });
@@ -710,7 +710,7 @@ export class PuntoDeVentaInfo implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar la lista de dispositivos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listaDispositivosRegistrados = [];
       }
     }); 

@@ -154,7 +154,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
         }
       },
       error: (err) => {
-        console.error('Error al cargar lista de terceros:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.pago_lista_terceros = [];        
       }
     });
@@ -189,7 +189,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
   }
 
   private manejarErrorOPLib(error: any) {
-    console.error('Error al cargar lista de ordenes de pago liberadas:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.ordenes_pago_lista_liberadas = [];
   }
 

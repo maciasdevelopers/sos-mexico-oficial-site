@@ -36,7 +36,7 @@ import { SsicComisionesService } from "../../../../servicios/modulo_ssic_compras
   ]
 })
 export class EEGRComisionesAvisosComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public tokenComision:any = "";
   public peticion_status:string = "";
   public peticion_mensaje:string = "";
@@ -46,7 +46,7 @@ export class EEGRComisionesAvisosComponent implements OnInit {
     private act_rute:ActivatedRoute,
     private comi_serv: SsicComisionesService,
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

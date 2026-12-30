@@ -49,7 +49,7 @@ import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-ex
 
 export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
   //registro
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public modeloActFijo: activoFijoAngularModelo;
   public porccoutact: string = '';
   public view_proveedores: boolean = false;
@@ -94,7 +94,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef, 
     private fb: FormBuilder
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modeloActFijo = new activoFijoAngularModelo('', '', '', '', '', '', '', '', '', '', '', '', '');
     this.actInfoForm = this.fb.group({
       categoria: [''],
@@ -175,7 +175,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
   error_alerta_activo(error: any){
     //console.log(error)
     this.loading = false;
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listActivosTrue = [];
   }
 

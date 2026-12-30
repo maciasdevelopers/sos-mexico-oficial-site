@@ -42,7 +42,7 @@ import { SessionContextService } from "../../../../servicios/shared/security/ses
   ]
 })
 export class EgresosReembolsosAutorizadosComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   reem_auth_search: any = [];
@@ -85,7 +85,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
     private cd: ChangeDetectorRef
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
@@ -183,7 +183,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   }
 
   private manejarErrorReem(error: any) {
-    console.error('Error al cargar la lista de reembolsos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.reembolsos_list_autorizados = [];
   }
 
@@ -335,7 +335,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   }
 
   private manejarErrorSoliCan(error: any) {
-    console.error('Error al cargar la lista solicitudes de cancelación:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.reem_soli_compras_vincular = [];
   }
 

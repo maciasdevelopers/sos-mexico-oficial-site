@@ -1,6 +1,7 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ServiciosService } from '../../../../../../servicios/modulo_ssic_inventarios/servicios.service';
+import { ServiciosService } from '../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios.service';
+import { ServiciosMostradorVentasService } from '../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-mostrador-ventas-service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
@@ -38,15 +39,16 @@ import { ComunicacionInternaService } from '../../../../../../servicios/shared/c
 
 export class InventServVentasMostradorListaComponent implements OnInit {
   //buscadores
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   buscarServTrueMostrador:any;
   listaServTrueMostrador:any = [];
 
   constructor(
     private translate:TranslateService,
     private relInterna:ComunicacionInternaService,
-    private _servicioServ:ServiciosService) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    private servMainServ:ServiciosService,
+    private mostrServicioServ:ServiciosMostradorVentasService) {
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
@@ -62,7 +64,7 @@ export class InventServVentasMostradorListaComponent implements OnInit {
   }
 
   listaServiciosMostrador(){
-    this._servicioServ.InventariosCatalogosMostradorCatalogoServ().subscribe(
+    this.mostrServicioServ.servicioMostradorVentasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
           this.listaServTrueMostrador = response.datosServicio;
@@ -92,7 +94,7 @@ export class InventServVentasMostradorListaComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._servicioServ.solicitarValidateServicio(token_cat_servicios).subscribe(
+        this.servMainServ.solicitarValidateServicio(token_cat_servicios).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -136,7 +138,7 @@ export class InventServVentasMostradorListaComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         //alert(dattknprod);
-        this._servicioServ.moveToPapServEgresos(token_cat_servicios).subscribe(
+        this.mostrServicioServ.servicioMostradorVentasEliminar(token_cat_servicios).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

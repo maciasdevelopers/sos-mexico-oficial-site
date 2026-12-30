@@ -48,7 +48,7 @@ import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel
 
 export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestroy {
   //registro
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public modeloActIntangible: activoIntangibleAngularModelo;
   public porccoutact: string = '';
   public view_proveedores: boolean = false;
@@ -80,7 +80,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
     private primeAlerts: MessageService,
     private fb: FormBuilder
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modeloActIntangible = new activoIntangibleAngularModelo('','','','','','','','','','','');
     this.actInfoForm = this.fb.group({
       categoria: [''],
@@ -184,7 +184,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
 
   error_alerta_activo(error: any){
     this.loading = false;
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listActivosTrue = [];
   }
 
@@ -428,7 +428,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
 
   error_alerta_deleted_activo(error: any){
     this.loading = false;
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listDeletedActivos = [];
   }
 

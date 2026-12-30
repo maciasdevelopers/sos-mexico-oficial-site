@@ -47,7 +47,7 @@ import { loteAngularModelo } from '../../../../../modelos/loteAngularModelo';
 
 export class CatalogoLoteInventComponent implements OnInit {
   @ViewChild('formRegistroLote') formLoteReg!: NgForm;
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public modelLote: loteAngularModelo;
   public modelLoteDetail: loteDetailAngularModelo;
 
@@ -68,7 +68,7 @@ export class CatalogoLoteInventComponent implements OnInit {
     private loteServ:LotesServService,
     private translate:TranslateService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelLote = new loteAngularModelo('','','','');
     this.modelLoteDetail = new loteDetailAngularModelo('','','','',[]);
   }

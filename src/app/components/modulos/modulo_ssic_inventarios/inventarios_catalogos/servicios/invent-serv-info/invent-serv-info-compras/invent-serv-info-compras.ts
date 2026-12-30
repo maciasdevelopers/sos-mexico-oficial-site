@@ -1,6 +1,6 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, NgZone, signal} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ServiciosService } from '../../../../../../../servicios/modulo_ssic_inventarios/servicios.service';
+import { ServiciosComprasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
 import { ClasificacionService } from '../../../../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { UniMedServService } from '../../../../../../../servicios/shared/catalogos/uni-med-serv.service';
@@ -58,7 +58,7 @@ export class InventServInfoCompras implements OnInit{
 
   constructor(
     private translate:TranslateService,
-    private _servicioServ:ServiciosService,
+    private _servicioServ:ServiciosComprasService,
     private _clasifServ: ClasificacionService,
     private validator:ValidatorServService,
     private uni_med:UniMedServService,
@@ -117,7 +117,7 @@ export class InventServInfoCompras implements OnInit{
   }
 
   verServicioCompras(){
-    this._servicioServ.viewServEgresosVigentes(this.tokenServicioInfo).subscribe(
+    this._servicioServ.servicioComprasDesglose(this.tokenServicioInfo).subscribe(
       response => {
         if (response.status == 'success') {
           //console.log(response.datosServicio);
@@ -275,8 +275,8 @@ export class InventServInfoCompras implements OnInit{
     //proveedores vinculados
     const proveedores_lista = r_content["proveedores"];
     let valida_prov_vinc_deletProcess = proveedores_lista.filter((row:any) => row.eliminacion_proceso == true);
-    let valida_prov_vinc_hasClave = proveedores_lista.filter((row:any) => row.tiene_clave != row.tiene_clave_respaldo);
-    let valida_prov_vinc_clav_asig = proveedores_lista.filter((row:any) => row.asigned_clave != row.asigned_clave_respaldo);
+    let valida_prov_vinc_hasClave = proveedores_lista.filter((row:any) => !row.eliminacion_proceso && row.tiene_clave != row.tiene_clave_respaldo);
+    let valida_prov_vinc_clav_asig = proveedores_lista.filter((row:any) => !row.eliminacion_proceso && row.asigned_clave != row.asigned_clave_respaldo);
     //console.log(valida_prov_vinc_clav_asig);
     let valida_prov_vinc_general = valida_prov_vinc_deletProcess.length > 0 || valida_prov_vinc_hasClave.length > 0 || valida_prov_vinc_clav_asig.length > 0; 
     //proveedores no vinculados
@@ -299,12 +299,23 @@ export class InventServInfoCompras implements OnInit{
       if (result.isConfirmed) {
         //alert(this.tokenServicioLink);
         const r_content = this.datosDetalleServCompras[0];
-        const claveProvServ = this.catProvNewClaves.filter((row:any) => row.encendido == true).map((row:any) => ({token_cat_proveedores:row.token_cat_proveedores,encendido:row.encendido,tiene_clave:row.tiene_clave,clave:row.asigned_clave}));
-        this._servicioServ.actualizaServCompras(token_cat_servicios,this.servicioModelo.concepto,this.servicioModelo.clasificacion,this.servicioModelo.genero,
+        const nueva_vinculacion_proveedor = this.catProvNewClaves.filter((row:any) => row.encendido == true).map((row:any) => ({token_cat_proveedores:row.token_cat_proveedores,encendido:row.encendido,tiene_clave:row.tiene_clave,clave:row.asigned_clave}));
+        
+        const proveedores_lista = r_content["proveedores"];
+        const vinc_prov_delete = proveedores_lista.filter((row:any) => row.eliminacion_proceso == true);
+        const vinc_prov_update = proveedores_lista.filter((row:any) => !row.eliminacion_proceso && (row.tiene_clave != row.tiene_clave_respaldo || row.asigned_clave != row.asigned_clave_respaldo));
+
+        this._servicioServ.servicioComprasActualizar(
+          token_cat_servicios,
+          this.servicioModelo.concepto,
+          this.servicioModelo.clasificacion,
+          this.servicioModelo.genero,
           this.servicioModelo.clave_sat,
           this.servicioModelo.unidad_medida_clave,
-          r_content["proveedores"],
-          claveProvServ).subscribe(
+          vinc_prov_update,
+          vinc_prov_delete,
+          nueva_vinculacion_proveedor
+        ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

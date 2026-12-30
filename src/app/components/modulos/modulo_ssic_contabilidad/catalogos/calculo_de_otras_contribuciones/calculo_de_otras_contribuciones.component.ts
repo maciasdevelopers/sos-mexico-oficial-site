@@ -33,7 +33,7 @@ import { Usuarios } from '../../../../../modelos/Usuarios';
 export class CalculoDeOtrasContribucionesComponent implements OnInit {
   options = {};
 
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   arrayServiciosVig : InterfServicios[] = [];
 
   public listaImpArray:any = [];
@@ -45,7 +45,7 @@ export class CalculoDeOtrasContribucionesComponent implements OnInit {
   constructor() {
     this.impuestotipoSelectedToken = '';
     this.impuestotipoSelected = 'seleccione un impuesto de la lista de federales estatales y locales';
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

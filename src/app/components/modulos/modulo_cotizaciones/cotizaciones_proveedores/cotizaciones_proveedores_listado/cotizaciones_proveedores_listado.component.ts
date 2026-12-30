@@ -44,7 +44,7 @@ import { ComunicacionInternaService } from '../../../../../servicios/shared/comm
   ]
 })
 export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   optionTool = {"placement":"top"};
 
@@ -79,7 +79,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     private cd: ChangeDetectorRef
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
@@ -161,7 +161,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     }
   
     private manejarErrorGralProv(error: any) {
-      console.error('Error al cargar la lista de proveedores:', error);
+      console.error('Error al obtener la información solicitada:', error);
       this.proveedores_catalogo_general = [];
     }
     
@@ -217,7 +217,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     }
   
     private manejarErrorMXPRVList(error: any) {
-      console.error('Error al cargar la lista de proveedores:', error);
+      console.error('Error al obtener la información solicitada:', error);
       this.proveedores_catalogo_mx = [];
     }
     
@@ -273,7 +273,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     }
   
     private manejarErrorEXTPRVList(error: any) {
-      console.error('Error al cargar la lista de proveedores:', error);
+      console.error('Error al obtener la información solicitada:', error);
       this.proveedores_catalogo_ext = [];
     }
 

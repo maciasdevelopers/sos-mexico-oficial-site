@@ -76,7 +76,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
   pageAltaEstabPostal:number = 1;
   declare Instascan: any;
   options = {};
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
 
   private destruir$ = new Subject<void>();
 
@@ -95,7 +95,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
     public _pais:PaisService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.pVentaModel = new puntoDeVentaModelo(
       ""/*alias*/,""/*establecimiento*/,""/*responsable*/,
       false,/*vinculado_con_fondo_caja*/
@@ -269,7 +269,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar la lista de cajas:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listaCajasRegistradas = [];
       }
     });
@@ -358,7 +358,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar cuentas bancarias:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.arrayCuentBanc = [];
       }
     });
@@ -492,7 +492,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar monederos electrónicos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listMonederoElectro = [];
       }
     });
@@ -575,7 +575,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar la lista de dispositivos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listaDispositivosRegistrados = [];
       }
     }); 

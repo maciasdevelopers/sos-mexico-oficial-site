@@ -48,7 +48,7 @@ import { MonedasService } from '../../../../../servicios/shared/catalogos/moneda
   ]
 })
 export class OpPagosCargaCFDI implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   
   viewFormulario:boolean = true;
@@ -136,7 +136,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     protected readonly sessionContext: SessionContextService,
     private primeAlerts: MessageService
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.fcontab_compra_modelo = new comprasModeloFContabilizacion('', false);
     this.identidad = this.sentinela.getIdentifUsuario();
   }

@@ -242,7 +242,7 @@ export class ReporteDeContabilidad implements OnInit{
   }
 
   private manejarErrorAcree(error: any) {
-    console.error('Error al cargar declaraciones:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.reporteContabilidadComprasCFDI = [];
   }
 

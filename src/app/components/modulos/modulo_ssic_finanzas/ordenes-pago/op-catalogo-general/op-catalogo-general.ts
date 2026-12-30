@@ -46,7 +46,7 @@ import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCanc
   ]
 })
 export class OpCatalogoGeneral implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   searchPagoGeneral: any = [];
   search_pagos_done: any = [];
@@ -73,7 +73,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
     private primeAlerts: MessageService
   ) {
     this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -198,7 +198,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
   }
 
   private manejarErrorGeneral(error: any) {
-    console.error('Error al cargar la lista general de ordenes de pago:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.ordenes_pago_general_list = [];
   }
 
@@ -391,7 +391,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
         }
       },
       error: (err) => {
-        console.error('Error al cargar la lista general de ordenes de pago:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_op_load_general_list') });
       }
     });

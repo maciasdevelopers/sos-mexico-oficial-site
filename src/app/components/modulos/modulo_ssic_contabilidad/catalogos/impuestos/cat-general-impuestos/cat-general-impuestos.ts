@@ -42,7 +42,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/shared/c
   ],
 })
 export class CatGeneralImpuestos implements OnInit{
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   public impuesto_abreviacion:string = "";
@@ -88,7 +88,7 @@ export class CatGeneralImpuestos implements OnInit{
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -398,7 +398,7 @@ export class CatGeneralImpuestos implements OnInit{
   }
 
   private manejarErrorImpuestos(error: any) {
-    console.error('Error al cargar la lista general de impuestos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.impuestosListaTrue = [];
   }
 

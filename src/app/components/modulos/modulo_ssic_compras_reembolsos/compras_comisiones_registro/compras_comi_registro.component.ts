@@ -42,7 +42,7 @@ declare var zxcvbn: any;
   ]
 })
 export class EgresosComisionesRegistrarComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   catalogo_monedas_api: any = [];
   arrayComisionados: any = [];
@@ -87,7 +87,7 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
     private _monedasServ: MonedasService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

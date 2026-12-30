@@ -244,7 +244,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
         }
       },
       error: (err) => {
-        console.error('Error al cargar la lista de clientes:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.list_clientes_general = [];
       }
     });
@@ -314,7 +314,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
         }
       },
       error: (err) => {
-        console.error('Error al cargar la lista de clientes:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.list_clientes_mx = [];
       }
     });
@@ -382,7 +382,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
         }
       },
       error: (err) => {
-        console.error('Error al cargar la lista de clientes:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.list_clientes_ext = [];
       }
     });

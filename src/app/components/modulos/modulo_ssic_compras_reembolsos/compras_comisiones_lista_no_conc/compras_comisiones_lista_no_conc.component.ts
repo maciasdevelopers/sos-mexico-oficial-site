@@ -44,7 +44,7 @@ import { Subject, takeUntil } from 'rxjs';
   ]
 })
 export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   formInfoRecibida: FormGroup;
@@ -119,7 +119,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
     private cd: ChangeDetectorRef
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.formInfoRecibida = this.fb.group({
       comisionado_token: [this.comisionado_token || null],
       comisionado_nombre: [this.comisionado_nombre || null],
@@ -247,7 +247,7 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
     }
   
     private manejarErrorComi(error: any) {
-      console.error('Error al cargar la lista de comisiones:', error);
+      console.error('Error al obtener la información solicitada:', error);
       this.array_comisiones_no_concluidas = [];
     }
 

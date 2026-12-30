@@ -49,7 +49,7 @@ import { SessionContextService } from '../../../../../../servicios/shared/securi
   ]
 })
 export class PagoOrdenForCompraComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   pay_order_moneda_opcion = null;
 
@@ -109,7 +109,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     private provSer: ProveedoresService,
     private relInterna: ComunicacionInternaService
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 

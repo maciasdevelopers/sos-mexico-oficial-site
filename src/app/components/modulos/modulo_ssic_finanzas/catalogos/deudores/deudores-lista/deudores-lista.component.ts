@@ -214,7 +214,7 @@ export class DeudoresListaComponent implements OnInit{
   }
 
   private manejarErrorDeudores(error: any) {
-    console.error('Error al cargar deudores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_deudores_general = [];
   }
 
@@ -268,7 +268,7 @@ export class DeudoresListaComponent implements OnInit{
   }
 
   private manejarErrorDeuMX(error: any) {
-    console.error('Error al cargar deudores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_deudores_mx = [];
   }
 
@@ -324,7 +324,7 @@ export class DeudoresListaComponent implements OnInit{
   }
 
   private manejarErrorDeuEXT(error: any) {
-    console.error('Error al cargar deudores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_deudores_ext = [];
   }
 

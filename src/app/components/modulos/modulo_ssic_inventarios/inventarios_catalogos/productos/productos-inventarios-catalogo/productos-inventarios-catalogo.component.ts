@@ -146,7 +146,7 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
 
   error_alerta_producto(error: any){
     this.loading = false;
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listaProductosInventarios = [];
   }
 

@@ -160,7 +160,7 @@ export class OpDeudorList {
   }
 
   private manejarErrorDeudores(error: any) {
-    console.error('Error al cargar pagos realizados:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_deudores_general = [];
   }
 

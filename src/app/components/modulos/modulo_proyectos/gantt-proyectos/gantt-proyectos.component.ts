@@ -37,7 +37,7 @@ import { GanttItem } from '@worktile/gantt';
   ]
 })
 export class GanttProyectosComponent implements OnInit,OnDestroy{
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public listaGantt: GanttItem[] = [];
 
   public taskSettings?: object;
@@ -51,7 +51,7 @@ export class GanttProyectosComponent implements OnInit,OnDestroy{
   constructor(
     private _proyServ:ProyectosService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

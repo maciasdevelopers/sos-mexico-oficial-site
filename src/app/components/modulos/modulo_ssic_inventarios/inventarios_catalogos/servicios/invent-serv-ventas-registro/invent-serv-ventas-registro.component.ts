@@ -3,7 +3,7 @@ import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { ClasificacionService } from '../../../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
 import { UniMedServService } from '../../../../../../servicios/shared/catalogos/uni-med-serv.service';
-import { ServiciosService } from '../../../../../../servicios/modulo_ssic_inventarios/servicios.service';
+import { ServiciosVentasService } from '../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-ventas-service';
 import { servicioAngularModelo } from '../../../../../../modelos/servicioAngularModelo';
 import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -44,7 +44,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/shared/c
 })
 
 export class InventServVentasRegistroComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   catalogoMonedasApi:any = [];
 
   public modelServ: servicioAngularModelo;
@@ -69,12 +69,12 @@ export class InventServVentasRegistroComponent implements OnInit {
     private relInterna: ComunicacionInternaService,
     private validator:ValidatorServService,
     private _clasifServ: ClasificacionService,
-    private _servicioServ:ServiciosService,
+    private _servicioServ:ServiciosVentasService,
     private uni_med:UniMedServService,
     private translate:TranslateService,
     private _monedasServ: MonedasService,
     private _provServ: ProveedoresService) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
     this.validateServ = false;
     this.progressBarRegistro = false;
@@ -261,7 +261,7 @@ export class InventServVentasRegistroComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._servicioServ.InventariosCatalogosMostradorCreateServicio(
+        this._servicioServ.servicioVentasRegistro(//InventariosCatalogosMostradorCreateServicio
           this.modelServ.concepto,
           this.modelServ.precio_aplicable,
           this.modelServ.unidad_medida_clave,

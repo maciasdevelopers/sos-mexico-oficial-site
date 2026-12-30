@@ -20,7 +20,7 @@ import { DomSanitizer } from '@angular/platform-browser';
   providers:[]
 })
 export class DashboardPrincipalComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   arrayNotificaciones:any = [];
   public number_notificaciones:number;
   public reload_notificaciones:number;
@@ -65,7 +65,7 @@ export class DashboardPrincipalComponent implements OnInit {
     private prodservice:OrdenesProduccionService,
     private sanitizer:DomSanitizer) {
 
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
     this.tkn_orden_produccion = "";
     this.orden_descripcion = "";

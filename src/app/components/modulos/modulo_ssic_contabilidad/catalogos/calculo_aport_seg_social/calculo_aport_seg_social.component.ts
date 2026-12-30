@@ -38,7 +38,7 @@ import { Usuarios } from '../../../../../modelos/Usuarios';
 export class CalculoAportacionesSegSocialComponent implements OnInit {
   options = {};
 
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
 
   public listaImpArray:any = [];
   public impuestosVigentesArray:any = [];
@@ -48,7 +48,7 @@ export class CalculoAportacionesSegSocialComponent implements OnInit {
   @ViewChild('buscaClaveSat') buscaClaveSat: ElementRef = {} as ElementRef;
 
   constructor() {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

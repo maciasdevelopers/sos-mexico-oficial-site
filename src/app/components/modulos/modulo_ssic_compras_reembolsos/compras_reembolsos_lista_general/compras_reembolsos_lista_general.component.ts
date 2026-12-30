@@ -42,7 +42,7 @@ import { SessionContextService } from "../../../../servicios/shared/security/ses
   ]
 })
 export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   reem_general_search: any = [];
@@ -86,7 +86,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
@@ -175,7 +175,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorReem(error: any) {
-    console.error('Error al cargar la lista de reembolsos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.reembolsos_list_general = [];
   }
 
@@ -314,7 +314,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
         this.reembolso_solicitud_factura_cfdi = factura_cfdi_uuid;
       },
       error: (err) => {
-        console.error('Error al cargar la lista solicitudes de cancelación:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.reem_soli_compra_by_cfdi_relacionado = [];
       }
     });
@@ -373,7 +373,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorBuyVinc(error: any) {
-    console.error('Error al cargar la lista solicitudes de cancelación:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.reem_soli_compras_vincular = [];
   }
 

@@ -56,7 +56,7 @@ import { ComunicacionInternaService } from "../../../../../../servicios/shared/c
   ]
 })
 export class VHumReemDetComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   public tokenReembolso: any;
   public min_date: string;
@@ -106,7 +106,7 @@ export class VHumReemDetComponent implements OnInit {
     private sanitizer: DomSanitizer
   ) {
     this.tokenReembolso = "";
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
 
     this.min_date = "";
     this.max_date = "";

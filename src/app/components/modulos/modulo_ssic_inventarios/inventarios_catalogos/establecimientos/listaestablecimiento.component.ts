@@ -50,7 +50,7 @@ import { ComunicacionInternaService } from '../../../../../servicios/shared/comm
 })
 
 export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
 //registro
   listaEmpleados:any = [];
   separateDialCode = false;
@@ -89,7 +89,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef,
     private fb: FormBuilder
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","",null,null);
     this.dataForm = this.fb.group({
       telefono: ['', Validators.required],
@@ -221,7 +221,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
 
   private manejarError(error: any) {
     this.loading = false;
-    console.error('Error al cargar establecimientos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.arrayEstablecimientosTRUE = [];
   }
 

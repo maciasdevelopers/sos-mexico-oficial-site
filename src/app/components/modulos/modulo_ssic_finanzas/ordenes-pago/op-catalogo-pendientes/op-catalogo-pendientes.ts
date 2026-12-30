@@ -44,7 +44,7 @@ import { MessageService } from 'primeng/api';
   ]
 })
 export class OpCatalogoPendientes implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   searchPagoPendientes: any = [];
   ordenes_pago_lista_pendientes: any = [];
@@ -64,7 +64,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -170,7 +170,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
   }
 
   private manejarErrorPendientes(error: any) {
-    console.error('Error al cargar ordenes de pago pendientes:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.ordenes_pago_lista_pendientes = [];
   }
 

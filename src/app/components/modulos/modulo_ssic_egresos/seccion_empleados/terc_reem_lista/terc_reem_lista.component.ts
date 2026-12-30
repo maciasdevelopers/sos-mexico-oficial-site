@@ -51,7 +51,7 @@ declare var zxcvbn: any;
   ]
 })
 export class TercReemListasComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   public newFaseDOS: reemNewFaseDosCFDIModelo;
 
@@ -147,7 +147,7 @@ export class TercReemListasComponent implements OnInit {
     private sanitizer: DomSanitizer
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
 
     this.min_date = "";
     this.max_date = "";

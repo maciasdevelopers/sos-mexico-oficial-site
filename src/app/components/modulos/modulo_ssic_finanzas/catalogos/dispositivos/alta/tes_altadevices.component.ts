@@ -38,7 +38,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/shared/c
     './tes_altadevices.component.css']
 })
 export class AltaDevicesTesoreriaComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public dispositiv:dispositivosAngularModelo;
 
   arrayTipoDips:any = [];
@@ -58,7 +58,7 @@ export class AltaDevicesTesoreriaComponent implements OnInit {
     private relInterna:ComunicacionInternaService,
     private translate:TranslateService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.dispositiv = new dispositivosAngularModelo('','','','','','','','');
   }
 

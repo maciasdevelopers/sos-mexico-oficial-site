@@ -133,7 +133,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.loading_gral = false;
-        console.error('Error al cargar compras:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.catalogo_gral_cfdi_list = [];
       }
     });
@@ -188,7 +188,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.loading_concil = false;
-        console.error('Error al cargar compras:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.catalogo_cfdi_concil_list = [];
       }
     });
@@ -243,7 +243,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.loading_concil = false;
-        console.error('Error al cargar compras:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.catalogo_cfdi_diferencia_list = [];
       }
     });
@@ -298,7 +298,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.loading_concil = false;
-        console.error('Error al cargar compras:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.conciliaciones_list = [];
       }
     });
@@ -480,7 +480,7 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.loading_concil = false;
-        console.error('Error al cargar compras:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.catalogo_cfdi_sin_concil_list = [];
       }
     });

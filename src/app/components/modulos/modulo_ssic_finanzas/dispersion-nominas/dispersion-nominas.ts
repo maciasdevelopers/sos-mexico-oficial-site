@@ -37,7 +37,7 @@ import { ComunicacionInternaService } from '../../../../servicios/shared/communi
   ]
 })
 export class DispersionNominasComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   private destruir$ = new Subject<void>();
@@ -46,7 +46,7 @@ export class DispersionNominasComponent implements OnInit {
     private relInterna: ComunicacionInternaService,
     private sentinela: SentinelArkManager
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 

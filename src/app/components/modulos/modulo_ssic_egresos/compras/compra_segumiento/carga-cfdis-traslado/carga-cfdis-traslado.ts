@@ -56,7 +56,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
   public modeloTrasladoCFDI: cfdiTrasladoModelo;
 
   private destruir$ = new Subject<void>();
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   //monedas
@@ -109,7 +109,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     private cd: ChangeDetectorRef, 
     private primeAlerts: MessageService
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
     this.fcontab_compra_modelo = new comprasModeloFContabilizacion('', false);
     this.modeloTrasladoCFDI = new cfdiTrasladoModelo(
@@ -1282,7 +1282,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
 
   private manejarError(error: any) {
     this.loading = false;
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.arrayComprasGeneral = [];
   }
 

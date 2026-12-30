@@ -1,9 +1,8 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
-import { Usuarios } from '../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { ClasificacionService } from '../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
 import { UniMedServService } from '../../../../servicios/shared/catalogos/uni-med-serv.service';
-import { ServiciosService } from '../../../../servicios/modulo_ssic_inventarios/servicios.service';
+import { ServiciosComprasService } from '../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
 import { servicioAngularModelo } from '../../../../modelos/servicioAngularModelo';
 import { ProveedoresService } from '../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -42,7 +41,7 @@ import { ComunicacionInternaService } from '../../../../servicios/shared/communi
   ],
 })
 export class InventServComprasAltaComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   catalogoMonedasApi:any = [];
 
   public modelServ: servicioAngularModelo;
@@ -65,13 +64,13 @@ export class InventServComprasAltaComponent implements OnInit {
   constructor(
     private validator:ValidatorServService,
     private _clasifServ: ClasificacionService,
-    private _servicioServ:ServiciosService,
+    private _servicioServ:ServiciosComprasService,
     private uni_med:UniMedServService,
     private translate:TranslateService,
     private _monedasServ: MonedasService,
     private relInterna:ComunicacionInternaService,
     private _provServ: ProveedoresService) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
   }
 
@@ -254,7 +253,7 @@ export class InventServComprasAltaComponent implements OnInit {
           this.arrayClaveProvServ = this.arrayCatProv.filter((row:any) => row.encendido == true).map((row:any) => ({token_cat_proveedores:row.token_cat_proveedores,encendido:row.encendido,tiene_clave:row.tiene_clave,clave:row.asigned_clave}));
           this.modelServ.proveedor = this.arrayClaveProvServ;
           //console.log(this.modelServ.proveedor);
-          this._servicioServ.registraServEgresos(
+          this._servicioServ.servicioComprasRegistro(
             this.modelServ.concepto,
             this.modelServ.clasificacion,
             this.modelServ.genero,

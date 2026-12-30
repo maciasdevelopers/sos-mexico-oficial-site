@@ -41,7 +41,7 @@ import { SessionContextService } from '../../../../../../../servicios/shared/sec
   providers: [RequisicionesService]
 })
 export class ListaRequisicionComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   public vistaRequisiciones:boolean = false;
   listaRequisiciones:any = [];
@@ -64,7 +64,7 @@ export class ListaRequisicionComponent implements OnInit {
     private sentinela: SentinelArkManager,
     private translate:TranslateService,
     private router:Router) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 

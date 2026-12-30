@@ -45,7 +45,7 @@ import { SessionContextService } from '../../../../../../../servicios/shared/sec
   providers: [RequisicionesService]
 })
 export class AltaRequisicionComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   public requisicionesModelo: requisicionesModelo;
 
@@ -104,7 +104,7 @@ export class AltaRequisicionComponent implements OnInit {
     private translate: TranslateService,
     private router:Router
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.requisicionesModelo = new requisicionesModelo("", "", "", [], [], []);
     this.identidad = this.sentinela.getIdentifUsuario();
   }

@@ -32,7 +32,7 @@ import { TranslateService } from '@ngx-translate/core';
   ]
 })
 export class TECIAltaDeviceComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public dispositiv:dispositivosAngularModelo;
 
   arrayTipoDips:any = [];
@@ -50,7 +50,7 @@ export class TECIAltaDeviceComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.dispositiv = new dispositivosAngularModelo('','','','','','','','');
   }
 

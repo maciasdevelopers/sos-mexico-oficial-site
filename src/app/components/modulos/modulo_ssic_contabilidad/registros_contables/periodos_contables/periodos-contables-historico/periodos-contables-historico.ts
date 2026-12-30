@@ -116,7 +116,7 @@ export class PeriodosContablesHistorico implements OnInit{
         }
       },
       error: (err) => {        
-        console.error('Error al cargar la lista de cajas:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listaPeriodosContables = [];
       }
     });

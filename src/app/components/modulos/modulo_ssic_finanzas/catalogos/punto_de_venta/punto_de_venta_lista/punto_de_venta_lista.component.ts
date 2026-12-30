@@ -41,7 +41,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/shared/c
     './punto_de_venta_lista.component.css']
 })
 export class PuntoVentaListaComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   puntoVentaListaActivos:any = [];
   indicadorPuntoVenta:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoPuntoVenta: Date[] | undefined;
@@ -63,7 +63,7 @@ export class PuntoVentaListaComponent implements OnInit {
     private relInterna:ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
@@ -128,7 +128,7 @@ export class PuntoVentaListaComponent implements OnInit {
   }
 
   private manejarErrorPuntosVenta(error: any) {
-    console.error('Error al cargar puntos de venta:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.puntoVentaListaActivos = [];
   }
 

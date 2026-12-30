@@ -149,7 +149,7 @@ export class OpAcreeList implements OnInit {
   }
 
   private manejarErrorAcree(error: any) {
-    console.error('Error al cargar acreedores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_acreedores_general = [];
   }
 

@@ -39,7 +39,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 export class ListaPromocionesIngresosComponent implements OnInit {
   options = {};
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   arrayPromociones:any = [];
   indicadorPromocionesEnabled:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoPromocionesEnabled: Date[] | undefined;
@@ -60,7 +60,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
     private translate:TranslateService,
     private cd: ChangeDetectorRef
   ) {
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+      //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     }
 
   ngOnInit(): void {
@@ -112,7 +112,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar promociones:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.arrayPromociones = [];
       }
     });
@@ -161,7 +161,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar promociones:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.listPromocionesDisabled = [];
       }
     });
@@ -233,7 +233,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar descuentos:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.arrayPromocionesDelete = [];
       }
     });

@@ -35,7 +35,7 @@ import { ComunicacionInternaService } from "../../../../servicios/shared/communi
   ]
 })
 export class ComisionesYReembolsosComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   constructor(
@@ -43,7 +43,7 @@ export class ComisionesYReembolsosComponent implements OnInit {
     private sentinela: SentinelArkManager
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

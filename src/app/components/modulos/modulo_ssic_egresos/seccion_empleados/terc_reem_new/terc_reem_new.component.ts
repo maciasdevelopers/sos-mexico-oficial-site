@@ -49,7 +49,7 @@ declare var zxcvbn: any;
   ]
 })
 export class TercReemRegistrarComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   public newFaseUNO: reemNewFaseUnoModelo;
@@ -97,7 +97,7 @@ export class TercReemRegistrarComponent implements OnInit {
     private cfdiServ: CFDIService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.newFaseUNO = new reemNewFaseUnoModelo('', '', [], 0, '', false, null, false, null);
     this.newFaseDOS = new reemNewFaseDosModelo(
       '',//reem_fecha

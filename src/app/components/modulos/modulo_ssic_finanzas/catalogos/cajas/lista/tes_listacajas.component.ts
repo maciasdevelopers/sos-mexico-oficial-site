@@ -47,7 +47,7 @@ import { Subject, takeUntil } from 'rxjs';
     './tes_listacajas.component.css']
 })
 export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   
   public caja_ver_form_reg:boolean = false;
 
@@ -90,7 +90,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.caja = new cajaAngularModelo('','','','','','','',false,false,false,false,false,false,'');
     this.formCaja = this.fb.group({
       establecimiento: [this.caja.establecimiento_alias || null],
@@ -229,7 +229,7 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorCajaList(error: any) {
-    console.error('Error al cargar la lista de cajas:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listaCajasRegistradas = [];
   }
 

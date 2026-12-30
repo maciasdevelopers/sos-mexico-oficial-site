@@ -96,7 +96,7 @@ const toIngles = new ToWords({
 
 export class AltaVentasMostradorComponent implements OnInit {
   public identidad: any;
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   catalogoMonedasApi:any = [];
   catalogoFormaPagoApi:any = [];
   catalogoBancosApi:any = [];
@@ -185,7 +185,7 @@ export class AltaVentasMostradorComponent implements OnInit {
     private encryptor:ServEncryptService,
     private pvServ:PuntoVentaService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
     this.listener = this.renderer.listen('window', 'keydown', (event: KeyboardEvent) => {
       if (this.scanner_timeOut) clearTimeout(this.scanner_timeOut);//reinicia temporizador

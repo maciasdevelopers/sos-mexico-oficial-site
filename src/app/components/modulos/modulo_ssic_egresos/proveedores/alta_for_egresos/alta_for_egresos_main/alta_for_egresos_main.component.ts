@@ -37,11 +37,11 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 })
 
 export class AltaProvEgresosMAINComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public window_proveedor_tipo:string = "";
 
   constructor() {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

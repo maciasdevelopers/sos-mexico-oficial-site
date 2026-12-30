@@ -300,7 +300,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorGralProv(error: any) {
-    console.error('Error al cargar la lista de proveedores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_proveedores_general = [];
   }
 
@@ -356,7 +356,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorMXPRVList(error: any) {
-    console.error('Error al cargar la lista de proveedores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_proveedores_mx = [];
   }
 
@@ -412,7 +412,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorEXTPRVList(error: any) {
-    console.error('Error al cargar la lista de proveedores:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_proveedores_ext = [];
   }
 

@@ -34,7 +34,7 @@ import '../../../../../../../assets/js/zxcvbn.js';
   ]
 })
 export class GerenciaComisionesMonitoreoComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   searchComi: any = [];
 
@@ -70,7 +70,7 @@ export class GerenciaComisionesMonitoreoComponent implements OnInit {
     private translate: TranslateService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

@@ -40,7 +40,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/shared/c
     './tes_altamon.component.css']
 })
 export class AltaMonederoTesoreriaComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public monderoElect:monderoElectAngularModelo;
 
   arrayListMonederos:any = [];
@@ -71,7 +71,7 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
     private translate:TranslateService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.monderoElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');
     this.txtMonedaMonedero = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';
     this.manejoMonedero = '';

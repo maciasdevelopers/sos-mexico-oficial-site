@@ -132,7 +132,7 @@ export class RecepcionDeFacturas implements OnInit, OnDestroy {
 
   private manejarError(error: any) {
     this.loading = false;
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listaComprasSinFactura = [];
   }
 

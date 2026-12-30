@@ -100,7 +100,7 @@ export class ContabilidadOrdenesDevengacionComponent implements OnInit, OnDestro
   }
 
   error_alerta_deveng(error: any){
-    console.error('Error al cargar órdenes de devengación:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.arrayOrdenesDevengacion = [];
   }
 

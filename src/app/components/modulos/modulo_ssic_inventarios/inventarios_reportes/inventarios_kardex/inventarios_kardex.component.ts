@@ -37,7 +37,7 @@ import { Subject, takeUntil } from 'rxjs';
   ]
 })
 export class InventKardexComponent implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   loading = false;
   
   listActivosKardex:any = [];
@@ -61,7 +61,7 @@ export class InventKardexComponent implements OnInit, OnDestroy {
     private productoServ: ProductosService,
     private cd: ChangeDetectorRef
   ) { 
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
@@ -149,7 +149,7 @@ export class InventKardexComponent implements OnInit, OnDestroy {
 
   error_alerta_activo(error: any){
     this.loading = false;
-    console.error('Error al cargar el catálogo de activos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listActivosKardex = [];
   }
 
@@ -220,7 +220,7 @@ export class InventKardexComponent implements OnInit, OnDestroy {
 
   error_alerta_producto(error: any){
     this.loading = false;
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listaProductosKardex = [];
   }
 

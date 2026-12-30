@@ -157,7 +157,7 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
   }
 
   private manejarError(error: any) {
-    console.error('Error al cargar anticipos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.solicitudes_anticipos_list = [];
   }
 

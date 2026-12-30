@@ -1,9 +1,11 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
+import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, OnDestroy, ChangeDetectorRef} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ServiciosService } from '../../../../../../servicios/modulo_ssic_inventarios/servicios.service';
+import { ServiciosComprasService } from '../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { Subject, takeUntil } from 'rxjs';
+import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 @Component({
   selector: 'app-invent-serv-compras-lista',
   templateUrl: './invent-serv-compras-lista.component.html',
@@ -33,34 +35,81 @@ import { ComunicacionInternaService } from '../../../../../../servicios/shared/c
     './invent-serv-compras-lista.component.css'
   ],
 })
-export class InventServComprasListaComponent implements OnInit {
-  public usuario: Usuarios;
+export class InventServComprasListaComponent implements OnInit, OnDestroy {
+  //public usuario: Usuarios;
   listaServiciosComprasTrue:any = [];
+  indicadorServiciosCompras:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoServBuy: Date[] | undefined;
+  loading = false;
+    
+  private destruir$ = new Subject<void>();
 
   constructor(
     private translate:TranslateService,
+    private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
-    private _servicioServ:ServiciosService
+    private cd: ChangeDetectorRef,
+    private _servicioServ:ServiciosComprasService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
-    this.listaServicios();
+    this.verServiciosComprasList('hoy');//this.listaServicios();
+  }
+  
+  listaServiciosCompras(){
+   this.verServiciosComprasList(this.indicadorServiciosCompras);
   }
 
-  listaServicios(){
-    this._servicioServ.servEgresosCompras().subscribe(
-      response => {
-        if (response.status == 'success') {
+  verServiciosComprasList(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorServiciosCompras = filtro;
+    this.loading = true; // Recomendado activar loading
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var serv_buy_otras_fechas = document.getElementById("serv_buy_otras_fechas");
+      if (this.rangoPeriodoServBuy && this.rangoPeriodoServBuy.length === 2) {
+        const dateInicio = this.rangoPeriodoServBuy[0];
+        const dateFin = this.rangoPeriodoServBuy[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(serv_buy_otras_fechas);
+          } else {
+            this.validator.errorInputRow(serv_buy_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(serv_buy_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(serv_buy_otras_fechas);
+        return;
+      }
+    }
+    
+    this._servicioServ.servicioComprasCatalogo(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        this.loading = false;
+        if (response.status === 'success') {
           this.listaServiciosComprasTrue = response.datosServicio;
-          //console.log(this.listaServiciosComprasTrue);
+          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.listaServiciosComprasTrue = []; // O manejar mensaje de "sin datos"
         }
       },
-      error => {
-        console.log(error);
+      error: (err) => {
+        this.loading = false;
+        console.error('Error al obtener la información solicitada:', err);
+        this.listaServiciosComprasTrue = [];
       }
-    );
+    });
   }
 
   //mensajeVerServCompras(mensaje:any,cat_servicios:any){
@@ -86,7 +135,7 @@ export class InventServComprasListaComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._servicioServ.moveToPapServEgresos(token_cat_servicios).subscribe(
+        this._servicioServ.servicioComprasEliminar(token_cat_servicios).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -97,7 +146,7 @@ export class InventServComprasListaComponent implements OnInit {
                 showConfirmButton:false,
                 timer: 3000
               })
-              this.listaServicios();
+              this.listaServiciosCompras();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -115,5 +164,10 @@ export class InventServComprasListaComponent implements OnInit {
         );
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

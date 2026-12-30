@@ -37,10 +37,10 @@ import { Usuarios } from '../../../../../modelos/Usuarios';
 })
 export class DepartamentosComponent implements OnInit {
   @ViewChild('formRegistroLote') formLoteReg!: NgForm;
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
 
   constructor() {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {}

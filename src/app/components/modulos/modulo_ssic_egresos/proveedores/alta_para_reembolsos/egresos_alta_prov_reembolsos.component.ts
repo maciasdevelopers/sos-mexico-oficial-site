@@ -61,7 +61,7 @@ import { Popover } from 'primeng/popover';
 })
 
 export class EgresosAltaProvReembolsosComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public provModelo: provRfcTipoModelo;
 
   contactoCollapsed:boolean = true;
@@ -192,7 +192,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
     private _regimen:RegimenFiscalService,
     private relInterna:ComunicacionInternaService,
     private fb: FormBuilder) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.provModelo = new provRfcTipoModelo("","","","","","","","","");
     this.phoneForm = this.fb.group({
       telefono: ['', Validators.required]

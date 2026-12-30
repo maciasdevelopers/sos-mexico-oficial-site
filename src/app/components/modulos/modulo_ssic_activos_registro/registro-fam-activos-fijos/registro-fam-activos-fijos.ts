@@ -36,7 +36,7 @@ import { MessageService } from 'primeng/api';
   ],
 })
 export class RegistroFamActivosFijosComponent implements OnInit{
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public modeloActFijo: activoFijoAngularModelo;
   public act_categoria: any;
   categorias_list:any = [];
@@ -61,7 +61,7 @@ export class RegistroFamActivosFijosComponent implements OnInit{
     private primeAlerts: MessageService,
     private translate:TranslateService
   ){
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modeloActFijo = new activoFijoAngularModelo('','','','','','','','','','','','','');
   }
 

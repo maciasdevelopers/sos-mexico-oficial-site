@@ -39,7 +39,7 @@ import { SessionContextService } from '../../../../servicios/shared/security/ses
   ]
 })
 export class EgresosComisionesListasDeletedComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   optionTool = {
@@ -64,7 +64,7 @@ export class EgresosComisionesListasDeletedComponent implements OnInit {
     private relInterna: ComunicacionInternaService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

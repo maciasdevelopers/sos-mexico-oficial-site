@@ -40,7 +40,7 @@ import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
     './federacion-estados-municipios.css']
 })
 export class FederacionEstadosMunicipios implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public modelFedEstMun: estadosMunicipiosModelo;
   public modelDetFedEstMun: estadosMunicipiosModelo;
   public fed_nuevo_registro:any = [];
@@ -63,7 +63,7 @@ export class FederacionEstadosMunicipios implements OnInit {
     private translate:TranslateService,
     private servXlsx:DescargaExcel
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelFedEstMun = new estadosMunicipiosModelo('','','','');
     this.modelDetFedEstMun = new estadosMunicipiosModelo('','','','');
   }

@@ -44,7 +44,7 @@ import { Subject, takeUntil } from 'rxjs';
     './tes_listadevices.component.css']
 })
 export class ListaDevicesTesoreriaComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public dispositiv:dispositivosAngularModelo;
   listaDispositivosRegistrados:any = [];
   indicadorDevices:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -73,7 +73,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     private cd: ChangeDetectorRef,
     private translate:TranslateService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.dispositiv = new dispositivosAngularModelo('','','','','','','','');
   }
 
@@ -145,7 +145,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
   }
 
   private manejarErrorDeviceList(error: any) {
-    console.error('Error al cargar la lista de dispositivos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listaDispositivosRegistrados = [];
   }
 

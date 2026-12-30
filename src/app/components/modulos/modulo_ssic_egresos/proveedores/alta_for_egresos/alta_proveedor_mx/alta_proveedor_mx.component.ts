@@ -59,7 +59,7 @@ import { contactoDatosModelo } from '../../../../../../modelos/clientes/contacto
 })
 
 export class AltaProvEgresosNacionalComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public provModelo: proveedorModelo;
 
   contactoCollapsed: boolean = true;
@@ -134,7 +134,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     private cd: ChangeDetectorRef,
     private messageService: MessageService
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modeloContactoPRV = new contactoDatosModelo('','','','','','',[],'','','',[]);
     this.provModelo = new proveedorModelo(
       "",//tipoProv

@@ -83,7 +83,7 @@ const toIngles = new ToWords({
 })
 export class CatalogoVentasMostradorComponent implements OnInit {
   public identidad: any;
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
 
   catalogoVentasTrue:any = [];
   public view_true_ventas:boolean = false;
@@ -97,7 +97,7 @@ export class CatalogoVentasMostradorComponent implements OnInit {
     private translate:TranslateService,
     private sentinela: SentinelArkManager
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 

@@ -42,7 +42,7 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
   ]
 })
 export class ListaCuentasTesoreriaComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   arrayCuentBanc:any = [];
   indicadorCuentBanc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoCuentBanc: Date[] | undefined;
@@ -64,7 +64,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     private encryptor:ServEncryptService,
     private cd: ChangeDetectorRef
   ) {
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+      //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
@@ -147,7 +147,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   }
 
   private manejarErrorCuentasBank(error: any) {
-    console.error('Error al cargar cuentas bancarias:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.arrayCuentBanc = [];
   }
 

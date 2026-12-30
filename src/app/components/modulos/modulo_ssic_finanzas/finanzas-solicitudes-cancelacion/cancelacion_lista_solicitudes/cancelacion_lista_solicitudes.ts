@@ -41,7 +41,7 @@ import { FNZSSoliCancelacionService } from '../../../../../servicios/modulo_ssic
   ]
 })
 export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   solicitudes_cancelacion: any = [];
   indicadorSoliCancel:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -69,7 +69,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
     private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -138,7 +138,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
   }
 
   private manejarErrorSoliCan(error: any) {
-    console.error('Error al cargar la lista solicitudes de cancelación:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.solicitudes_cancelacion = [];
   }
 

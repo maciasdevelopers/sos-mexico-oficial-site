@@ -45,7 +45,7 @@ import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
   ]
 })
 export class DispersionNominasGeneral implements OnInit, OnDestroy {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   searchPagoGeneral: any = [];
@@ -84,7 +84,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     private relInterna: ComunicacionInternaService,
     private primeAlerts: MessageService
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -166,7 +166,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
   }
 
   private manejarErrorGralDispersion(error: any) {
-    console.error('Error al cargar la lista de ordenes de dispersión de nómina:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.ordenes_disper_general = [];
   }
   
@@ -349,7 +349,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
         }
       },
       error: (err) => {
-        console.error('Error al cargar la lista general de ordenes de pago:', err);
+        console.error('Error al obtener la información solicitada:', err);
         this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_op_load_general_list') });
       }
     });

@@ -39,7 +39,7 @@ import { SessionContextService } from '../../../../../../../servicios/shared/sec
   //providers: [RequisicionesService,ServClientesService]
 })
 export class ListaCotizacionComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   lista_cotizaciones:any = [];
   cotizacion_content:any = [];
@@ -68,7 +68,7 @@ export class ListaCotizacionComponent implements OnInit {
     private router:Router,
     private translate:TranslateService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 

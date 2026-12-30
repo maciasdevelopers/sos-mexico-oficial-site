@@ -37,7 +37,7 @@ import xmlFormat from 'xml-formatter';
 })
 
 export class ContabPoliticComiComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   list_politicas_cont_comi:any = [];
 
   public html_view_documento:any;
@@ -56,7 +56,7 @@ export class ContabPoliticComiComponent implements OnInit {
     private poli_serv: ContabilidadPoliticasService,
     private sanitizer:DomSanitizer
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

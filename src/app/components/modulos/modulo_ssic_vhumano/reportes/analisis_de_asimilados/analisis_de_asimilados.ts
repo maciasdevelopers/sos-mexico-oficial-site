@@ -291,7 +291,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   }
 
   private manejarErrorDecIsnList(error: any) {
-    console.error('Error al cargar reportes de asimilados:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.list_asimilados_reportes = [];
   }
 
@@ -493,7 +493,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   }
 
   private manejarErrorRetImp(error: any) {
-    console.error('Error al cargar el catálogo de impuestos retenidos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.impRetencionesCatalogo = [];
   }
 

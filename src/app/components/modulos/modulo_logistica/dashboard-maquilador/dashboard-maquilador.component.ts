@@ -18,7 +18,7 @@ import Swal from 'sweetalert2';
   providers:[]
 })
 export class DashboardMaquiladorComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   arrayNotificaciones:any = [];
@@ -58,7 +58,7 @@ export class DashboardMaquiladorComponent implements OnInit {
     private validator:ValidatorServService,
     private prodservice:OrdenesProduccionService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
     this.number_notificaciones = 0;
     this.reload_notificaciones = 0;

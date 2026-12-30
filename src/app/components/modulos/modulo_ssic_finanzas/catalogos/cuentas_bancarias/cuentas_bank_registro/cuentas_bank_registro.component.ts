@@ -45,7 +45,7 @@ import { MessageService } from 'primeng/api';
     './cuentas_bank_registro.component.css']
 })
 export class AltaCuentasTesoreriaComponent implements OnInit {
-  public usuario:Usuarios;
+  //public usuario: Usuarios;
   public cuentaBanc:cuentasModelo;
   catalogoBancos:any = [];
   catalogoMonedasApi:any = [];
@@ -107,7 +107,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     private primeAlerts: MessageService,
     public encryptor:ServEncryptService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.cuentaBanc = new cuentasModelo('','','','','','','','','','','','',false,false,false,'');
     this.txtMonedaCuenta = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';
   }

@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ServiciosService } from '../../../../../../../servicios/modulo_ssic_inventarios/servicios.service';
+import { ServiciosVentasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-ventas-service';
 import { ClasificacionService } from '../../../../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { UniMedServService } from '../../../../../../../servicios/shared/catalogos/uni-med-serv.service';
@@ -58,7 +58,7 @@ export class InventServInfoVentas implements OnInit{
 
   constructor(
     private translate:TranslateService,
-    private _servicioServ:ServiciosService,
+    private _servicioServ:ServiciosVentasService,
     private _clasifServ: ClasificacionService,
     private validator:ValidatorServService,
     private uni_med:UniMedServService,
@@ -80,6 +80,13 @@ export class InventServInfoVentas implements OnInit{
     this.listaClasificacionServicios();
     this.buscarSRVPrvVinc = ['folio','rfc_prov','nombre','tiene_clave','eliminacion_proceso','token_serv_claves','encendido'];
     this.buscarSRVPrvList = ['folio','rfc_prov','nombre','encendido','token_cat_proveedores','tiene_clave','asigned_clave'];
+  }
+
+  @Input() set desglose_servicio_ventas(valor: string){
+    if (valor) {
+      this.tokenServicioInfo = valor;
+      this.verServicioVentas();
+    }
   }
 
   unidadMedidaCatalogoGeneral(){
@@ -111,10 +118,10 @@ export class InventServInfoVentas implements OnInit{
 
 
   verServicioVentas(){
-    this._servicioServ.viewServEgresosVigentes(this.tokenServicioInfo).subscribe(
+    this._servicioServ.servicioVentasDesglose(this.tokenServicioInfo).subscribe(
       response => {
         if (response.status == 'success') {
-          //console.log(response.datosServicio);
+          console.log(response);
           this.datosDetalleServVentas = response.datosServicio;
           this.datosDetalleServVentas.forEach((row:any) => {
             this.servicioModelo.concepto = row.servicio;
@@ -282,9 +289,10 @@ export class InventServInfoVentas implements OnInit{
       if (result.isConfirmed) {
         //alert(this.tokenServicioLink);
         const claveProvServ = this.catProvNewClaves.filter((row:any) => row.encendido == true).map((row:any) => ({token_cat_proveedores:row.token_cat_proveedores,encendido:row.encendido,tiene_clave:row.tiene_clave,clave:row.asigned_clave}));
-        this._servicioServ.actualizaServCompras(serv.token_cat_servicios,this.servicioModelo.concepto,this.servicioModelo.clasificacion,this.servicioModelo.genero,
+        this._servicioServ.servicioVentasActualizar(serv.token_cat_servicios,this.servicioModelo.concepto,this.servicioModelo.clasificacion,this.servicioModelo.genero,
           this.servicioModelo.clave_sat,
           this.servicioModelo.unidad_medida_clave,
+          serv.proveedores,
           serv.proveedores,
           claveProvServ).subscribe(
           response => {

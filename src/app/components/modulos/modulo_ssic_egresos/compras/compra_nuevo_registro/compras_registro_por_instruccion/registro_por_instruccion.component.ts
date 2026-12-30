@@ -55,7 +55,7 @@ import { Subject } from 'rxjs';
 })
 export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {  
   //generales
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   //listas
@@ -126,7 +126,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef,
     private primeAlerts: MessageService
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 
@@ -265,7 +265,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
     }
   
     error_alerta_activo(error: any){
-      console.error('Error al cargar compras:', error);
+      console.error('Error al obtener la información solicitada:', error);
       this.listActivosFijos = [];
     }
 
@@ -320,7 +320,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
     }
   
     error_alerta_dif_activo(error: any){
-      console.error('Error al cargar compras:', error);
+      console.error('Error al obtener la información solicitada:', error);
       this.listActivosIntangibles = [];
     }
 

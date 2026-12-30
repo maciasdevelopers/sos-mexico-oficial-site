@@ -40,7 +40,7 @@ import { UniMedServService, UnidadMedida } from '../../../../../servicios/shared
 })
 export class UnidadesMedidaComponent implements OnInit {
   @ViewChild('formRegistroUMedida') formUMEDReg!: NgForm;
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   sat_unidades_de_medida:any = [];
   catalogoUnidadesMedINVENT:any = [];
 
@@ -62,7 +62,7 @@ export class UnidadesMedidaComponent implements OnInit {
     private validator:ValidatorServService,
     private uni_med:UniMedServService,
     private translate:TranslateService) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

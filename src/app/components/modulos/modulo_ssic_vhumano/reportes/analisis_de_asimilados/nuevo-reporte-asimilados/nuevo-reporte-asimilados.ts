@@ -252,7 +252,7 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
   }
 
   private manejarErrorRetImp(error: any) {
-    console.error('Error al cargar el catálogo de impuestos retenidos:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.impRetencionesCatalogo = [];
   }
 

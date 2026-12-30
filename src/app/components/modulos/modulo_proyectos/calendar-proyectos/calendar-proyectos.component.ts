@@ -47,7 +47,7 @@ import { SentinelArkManager } from '../../../../servicios/shared/security/sentin
   ]
 })
 export class CalendarProyectosComponent implements OnInit,OnDestroy{
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
 
   searchPersonal:any;
@@ -111,7 +111,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
     private _persServ:EmpleadosService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     //calendars
     this.boolean_permiso_proyectos = false;
     this.boolean_permiso_tareas = false;

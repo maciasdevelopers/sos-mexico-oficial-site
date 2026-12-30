@@ -32,7 +32,7 @@ import { SsicComisionesService } from '../../../../../../servicios/modulo_ssic_c
   ]
 })
 export class GerenciaComisionesDetalleComponent implements OnInit {
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public identidad: any;
   public tokenComision: any = "";
   arrayComisionDetalle: any = [];
@@ -45,7 +45,7 @@ export class GerenciaComisionesDetalleComponent implements OnInit {
     private act_rute: ActivatedRoute
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {

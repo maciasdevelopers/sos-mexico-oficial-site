@@ -112,7 +112,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
   @ViewChild('btnVentaPreReg') btnVentaPreReg: ElementRef = {} as ElementRef;
 
   public newFolioVenta:string;
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public isDisabled: boolean;
   constructor(
     private renderer:Renderer2,
@@ -132,7 +132,7 @@ export class AltaPedidosIngresosComponent implements OnInit {
     this.txtTipoCambioClientV = '$1.00';
 
     this.newFolioVenta = '';
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.isDisabled = false;
     this.txtsubtotalVenta = '$0.00';
     this.txttotalDescuentoVenta = '$0.00';

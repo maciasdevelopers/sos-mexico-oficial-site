@@ -48,7 +48,7 @@ import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   loading_prod = false;
   
-  public usuario: Usuarios;
+  //public usuario: Usuarios;
   public prdCategoriasWindow:boolean = false;
   public registroPrdInventarioWindow:boolean = false;
   public registroPrdMostradorWindow:boolean = false;
@@ -111,7 +111,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     private ngZone: NgZone,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelProd = new productoAngularModelo('','','','','','','','','',0,0,'','','','','','','',false,false,false,'',0,'','','','',[]);
     this.ngZone.runOutsideAngular(() => {
       window.addEventListener('keydown', this.keydownListener);
@@ -456,7 +456,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
 
   error_alerta_producto(error: any){
     this.loading_prod = false;
-    console.error('Error al cargar compras:', error);
+    console.error('Error al obtener la información solicitada:', error);
     this.listaProductosTRUE = [];
   }
 
