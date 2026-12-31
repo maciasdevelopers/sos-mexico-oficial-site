@@ -8,7 +8,7 @@ import { global } from '../configuracion/global_ssic';
 })
 export class NotificacionesService {
   //private socket: WebSocket;
-  private token_seguro_service = new BehaviorSubject<string>("tkn");
+  private token_seguro_service = new BehaviorSubject<string>("");
   tokenSalida$ = this.token_seguro_service.asObservable();
   public url: string;
   
@@ -25,7 +25,7 @@ export class NotificacionesService {
     //this.socket.send(JSON.stringify(message));
   }
 
-  registraToken(deviceToken:any){
+  registraToken(deviceToken: string){
     this.token_seguro_service.next(deviceToken);
   }
 

@@ -10,8 +10,8 @@ import { AngularFireMessaging } from '@angular/fire/compat/messaging';
 import { NotificacionesService } from './servicios/shared/communications/notificaciones.service';
 import { MessageService } from 'primeng/api';
 import { SessionContextService } from './servicios/shared/security/session-context';
-//import { getMessaging, getToken } from 'firebase/messaging';
-import { environment } from '../environments/environment';
+import { Capacitor, type PluginListenerHandle } from '@capacitor/core';
+import { PushNotifications, type Token } from '@capacitor/push-notifications';
 
 @Component({
   selector: 'app-root',
@@ -26,6 +26,7 @@ export class App implements OnInit {
   private limite_inactividad = 180;
   private routerEventsSub!: Subscription;
   private destroy$ = new Subject<void>();
+  private pushListenerHandles: PluginListenerHandle[] = [];
 
   constructor(
     private cssService:ServLandCSSService,
@@ -57,7 +58,7 @@ export class App implements OnInit {
       return;
     }
 
-    this.requestPermissionNotificaciones();
+    void this.requestPermissionNotificaciones();
     this.getRamdonNotificaciones();
 
     if (this.validarSesion()) {
@@ -120,18 +121,29 @@ export class App implements OnInit {
   }
 
   async requestPermissionNotificaciones() {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    if (Capacitor.isNativePlatform()) {
+      await this.registerNativePushNotifications();
+      return;
+    }
+
+    if (!('Notification' in window)) {
+      console.warn('Este navegador no admite notificaciones push.');
+      return;
+    }
+
     try {
-      // 1. Verificar el estado actual del permiso antes de intentar nada
       if (Notification.permission === 'denied') {
         console.warn('El usuario bloqueó las notificaciones.');
         return;
       }
-    
-      // Usamos el servicio afMessaging que ya está inyectado y vinculado a tu config
-      this.afMessaging.requestToken.subscribe({
+
+      this.afMessaging.requestToken.pipe(takeUntil(this.destroy$)).subscribe({
         next: (token) => {
           if (token) {
-            //console.log('Token generado exitosamente:', token);
             this.notifServ.registraToken(token);
           } else {
             console.warn('No se pudo generar el token.');
@@ -139,34 +151,65 @@ export class App implements OnInit {
         },
         error: (error) => {
           console.error('Error al solicitar permiso/token:', error);
-          // Aquí puedes manejar el error de 'messaging/permission-blocked'
         }
       });
-  
-    } catch (error:any) {
-      if (error.code === 'messaging/permission-blocked') {
-        console.error('Permiso bloqueado por configuración del navegador.');
-        // Avisar al usuario que su sistema contable no puede enviar alertas.
-      } else {
-        console.error('Error inesperado:', error);
+    } catch (error) {
+      console.error('Error al inicializar las notificaciones web:', error);
+    }
+  }
+
+  private async registerNativePushNotifications(): Promise<void> {
+    try {
+      this.pushListenerHandles.push(
+        await PushNotifications.addListener('registration', (token: Token) => {
+          this.notifServ.registraToken(token.value);
+        }),
+        await PushNotifications.addListener('registrationError', (error) => {
+          console.error('Error al registrar notificaciones push:', error.error);
+        }),
+        await PushNotifications.addListener('pushNotificationReceived', (notification) => {
+          this.mostrarNotificacion(notification.title, notification.body);
+        })
+      );
+
+      let permission = await PushNotifications.checkPermissions();
+      if (permission.receive === 'prompt') {
+        permission = await PushNotifications.requestPermissions();
       }
+
+      if (permission.receive !== 'granted') {
+        console.warn('El usuario no concedió permiso para recibir notificaciones.');
+        return;
+      }
+
+      await PushNotifications.register();
+    } catch (error) {
+      console.error('Error al inicializar las notificaciones push nativas:', error);
     }
   }
 
   getRamdonNotificaciones(){
-    this.afMessaging.messages.subscribe((message: any) => {
-      //console.log('Message received:', message.notification);
-    
+    if (!isPlatformBrowser(this.platformId) || Capacitor.isNativePlatform()) {
+      return;
+    }
+
+    this.afMessaging.messages.pipe(takeUntil(this.destroy$)).subscribe((message: any) => {
       const notification = message.notification;
       if (notification) {
-        const notif_title = notification.title || 'SOS-México informa:';
-        const notif_body = notification.body || 'Sin mensaje disponible.';
-        //console.log(notif_body);
-        // Mostrar notificación con PrimeNG
-        this.primeAlerts.add({ severity: 'info', summary: notif_title, detail:notif_body,sticky: true,key:'toastNotificacionesUser'});
+        this.mostrarNotificacion(notification.title, notification.body);
       } else {
         console.warn('Mensaje sin campo "notification":', message);
       }
+    });
+  }
+
+  private mostrarNotificacion(title?: string, body?: string): void {
+    this.primeAlerts.add({
+      severity: 'info',
+      summary: title || 'SOS-México informa:',
+      detail: body || 'Sin mensaje disponible.',
+      sticky: true,
+      key: 'toastNotificacionesUser'
     });
   }
 
@@ -219,5 +262,6 @@ export class App implements OnInit {
     this.destroy$.next();
     this.destroy$.complete();
     if (this.routerEventsSub) this.routerEventsSub.unsubscribe();
+    this.pushListenerHandles.forEach(handle => void handle.remove());
   }
 }

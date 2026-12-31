@@ -60,6 +60,21 @@ div:where(.swal2-container) {
   z-index: 4000!important;
 }
 
+.login-progress-indeterminate {
+  width: 35%;
+  animation: progress-bar-stripes 1s linear infinite, login-progress-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes login-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(300%);
+  }
+}
+
 @media screen and (max-width: 600px) {
   .imagen_fondo_login img,
   .imagen_fondo_reset_pass img{

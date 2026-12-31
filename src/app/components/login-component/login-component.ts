@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import Swal from 'sweetalert2';
 import { ValidatorServService } from '../../servicios/shared/forms/validator-serv.service';
 import { ServEncryptService } from '../../servicios/shared/security/serv-encrypt.service';
@@ -13,7 +13,7 @@ declare var zxcvbn: any;
 import '../../../assets/js/zxcvbn.js';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../servicios/shared/communications/comunicacion-interna.service';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, TimeoutError, timeout } from 'rxjs';
 
 @Component({
   selector: 'sos_mexico_login_window',
@@ -51,7 +51,7 @@ export class LoginComponent implements OnInit {
   public numberLogin: boolean = false;
   public symbolLogin: boolean = false;
 
-  public porcentaje_barra: number = 0;
+  public isLoginPending = signal(false);
   //public status: string = "";
 
   //update pass
@@ -129,12 +129,17 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  async onLoginSSIC(form: { reset: () => void; }): Promise<void> {
-    $("#progress_login").removeClass("noneView");
-    this.porcentaje_barra = 0;
+  onLoginSSIC(form: { reset: () => void; }): void {
+    if (this.isLoginPending()) {
+      return;
+    }
 
-    this.sentinela.inicia_session_usuario_main(this.usuario).subscribe({
+    this.isLoginPending.set(true);
+    this.sentinela.inicia_session_usuario_main(this.usuario).pipe(
+      timeout({ first: 30000 })
+    ).subscribe({
       next:(response) => {
+        this.isLoginPending.set(false);
         if (response.status == 'success') {
           this.procesarSesionExitosa(response, form);
         } else {
@@ -142,9 +147,11 @@ export class LoginComponent implements OnInit {
         }
       },
       error:(err) => {
-        $("#progress_login").addClass("noneView");
-        //console.log('Error login:', err);
-        this.manejarErrorLogin(err || 'Error al iniciar sesión');
+        this.isLoginPending.set(false);
+        const mensaje = err instanceof TimeoutError
+          ? 'El inicio de sesión tardó demasiado. Verifica tu conexión e inténtalo de nuevo.'
+          : err?.error?.message || 'Error al iniciar sesión';
+        this.manejarErrorLogin(mensaje);
       }
     });
   }
@@ -160,24 +167,12 @@ export class LoginComponent implements OnInit {
     sessionStorage.setItem('inside_session_code', token);
     this.sentinela.tiempo_inactivo_contador();
     
-    var intervalo = setInterval(() => {
-      this.porcentaje_barra += 2;
-      $("#progress_login").css("width", this.porcentaje_barra + '%');
-      $("#progress_login").attr("aria-valuenow", this.porcentaje_barra);
-      if (this.porcentaje_barra >= 100) {
-        clearInterval(intervalo);
-        setTimeout(() => {
-          $("#progress_login").addClass("noneView");
-          form.reset();
-          this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: "Bienvenido" });
-          this.routerr.navigate([response.modulo_destino]);
-        },500);
-      }
-    }, 30);
+    form.reset();
+    this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: "Bienvenido" });
+    this.routerr.navigate([response.modulo_destino]);
   } 
 
   private manejarErrorLogin(mensaje: string) {
-    $("#progress_login").addClass("noneView");
     const translate_response = this.translate.instant(mensaje);
     this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: translate_response });
   }

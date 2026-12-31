@@ -8,7 +8,7 @@ C:\sistemas\sos_entorno\sos-mexico-oficial-site
 
 La app movil principal usa:
 - Configuracion Capacitor: capacitor.config.ts
-- Identificador Android: com.sosmexico.principal
+- Identificador Android: sos.App01
 - Proyecto nativo Android: android\
 - Icono fuente: src\assets\images\logotypo.png
 
@@ -105,14 +105,15 @@ No incluyas node_modules, dist ni los resultados temporales de compilacion.
 Al clonar en otra computadora, instala dependencias con `npm ci` y genera la
 app otra vez con uno de los comandos anteriores.
 
-No cambies `appId`/`applicationId` despues de publicar la app: Android tratara
-el nuevo identificador como otra aplicacion. Este proyecto usa
-com.sosmexico.principal; es distinto al Reloj Checador, que usa sos.App01.
+El identificador Android `sos.App01` coincide con el paquete registrado en
+`android\app\google-services.json` para Firebase Cloud Messaging. No cambies
+`appId`/`applicationId` despues de publicar la app: Android tratara un nuevo
+identificador como otra aplicacion y no como una actualizacion.
 
 
 cd C:\sistemas\sos_entorno\sos-mexico-oficial-site
 
-npx cap init "SOS México" "com.sosmexico.principal" --web-dir dist/browser
+npx cap init "SOS México" "sos.App01" --web-dir dist/browser
 npx cap add android
 
 
