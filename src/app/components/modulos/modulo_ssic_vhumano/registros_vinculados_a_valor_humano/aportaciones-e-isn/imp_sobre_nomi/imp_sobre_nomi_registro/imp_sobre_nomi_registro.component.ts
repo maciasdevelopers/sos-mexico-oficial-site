@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
-import { FormBuilder, NgForm } from '@angular/forms';
+import { NgForm } from '@angular/forms';
 import { nominaImpuestoModelo } from '../../../../../../../modelos/nominas/nominaImpuestoModelo';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import Swal from 'sweetalert2';

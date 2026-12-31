@@ -6,9 +6,9 @@ import { ComunicacionInternaService } from '../../../../../servicios/shared/comm
 import { logisticaCompraModelo } from '../../../../../modelos/logistica/logisticaCompraModelo';
 import Swal from 'sweetalert2';
 import { NgxFileDropEntry, FileSystemFileEntry } from 'ngx-file-drop';
-import { ConnectableObservable, Subject, Subscription, takeUntil } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 import { MessageService } from 'primeng/api';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 
 interface Hito {

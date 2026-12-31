@@ -1,4 +1,4 @@
-import { Component,OnInit, Input, ElementRef, Renderer2, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import Swal from 'sweetalert2';
 import { descuentosAngularModelo } from '../../../../../../modelos/descuentosAngularModelo';
 import { DescuentosService } from '../../../../../../servicios/modulo_ssic_ingresos/descuentos.service';

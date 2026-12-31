@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';
@@ -7,7 +7,7 @@ import { InterfMonedas } from '../../../../../../interfaces/interf-monedas';
 import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
 import { MonederoElectService } from '../../../../../../servicios/modulo_ssic_finanzas/monedero-elect.service';
 import { monderoElectAngularModelo } from '../../../../../../modelos/monderoElectAngularModelo';
-import { Html5Qrcode, Html5QrcodeScanner, Html5QrcodeScannerState} from "html5-qrcode";
+import { Html5Qrcode, Html5QrcodeScanner } from "html5-qrcode";
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
 import { TranslateService } from '@ngx-translate/core';

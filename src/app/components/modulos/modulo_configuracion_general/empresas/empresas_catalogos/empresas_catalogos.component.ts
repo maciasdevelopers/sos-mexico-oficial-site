@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfirmationService } from 'primeng/api';
 import { EmpresasServService } from '../../../../../servicios/modulo_configuracion_general/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { UsuariosService } from '../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service';

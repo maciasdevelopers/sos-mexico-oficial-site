@@ -11,7 +11,7 @@ import Swal from 'sweetalert2';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import numeral from 'numeral';
-import { takeUntil, tap } from 'rxjs/operators';
+import { takeUntil } from 'rxjs/operators';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import { MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';

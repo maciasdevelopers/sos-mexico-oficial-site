@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild  } from '@angular/core';
+import { Component, OnInit, Renderer2 } from '@angular/core';
 import { ServSolucionesService} from './serv-soluciones.service';
 import { InterfSoluciones } from './interf-soluciones';
 

@@ -5,7 +5,7 @@ import Swal from 'sweetalert2';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { EstablecimientosService } from '../../../../../../servicios/modulo_establecimientos/establecimientos';
 import { ActFijosService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject } from 'rxjs';
 import { OrdenesRecepcionService } from '../../../../../../servicios/modulo_ssic_inventarios/ordenes-recepcion-service';
 import { Html5Qrcode } from 'html5-qrcode';
 

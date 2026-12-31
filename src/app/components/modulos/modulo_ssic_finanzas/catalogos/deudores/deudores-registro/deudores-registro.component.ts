@@ -3,7 +3,7 @@ import { deudoresModelo } from '../../../../../../modelos/deudoresModelo';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
+import { FormBuilder, NgForm } from '@angular/forms';
 import { DeudoresService } from '../../../../../../servicios/modulo_ssic_finanzas/deudores.service';
 import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
 import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';

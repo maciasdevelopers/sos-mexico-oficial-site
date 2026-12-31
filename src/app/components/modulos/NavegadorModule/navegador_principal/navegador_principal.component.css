@@ -121,50 +121,17 @@ div.horaestSistemaMax h6.local_date_time span.span_time{
   }
 }
 
-:host ::ng-deep .drawer-dark {
-  background-color: #1f2937 !important;
-  color: white !important;
+.inside_navbar .navbar-toggler {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-:host ::ng-deep .drawer-dark .p-drawer-header {
-  background-color: #1f2937 !important;
-  color: white !important;
-}
-
-:host ::ng-deep .drawer-dark .p-drawer-content {
-  background-color: #1f2937 !important;
-  color: white !important;
-}
-
-.btn_drawer_menu {
-  background-color: transparent;
-  color: white;
-  border: none;
-  border-bottom: 1px solid #374151;
-  padding: 10px;
-  text-align: left;
-  width: 100%;
-}
-
-.btn_drawer_menu:hover {
-  background-color: #374151;
-  color: #c0a16b;
-}
-
-.drawer-submenu {
-  padding-left: 10px;
-}
-
-:host ::ng-deep .drawer-dark .p-tree {
-  background-color: transparent !important;
-  border: none !important;
-  color: white !important;
-}
-
-:host ::ng-deep .drawer-dark .p-tree .p-treenode-label {
-  color: white !important;
-}
-
-:host ::ng-deep .drawer-dark .p-tree .p-treenode-content:hover {
-  background-color: #374151 !important;
+.inside_navbar .navbar-toggler:hover,
+.inside_navbar .navbar-toggler:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(148, 163, 184, 0.45);
+  box-shadow: none;
+  outline: none;
 }

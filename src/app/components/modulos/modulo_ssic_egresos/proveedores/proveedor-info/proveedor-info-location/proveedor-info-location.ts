@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, input, OnInit, output } from '@angular/core';
+import { ChangeDetectorRef, Component, input, output } from '@angular/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { DireccionesService } from '../../../../../../servicios/shared/catalogos/direcciones.service';
 import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';

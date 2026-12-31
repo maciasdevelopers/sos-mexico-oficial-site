@@ -1,26 +1,8 @@
-import { Component,OnInit,OnDestroy,ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, ChangeDetectorRef, HostListener } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
-import { DomSanitizer } from '@angular/platform-browser';
-import { UsuariosService } from '../../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service';
-import { ServNavSuperiorService } from '../../../../../../servicios/shared/ui/serv-nav-superior.service';
-import { HttpCancelService } from '../../../../../../servicios/shared/http/http-cancel.service';
 import { CotizacionesService } from '../../../../../../servicios/modulo_cotizaciones/cotizaciones.service';
-import { ActivatedRoute,Router } from '@angular/router';
-import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
-import { ProductosService } from '../../../../../../servicios/modulo_ssic_inventarios/productos.service';
-import { CFDIService } from '../../../../../../servicios/shared/integraciones/xml/cfdi.service';
-import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
-import { SeriesService } from '../../../../../../servicios/modulo_ssic_inventarios/series-service.service';
-import { LotesServService } from '../../../../../../servicios/modulo_ssic_inventarios/lotes-serv.service';
-import { PedimentosService } from '../../../../../../servicios/modulo_ssic_egresos/pedimentos-serv.service';
-import { FormaPagoService } from '../../../../../../servicios/shared/catalogos/forma-pago.service';
-import { MetodoPagoServService } from '../../../../../../servicios/shared/catalogos/metodo-pago-serv.service';
-import { ActFijosService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
-import { ActIntangiblesService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-intangibles.service';
-import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
-import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';
 import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 

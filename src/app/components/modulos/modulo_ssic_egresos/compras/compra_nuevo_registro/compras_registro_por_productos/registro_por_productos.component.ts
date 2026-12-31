@@ -14,7 +14,7 @@ import Swal from 'sweetalert2';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 
-import { Html5QrcodeScanner, Html5QrcodeScannerState } from "html5-qrcode";
+import { Html5QrcodeScanner } from "html5-qrcode";
 import { Html5Qrcode } from "html5-qrcode";
 import numeral from 'numeral';
 import { takeUntil, tap } from 'rxjs/operators';

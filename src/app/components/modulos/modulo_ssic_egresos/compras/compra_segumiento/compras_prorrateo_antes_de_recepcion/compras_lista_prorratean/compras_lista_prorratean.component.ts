@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { ComprasServService } from '../../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';

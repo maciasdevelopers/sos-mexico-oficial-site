@@ -1,5 +1,5 @@
 //import { Component, OnInit } from '@angular/core';
-import { Component,OnInit, Input, ElementRef, Renderer2, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'contabilidad_calculo_de_derechos',

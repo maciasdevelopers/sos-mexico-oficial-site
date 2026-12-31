@@ -41,7 +41,7 @@
         <ng-template #caption>
           <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
             <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="margin-right:5px!important;"
-              (click)="descarga_excel_acr_estado_cuenta(acrInfo.estado_de_cuenta);" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar"><i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
+              (click)="descarga_excel_acr_estado_cuenta(acrInfo.estado_de_cuenta);" [pTooltip]="'download' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'download' | translate"><i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;{{'download' | translate}}
             </a>
             <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
               <p-inputicon><i class="pi pi-search"></i></p-inputicon>

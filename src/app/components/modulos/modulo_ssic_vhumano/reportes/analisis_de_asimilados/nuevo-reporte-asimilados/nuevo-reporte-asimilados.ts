@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
 import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
 import { AsimiladosService } from '../../../../../../servicios/modulo_ssic_vhumano/asimilados-service';
@@ -15,7 +15,7 @@ import { CFDIService } from '../../../../../../servicios/shared/integraciones/xm
 import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import { Subject, Subscription } from 'rxjs';
-import { FormBuilder, FormGroup, NgForm } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { ImpuestosServService } from '../../../../../../servicios/shared/catalogos/impuestos-serv.service';
 
 @Component({

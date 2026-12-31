@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, input, OnInit, output } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'egresos_proveedor_info_anticipos',

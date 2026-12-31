@@ -1,5 +1,5 @@
-import { Component, OnInit, ViewEncapsulation,  ViewChild } from '@angular/core';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { ConfirmationService } from 'primeng/api';
 
 @Component({
   selector: 'egresos_catalogos_proveedores_alta_main',

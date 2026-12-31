@@ -11,7 +11,6 @@ import { MonedasService } from '../../../../../servicios/shared/catalogos/moneda
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
 import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
-import { nominaTotalesModelo } from '../../../../../modelos/nominas/nominaTotalesModelo';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import { Subscription } from 'rxjs';
 import { NgxFileDropEntry } from 'ngx-file-drop';

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ClientesService } from '../../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';

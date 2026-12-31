@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild, HostListener, AfterViewInit, ViewEncapsulation, Input } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
 import { SsicComisionesService } from '../../../../servicios/modulo_ssic_compras_reembolsos/ssic-comisiones.service';
 import { TranslateService } from '@ngx-translate/core';

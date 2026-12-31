@@ -1,22 +1,10 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { NgForm } from '@angular/forms';
-import { NgxFileDropEntry } from 'ngx-file-drop';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { DeudoresService } from '../../../../../../servicios/modulo_ssic_finanzas/deudores.service';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
-import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
-import { OrdenPagoService } from '../../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
-import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';
-import { CuentbancService } from '../../../../../../servicios/modulo_ssic_finanzas/cuentbanc.service';
-import { MonederoElectService } from '../../../../../../servicios/modulo_ssic_finanzas/monedero-elect.service';
-import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
-import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
-import numeral from 'numeral';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
-import { AcreedoresService } from '../../../../../../servicios/modulo_ssic_finanzas/acreedores.service';
-import { SessionContextService } from '../../../../../../servicios/shared/security/session-context';
 
 @Component({
   selector: 'app_ordenes_pago_op_deudores',

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, Renderer2, ViewChild, ViewEncapsulation } from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ViewEncapsulation } from "@angular/core";
 import { global } from "../../../../../../../servicios/shared/configuracion/global_ssic";
 import { ClientesService } from "../../../../../../../servicios/modulo_ssic_ingresos/clientes.service";
 import { InterfPais } from "../../../../../../../interfaces/interf-pais";
@@ -9,10 +9,10 @@ import { FormaPagoService } from "../../../../../../../servicios/shared/catalogo
 import { ValidatorServService } from "../../../../../../../servicios/shared/forms/validator-serv.service";
 import { TranslateService } from "@ngx-translate/core";
 import { clienteModelo } from "../../../../../../../modelos/clientes/clienteModelo";
-import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";
+import { NgxFileDropEntry, FileSystemFileEntry } from "ngx-file-drop";
 import Swal from "sweetalert2";
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from "@angular/platform-browser";
-import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
+import { Html5QrcodeScanner } from "html5-qrcode";
 import { FormGroup, Validators, FormBuilder, NgForm } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { RegimenFiscalService } from "../../../../../../../servicios/shared/catalogos/regimen-fiscal.service";

@@ -1,13 +1,10 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, NgZone, signal, ChangeDetectorRef, OnDestroy} from '@angular/core';
+import { Component, OnInit, NgZone, signal, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { ServiciosService } from '../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
-import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
-import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
-import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { Subject, takeUntil } from 'rxjs';
-import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
+import { Html5QrcodeScanner } from 'html5-qrcode';
 import { ServiciosComprasService } from '../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
 import { ServiciosVentasService } from '../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-ventas-service';
 import { ServiciosMostradorVentasService } from '../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-mostrador-ventas-service';

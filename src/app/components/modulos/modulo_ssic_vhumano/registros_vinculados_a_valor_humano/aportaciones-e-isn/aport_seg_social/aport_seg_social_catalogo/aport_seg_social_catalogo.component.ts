@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, OnDestroy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';

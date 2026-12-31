@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
-import { FormBuilder, FormGroup, NgForm } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { nominaImpuestoModelo } from '../../../../../../../modelos/nominas/nominaImpuestoModelo';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import Swal from 'sweetalert2';

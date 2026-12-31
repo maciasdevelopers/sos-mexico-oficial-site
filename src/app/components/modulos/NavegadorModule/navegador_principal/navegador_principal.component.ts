@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
 import { EmpresasServService } from '../../../../servicios/modulo_configuracion_general/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -84,6 +84,112 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   menuPerfilUsuario: any = [];
   menuConfigGeneral: any = [];
   cfgExpanded: boolean = false;
+  moduloSearchTerm: string = '';
+
+  isModuleEnabled(mdl: any): boolean {
+    return Boolean(this.empresa_to_access && mdl?.modulo_acceso && !mdl?.modulo_mantenimiento);
+  }
+
+  get hasSettingsInModulos(): boolean {
+    return this.listaModulos.some((m: any) => m?.inside_abrev === 'configuracion_general');
+  }
+
+  get filteredListaModulos(): any[] {
+    const query = this.moduloSearchTerm.trim().toLowerCase();
+    if (!query) {
+      return this.listaModulos;
+    }
+    return this.listaModulos.filter((mdl: any) => {
+      const label = (this.translate.instant(mdl.inside_abrev) || mdl.inside_abrev || '').toLowerCase();
+      return label.includes(query);
+    });
+  }
+
+  clearModuleSearch(): void {
+    this.moduloSearchTerm = '';
+  }
+
+  toggleDrawerModule(mdl: any): void {
+    if (!this.isModuleEnabled(mdl)) {
+      return;
+    }
+    const nextState = !mdl.expanded;
+    this.listaModulos.forEach((item: any) => {
+      item.expanded = false;
+    });
+    this.cfgExpanded = false;
+    mdl.expanded = nextState;
+  }
+
+  toggleDrawerSettings(): void {
+    const nextState = !this.cfgExpanded;
+    this.listaModulos.forEach((item: any) => {
+      item.expanded = false;
+    });
+    this.cfgExpanded = nextState;
+  }
+
+  getModuleIcon(moduloNombre: string): string {
+    switch (moduloNombre) {
+      case 'ssic': return 'fa-solid fa-layer-group';
+      case 'descarga_xml': return 'fa-solid fa-file-code';
+      case 'logistica': return 'fa-solid fa-truck-fast';
+      case 'cotizaciones': return 'fa-solid fa-file-invoice-dollar';
+      case 'gestion_proyectos': return 'fa-solid fa-diagram-project';
+      case 'ter_asoc': return 'fa-solid fa-handshake';
+      case 'ter_cli': return 'fa-solid fa-users';
+      case 'ter_prv': return 'fa-solid fa-boxes-packing';
+      case 'ter_emp': return 'fa-solid fa-id-badge';
+      case 'configuracion_general': return 'fa-solid fa-sliders';
+      default: return 'fa-solid fa-cube';
+    }
+  }
+
+  getModuleAccentClass(moduloNombre: string): string {
+    switch (moduloNombre) {
+      case 'ssic': return 'accent-blue';
+      case 'descarga_xml': return 'accent-cyan';
+      case 'logistica': return 'accent-amber';
+      case 'cotizaciones': return 'accent-emerald';
+      case 'gestion_proyectos': return 'accent-violet';
+      case 'ter_asoc': return 'accent-teal';
+      case 'ter_cli': return 'accent-indigo';
+      case 'ter_prv': return 'accent-orange';
+      case 'ter_emp': return 'accent-rose';
+      case 'configuracion_general': return 'accent-slate';
+      default: return 'accent-blue';
+    }
+  }
+
+  onDrawerNodeSelected(event: any): void {
+    const node = event?.node;
+    if (!node || node.disabled) {
+      return;
+    }
+    if (node.link) {
+      this.onNodeSelected(event);
+      this.sidebarVisible = false;
+      return;
+    }
+    if (node.children?.length) {
+      node.expanded = !node.expanded;
+    }
+  }
+
+  openUserProfileFromDrawer(): void {
+    this.sidebarVisible = false;
+    this.routerr.navigate(['./plataformas/perfil_usuario']);
+  }
+
+  openEmpresasFromDrawer(): void {
+    this.sidebarVisible = false;
+    this.modalEmpresasVinculadasAlUsuarioVisible = true;
+  }
+
+  logoutFromDrawer(): void {
+    this.sidebarVisible = false;
+    this.lgoutFunct();
+  }
 
   getMenuForModule(moduloNombre: string) {
     switch (moduloNombre) {

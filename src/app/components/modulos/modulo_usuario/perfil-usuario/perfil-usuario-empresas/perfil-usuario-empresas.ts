@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { takeUntil } from 'rxjs';
 import { EmpresasServService } from '../../../../../servicios/modulo_configuracion_general/empresas-serv.service';
 import { SessionContextService } from '../../../../../servicios/shared/security/session-context';
 

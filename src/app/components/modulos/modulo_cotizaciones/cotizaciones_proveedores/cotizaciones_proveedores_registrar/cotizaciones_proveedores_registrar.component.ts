@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild, HostListener, AfterViewInit, ViewEncapsulation, Input} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import { provRfcTipoModelo } from "../../../../../modelos/provRfcTipoModelo";
 import { InterfPais } from "../../../../../interfaces/interf-pais";

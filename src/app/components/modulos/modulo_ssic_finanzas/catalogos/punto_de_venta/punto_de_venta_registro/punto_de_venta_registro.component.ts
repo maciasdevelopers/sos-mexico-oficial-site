@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, ChangeDetectorRef} from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 
 import { PaisService } from '../../../../../../servicios/shared/catalogos/pais.service';

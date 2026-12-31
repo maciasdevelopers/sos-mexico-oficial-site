@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input} from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
 import { InterfPais } from "../../../../interfaces/interf-pais.js";
 import { PaisService } from "../../../../servicios/shared/catalogos/pais.service";

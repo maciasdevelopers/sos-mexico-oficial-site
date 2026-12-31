@@ -119,8 +119,8 @@
     <ng-template #caption>
       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
         <a class="btn btn_extend bg-blue-600" style="margin-right:5px!important;"
-          (click)="abre_registrar_establecimiento();" pTooltip="registrar establecimiento" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="registrar establecimiento">
-          <i class="fa-solid fa-plus"></i>&nbsp;registrar establecimiento
+          (click)="abre_registrar_establecimiento();" [pTooltip]="'register_establishment' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'register_establishment' | translate">
+          <i class="fa-solid fa-plus"></i>&nbsp;{{'register_establishment' | translate}}
         </a>
         <a class="btn btn_extend bg-blue-600" style="margin-right:5px!important;"
           (click)="descarga_establecimientos();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">

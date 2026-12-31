@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
 import { provRfcTipoModelo } from '../../../../../modelos/provRfcTipoModelo';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { global } from '../../../../../servicios/shared/configuracion/global_ssic';
@@ -20,7 +20,7 @@ import { InterfMetodoPago } from '../../../../../interfaces/interf-metodo-pago';
 import { RegimenFiscalService } from '../../../../../servicios/shared/catalogos/regimen-fiscal.service';
 import numeral from 'numeral';
 
-import { FormGroup, FormControl, Validators, FormBuilder, NgForm } from '@angular/forms';
+import { FormGroup, Validators, FormBuilder, NgForm } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Popover } from 'primeng/popover';

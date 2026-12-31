@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
+import { ConfirmationService } from 'primeng/api';
 import { UsuariosService } from '../../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service';
 
 @Component({

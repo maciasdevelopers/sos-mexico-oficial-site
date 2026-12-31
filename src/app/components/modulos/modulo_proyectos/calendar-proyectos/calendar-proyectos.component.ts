@@ -1,4 +1,4 @@
-import { Component,OnInit,OnDestroy,Renderer2,ChangeDetectorRef} from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ProyectosService } from '../../../../servicios/modulo_proyectos/proyectos-service.service';
 import Swal from 'sweetalert2';
 import { EmpleadosService } from '../../../../servicios/modulo_ssic_vhumano/empleados.service';

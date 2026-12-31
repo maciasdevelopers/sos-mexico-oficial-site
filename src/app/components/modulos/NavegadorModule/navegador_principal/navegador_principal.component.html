@@ -435,34 +435,110 @@
   </div>
 </nav>
 
-<p-drawer [(visible)]="sidebarVisible" [header]="'menu' | translate" styleClass="drawer-dark">
-  <div class="drawer-content">
-    <ul class="navbar-nav">
-      @for (mdl of listaModulos; track $index) {
-        <li class="nav-item mb-2">
-          <button class="btn btn_drawer_menu w-full text-left"
-            [ngClass]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? '' : 'disabled'"
-            (click)="mdl.expanded = !mdl.expanded">
-            {{mdl.inside_abrev | translate}}
-            <i class="fa-solid float-right" [ngClass]="mdl.expanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+<p-drawer [(visible)]="sidebarVisible" position="left" styleClass="sos-nav-drawer" [modal]="true">
+  <ng-template pTemplate="header">
+    <div class="sos-drawer-brand">
+      <div class="sos-drawer-logo">
+        @if ((empresa$ | async) && empresa_data?.logotypo) {
+          <img [src]="empresa_data.logotypo" [alt]="empresa_data.company_name_short || 'Logo'" />
+        } @else {
+          <i class="fa-solid fa-layer-group"></i>
+        }
+      </div>
+      <div class="sos-drawer-brand-text">
+        <span class="sos-drawer-title">{{ 'menu' | translate }}</span>
+        @if ((empresa$ | async) && empresa_data?.company_name_short) {
+          <span class="sos-drawer-subtitle">{{ empresa_data.company_name_short }}</span>
+        }
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="closeicon">
+    <i class="fa-solid fa-xmark"></i>
+  </ng-template>
+
+  <div class="sos-drawer-body">
+    <div class="sos-drawer-search">
+      <i class="fa-solid fa-magnifying-glass sos-drawer-search-icon"></i>
+      <input
+        type="text"
+        class="sos-drawer-search-input"
+        [(ngModel)]="moduloSearchTerm"
+        [placeholder]="'search' | translate"
+        [attr.aria-label]="'search' | translate"
+      />
+      @if (moduloSearchTerm) {
+        <button
+          type="button"
+          class="sos-drawer-search-clear"
+          (click)="clearModuleSearch()"
+          aria-label="Clear search"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      }
+    </div>
+
+    <ul class="sos-drawer-list">
+      @for (mdl of filteredListaModulos; track mdl.inside_abrev || $index) {
+        @let enabled = isModuleEnabled(mdl);
+        <li class="sos-drawer-item" [class.is-expanded]="mdl.expanded && enabled">
+          <button
+            type="button"
+            class="sos-drawer-module-btn"
+            [class.is-expanded]="mdl.expanded && enabled"
+            [class.is-disabled]="!enabled"
+            [disabled]="!enabled"
+            [attr.aria-expanded]="enabled ? mdl.expanded : false"
+            (click)="toggleDrawerModule(mdl)"
+          >
+            <span class="sos-drawer-module-icon" [ngClass]="getModuleAccentClass(mdl.inside_abrev)">
+              <i [class]="getModuleIcon(mdl.inside_abrev)"></i>
+            </span>
+            <span class="sos-drawer-module-label">{{ mdl.inside_abrev | translate }}</span>
+            <span class="sos-drawer-module-trailing">
+              @if (mdl.modulo_mantenimiento) {
+                <i class="fa-solid fa-screwdriver-wrench sos-drawer-status-warn"></i>
+              } @else if (!enabled) {
+                <i class="fa-solid fa-lock sos-drawer-status-lock"></i>
+              } @else {
+                <i class="fa-solid fa-chevron-right sos-drawer-chevron" [class.rotated]="mdl.expanded"></i>
+              }
+            </span>
           </button>
 
-          @if (mdl.expanded) {
-            <div class="drawer-submenu mt-2">
+          @if (mdl.expanded && enabled) {
+            <div class="sos-drawer-submenu">
               @let menuValue = getMenuForModule(mdl.inside_abrev);
 
               @if (menuValue) {
                 <p-tree
+                  class="sos-drawer-tree"
                   [value]="menuValue"
                   selectionMode="single"
-                  (onNodeSelect)="onNodeSelected($event); sidebarVisible = false"
+                  (onNodeSelect)="onDrawerNodeSelected($event)"
+                  (onNodeExpand)="onNodeExpand($event, menuValue)"
+                  (onNodeCollapse)="onNodeCollapse($event)"
                   [filter]="true"
-                  filterPlaceholder="Search">
+                  [filterPlaceholder]="'search' | translate"
+                >
                   <ng-template let-node pTemplate="url">
-                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" style="color: white;">{{ node.label | translate}}</a>
+                    <a
+                      [href]="node.disabled ? null : node.data"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="sos-drawer-tree-link"
+                      [class.is-disabled]="node.disabled"
+                      (click)="node.disabled ? $event.preventDefault() : (sidebarVisible = false)"
+                    >{{ node.label | translate }}</a>
                   </ng-template>
                   <ng-template let-node pTemplate="default">
-                    <b>{{ node.label | translate}}</b>
+                    <span
+                      class="sos-drawer-tree-label"
+                      [class.is-folder]="!!node.children?.length"
+                      [class.is-disabled]="node.disabled"
+                    >{{ node.label | translate }}</span>
                   </ng-template>
                 </p-tree>
               }
@@ -470,8 +546,107 @@
           }
         </li>
       }
+
+      @if (filteredListaModulos.length === 0) {
+        <li class="sos-drawer-empty">
+          <i class="fa-regular fa-folder-open"></i>
+          <span>{{ 'search' | translate }}: "{{ moduloSearchTerm }}"</span>
+        </li>
+      }
     </ul>
+
+    @if (sessionContext.canManageSettings && !hasSettingsInModulos && menuConfigGeneral?.length) {
+      <div class="sos-drawer-divider"></div>
+      <div class="sos-drawer-item" [class.is-expanded]="cfgExpanded">
+        <button
+          type="button"
+          class="sos-drawer-module-btn"
+          [class.is-expanded]="cfgExpanded"
+          [attr.aria-expanded]="cfgExpanded"
+          (click)="toggleDrawerSettings()"
+        >
+          <span class="sos-drawer-module-icon accent-slate">
+            <i class="fa-solid fa-gear"></i>
+          </span>
+          <span class="sos-drawer-module-label">{{ 'general_config' | translate }}</span>
+          <span class="sos-drawer-module-trailing">
+            <i class="fa-solid fa-chevron-right sos-drawer-chevron" [class.rotated]="cfgExpanded"></i>
+          </span>
+        </button>
+
+        @if (cfgExpanded) {
+          <div class="sos-drawer-submenu">
+            <p-tree
+              class="sos-drawer-tree"
+              [value]="menuConfigGeneral"
+              selectionMode="single"
+              (onNodeSelect)="onDrawerNodeSelected($event)"
+              (onNodeExpand)="onNodeExpand($event, menuConfigGeneral)"
+              (onNodeCollapse)="onNodeCollapse($event)"
+            >
+              <ng-template let-node pTemplate="url">
+                <a
+                  [href]="node.data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sos-drawer-tree-link"
+                  (click)="sidebarVisible = false"
+                >{{ node.label | translate }}</a>
+              </ng-template>
+              <ng-template let-node pTemplate="default">
+                <span class="sos-drawer-tree-label">{{ node.label | translate }}</span>
+              </ng-template>
+            </p-tree>
+          </div>
+        }
+      </div>
+    }
   </div>
+
+  <ng-template pTemplate="footer">
+    <div class="sos-drawer-footer">
+      <button type="button" class="sos-drawer-user" (click)="openUserProfileFromDrawer()">
+        <img
+          *ngIf="identidad?.avatar; else avatarFallback"
+          [src]="identidad.avatar"
+          [alt]="identidad?.name || 'User'"
+          class="sos-drawer-user-avatar"
+        />
+        <ng-template #avatarFallback>
+          <span class="sos-drawer-user-avatar sos-drawer-user-avatar-icon">
+            <i class="fa-solid fa-user"></i>
+          </span>
+        </ng-template>
+        <div class="sos-drawer-user-info">
+          <span class="sos-drawer-user-name">{{ identidad?.name || 'Usuario' }}</span>
+          <span class="sos-drawer-user-role">{{ 'menu_view_user_profile' | translate }}</span>
+        </div>
+      </button>
+
+      <div class="sos-drawer-footer-actions">
+        @if (listEmpresasVinc?.length > 1) {
+          <button
+            type="button"
+            class="sos-drawer-icon-btn"
+            (click)="openEmpresasFromDrawer()"
+            [attr.title]="'company_vinc' | translate"
+            [attr.aria-label]="'company_vinc' | translate"
+          >
+            <i class="fa-solid fa-building"></i>
+          </button>
+        }
+        <button
+          type="button"
+          class="sos-drawer-icon-btn is-danger"
+          (click)="logoutFromDrawer()"
+          [attr.title]="'logout' | translate"
+          [attr.aria-label]="'logout' | translate"
+        >
+          <i class="fa-solid fa-power-off"></i>
+        </button>
+      </div>
+    </div>
+  </ng-template>
 </p-drawer>
 
 <p-dialog header="{{'company_vinc' | translate}}" class="window_cancelacion" [(visible)]="modalEmpresasVinculadasAlUsuarioVisible" [modal]="true" [style]="{ width: '24rem' }" 

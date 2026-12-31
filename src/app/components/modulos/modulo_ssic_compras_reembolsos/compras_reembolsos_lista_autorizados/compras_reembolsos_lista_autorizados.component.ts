@@ -7,7 +7,6 @@ import { Subject, takeUntil } from 'rxjs';
 import '../../../../../assets/js/zxcvbn.js';
 import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
 import { ComunicacionInternaService } from "../../../../servicios/shared/communications/comunicacion-interna.service.js";
-import { Usuarios } from "../../../../modelos/Usuarios.js";
 import { UsuariosService } from "../../../../servicios/modulo_configuracion_general/usuarios/permisos/serv_user.service";
 import { SessionContextService } from "../../../../servicios/shared/security/session-context";
 

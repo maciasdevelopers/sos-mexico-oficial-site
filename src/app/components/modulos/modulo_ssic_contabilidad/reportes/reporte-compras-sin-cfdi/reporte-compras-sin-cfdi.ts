@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';

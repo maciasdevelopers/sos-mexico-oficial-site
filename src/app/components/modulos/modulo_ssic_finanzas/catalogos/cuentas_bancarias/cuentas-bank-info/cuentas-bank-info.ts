@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit, Renderer2 } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
 import { cuentasModelo } from '../../../../../../modelos/cuentasModelo';
 import { FormBuilder, FormGroup } from '@angular/forms';

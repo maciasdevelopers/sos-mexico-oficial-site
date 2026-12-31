@@ -1,9 +1,8 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef, signal } from '@angular/core';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
-import { InterfUmedida } from '../../../../../interfaces/interf-umedida';
 import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import Swal from 'sweetalert2';
-import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
+import { Html5QrcodeScanner } from 'html5-qrcode';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';

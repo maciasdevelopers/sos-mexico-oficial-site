@@ -1,8 +1,8 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfirmationService } from 'primeng/api';
 import { VentasServService } from '../../../../../../servicios/modulo_ssic_ingresos/ventas-serv.service';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';

@@ -107,10 +107,10 @@
                         <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('este_mes');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('mes_anterior');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('mes_anterior');">
                           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                         </a>
-                        <a id="menuDropCajaRangos" class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <a id="menuDropCajaRangos" class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" ngbDropdownToggle>
                           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                         </a>
                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropCajaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -255,10 +255,10 @@
                         <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('este_mes');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('mes_anterior');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('mes_anterior');">
                           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                         </a>
-                        <a id="menuDroAccountBank" class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <a id="menuDroAccountBank" class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" ngbDropdownToggle>
                           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                         </a>
                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroAccountBank" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -411,10 +411,10 @@
                         <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('este_mes');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('mes_anterior');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('mes_anterior');">
                           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                         </a>
-                        <a id="menuDroElectMoned" class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <a id="menuDroElectMoned" class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" ngbDropdownToggle>
                           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                         </a>
                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroElectMoned" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -552,10 +552,10 @@
                         <a class="btn btn_extend" [ngClass]="indicadorDevices == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('este_mes');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('mes_anterior');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('mes_anterior');">
                           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                         </a>
-                        <a id="menuDroDevices" class="btn btn_extend" [ngClass]="indicadorDevices == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <a id="menuDroDevices" class="btn btn_extend" [ngClass]="indicadorDevices == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" ngbDropdownToggle>
                           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                         </a>
                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroDevices" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">

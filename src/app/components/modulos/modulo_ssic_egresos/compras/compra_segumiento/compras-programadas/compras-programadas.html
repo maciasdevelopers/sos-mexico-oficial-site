@@ -2,20 +2,20 @@
   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasPeriodicas('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
-        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasPeriodicas('hoy');" [pTooltip]="'today' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'today' | translate">
+        <i class="fa-solid fa-calendar-day"></i>&nbsp;{{'today' | translate}}
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasPeriodicas('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
-        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasPeriodicas('esta_semana');" [pTooltip]="'this_week' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_week' | translate">
+        <i class="fa-solid fa-calendar-week"></i>&nbsp;{{'this_week' | translate}}
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasPeriodicas('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
-        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasPeriodicas('este_mes');" [pTooltip]="'this_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_month' | translate">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verComprasPeriodicas('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
-        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasPeriodicas('mes_anterior');" [pTooltip]="'previous_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'previous_month' | translate">
+        <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;{{'previous_month' | translate}}
       </a>
-      <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
-        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+      <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" ngbDropdownToggle [pTooltip]="'other_dates' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'other_dates' | translate">
+        <i class="fa-solid fa-calendar-plus"></i>&nbsp;{{'other_dates' | translate}}
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
@@ -24,8 +24,8 @@
             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verComprasPeriodicas('otras_fechas');" />
         </div>
       </div>
-      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasPeriodicas('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
-        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+      <a class="btn btn_extend" [ngClass]="indicadorComprasProgramadas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasPeriodicas('all_partidas');" [pTooltip]="'all_records' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'all_records' | translate">
+        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
       </a>
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>

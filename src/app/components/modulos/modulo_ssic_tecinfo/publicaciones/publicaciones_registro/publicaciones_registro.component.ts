@@ -6,7 +6,6 @@ import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { NgForm } from '@angular/forms';
 import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
-import { Geolocation } from '@capacitor/geolocation';
 @Component({
   selector: 'control_panel_publicaciones_registro',
   templateUrl: './publicaciones_registro.component.html',

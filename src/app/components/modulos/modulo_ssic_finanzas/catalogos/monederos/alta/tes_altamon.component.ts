@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CuentbancService } from '../../../../../../servicios/modulo_ssic_finanzas/cuentbanc.service';
 import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
 import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';

@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
-import { ServEncryptService } from '../../../../servicios/shared/security/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
 import { OrdenesProduccionService } from '../../../../servicios/modulo_logistica/ordenes-produccion.service';

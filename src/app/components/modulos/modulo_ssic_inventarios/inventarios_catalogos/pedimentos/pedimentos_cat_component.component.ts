@@ -1,6 +1,5 @@
-import { NgForm,ReactiveFormsModule } from '@angular/forms';
-import { FormControl,FormGroup,Validators } from '@angular/forms';
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
+import { NgForm } from '@angular/forms';
+import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { PedimentosService } from '../../../../../servicios/modulo_ssic_egresos/pedimentos-serv.service';
 import { pedimentoAngularModelo } from '../../../../../modelos/pedimentoAngularModelo';
@@ -9,8 +8,6 @@ import { global } from '../../../../../servicios/shared/configuracion/global_ssi
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
-import numeral from 'numeral';
-import { QRCodeComponent } from 'angularx-qrcode';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 

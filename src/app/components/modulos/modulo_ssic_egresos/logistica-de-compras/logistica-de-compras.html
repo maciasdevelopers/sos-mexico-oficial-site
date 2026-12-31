@@ -18,19 +18,19 @@
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                       <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_trasitos_iniciados('hoy');" [pTooltip]="'today' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'today' | translate">
-                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
+                        <i class="fa-solid fa-calendar-day"></i>&nbsp;{{'today' | translate}}
                       </a>
                       <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_trasitos_iniciados('esta_semana');" [pTooltip]="'this_week' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_week' | translate">
-                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
+                        <i class="fa-solid fa-calendar-week"></i>&nbsp;{{'this_week' | translate}}
                       </a>
                       <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_trasitos_iniciados('este_mes');" [pTooltip]="'this_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_month' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('mes_anterior');" [pTooltip]="'previous_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'previous_month' | translate">
-                        <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
+                      <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_trasitos_iniciados('mes_anterior');" [pTooltip]="'previous_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'previous_month' | translate">
+                        <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;{{'previous_month' | translate}}
                       </a>
-                      <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle [pTooltip]="'other_dates' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'other_dates' | translate">
-                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
+                      <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" ngbDropdownToggle [pTooltip]="'other_dates' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'other_dates' | translate">
+                        <i class="fa-solid fa-calendar-plus"></i>&nbsp;{{'other_dates' | translate}}
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">

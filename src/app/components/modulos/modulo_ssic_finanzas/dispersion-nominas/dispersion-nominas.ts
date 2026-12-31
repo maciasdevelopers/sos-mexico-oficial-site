@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject } from 'rxjs';
 import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({

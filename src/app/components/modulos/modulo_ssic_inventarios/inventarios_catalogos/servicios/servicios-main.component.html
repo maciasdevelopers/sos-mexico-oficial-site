@@ -39,8 +39,6 @@
               </p-iconfield>
             </div>
 
-
-
             <p-tabs value="0">
               <p-tablist>
                 <p-tab value="0">Cat&aacute;logo general de servicios</p-tab>
@@ -131,7 +129,7 @@
   </div>
 </p-dialog>
 
-<p-dialog header="Servicios eliminados" class="window_qr_data" [(visible)]="viewServDeleted" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+<p-dialog header="Servicios eliminados" [(visible)]="viewServDeleted" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }" [draggable]="false" [resizable]="false">
   <p-table #servDeletedList [value]="listaServiciosDeleted" [scrollable]="true"
     [globalFilterFields]="['folio_sistema','servicio','catalogo_sat','token_cat_servicios']" dataKey="id"
     [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">

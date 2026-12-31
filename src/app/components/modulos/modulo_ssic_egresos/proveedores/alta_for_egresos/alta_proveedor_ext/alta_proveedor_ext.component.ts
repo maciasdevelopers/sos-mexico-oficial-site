@@ -17,7 +17,7 @@ import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
 import { RegimenFiscalService } from '../../../../../../servicios/shared/catalogos/regimen-fiscal.service';
 
-import { FormGroup, FormControl, Validators, FormBuilder, NgForm } from '@angular/forms';
+import { FormGroup, Validators, FormBuilder, NgForm } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Popover } from 'primeng/popover';

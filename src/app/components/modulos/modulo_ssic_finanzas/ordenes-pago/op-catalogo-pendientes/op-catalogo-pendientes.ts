@@ -8,7 +8,6 @@ import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
-import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'fnzs_op_catalogo_pendientes',

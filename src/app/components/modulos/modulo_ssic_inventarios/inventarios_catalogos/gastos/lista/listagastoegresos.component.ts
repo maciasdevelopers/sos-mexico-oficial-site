@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { GastosService } from '../../../../../../servicios/modulo_ssic_egresos/gastos-serv.service';
 import { loteDetailAngularModelo } from '../../../../../../modelos/loteDetailAngularModelo';

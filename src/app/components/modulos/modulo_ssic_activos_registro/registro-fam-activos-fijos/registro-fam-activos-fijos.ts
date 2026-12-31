@@ -1,9 +1,9 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { ActFijosService } from '../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
 import { TranslateService } from '@ngx-translate/core';
 import { activoFijoAngularModelo } from '../../../../modelos/activoFijoAngularModelo';
-import { FormBuilder, NgForm } from '@angular/forms';
+import { NgForm } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { MessageService } from 'primeng/api';

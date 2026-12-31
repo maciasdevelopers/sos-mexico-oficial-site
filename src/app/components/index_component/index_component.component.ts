@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ServLandCSSService } from '../../servicios/shared/ui/serv-land-css.service.js';
 import { ImagesServiceService } from '../../servicios/shared/ui/images-service.service';
 import { PublicacionesService } from '../../servicios/modulo_ssic_tecinfo/publicaciones.service.js';

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-ventas-main',
@@ -40,77 +40,83 @@ export class VentasMainComponent implements OnInit {
   }
   listarBarraMenu() {
     this.menu_barra_superior = [
-      {label: 'Ordenes de venta',icon: 'pi pi-list',
+      {
+        label: 'Órdenes de venta',
+        icon: 'pi pi-shopping-bag',
         items: [
           [
             {
               label: 'Seguimiento de ventas',
               items: [
-                {label: 'Registro general de ventas realizadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_lista')},
-                {label: 'Entrega de productos al cliente', icon: 'pi pi-box',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_productos_entrega')},
-                {label: 'Devengación de servicios al cliente', icon: 'pi pi-box',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_servicios_devengacion')},
-                {label: 'Devoluciones sobre ventas', icon: 'pi pi-reply',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_devoluciones')},
-                {label: 'Listas de precios', icon: 'pi pi-reply',command: (event:any) => this.onMenuItemClick('ventas_lista_precios')},
+                { label: 'Registro general de ventas realizadas', icon: 'pi pi-list', command: (event: any) => this.onMenuItemClick('app_interno_egresos_ventas_lista') },
+                { label: 'Entrega de productos al cliente', icon: 'pi pi-box', command: (event: any) => this.onMenuItemClick('app_interno_egresos_ventas_productos_entrega') },
+                { label: 'Devengación de servicios al cliente', icon: 'pi pi-briefcase', command: (event: any) => this.onMenuItemClick('app_interno_egresos_ventas_servicios_devengacion') },
+                { label: 'Devoluciones sobre ventas', icon: 'pi pi-reply', command: (event: any) => this.onMenuItemClick('app_interno_egresos_ventas_devoluciones') },
+                { label: 'Listas de precios', icon: 'pi pi-tag', command: (event: any) => this.onMenuItemClick('ventas_lista_precios') }
               ]
-            },
+            }
+          ],
+          [
             {
               label: 'Nuevo registro',
               items: [
-                { label: 'Venta directa a público general', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo_mostrador')},
-                { label: 'Venta directa a clientes seleccionados', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo_clientes_selected')},
-                { label: 'Nueva nota de mostrador', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('ventas_registro_mostrador')},
+                { label: 'Venta directa a público general', icon: 'pi pi-plus', command: (event: any) => this.onMenuItemClick('ventas_registro_directo_mostrador') },
+                { label: 'Venta directa a clientes seleccionados', icon: 'pi pi-users', command: (event: any) => this.onMenuItemClick('ventas_registro_directo_clientes_selected') },
+                { label: 'Nueva nota de mostrador', icon: 'pi pi-file-edit', command: (event: any) => this.onMenuItemClick('ventas_registro_mostrador') }
               ]
-            },
+            }
           ]
         ]
       },
       {
         label: 'Seguimiento con clientes',
-        icon: 'pi pi-shopping-cart',
+        icon: 'pi pi-users',
         items: [
           [
             {
               label: 'Anticipos',
               items: [
-                {label: 'Anticipos registrados',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('ventas_lista')},
-                {label: 'Registrar nuevo anticipo', icon: 'pi pi-box',command: (event:any) => this.onMenuItemClick('ventas_registra')}
+                { label: 'Anticipos registrados', icon: 'pi pi-list', command: (event: any) => this.onMenuItemClick('ventas_lista') },
+                { label: 'Registrar nuevo anticipo', icon: 'pi pi-plus', command: (event: any) => this.onMenuItemClick('ventas_registra') }
               ]
             },
             {
               label: 'Notas de crédito',
               items: [
-                { label: 'venta directa', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo')},
-                { label: 'venta por CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('ventas_registro_cfdi')}
+                { label: 'Venta directa', icon: 'pi pi-plus', command: (event: any) => this.onMenuItemClick('ventas_registro_directo') },
+                { label: 'Venta por CFDI', icon: 'pi pi-file', command: (event: any) => this.onMenuItemClick('ventas_registro_cfdi') }
               ]
             },
             {
               label: 'Solicitud para emisión de CFDI (Fiscal MX)',
               items: [
-                { label: 'venta directa', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo')},
-                { label: 'venta por CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('ventas_registro_cfdi')}
+                { label: 'Venta directa', icon: 'pi pi-plus', command: (event: any) => this.onMenuItemClick('ventas_registro_directo') },
+                { label: 'Venta por CFDI', icon: 'pi pi-file', command: (event: any) => this.onMenuItemClick('ventas_registro_cfdi') }
               ]
-            },
+            }
+          ],
+          [
             {
               label: 'Facturación (Fiscal MX)',
               items: [
-                { label: 'venta directa', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo')},
-                { label: 'venta por CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('ventas_registro_cfdi')}
+                { label: 'Venta directa', icon: 'pi pi-plus', command: (event: any) => this.onMenuItemClick('ventas_registro_directo') },
+                { label: 'Venta por CFDI', icon: 'pi pi-file', command: (event: any) => this.onMenuItemClick('ventas_registro_cfdi') }
               ]
             },
             {
               label: 'Notas de crédito (Fiscal MX)',
               items: [
-                { label: 'venta directa', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo')},
-                { label: 'venta por CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('ventas_registro_cfdi')}
+                { label: 'Venta directa', icon: 'pi pi-plus', command: (event: any) => this.onMenuItemClick('ventas_registro_directo') },
+                { label: 'Venta por CFDI', icon: 'pi pi-file', command: (event: any) => this.onMenuItemClick('ventas_registro_cfdi') }
               ]
             },
             {
-              label: 'Notas de debito (Fiscal MX)',
+              label: 'Notas de débito (Fiscal MX)',
               items: [
-                { label: 'venta directa', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo')},
-                { label: 'venta por CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('ventas_registro_cfdi')}
+                { label: 'Venta directa', icon: 'pi pi-plus', command: (event: any) => this.onMenuItemClick('ventas_registro_directo') },
+                { label: 'Venta por CFDI', icon: 'pi pi-file', command: (event: any) => this.onMenuItemClick('ventas_registro_cfdi') }
               ]
-            },
+            }
           ]
         ]
       }

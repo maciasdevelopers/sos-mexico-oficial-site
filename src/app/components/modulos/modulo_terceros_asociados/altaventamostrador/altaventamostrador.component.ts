@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, Renderer2 } from '@angular/core';
 import { MonedasService } from '../../../../servicios/shared/catalogos/monedas.service';
 import { VentasServService } from '../../../../servicios/modulo_ssic_ingresos/ventas-serv.service';
 import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';

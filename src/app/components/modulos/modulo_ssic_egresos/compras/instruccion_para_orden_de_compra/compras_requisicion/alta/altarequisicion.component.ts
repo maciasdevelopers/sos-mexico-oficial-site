@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { RequisicionesService } from '../../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
 import { UniMedServService } from '../../../../../../../servicios/shared/catalogos/uni-med-serv.service';
 import { ProductosService } from '../../../../../../../servicios/modulo_ssic_inventarios/productos.service';

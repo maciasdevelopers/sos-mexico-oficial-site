@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, NgForm } from '@angular/forms';
+import { NgForm } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
 import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';

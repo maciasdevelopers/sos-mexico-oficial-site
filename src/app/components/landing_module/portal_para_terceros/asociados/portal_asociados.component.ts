@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input} from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { ValidatorServService } from "../../../../servicios/shared/forms/validator-serv.service";
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
@@ -9,7 +9,7 @@ declare var zxcvbn:any;
 import "../../../../../assets/js/zxcvbn.js";
 import { VentasServService } from "../../../../servicios/modulo_ssic_ingresos/ventas-serv.service";
 import { CookieService } from "ngx-cookie-service";
-import { Subscription,interval,timer } from 'rxjs';
+import { timer } from 'rxjs';
 import { SolicitudFacturaService } from "../../../../servicios/shared/integraciones/facturacion/solicitud-factura.service";
 import { RegimenFiscalService } from "../../../../servicios/shared/catalogos/regimen-fiscal.service";
 import { direccionesDipoModelo } from "../../../../modelos/direccionesDipoModelo.js";

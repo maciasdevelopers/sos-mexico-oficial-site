@@ -1,7 +1,7 @@
-import { ChangeDetectorRef, Component, input, NgZone, output } from '@angular/core';
+import { ChangeDetectorRef, Component, input, output } from '@angular/core';
 import Swal from 'sweetalert2';
 import { clientesDocFiscalModelo } from '../../../../../../../modelos/clientes/clientesDocFiscalModelo';
-import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
+import { Html5QrcodeScanner } from "html5-qrcode";
 import { global } from '../../../../../../../servicios/shared/configuracion/global_ssic';
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';

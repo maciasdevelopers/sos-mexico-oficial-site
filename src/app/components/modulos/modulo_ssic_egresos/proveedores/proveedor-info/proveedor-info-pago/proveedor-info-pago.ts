@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, input, OnInit, output } from '@angular/core';
+import { ChangeDetectorRef, Component, input, output } from '@angular/core';
 import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { FormaPagoService } from '../../../../../../servicios/shared/catalogos/forma-pago.service';

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, output, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, output } from '@angular/core';
 import { Subject } from 'rxjs';
 import { OrdenPagoService } from '../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
 import { CajaServService } from '../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';

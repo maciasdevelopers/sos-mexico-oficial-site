@@ -8,7 +8,7 @@ import { ValidatorServService } from '../../../../../../../servicios/shared/form
 import { MessageService } from 'primeng/api';
 import { InterfPagoForma } from '../../../../../../../interfaces/interf-pago-forma';
 import Swal from 'sweetalert2';
-import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
+import { Html5QrcodeScanner } from "html5-qrcode";
 import { global } from '../../../../../../../servicios/shared/configuracion/global_ssic';
 
 @Component({

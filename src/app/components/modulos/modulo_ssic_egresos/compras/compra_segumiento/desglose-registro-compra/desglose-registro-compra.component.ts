@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild, Input } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ComprasServService } from '../../../../../../servicios/modulo_ssic_egresos/compras-serv.service';
 import Swal from 'sweetalert2';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';

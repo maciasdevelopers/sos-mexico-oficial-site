@@ -1,7 +1,7 @@
 import { Component,OnInit, OnDestroy, ChangeDetectorRef, signal } from '@angular/core';
 import { ClientesService } from '../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
 import Swal from 'sweetalert2';
-import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
+import { Html5QrcodeScanner } from 'html5-qrcode';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { Subject, takeUntil } from 'rxjs';

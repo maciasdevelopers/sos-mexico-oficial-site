@@ -1,4 +1,4 @@
-import { Component,OnInit,ViewChild,ElementRef,Renderer2} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { EmpresasServService } from '../../../servicios/modulo_configuracion_general/empresas-serv.service';
 
 @Component({

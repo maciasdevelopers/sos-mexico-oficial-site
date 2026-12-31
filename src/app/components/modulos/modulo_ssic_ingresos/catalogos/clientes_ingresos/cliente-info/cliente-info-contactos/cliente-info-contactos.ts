@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { ClientesService } from '../../../../../../../servicios/modulo_ssic_ingresos/clientes.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';

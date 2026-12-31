@@ -789,8 +789,8 @@
                             [ngClass]="trabDocsPasaporteRegistradosEliminados == 0 ? 'disabled' : ''"
                             [attr.disabled]="trabDocsPasaporteRegistradosEliminados == 0 ? true : null"
                             [attr.aria-disabled]="trabDocsPasaporteRegistradosEliminados == 0 ? true : null"
-                            (click)="trabDocsPasaporteRegistradosEliminados > 0 && trabDocsPasaporteRegistradosdeshacerCambios($event);" pTooltip="deshacer cambios" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="deshacer cambios">
-                            <i class="fa-solid fa-rotate-left"></i>&nbsp;deshacer cambios
+                            (click)="trabDocsPasaporteRegistradosEliminados > 0 && trabDocsPasaporteRegistradosdeshacerCambios($event);" [pTooltip]="'undo_changes' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'undo_changes' | translate">
+                            <i class="fa-solid fa-rotate-left"></i>&nbsp;{{'undo_changes' | translate}}
                           </a>
                           <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
                             <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -946,8 +946,8 @@
                             [ngClass]="trabDocsVisaRegistradosEliminados == 0 ? 'disabled' : ''"
                             [attr.disabled]="trabDocsVisaRegistradosEliminados == 0 ? true : null"
                             [attr.aria-disabled]="trabDocsVisaRegistradosEliminados == 0 ? true : null"
-                            (click)="trabDocsVisaRegistradosEliminados > 0 && trabDocsVisaRegistradosdeshacerCambios($event);" pTooltip="deshacer cambios" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="deshacer cambios">
-                            <i class="fa-solid fa-rotate-left"></i>&nbsp;deshacer cambios
+                            (click)="trabDocsVisaRegistradosEliminados > 0 && trabDocsVisaRegistradosdeshacerCambios($event);" [pTooltip]="'undo_changes' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'undo_changes' | translate">
+                            <i class="fa-solid fa-rotate-left"></i>&nbsp;{{'undo_changes' | translate}}
                           </a>
                           <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
                             <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -1148,8 +1148,8 @@
                             [ngClass]="trabDocsLicenciaRegistradasEliminadas == 0 ? 'disabled' : ''"
                             [attr.disabled]="trabDocsLicenciaRegistradasEliminadas == 0 ? true : null"
                             [attr.aria-disabled]="trabDocsLicenciaRegistradasEliminadas == 0 ? true : null"
-                            (click)="trabDocsLicenciaRegistradasEliminadas > 0 && trabDocsLicenciaRegistradasdeshacerCambios($event);" pTooltip="deshacer cambios" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="deshacer cambios">
-                            <i class="fa-solid fa-rotate-left"></i>&nbsp;deshacer cambios
+                            (click)="trabDocsLicenciaRegistradasEliminadas > 0 && trabDocsLicenciaRegistradasdeshacerCambios($event);" [pTooltip]="'undo_changes' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'undo_changes' | translate">
+                            <i class="fa-solid fa-rotate-left"></i>&nbsp;{{'undo_changes' | translate}}
                           </a>
                           <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
                             <p-inputicon><i class="pi pi-search"></i></p-inputicon>

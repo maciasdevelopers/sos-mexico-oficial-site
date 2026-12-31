@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { MessageService } from 'primeng/api';
 import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
-import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
+import { Html5QrcodeScanner } from "html5-qrcode";
 import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
 import Swal from 'sweetalert2';
 

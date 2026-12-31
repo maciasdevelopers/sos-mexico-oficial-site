@@ -1,4 +1,4 @@
-import { Component,OnInit, signal, ChangeDetectorRef, OnDestroy, ViewEncapsulation} from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { ServiciosService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios.service';
 import { ServiciosVentasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-ventas-service';
 import { TranslateService } from '@ngx-translate/core';

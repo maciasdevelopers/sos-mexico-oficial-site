@@ -1,5 +1,5 @@
 //import { Component, OnInit } from '@angular/core';
-import { Component,OnInit, Input, ElementRef, Renderer2, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { PromocionesService } from '../../../../../../servicios/modulo_ssic_ingresos/promociones.service';

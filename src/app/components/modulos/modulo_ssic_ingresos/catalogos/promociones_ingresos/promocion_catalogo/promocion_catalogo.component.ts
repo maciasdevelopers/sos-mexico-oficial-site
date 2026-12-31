@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component,OnInit, Renderer2 } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
 import { PromocionesService } from '../../../../../../servicios/modulo_ssic_ingresos/promociones.service';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';

@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID, ChangeDetectorRef, effect } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
 
 interface SeccionOrdenCobro {

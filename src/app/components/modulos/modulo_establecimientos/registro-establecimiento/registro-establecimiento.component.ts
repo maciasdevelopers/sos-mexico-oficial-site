@@ -1,4 +1,4 @@
-import { FormBuilder, NgForm, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder } from '@angular/forms';
 import { FormGroup, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';

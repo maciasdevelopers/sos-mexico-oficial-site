@@ -1,6 +1,6 @@
-import { FormBuilder, NgForm, ReactiveFormsModule } from '@angular/forms';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { FormBuilder } from '@angular/forms';
+import { FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ViewEncapsulation, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { PaisService } from '../../../../../servicios/shared/catalogos/pais.service';
 import { DireccionesService } from '../../../../../servicios/shared/catalogos/direcciones.service';
@@ -9,7 +9,7 @@ import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { establecimientoModelo } from '../../../../../modelos/establecimientoModelo';
-import { findIndex, Subject, takeUntil } from 'rxjs';
+import { Subject, takeUntil } from 'rxjs';
 import { EstablecimientosService } from '../../../../../servicios/modulo_establecimientos/establecimientos';
 import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,

@@ -7,7 +7,7 @@ import { ValidatorServService } from '../../../../../../../servicios/shared/form
 import { DescargaExcel } from '../../../../../../../servicios/shared/ui/descarga-excel';
 import { ExcelColumnas } from '../../../../../../../interfaces/ExcelColumnas';
 import { Subject, takeUntil } from 'rxjs';
-import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
+import { Html5QrcodeScanner } from 'html5-qrcode';
 import { ServiciosComprasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
 import { ServiciosVentasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-ventas-service';
 import { ServiciosMostradorVentasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-mostrador-ventas-service';

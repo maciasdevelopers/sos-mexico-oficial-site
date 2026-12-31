@@ -1,5 +1,5 @@
-import { NgForm,ReactiveFormsModule } from '@angular/forms';
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
+import { NgForm } from '@angular/forms';
+import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-lineas-de-productos',

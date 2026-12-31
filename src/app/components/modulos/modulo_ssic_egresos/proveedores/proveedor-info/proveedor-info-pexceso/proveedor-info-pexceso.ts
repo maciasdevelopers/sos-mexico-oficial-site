@@ -1,5 +1,4 @@
-import { ChangeDetectorRef, Component, input, OnInit, output } from '@angular/core';
-import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'egresos_proveedor_info_pexceso',

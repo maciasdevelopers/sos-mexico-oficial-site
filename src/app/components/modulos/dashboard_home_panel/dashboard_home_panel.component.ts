@@ -76,12 +76,12 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
   generarAccesosDirectos(modulos: any[]) {
     this.accesosDirectos = [];
     const shortcuts_pool = [
-      { link: './plataformas/ssic/egresos/ordenes_de_compra', letrero: 'Compras', icon: 'fas fa-shopping-cart', modulo: 'ssic' },
-      { link: './plataformas/ssic/finanzas/ordenes_de_pago', letrero: 'Ordenes de pago', icon: 'fas fa-money-bill-wave', modulo: 'ssic' },
-      { link: './plataformas/ssic/ingresos/ventas', letrero: 'Ventas', icon: 'fas fa-cash-register', modulo: 'ssic' },
-      { link: './plataformas/ssic/inventarios/ordenes_de_recepcion', letrero: 'Inventarios', icon: 'fas fa-boxes', modulo: 'ssic' },
-      { link: './plataformas/gestion_de_proyectos/catalogo_proyectos', letrero: 'Proyectos', icon: 'fas fa-project-diagram', modulo: 'gestion_proyectos' },
-      { link: './plataformas/logistica/dashboard_principal', letrero: 'Logística', icon: 'fas fa-truck', modulo: 'logistica' }
+      { link: './plataformas/ssic/egresos/ordenes_de_compra', letrero: 'shortcut_purchases', descripcion: 'shortcut_purchases_desc', icon: 'fas fa-shopping-cart', accent: 'indigo', modulo: 'ssic' },
+      { link: './plataformas/ssic/finanzas/ordenes_de_pago', letrero: 'shortcut_payment_orders', descripcion: 'shortcut_payment_orders_desc', icon: 'fas fa-money-bill-wave', accent: 'emerald', modulo: 'ssic' },
+      { link: './plataformas/ssic/ingresos/ventas', letrero: 'shortcut_sales', descripcion: 'shortcut_sales_desc', icon: 'fas fa-cash-register', accent: 'amber', modulo: 'ssic' },
+      { link: './plataformas/ssic/inventarios/ordenes_de_recepcion', letrero: 'shortcut_inventory', descripcion: 'shortcut_inventory_desc', icon: 'fas fa-boxes', accent: 'violet', modulo: 'ssic' },
+      { link: './plataformas/gestion_de_proyectos/catalogo_proyectos', letrero: 'shortcut_projects', descripcion: 'shortcut_projects_desc', icon: 'fas fa-project-diagram', accent: 'sky', modulo: 'gestion_proyectos' },
+      { link: './plataformas/logistica/dashboard_principal', letrero: 'shortcut_logistics', descripcion: 'shortcut_logistics_desc', icon: 'fas fa-truck', accent: 'rose', modulo: 'logistica' }
     ];
 
     if (modulos && modulos.length > 0) {

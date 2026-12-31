@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef, NgZone } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectorRef, NgZone } from '@angular/core';
 import { ListaPreciosServiceService } from '../../../../../servicios/modulo_ssic_ingresos/lista-precios-service.service';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { ImpuestosServService } from '../../../../../servicios/shared/catalogos/impuestos-serv.service';

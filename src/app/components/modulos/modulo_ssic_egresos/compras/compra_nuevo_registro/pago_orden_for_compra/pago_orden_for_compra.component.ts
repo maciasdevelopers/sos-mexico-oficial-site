@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import Swal from 'sweetalert2';
 import { OrdenPagoService } from '../../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';

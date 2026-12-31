@@ -6,8 +6,7 @@ import {
   AsientosContablesService,
   CuentaContableOption,
   EventoContableOption,
-  ReglaContable,
-  TipoMovimientoAsiento
+  ReglaContable
 } from '../../../../../../servicios/modulo_ssic_contabilidad/asientos-contables.service';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { configReglaContableModelo } from '../../../../../../modelos/infoContable/configReglaContableModelo';

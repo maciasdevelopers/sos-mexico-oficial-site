@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ConnectableObservable } from 'rxjs';
 
 @Component({
   selector: 'app-compras-main',
@@ -65,76 +63,84 @@ export class ComprasMainComponent implements OnInit{
       'prov_cat','prov_reg','comi','comi_list','comi_soli','prov','prov_cat','prov_reg','comi','comi_list','comi_soli','reem','reem_list','reem_soli','comi','comi_list','comi_soli','proy_list','proy_list','proy_new',
       'cal_act_proy','gantt_diagram']).subscribe(translations => {
       this.menu_barra_superior = [
-        //Ordenes de compra
-        {label: 'Ordenes de compra',icon: 'pi pi-list',
+        // Órdenes de compra
+        {
+          label: 'Órdenes de compra',
+          icon: 'pi pi-shopping-bag',
           items: [
             [
               {
                 label: 'Seguimiento de compras',
                 items: [
-                  {label: 'Registro general de compras realizadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('registro_general_compras')},
-                  {label: 'Compras por autorizar',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_por_autorizar')},
-                  {label: 'Compras autorizadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_autorizadas')},
-                  {label: 'Compras pagadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_pagadas')},
-                  {label: 'Compras sin factura recibida',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_sin_factura_recibida')},
-                  {label: 'Prorrateo antes de recepci&oacute;n',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_prorrateo_antes_de_recepcion')},
-                  {label: 'Compras programadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_programadas')},
-                  {label: 'Solicitudes de descuento',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('solicitudes_de_descuento')},
-                  {label: 'Solicitudes de devoluci&oacute;n',icon: 'pi pi-reply',command: (event:any) => this.onMenuItemClick('solicitudes_de_devolucion')},
-                  {label: 'Notas de cr&eacute;dito',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('notas_de_credito')},
-                  {label: 'Notas de d&eacute;bito',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('notas_de_debito')},
-                  {label: 'Anticipos a proveedor',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('anticipos_a_proveedor')},
-                  {label: 'Carga de CFDI de Traslado',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('carga_cfdis_traslado')}
+                  { label: 'Registro general de compras realizadas', icon: 'pi pi-list', command: (event: any) => this.onMenuItemClick('registro_general_compras') },
+                  { label: 'Compras por autorizar', icon: 'pi pi-clock', command: (event: any) => this.onMenuItemClick('compras_por_autorizar') },
+                  { label: 'Compras autorizadas', icon: 'pi pi-check-circle', command: (event: any) => this.onMenuItemClick('compras_autorizadas') },
+                  { label: 'Compras pagadas', icon: 'pi pi-wallet', command: (event: any) => this.onMenuItemClick('compras_pagadas') },
+                  { label: 'Compras sin factura recibida', icon: 'pi pi-file', command: (event: any) => this.onMenuItemClick('compras_sin_factura_recibida') },
+                  { label: 'Prorrateo antes de recepción', icon: 'pi pi-sliders-h', command: (event: any) => this.onMenuItemClick('compras_prorrateo_antes_de_recepcion') },
+                  { label: 'Compras programadas', icon: 'pi pi-calendar', command: (event: any) => this.onMenuItemClick('compras_programadas') },
+                  { label: 'Solicitudes de descuento', icon: 'pi pi-percentage', command: (event: any) => this.onMenuItemClick('solicitudes_de_descuento') },
+                  { label: 'Solicitudes de devolución', icon: 'pi pi-reply', command: (event: any) => this.onMenuItemClick('solicitudes_de_devolucion') },
+                  { label: 'Notas de crédito', icon: 'pi pi-file-edit', command: (event: any) => this.onMenuItemClick('notas_de_credito') },
+                  { label: 'Notas de débito', icon: 'pi pi-file-edit', command: (event: any) => this.onMenuItemClick('notas_de_debito') },
+                  { label: 'Anticipos a proveedor', icon: 'pi pi-dollar', command: (event: any) => this.onMenuItemClick('anticipos_a_proveedor') },
+                  { label: 'Carga de CFDI de Traslado', icon: 'pi pi-upload', command: (event: any) => this.onMenuItemClick('carga_cfdis_traslado') }
                 ]
-              },
+              }
+            ],
+            [
               {
                 label: 'Nuevo registro',
                 items: [
-                  {label: 'Compra manual', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('compras_registro_directo')},
-                  {label: 'Compra base CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('compras_registro_cfdi')},
-                  {label: 'Compra base previa instrucci&oacute;n', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('compras_registro_instruccion')},
-                  {label: 'Solicitar descuento', icon: 'pi pi-percentage',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_descuentos')},
+                  { label: 'Compra manual', icon: 'pi pi-plus', command: (event: any) => this.onMenuItemClick('compras_registro_directo') },
+                  { label: 'Compra base CFDI', icon: 'pi pi-file', command: (event: any) => this.onMenuItemClick('compras_registro_cfdi') },
+                  { label: 'Compra base previa instrucción', icon: 'pi pi-send', command: (event: any) => this.onMenuItemClick('compras_registro_instruccion') },
+                  { label: 'Solicitar descuento', icon: 'pi pi-percentage', command: (event: any) => this.onMenuItemClick('app_interno_egresos_compras_descuentos') }
                 ]
-              },
+              }
             ]
           ]
         },
-        //Instrucci&oacute;n para la orden de compra
+        // Instrucción para la orden de compra
         {
           label: 'Instrucción para la orden de compra',
           icon: 'pi pi-shopping-cart',
           items: [
             [
               {
-                label: 'Requisici&oacute;n',
+                label: 'Requisición',
                 items: [
-                  {label: 'Cat&aacute;logo de requisiciones',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_requisicion_lista')},//app_interno_egresos_compras_requisicion_lista
-                  {label: 'Alta de requisici&oacute;n', icon: 'pi pi-box',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_requisicion_registro')},//app_interno_egresos_compras_requisicion_registro
+                  { label: 'Catálogo de requisiciones', icon: 'pi pi-list', command: (event: any) => this.onMenuItemClick('app_interno_egresos_compras_requisicion_lista') },
+                  { label: 'Alta de requisición', icon: 'pi pi-plus', command: (event: any) => this.onMenuItemClick('app_interno_egresos_compras_requisicion_registro') }
                 ]
-              },
+              }
+            ],
+            [
               {
                 label: 'Cotización',
                 items: [
-                  { label: 'Cat&aacute;logo de cotizaciones', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_cotizacion_lista')},//app_interno_egresos_compras_cotizacion_lista
-                  { label: 'Alta de cotizaci&oacute;n', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_cotizacion_registro')},//app_interno_egresos_compras_cotizacion_registro
+                  { label: 'Catálogo de cotizaciones', icon: 'pi pi-list', command: (event: any) => this.onMenuItemClick('app_interno_egresos_compras_cotizacion_lista') },
+                  { label: 'Alta de cotización', icon: 'pi pi-file-edit', command: (event: any) => this.onMenuItemClick('app_interno_egresos_compras_cotizacion_registro') }
                 ]
-              },
+              }
+            ],
+            [
               {
                 label: 'Instrucción para la orden de compra',
                 items: [
-                  { label: 'Cotizaciones autorizadas', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_instruccion')},//app_interno_egresos_compras_instruccion
-                  { label: 'Cotizaciones con contacto a proveedor realizado', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_instr_prvc')},//app_interno_egresos_compras_instr_prvc
+                  { label: 'Cotizaciones autorizadas', icon: 'pi pi-check-circle', command: (event: any) => this.onMenuItemClick('app_interno_egresos_compras_instruccion') },
+                  { label: 'Cotizaciones con contacto a proveedor realizado', icon: 'pi pi-send', command: (event: any) => this.onMenuItemClick('app_interno_egresos_compras_instr_prvc') }
                 ]
-              },
+              }
             ]
           ]
         },
-        //Reembolsos
+        // Reembolsos
         {
           label: translations['reem'],
-          icon: 'pi pi-shopping-cart',
-          command: (event:any) => this.onMenuItemClick('app_compras_egr_reembolsos')
-        },
+          icon: 'pi pi-wallet',
+          command: (event: any) => this.onMenuItemClick('app_compras_egr_reembolsos')
+        }
       ];
     });
 
