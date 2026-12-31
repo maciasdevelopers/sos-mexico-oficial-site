@@ -6,25 +6,25 @@
       <div class="listas_ps revanecer">
         <div id="listaDevengacion" class="lista-div lista-divNoFlex row">
           <h4 class="col-12">DEVENGACI&Oacute;N DE SERVICIOS</h4>
-          <p-table #orderDevTrue [value]="arrayOrdenesDevengacion"
+          <p-table [scrollable]="true" #orderDevTrue [value]="arrayOrdenesDevengacion"
             [globalFilterFields]="['folio_devengacion','folio_compra','fecha_registro','proveedor_folio','proveedor_nombre']"
             showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
             [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralDevengacion('hoy');">
+                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listGeneralDevengacion('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralDevengacion('esta_semana');">
+                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listGeneralDevengacion('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralDevengacion('este_mes');">
+                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listGeneralDevengacion('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                   <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralDevengacion('mes_anterior');">
+                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="listGeneralDevengacion('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                   <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                 </a>
-                <a id="menuDropDevRangos" class="btn btn_extend" [ngClass]="indicadorDevengacion == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                <a id="menuDropDevRangos" class="btn btn_extend" [ngClass]="indicadorDevengacion == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDevRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -34,7 +34,7 @@
                       selectionMode="range" (onSelect)="listGeneralDevengacion('otras_fechas');" />
                   </div>
                 </div>
-                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralDevengacion('all_partidas');">
+                <a class="btn btn_extend" [ngClass]="indicadorDevengacion == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listGeneralDevengacion('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                 </a>
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -115,7 +115,7 @@
         </p-accordion-header>
         <p-accordion-content>
           <div class="col-12 row">
-            <p-table [value]="servicios_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
+            <p-table [scrollable]="true" [value]="servicios_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
               <ng-template #header>
                 <tr>
                   <th class="ultimo"></th>
@@ -181,7 +181,7 @@
         </p-accordion-header>
         <p-accordion-content>
           <div class="col-12 row">
-            <p-table [value]="activos_diferidos_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
+            <p-table [scrollable]="true" [value]="activos_diferidos_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
               <ng-template #header>
                 <tr>
                   <th class="ultimo"></th>

@@ -4,7 +4,6 @@ import { ValidatorServService } from '../../../../../servicios/shared/forms/vali
 import { TranslateService } from '@ngx-translate/core';
 import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import { FormBuilder, NgForm } from '@angular/forms';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { estadosMunicipiosModelo } from '../../../../../modelos/estadosMunicipiosModelo';
 import Swal from 'sweetalert2';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';

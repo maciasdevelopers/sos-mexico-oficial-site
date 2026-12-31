@@ -67,7 +67,7 @@
                   </div>
                 </div>
               </div>
-              <p-table #dt [value]="detreem.soliReem | filter:searchReem" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
+              <p-table [scrollable]="true" #dt [value]="detreem.soliReem | filter:searchReem" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
                 <ng-template pTemplate="header">
                   <tr>
                     <th>No.</th>
@@ -143,7 +143,7 @@
                   </tr>
                   <tr *ngIf="rSoli === solicitudSeleccionadaDocs">
                     <td colspan="12">
-                      <p-table [value]="rSoli.anexos">
+                      <p-table [scrollable]="true" [value]="rSoli.anexos">
                         <ng-template pTemplate="header">
                           <tr>
                             <th style="text-align: right;">Nombre del Documento</th>
@@ -161,7 +161,7 @@
                   </tr>
                   <tr *ngIf="rSoli === solicitudSeleccionadaHistorial">
                     <td colspan="12">
-                      <p-table [value]="rSoli.auth_vh_list_array">
+                      <p-table [scrollable]="true" [value]="rSoli.auth_vh_list_array">
                         <ng-template pTemplate="header">
                           <tr>
                             <th>No.</th>

@@ -7,42 +7,42 @@
         <div class="lista-div lista-divNoFlex">
           <h4>CATALOGO DE PUNTOS DE VENTA</h4>
           <div class="btn-group lista_botones" role="group" aria-label="Basic example">
-            <a class="btn btn_extend bg-indigo-600" (click)="verPVentaRegistro = true;">
+            <a class="btn btn_extend bg-indigo-600" (click)="verPVentaRegistro = true;" pTooltip="Registrar nuevo punto de venta" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar nuevo punto de venta">
               <i class="fa-solid fa-plus"></i>&nbsp;Registrar nuevo punto de venta
             </a>
-            <a class="btn btn_extend bg-indigo-600" (click)="listaPuntosVentaActivos();">
+            <a class="btn btn_extend bg-indigo-600" (click)="listaPuntosVentaActivos();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
               <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
             </a>
-            <a class="btn btn_extend bg-indigo-600" (click)="verPuntosVentaEliminados = true;">
+            <a class="btn btn_extend bg-indigo-600" (click)="verPuntosVentaEliminados = true;" pTooltip="puntos de venta eliminados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="puntos de venta eliminados">
               <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;puntos de venta eliminados
             </a>
             <a class="btn btn_extend bg-green-600 descarga_lista_excel"
               [ngClass]="puntoVentaListaActivos.length == 0 ? 'disabled' : ''"
               [attr.disabled]="puntoVentaListaActivos.length == 0 ? true : null"
               [attr.aria-disabled]="puntoVentaListaActivos.length == 0 ? true : null"
-              (click)="puntoVentaListaActivos.length > 0 && descarga_excel_pventa();">
+              (click)="puntoVentaListaActivos.length > 0 && descarga_excel_pventa();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
               <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
             </a>
           </div>
 
-          <p-table id="list_table_pventa" #listpVentaTable [value]="puntoVentaListaActivos"
+          <p-table [scrollable]="true" id="list_table_pventa" #listpVentaTable [value]="puntoVentaListaActivos"
             [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
             [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPuntosDeVentaActivos('hoy');">
+                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verPuntosDeVentaActivos('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPuntosDeVentaActivos('esta_semana');">
+                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verPuntosDeVentaActivos('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPuntosDeVentaActivos('este_mes');">
+                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verPuntosDeVentaActivos('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPuntosDeVentaActivos('mes_anterior');">
+                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPuntosDeVentaActivos('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                   <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                 </a>
-                <a id="menuDroAccountBank" class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                <a id="menuDroAccountBank" class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroAccountBank" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -52,10 +52,10 @@
                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verPuntosDeVentaActivos('otras_fechas');"/>
                   </div>
                 </div>
-                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPuntosDeVentaActivos('all_partidas');">
+                <a class="btn btn_extend" [ngClass]="indicadorPuntoVenta == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verPuntosDeVentaActivos('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                 </a>
-                <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar"><!-- (click)="descarga_excel_pagos();"-->
                   <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
                 </a>
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -128,7 +128,7 @@
 </p-dialog>
 
 <p-dialog header="Informaci&oacute;n de puntos de venta eliminados" [(visible)]="verPuntosVentaEliminados" [modal]="true" [style]="{width: '70vw', height: '70vh'}" [maximizable]="true">
-  <p-table id="list_table_deleted_pventa" #listpDeletedVentaTable [value]="puntoVentaListaEliminados"
+  <p-table [scrollable]="true" id="list_table_deleted_pventa" #listpDeletedVentaTable [value]="puntoVentaListaEliminados"
     [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
     [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>

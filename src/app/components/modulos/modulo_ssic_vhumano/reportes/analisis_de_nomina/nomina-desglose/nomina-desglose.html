@@ -1,8 +1,8 @@
-<p-table #listNewReporteTrabs [value]="nomina_desglose_dispersion" dataKey="id" [paginator]="true" [rows]="10"
+<p-table [scrollable]="true" #listNewReporteTrabs [value]="nomina_desglose_dispersion" dataKey="id" [paginator]="true" [rows]="10"
   [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="nomina_busqueda_filtro">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
-      <a class="btn btn_extend bg-blue-600" style="margin-right:5px!important;">
+      <a class="btn btn_extend bg-blue-600" style="margin-right:5px!important;" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
         <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
       </a>
       <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">

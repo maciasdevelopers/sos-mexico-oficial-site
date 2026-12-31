@@ -1,5 +1,4 @@
 import { Component, OnInit} from "@angular/core";
-import { Usuarios } from "../../../../modelos/Usuarios";
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 import '../../../../../assets/js/zxcvbn.js';

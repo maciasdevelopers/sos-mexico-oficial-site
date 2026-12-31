@@ -10,7 +10,7 @@
 
   <div id="decidedocs_fiscales" class="col-12" [ngClass]="!provInfo.tiene_docs_fiscales_edit ? 'noneView' : ''" style="padding: 0;">
     <p-card class="card_panel_main max-w-sm w-full" header="Documento registrados" styleClass="mt-2 mb-3 shadow-1">
-      <p-table #provInfoocsAdj [value]="provInfo.docs_adjuntos" dataKey="id" [paginator]="true" [rows]="10"
+      <p-table [scrollable]="true" #provInfoocsAdj [value]="provInfo.docs_adjuntos" dataKey="id" [paginator]="true" [rows]="10"
         [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['tipo_documento','name_documento']">
         <ng-template #caption>
           <div class="flex">
@@ -54,7 +54,7 @@
     </p-card>
     <p-divider/>
     <p-card class="card_panel_main max-w-sm w-full" header="Cargar documentos" styleClass="mt-2 mb-3 shadow-1">
-      <table class="centered white" style="width: 100%!important;">
+      <div class="table-responsive"><table class="centered white" style="width: 100%!important;">
         <thead>
           <tr>
             <th style="width: 400px!important;">Documento</th>
@@ -164,7 +164,7 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </p-card>
 
     <p-dialog header="Constancia de situaci&oacute;n fiscal" [(visible)]="viewConstanciaSitFiscal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">

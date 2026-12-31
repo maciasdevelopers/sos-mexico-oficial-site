@@ -9,38 +9,38 @@
           <h4 class="col-12">CAT&Aacute;LOGO DE ACTIVOS FIJOS</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="listActFijosTrue(indicadorActivosGeneral);">
+              <a class="btn btn_extend bg-indigo-600" (click)="listActFijosTrue(indicadorActivosGeneral);" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="listActivosCont.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="listActivosCont.length == 0 ? true : null"
                 [attr.aria-disabled]="listActivosCont.length == 0 ? true : null"
-                (click)="listActivosCont.length > 0 && descarga_excel_activos_fijos();">
+                (click)="listActivosCont.length > 0 && descarga_excel_activos_fijos();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
             </div>
           </div>
 
-          <p-table #fijListTrue [value]="listActivosCont"
+          <p-table [scrollable]="true" #fijListTrue [value]="listActivosCont"
             [globalFilterFields]="['token_act_fijos','folio_activo','categoria','tipo_depreciacion_desc','deprec_contable','deprec_fiscal','periodo_deprec']"
             showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
             [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosTrue('hoy');">
+                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listActFijosTrue('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosTrue('esta_semana');">
+                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listActFijosTrue('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                 </a>
-                <a class="btn btn_extend"  [ngClass]="indicadorActivosGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosTrue('este_mes');">
+                <a class="btn btn_extend"  [ngClass]="indicadorActivosGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listActFijosTrue('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                   <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosTrue('mes_anterior');">
+                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="listActFijosTrue('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                   <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                 </a>
-                <a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                <a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -51,7 +51,7 @@
                       (onSelect)="listActFijosTrue('otras_fechas');" />
                   </div>
                 </div>
-                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosTrue('all_partidas');">
+                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listActFijosTrue('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                 </a>
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -244,11 +244,11 @@
               <div style="width: max-content;padding: 0;">
                 <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
                   @if (!actf.depreciacion_bloqueada) {
-                    <a class="btn btn_extend bg-lock" style="border-right: 2px white solid;" name="btn_lock_deprec" (click)="open_form_lock_deprec();">
+                    <a class="btn btn_extend bg-lock" style="border-right: 2px white solid;" name="btn_lock_deprec" (click)="open_form_lock_deprec();" [pTooltip]="'lock_deprec' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'lock_deprec' | translate">
                       <i class="fa-solid fa-lock" style="margin-left: 5px;"></i>&nbsp;{{'lock_deprec' | translate}}
                     </a>
                   } @else {
-                    <a class="btn btn_extend bg-unlock" style="border-right: 2px white solid;" name="btn_unlock_deprec" (click)="open_form_unlock_deprec();">
+                    <a class="btn btn_extend bg-unlock" style="border-right: 2px white solid;" name="btn_unlock_deprec" (click)="open_form_unlock_deprec();" [pTooltip]="'unlock_deprec' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'unlock_deprec' | translate">
                       <i class="fa-solid fa-unlock" style="margin-left: 5px;"></i>&nbsp;{{'unlock_deprec' | translate}}
                     </a>
                   }
@@ -257,7 +257,7 @@
                     [attr.disabled]="actf.depreciacion_bloqueada ? true : null" 
                     [attr.aria-disabled]="actf.depreciacion_bloqueada ? true : null"
                     (click)="!actf.depreciacion_bloqueada && open_form_new_deprec();"
-                  >
+                   [pTooltip]="'save_deprec' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'save_deprec' | translate">
                     <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'save_deprec' | translate}}
                   </a>
                 </div>
@@ -338,7 +338,7 @@
         <div class="col-12 field_header">
           <h6 class="title">Depreciaciones registradas</h6>
         </div>
-        <p-table #fijListTrue [value]="deprec_registradas_activo" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }"
+        <p-table [scrollable]="true" #fijListTrue [value]="deprec_registradas_activo" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }"
           [globalFilterFields]="['fecha_legible','deprec_concepto','mejoras_contables','contable_monto','valor_en_libros_contable','mejoras_de_inversion','fiscal_monto','valor_actualizado_de_inversion']">
           <ng-template #caption>
             <div class="flex">
@@ -391,7 +391,7 @@
         </p-table>
       </p-tabpanel>
       <p-tabpanel value="1">
-        <p-table #fijListTrue [value]="mejoras_registradas_activo" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        <p-table [scrollable]="true" #fijListTrue [value]="mejoras_registradas_activo" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
           [globalFilterFields]="['folio_incremento','fecha_contabilizacion_incremento','prorrateo','compra','incremento']" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">

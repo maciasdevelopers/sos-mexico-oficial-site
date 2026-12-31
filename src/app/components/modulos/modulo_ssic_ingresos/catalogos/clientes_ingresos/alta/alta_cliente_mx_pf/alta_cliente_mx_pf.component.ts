@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild, ViewEncapsulation } from "@angular/core";
-import { Usuarios } from "../../../../../../../modelos/Usuarios";
 import { global } from "../../../../../../../servicios/shared/configuracion/global_ssic";
 import { ClientesService } from "../../../../../../../servicios/modulo_ssic_ingresos/clientes.service";
 import { InterfPais } from "../../../../../../../interfaces/interf-pais";

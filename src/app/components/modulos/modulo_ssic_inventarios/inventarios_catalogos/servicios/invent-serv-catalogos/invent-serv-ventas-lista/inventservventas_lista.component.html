@@ -1,20 +1,20 @@
-<p-table #ServTrueVentList [value]="listaServTrueVentas" [globalFilterFields]="['folio_sistema','servicio','catalogo_sat','modulo_destino']" dataKey="id" [paginator]="true"
+<p-table #ServTrueVentList [value]="listaServTrueVentas" [globalFilterFields]="['folio_sistema','servicio','catalogo_sat','modulo_destino']" dataKey="id" [scrollable]="true" [paginator]="true"
   [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosVentasList('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verServiciosVentasList('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosVentasList('esta_semana');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verServiciosVentasList('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosVentasList('este_mes');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verServiciosVentasList('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
         <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosVentasList('mes_anterior');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="verServiciosVentasList('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
-      <a id="menuDropRangosServVentas" class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+      <a id="menuDropRangosServVentas" class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropRangosServVentas" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -25,7 +25,7 @@
             (onSelect)="verServiciosVentasList('otras_fechas');" />
         </div>
       </div>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosVentasList('all_partidas');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosVentas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verServiciosVentasList('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       
@@ -33,7 +33,7 @@
         [ngClass]="listaServTrueVentas.length == 0 ? 'disabled' : ''"
         [attr.disabled]="listaServTrueVentas.length == 0 ? true : null"
         [attr.aria-disabled]="listaServTrueVentas.length == 0 ? true : null"
-        (click)="listaServTrueVentas.length > 0 && descarga_excel_servicios();">
+        (click)="listaServTrueVentas.length > 0 && descarga_excel_servicios();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
         <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
       </a>
 

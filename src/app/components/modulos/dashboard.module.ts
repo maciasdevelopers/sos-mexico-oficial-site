@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 import { routing, appRoutingProviders } from './dashboard.routing';
@@ -50,6 +51,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CompleteRegistroComponent,
   ],
   imports: [
+    TooltipModule,
     //BrowserModule,
     CommonModule,
     routing,

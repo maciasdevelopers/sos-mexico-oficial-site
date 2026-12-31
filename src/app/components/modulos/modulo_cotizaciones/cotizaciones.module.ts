@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
@@ -58,6 +59,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CotizacionesProveedoresRegistrarComponent,
   ],
   imports: [
+    TooltipModule,
     //BrowserModule,
     CommonModule,
     routing,

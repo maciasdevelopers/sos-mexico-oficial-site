@@ -39,7 +39,7 @@
         <h6 class="title">articulos comprados</h6>
       </div>
 
-      <p-table [value]="arrayArticulos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+      <p-table [scrollable]="true" [value]="arrayArticulos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
         [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #header>
           <tr>

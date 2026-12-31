@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Subject, Subscription, takeUntil } from 'rxjs';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { comprasModeloFContabilizacion } from '../../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
 import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';

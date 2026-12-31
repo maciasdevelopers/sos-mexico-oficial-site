@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { PuntoVentaService } from '../../../../../../servicios/modulo_ssic_finanzas/punto-venta.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';

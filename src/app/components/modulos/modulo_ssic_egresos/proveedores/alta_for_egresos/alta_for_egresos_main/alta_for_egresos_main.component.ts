@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewEncapsulation,  ViewChild } from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ConfirmationService, MessageService } from 'primeng/api';
 
 @Component({

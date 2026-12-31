@@ -242,7 +242,7 @@
           </div>
           <div id="decideinfocontacto" class="col-12 noneView" style="padding: 0;">
 
-            <table class="centered white">
+            <div class="table-responsive"><table class="centered white">
               <thead>
                 <tr>
                   <th>Apellido Paterno</th>
@@ -425,7 +425,7 @@
                   </td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         </div>
         <p-divider/>
@@ -560,7 +560,7 @@
               </div>
             </div>
 
-            <table class="centered white">
+            <div class="table-responsive"><table class="centered white">
               <thead>
                 <tr>
                   <th style="width: 400px!important;"></th>
@@ -629,7 +629,7 @@
                   </td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="center evidenciaReg col-12" style="background-color:#fff;border-radius:30px!important;">
               <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)">
@@ -641,7 +641,7 @@
               </ngx-file-drop>
 
               <div class="upload-table">
-                <table class="centered white">
+                <div class="table-responsive"><table class="centered white">
                   <thead>
                     <tr>
                       <th>{{'file' | translate}}</th>
@@ -664,7 +664,7 @@
                       <td colspan="2">{{'no_rows' | translate}}</td>
                     </tr>
                   </tbody>
-                </table>
+                </table></div>
               </div>
             </div>
 
@@ -679,7 +679,7 @@
             <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
           </div>
           <div id="decidecredito" class="col-12 noneView" style="padding: 0;">
-            <table class="centered white">
+            <div class="table-responsive"><table class="centered white">
               <thead>
                 <tr>
                   <th>Moneda</th>
@@ -710,7 +710,7 @@
                   </td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         </div>
         <p-divider/>
@@ -770,7 +770,7 @@
               <input list="fpago_listReem" name="browser" type="text" (change)="changeFormaPagoAltaProv($event.target);">
             </div>
 
-            <table class="centered white" *ngIf="tknFormaPagoProv == 'RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4'">
+            <div class="table-responsive"><table class="centered white" *ngIf="tknFormaPagoProv == 'RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4'">
               <thead>
                 <tr>
                   <th colspan="4">Estado de cuenta reciente</th>
@@ -796,9 +796,9 @@
                   </td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
-            <table class="centered white" *ngIf="tknFormaPagoProv == 'RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4'">
+            <div class="table-responsive"><table class="centered white" *ngIf="tknFormaPagoProv == 'RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4'">
               <thead>
                 <tr id="trDocEstadoCuenta">
                   <th colspan="2">referencia de pago</th>
@@ -830,7 +830,7 @@
                   </td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="col-12" *ngIf="tipoReferenciaPago == 'ci'">
               <div class="input-group col-12"style="display: flex;justify-content: start;align-items: center;">
@@ -895,7 +895,7 @@
               <li class="list-group-item itemColoniaSeleted" *ngIf="dipomex_cod_postal_colonia_vinculada != ''">Colonia seleccionada: {{dipomex_cod_postal_colonia_vinculada}}</li>
             </ul>
 
-            <table *ngIf="dipomex_cod_postal_cp != '' && dipomex_cod_postal_cp == ('unk_nown' | translate)" class="centered responsive-table">
+            <div class="table-responsive"><table *ngIf="dipomex_cod_postal_cp != '' && dipomex_cod_postal_cp == ('unk_nown' | translate)" class="centered responsive-table">
               <thead>
                 <tr>
                   <th>Estado</th>
@@ -926,7 +926,7 @@
                   </td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         </div>
         <p-divider/>

@@ -19,7 +19,7 @@
 
           <div class="col-12" *ngFor="let detcomi of arrayComisionDetalle">
             <div class="col-12" style="margin-top: 20px;">
-              <table id="terc_table_comissiones_no_concluidas" class="display nowrap compact white centered" style="width:100%!important;margin:0!important;">
+              <div class="table-responsive"><table id="terc_table_comissiones_no_concluidas" class="display nowrap compact white centered" style="width:100%!important;margin:0!important;">
                 <thead>
                   <tr>
                     <th>folio</th>
@@ -46,11 +46,11 @@
                     <td *ngIf="detcomi.recibe_dinero == true">{{'yes' | translate}} {{detcomi.dinero_recibido+" "+detcomi.comision_moneda_name}}</td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
 
             <div class="col-12" style="margin-top: 20px;">
-              <table id="terc_table_comissiones_no_concluidas" class="display nowrap compact white centered" style="width:100%!important;margin:0!important;">
+              <div class="table-responsive"><table id="terc_table_comissiones_no_concluidas" class="display nowrap compact white centered" style="width:100%!important;margin:0!important;">
                 <thead>
                   <tr>
                     <th>{{'comi_valida_vhum' | translate}}</th>
@@ -102,13 +102,13 @@
                     </td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
 
             <div class="cabecera col-12" style="margin-top: 20px;">
               <div class="col-12">
                 <h6 class="title">reembolsos relacionados</h6>
-                <table id="terc_table_reembolsos_one" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;" *ngIf="detcomi.comision_relaciones.length > 0">
+                <div class="table-responsive"><table id="terc_table_reembolsos_one" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;" *ngIf="detcomi.comision_relaciones.length > 0">
                   <thead>
                     <tr>
                       <th class="ultimo"></th>
@@ -180,7 +180,7 @@
                       <td *ngIf="lreem.respuesta_pago_done_fecha == null">{{'undefined' | translate}}</td>
                     </tr>
                   </tbody>
-                </table>
+                </table></div>
                 <h6 class="content" *ngIf="detcomi.comision_relaciones.length == 0">{{'no_rows' | translate}}</h6>
               </div>
             </div>

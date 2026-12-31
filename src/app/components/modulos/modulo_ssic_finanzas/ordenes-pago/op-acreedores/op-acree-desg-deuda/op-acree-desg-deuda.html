@@ -37,11 +37,11 @@
       <h6 class="content">{{acrInfo.acr_total_saldo}}</h6>
     </div>
     <div class="col-12" style="padding: 0!important;margin-top: 5px!important;">
-      <p-table #acrEstCuenta [value]="acrInfo.estado_de_cuenta" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_acreedor_estado_de_cuenta">
+      <p-table [scrollable]="true" #acrEstCuenta [value]="acrInfo.estado_de_cuenta" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_acreedor_estado_de_cuenta">
         <ng-template #caption>
           <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
             <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="margin-right:5px!important;"
-              (click)="descarga_excel_acr_estado_cuenta(acrInfo.estado_de_cuenta);"><i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
+              (click)="descarga_excel_acr_estado_cuenta(acrInfo.estado_de_cuenta);" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar"><i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
             </a>
             <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
               <p-inputicon><i class="pi pi-search"></i></p-inputicon>

@@ -274,7 +274,7 @@
           <div class="col-12 field_header">
             <h6 class="title col-12" style="text-align: center;">Proveedores vinculados</h6>
           </div>
-          <p-table [value]="prd_inv.rel_proveedores" [paginator]="true" [rows]="10" [tableStyle]="{'min-width':'50rem'}" [rowsPerPageOptions]="[10,20,30]">
+          <p-table [scrollable]="true" [value]="prd_inv.rel_proveedores" [paginator]="true" [rows]="10" [tableStyle]="{'min-width':'50rem'}" [rowsPerPageOptions]="[10,20,30]">
             <ng-template #header>
               <tr>
                 <th pSortableColumn="folio">Folio&nbsp;<p-sortIcon field="folio"/></th>
@@ -353,7 +353,7 @@
           <div class="col-12 field_header">
             <h6 class="title col-12" style="text-align: center;">Proveedores para vincular</h6>
           </div>
-          <p-table [value]="arrayProvForVinc" [paginator]="true" [rows]="10" [tableStyle]="{'min-width':'50rem'}" [rowsPerPageOptions]="[10,20,30]">
+          <p-table [scrollable]="true" [value]="arrayProvForVinc" [paginator]="true" [rows]="10" [tableStyle]="{'min-width':'50rem'}" [rowsPerPageOptions]="[10,20,30]">
             <ng-template #header>
               <tr>
                 <th pSortableColumn="folio">Folio&nbsp;<p-sortIcon field="folio"/></th>
@@ -414,7 +414,7 @@
           <div class="col-12 field_header">
             <h6 class="title col-12" style="text-align: center;">Anexos registrados</h6>
           </div>
-          <p-table [value]="prd_inv.anexos" [paginator]="true" [rows]="10" [tableStyle]="{'min-width':'50rem'}" [rowsPerPageOptions]="[10,20,30]">
+          <p-table [scrollable]="true" [value]="prd_inv.anexos" [paginator]="true" [rows]="10" [tableStyle]="{'min-width':'50rem'}" [rowsPerPageOptions]="[10,20,30]">
             <ng-template #header>
               <tr>
                 <th>{{'file_name' | translate}}</th>
@@ -464,7 +464,7 @@
             </ng-template>
           </ngx-file-drop>
 
-          <p-table [value]="docsProdAnexos" [paginator]="true" [rows]="10"
+          <p-table [scrollable]="true" [value]="docsProdAnexos" [paginator]="true" [rows]="10"
             [tableStyle]="{'min-width':'50rem'}" [rowsPerPageOptions]="[10,20,30]">
             <ng-template #header>
               <tr>

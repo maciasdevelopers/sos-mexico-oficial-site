@@ -1,5 +1,4 @@
 import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';
 import { DispositivosServService } from '../../../../../../servicios/modulo_ssic_finanzas/dispositivos-serv.service';

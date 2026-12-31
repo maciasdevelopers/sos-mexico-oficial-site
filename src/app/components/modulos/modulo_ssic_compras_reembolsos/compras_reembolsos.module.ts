@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule, CurrencyPipe, NgOptimizedImage, registerLocaleData } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -90,6 +91,7 @@ import { DatePickerModule } from 'primeng/datepicker';
     EgresosComisionesRegistrarComponent,
   ],
   imports: [
+    TooltipModule,
     CommonModule,
     HttpClientModule,
     FormsModule,

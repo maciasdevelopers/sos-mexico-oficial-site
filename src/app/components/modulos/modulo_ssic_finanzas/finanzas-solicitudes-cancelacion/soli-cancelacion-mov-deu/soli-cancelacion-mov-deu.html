@@ -21,7 +21,7 @@
 </div>
 <p-divider />
 
-<p-table #acrEstCuenta [value]="estadoCuentaDeudor" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_deudor_estado_de_cuenta">
+<p-table [scrollable]="true" #acrEstCuenta [value]="estadoCuentaDeudor" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_deudor_estado_de_cuenta">
   <ng-template #caption>
     <div class="flex">
       <p-iconfield iconPosition="left" class="ml-auto">

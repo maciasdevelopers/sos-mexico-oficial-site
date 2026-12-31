@@ -112,7 +112,7 @@
                     <p-dialog header="Cat&aacute;logo de proveedores" [(visible)]="ver_proveedores_modal" [modal]="true"
                       [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
                       [maximizable]="true">
-                      <p-table #reemPrvList [value]="list_proveedores_general"
+                      <p-table [scrollable]="true" #reemPrvList [value]="list_proveedores_general"
                         [globalFilterFields]="['folio','nombre','nombre_comercial','pais','rfc_generico','rfc_prov']"
                         showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10"
                         [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">

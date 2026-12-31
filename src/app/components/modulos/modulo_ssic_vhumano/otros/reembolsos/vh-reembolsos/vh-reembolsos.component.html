@@ -18,7 +18,7 @@
 							<p-tabpanels>
 								<p-tabpanel value="0">
                   <div class="col-12 row">
-                    <table id="vhum_table_lista_reem_general" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
+                    <div class="table-responsive"><table id="vhum_table_lista_reem_general" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
                       <thead>
                         <tr>
                           <th class="ultimo"></th>
@@ -58,12 +58,12 @@
                           </td>
                         </tr>
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 </p-tabpanel>
 								<p-tabpanel value="1">
                   <div class="col-12 row" *ngIf="reembolsos_pendientes_bool == true">
-                    <table id="vhum_table_lista_reem_pendientes" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
+                    <div class="table-responsive"><table id="vhum_table_lista_reem_pendientes" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
                       <thead>
                         <tr>
                           <th class="ultimo"></th>
@@ -103,12 +103,12 @@
                           </td>
                         </tr>
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 </p-tabpanel>
                 <p-tabpanel value="2">
                   <div class="col-12 row" *ngIf="reembolsos_concluidos_bool == true">
-                    <table id="vhum_table_lista_reem_terminadas" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
+                    <div class="table-responsive"><table id="vhum_table_lista_reem_terminadas" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
                       <thead>
                         <tr>
                           <th class="ultimo"></th>
@@ -148,7 +148,7 @@
                           </td>
                         </tr>
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 </p-tabpanel>
 							</p-tabpanels>

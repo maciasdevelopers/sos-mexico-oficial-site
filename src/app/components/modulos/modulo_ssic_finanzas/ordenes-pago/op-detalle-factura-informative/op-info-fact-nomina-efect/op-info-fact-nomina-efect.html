@@ -48,7 +48,7 @@
       <div class="col-12 field_header">
         <h6 class="title">Desglose completo</h6>
       </div>
-      <p-table #listNewReporteTrabs [value]="detNomi.desglose_completo" dataKey="id" [paginator]="true" [rows]="10"
+      <p-table [scrollable]="true" #listNewReporteTrabs [value]="detNomi.desglose_completo" dataKey="id" [paginator]="true" [rows]="10"
         [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="nomina_busqueda_filtro">
         <ng-template #caption>
           <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">

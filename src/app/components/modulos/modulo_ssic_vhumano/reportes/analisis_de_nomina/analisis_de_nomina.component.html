@@ -11,17 +11,17 @@
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
               <a class="btn btn_extend bg-indigo-600"
-                (click)="listando_reportes_de_nomina();listando_reportes_eliminados_de_nomina();">
+                (click)="listando_reportes_de_nomina();listando_reportes_eliminados_de_nomina();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-green-600 descarga_lista_excel" (click)="descargarPlantillaNomina();">
+              <a class="btn btn_extend bg-green-600 descarga_lista_excel" (click)="descargarPlantillaNomina();" pTooltip="Descargar plantilla para carga masiva" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Descargar plantilla para carga masiva">
                 Descargar plantilla para carga masiva&nbsp;<i class="fa-solid fa-file-excel"></i>
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="list_nomina_reportes.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="list_nomina_reportes.length == 0 ? true : null"
                 [attr.aria-disabled]="list_nomina_reportes.length == 0 ? true : null"
-                (click)="list_nomina_reportes.length > 0 && descarga_excel_nomina_reportes();">
+                (click)="list_nomina_reportes.length > 0 && descarga_excel_nomina_reportes();" pTooltip="Descargar reporte de nóminas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Descargar reporte de nóminas">
                 Descargar reporte de nóminas&nbsp;<i class="fa-solid fa-file-excel"></i>
               </a>
             </div>
@@ -37,25 +37,25 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #nomiReps [value]="list_nomina_reportes" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #nomiReps [value]="list_nomina_reportes" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_reportes_de_nomina('hoy');" [pTooltip]="'today' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'today' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_reportes_de_nomina('esta_semana');" [pTooltip]="'this_week' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_week' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_reportes_de_nomina('este_mes');" [pTooltip]="'this_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_month' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('mes_anterior');" [pTooltip]="'previous_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'previous_month' | translate">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
                       </a>
-                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle [pTooltip]="'other_dates' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'other_dates' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -65,7 +65,7 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_reportes_de_nomina('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_reportes_de_nomina('all_partidas');" [pTooltip]="'all_records' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'all_records' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -205,7 +205,7 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="1">
-                <p-table #nomiElimReps [value]="list_nomina_reportes_eliminados" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #nomiElimReps [value]="list_nomina_reportes_eliminados" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_interior','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">

@@ -7,7 +7,7 @@
         <div id="listaActivos" class="lista-div lista-divNoFlex row">
           <h4 class="col-12">ORDENES DE RECEPCI&Oacute;N</h4>
           
-          <p-table #orderReceptTrue [value]="arrayOrdenesRecepcion" [globalFilterFields]="['folio_recepcion','folio_compra','fecha_registro','proveedor_folio','proveedor_nombre']"
+          <p-table [scrollable]="true" #orderReceptTrue [value]="arrayOrdenesRecepcion" [globalFilterFields]="['folio_recepcion','folio_compra','fecha_registro','proveedor_folio','proveedor_nombre']"
             showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;margin-bottom: 5px;">
@@ -22,19 +22,19 @@
                 </p-iconfield>
               </div>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('hoy');">
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listGeneralReceptCompras('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('esta_semana');">
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listGeneralReceptCompras('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('este_mes');">
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listGeneralReceptCompras('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                   <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('mes_anterior');">
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="listGeneralReceptCompras('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                   <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                 </a>
-                <a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                <a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -44,7 +44,7 @@
                       selectionMode="range" (onSelect)="listGeneralReceptCompras('otras_fechas');" />
                   </div>
                 </div>
-                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listGeneralReceptCompras('all_partidas');">
+                <a class="btn btn_extend" [ngClass]="indicadorRecepcionOrdenes == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listGeneralReceptCompras('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                 </a>
                 <p-iconfield iconPosition="left" class="ml-auto">

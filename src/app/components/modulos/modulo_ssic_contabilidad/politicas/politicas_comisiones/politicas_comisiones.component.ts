@@ -1,5 +1,4 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input } from "@angular/core";
-import { Usuarios } from "../../../../../modelos/Usuarios";
 import { ContabilidadPoliticasService } from "../../../../../servicios/modulo_ssic_contabilidad/contabilidad-politicas.service";
 import { ValidatorServService } from "../../../../../servicios/shared/forms/validator-serv.service";
 import { TranslateService } from "@ngx-translate/core";

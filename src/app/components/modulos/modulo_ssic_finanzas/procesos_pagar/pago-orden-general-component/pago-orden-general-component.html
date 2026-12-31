@@ -97,12 +97,12 @@
         @case ('por-caja') {
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="ejemplo">
-              <a class="btn btn_extend bg-indigo-600" (click)="showCajasRegistradas();">
+              <a class="btn btn_extend bg-indigo-600" (click)="showCajasRegistradas();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
               </a>
             </div>
           </div>
-          <p-table #opCajasLista [value]="listaCajasRegistradas" [globalFilterFields]="search_cajas_registradas" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" #opCajasLista [value]="listaCajasRegistradas" [globalFilterFields]="search_cajas_registradas" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -155,12 +155,12 @@
         @case ('por-cuenta-bancaria') {
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="ejemplo">
-              <a class="btn btn_extend bg-indigo-600" (click)="getCuentasBancarias();">
+              <a class="btn btn_extend bg-indigo-600" (click)="getCuentasBancarias();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
               </a>
             </div>
           </div>
-          <p-table #tableCuentasBancarias [value]="listaCuentasBancarias" [globalFilterFields]="search_cuentas_bancarias" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" 
+          <p-table [scrollable]="true" #tableCuentasBancarias [value]="listaCuentasBancarias" [globalFilterFields]="search_cuentas_bancarias" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" 
             [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
@@ -221,12 +221,12 @@
         @case ('por-monedero-electronico') {
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="ejemplo">
-              <a class="btn btn_extend bg-indigo-600" (click)="getMonederosElectronicos();">
+              <a class="btn btn_extend bg-indigo-600" (click)="getMonederosElectronicos();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
               </a>
             </div>
           </div>
-          <p-table #tableCuentasMonElect [value]="listaCuentasMonederoElectronico" [globalFilterFields]="search_cuentas_monedero_electronico" dataKey="id" showGridlines
+          <p-table [scrollable]="true" #tableCuentasMonElect [value]="listaCuentasMonederoElectronico" [globalFilterFields]="search_cuentas_monedero_electronico" dataKey="id" showGridlines
             [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
@@ -299,12 +299,12 @@
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="ejemplo">
               <a class="btn btn_extend bg-indigo-600"
-                (click)="listar_saldos_a_favor_proveedor(ordenes_pago_listaProceso_prv_token);">
+                (click)="listar_saldos_a_favor_proveedor(ordenes_pago_listaProceso_prv_token);" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
               </a>
             </div>
           </div>
-          <p-table #tablePrvSaldos [value]="ordenes_pago_listaProceso_prv_saldos_a_favor" [globalFilterFields]="search_prv_saldos_a_favor" [tableStyle]="{ 'min-width': '50rem' }" dataKey="id"
+          <p-table [scrollable]="true" #tablePrvSaldos [value]="ordenes_pago_listaProceso_prv_saldos_a_favor" [globalFilterFields]="search_prv_saldos_a_favor" [tableStyle]="{ 'min-width': '50rem' }" dataKey="id"
             showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
@@ -361,7 +361,7 @@
         }
       }
       <p-divider />
-      <p-table #opListaProceso [value]="ordenes_pago_listaProceso" [globalFilterFields]="searchPagolistaProceso" showGridlines [resizableColumns]="true" [paginator]="true" 
+      <p-table [scrollable]="true" #opListaProceso [value]="ordenes_pago_listaProceso" [globalFilterFields]="searchPagolistaProceso" showGridlines [resizableColumns]="true" [paginator]="true" 
         [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #caption>
           <div class="flex">
@@ -451,7 +451,7 @@
           </ng-template>
         </ngx-file-drop>
 
-        <p-table #orderPagoList [value]="filespayOrder" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        <p-table [scrollable]="true" #orderPagoList [value]="filespayOrder" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
           [globalFilterFields]="['relativePath']">
           <ng-template #caption>
             <div class="flex">

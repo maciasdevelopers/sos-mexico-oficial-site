@@ -87,7 +87,7 @@
 
 <!-- Catálogo de Productos y Servicios -->
 <p-card class="card_panel_main max-w-sm w-full" header="Cat&aacute;logo de Productos y Servicios" styleClass="mt-2 mb-3 shadow-1">
-  <p-table #tablaCatalogoPVentas [value]="articulosParaVentaLista" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50]"
+  <p-table [scrollable]="true" #tablaCatalogoPVentas [value]="articulosParaVentaLista" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50]"
     [globalFilterFields]="['clasificacion','sat_clave_code','concepto']" [showCurrentPageReport]="true">
     <ng-template #caption>
       <div class="flex" style="display: flex!important; justify-content: end; align-items: center;">
@@ -226,7 +226,7 @@
   <!-- Modal para Series -->
   <p-dialog header="Series" [(visible)]="verSeriesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
     @if (articuloSeleccionado) {
-      <p-table [value]="articuloSeleccionado.series" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+      <p-table [scrollable]="true" [value]="articuloSeleccionado.series" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
         <ng-template pTemplate="header">
           <tr>
             <th>Serie</th>
@@ -256,7 +256,7 @@
   <!-- Modal para Lotes -->
   <p-dialog header="Lotes" [(visible)]="verLotesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
     @if (articuloSeleccionado) {
-      <p-table [value]="articuloSeleccionado.lotes" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+      <p-table [scrollable]="true" [value]="articuloSeleccionado.lotes" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
         <ng-template pTemplate="header">
           <tr>
             <th>Lote</th>
@@ -286,7 +286,7 @@
   <!-- Modal para Pedimentos -->
   <p-dialog header="Pedimentos Aduanales" [(visible)]="verPedimentosArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
     @if (articuloSeleccionado) {
-      <p-table [value]="articuloSeleccionado.pedimentos_aduanales" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+      <p-table [scrollable]="true" [value]="articuloSeleccionado.pedimentos_aduanales" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
         <ng-template pTemplate="header">
           <tr>
             <th>N&uacute;mero de Pedimento</th>
@@ -320,7 +320,7 @@
       <h6 class="content">${{articuloSeleccionado?.importeTdescuento || '0.00'}}</h6>
     </div>
 
-    <p-table [value]="articuloSeleccionado?.arrayDescuentos || []" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+    <p-table [scrollable]="true" [value]="articuloSeleccionado?.arrayDescuentos || []" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
         <tr>
           <th>Folio</th>
@@ -371,7 +371,7 @@
       <h6 class="content">{{articuloSeleccionado?.tdImportePromo || '$0.00'}}</h6>
     </div>
 
-    <p-table [value]="articuloSeleccionado?.arrayPromociones || []" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+    <p-table [scrollable]="true" [value]="articuloSeleccionado?.arrayPromociones || []" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
         <tr>
           <th>Folio</th>
@@ -415,7 +415,7 @@
 
 <!-- Artículos seleccionados -->
 <p-card class="card_panel_main max-w-sm w-full" header="Art&iacute;culos seleccionados" styleClass="mt-2 mb-3 shadow-1">
-  <p-table [value]="modelVenta.desgloseVenta" [paginator]="true" [rows]="10" [showCurrentPageReport]="true">
+  <p-table [scrollable]="true" [value]="modelVenta.desgloseVenta" [paginator]="true" [rows]="10" [showCurrentPageReport]="true">
     <ng-template pTemplate="header">
       <tr>
         <th class="ultimo"></th>
@@ -469,7 +469,7 @@
                 <h6 class="title">Importe de retenci&oacute;n:&nbsp;</h6>
                 <h6 class="content">{{ventDesg.totalImpRetenido}}</h6>
               </div>
-              <p-table #ventDesgReten [value]="ventDesg.listaRetenidos" [paginator]="true" [rows]="10"
+              <p-table [scrollable]="true" #ventDesgReten [value]="ventDesg.listaRetenidos" [paginator]="true" [rows]="10"
                 [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
                 [globalFilterFields]="['tipoImpuesto','clasificacionImp','concepto','alias','reTras','cuoPorc']">
                 <ng-template #caption>
@@ -532,7 +532,7 @@
                 <h6 class="title">Importe de trasladado:&nbsp;</h6>
                 <h6 class="content">{{ventDesg.totalImpTrasladado}}</h6>
               </div>
-              <p-table #ventDesgTras [value]="ventDesg.listaTrasladado" [paginator]="true" [rows]="10"
+              <p-table [scrollable]="true" #ventDesgTras [value]="ventDesg.listaTrasladado" [paginator]="true" [rows]="10"
                 [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
                 [globalFilterFields]="['tipoImpuesto','clasificacionImp','concepto','alias','reTras','cuoPorc']">
                 <ng-template #caption>
@@ -647,19 +647,19 @@
   <div class="col-12 mb-3">
     <div class="btn-group lista_botones col" role="group" aria-label="Modalidad de entrega">
       <a class="btn btn_extend" [ngClass]="modalidadEntrega === 'establecimiento' ? 'bg-indigo-600' : 'bg-blue-600'"
-        (click)="cambiarModalidadEntrega('establecimiento')">
+        (click)="cambiarModalidadEntrega('establecimiento')" pTooltip="Establecimiento / Almacén" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Establecimiento / Almacén">
         <i class="fa-solid fa-store"></i>&nbsp;Establecimiento / Almac&eacute;n
       </a>
       <a class="btn btn_extend" [ngClass]="modalidadEntrega === 'domicilio_cp' ? 'bg-indigo-600' : 'bg-blue-600'"
-        (click)="cambiarModalidadEntrega('domicilio_cp')">
+        (click)="cambiarModalidadEntrega('domicilio_cp')" pTooltip="Domicilio por C.P. (Dipomex)" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Domicilio por C.P. (Dipomex)">
         <i class="fa-solid fa-map-location-dot"></i>&nbsp;Domicilio por C.P. (Dipomex)
       </a>
       <a class="btn btn_extend" [ngClass]="modalidadEntrega === 'direccion_libre' ? 'bg-indigo-600' : 'bg-blue-600'"
-        (click)="cambiarModalidadEntrega('direccion_libre')">
+        (click)="cambiarModalidadEntrega('direccion_libre')" pTooltip="Dirección completa" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Dirección completa">
         <i class="fa-solid fa-truck-fast"></i>&nbsp;Direcci&oacute;n completa
       </a>
       <a class="btn btn_extend" [ngClass]="modalidadEntrega === 'sin_envio' ? 'bg-indigo-600' : 'bg-blue-600'"
-        (click)="cambiarModalidadEntrega('sin_envio')">
+        (click)="cambiarModalidadEntrega('sin_envio')" pTooltip="Entrega inmediata / Sin envío" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Entrega inmediata / Sin envío">
         <i class="fa-solid fa-handshake"></i>&nbsp;Entrega inmediata / Sin env&iacute;o
       </a>
     </div>
@@ -667,7 +667,7 @@
 
   <!-_- Modalidad 1: Establecimiento / Tienda / Almacén -_->
   @if (modalidadEntrega === 'establecimiento') {
-    <p-table #tablaLugaresEntrega [value]="listaDireccionesEntrega" dataKey="token" [paginator]="true" [rows]="5"
+    <p-table [scrollable]="true" #tablaLugaresEntrega [value]="listaDireccionesEntrega" dataKey="token" [paginator]="true" [rows]="5"
       [globalFilterFields]="['origen','alias','direccion']">
       <ng-template #caption>
         <div class="flex" style="display: flex!important; justify-content: end; align-items: center;">
@@ -715,8 +715,8 @@
         <ul class="list-group collection_postales" style="margin-top: 0;">
           <li class="list-group-item">
             <div class="busqueda row">
-              <div class="col-5" style="display: flex; align-items: center;"><h6>C&oacute;digo postal:</h6></div>
-              <div class="col-7 field_buscar">
+              <div class="col-12 col-sm-5" style="display: flex; align-items: center;"><h6>C&oacute;digo postal:</h6></div>
+              <div class="col-12 col-sm-7 field_buscar">
                 <input class="validate" type="text" maxlength="5" placeholder="Ej. 06700"
                   [(ngModel)]="entregaDomicilio.codigoPostal" name="entregaCP"
                   (keyup)="buscaCodPostalDipomex($event.target);">
@@ -746,11 +746,11 @@
           <label class="activeInput">Calle</label>
           <input type="text" [(ngModel)]="entregaDomicilio.calle" name="domCalle" placeholder="Nombre de la calle" />
         </div>
-        <div class="col-6 col-md-3 input-group">
+        <div class="col-12 col-sm-6 col-md-3 input-group">
           <label class="activeInput">No. exterior</label>
           <input type="text" [(ngModel)]="entregaDomicilio.noExterior" name="domExt" placeholder="Ej. 123" />
         </div>
-        <div class="col-6 col-md-3 input-group">
+        <div class="col-12 col-sm-6 col-md-3 input-group">
           <label class="activeInput">No. interior</label>
           <input type="text" [(ngModel)]="entregaDomicilio.noInterior" name="domInt" placeholder="Depto / Local" />
         </div>
@@ -867,7 +867,7 @@
 
     <p-divider />
     <div class="col-12 divTabProdServ divOperProdServ" #divOperProdServ>
-      <p-table [value]="arrayDesgloseVenta" [showCurrentPageReport]="true">
+      <p-table [scrollable]="true" [value]="arrayDesgloseVenta" [showCurrentPageReport]="true">
         <ng-template pTemplate="header">
           <tr>
             <th class="ultimo"></th>
@@ -1015,10 +1015,10 @@
 
   <ng-template pTemplate="footer">
     <div class="btn-group lista_botones" role="group" aria-label="Acciones de registro">
-      <a class="btn btn_extend bg-blue-600" style="border-right: 2px white solid;" (click)="saveVenta();">
+      <a class="btn btn_extend bg-blue-600" style="border-right: 2px white solid;" (click)="saveVenta();" pTooltip="Registrar venta e imprimir ticket" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar venta e imprimir ticket">
         <i class="fa-solid fa-print"></i>&nbsp;Registrar venta e imprimir ticket
       </a>
-      <a class="btn btn_extend text-bg-success rounded-3" (click)="saveVenta();">
+      <a class="btn btn_extend text-bg-success rounded-3" (click)="saveVenta();" pTooltip="Registrar venta" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar venta">
         <i class="fa-regular fa-floppy-disk"></i>&nbsp;Registrar venta
       </a>
     </div>

@@ -11,13 +11,13 @@
           <div class="col-12" *ngIf="permiso_consulta">
             <div class="col-12">
               <div class="btn-group lista_botones col" role="group" aria-label="elemplo">
-                <a (click)="cotizaciones_lista();" class="btn btn_extend bg-indigo-600">
+                <a (click)="cotizaciones_lista();" class="btn btn_extend bg-indigo-600" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                   <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}</a>
               </div>
             </div>
 
             <div class="col-12" *ngIf="view_lista_cotizaciones == true">
-              <table id="buy_table_cotizaciones" class="display nowrap mdl-data-table white centered"
+              <div class="table-responsive"><table id="buy_table_cotizaciones" class="display nowrap mdl-data-table white centered"
                 style="width:100%!important;margin:0!important;">
                 <thead>
                   <tr>
@@ -50,7 +50,7 @@
                     </td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
 
               <div class="modal fade bd-example-modal-lg" id="windowCotizacion" tabindex="-1" role="dialog" aria-labelledby="windowCotizacionLabel" aria-hidden="true">
                 <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
@@ -198,7 +198,7 @@
                                         <div class="col-12 field_header">
                                           <h6 class="title">Contactos registrados</h6>
                                           <div class="col-12">
-                                            <p-table #dt [value]="prVd.contacto_registrado" dataKey="id"
+                                            <p-table [scrollable]="true" #dt [value]="prVd.contacto_registrado" dataKey="id"
                                               [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
                                               [globalFilterFields]="['nombre']">
                                               <ng-template pTemplate="header">
@@ -242,7 +242,7 @@
                                                         <h6 class="title">{{'email_catalogo' | translate}}</h6>
                                                         <div class="col-12">
                                                           <div class="col-12 row">
-                                                            <p-table #correosContacto [value]="cont.correos"
+                                                            <p-table [scrollable]="true" #correosContacto [value]="cont.correos"
                                                               [globalFilterFields]="['correo']" dataKey="idEmails"
                                                               [paginator]="true" [rows]="10"
                                                               [rowsPerPageOptions]="[10,20,30,50,100]">
@@ -294,7 +294,7 @@
                                                         <h6 class="title">{{'phone_catalog' | translate}}</h6>
                                                         <div class="col-12">
                                                           <div class="col-12 row">
-                                                            <p-table #contTelefonos [value]="cont.telefonos" [globalFilterFields]="['etiqueta','telefono','extension']" dataKey="idPhone" 
+                                                            <p-table [scrollable]="true" #contTelefonos [value]="cont.telefonos" [globalFilterFields]="['etiqueta','telefono','extension']" dataKey="idPhone" 
                                                               [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                                                               <ng-template #caption>
                                                                 <div class="flex">
@@ -367,7 +367,7 @@
                                         <h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6>
                                         <div class="col-12 row" style="padding: 0;">
                                           <div class="col-12 row">
-                                            <p-table #prVdDocsAdj [value]="prVd.docs_adjuntos"
+                                            <p-table [scrollable]="true" #prVdDocsAdj [value]="prVd.docs_adjuntos"
                                               [globalFilterFields]="['tipo_documento','name_documento']" dataKey="id" [paginator]="true"
                                               [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                                               <ng-template #caption>
@@ -422,7 +422,7 @@
                                       </div>
                                       <div id="decidecredito" class="col-12" [ngClass]="prVd.tieneCreditoAsignado_edit == false ? 'noneView' : ''" style="padding: 0;">
                                         <div class="col-12 row" style="margin-bottom: 5px!important;">
-                                          <table class="centered white">
+                                          <div class="table-responsive"><table class="centered white">
                                             <thead>
                                               <tr>
                                                 <th>Moneda</th>
@@ -454,7 +454,7 @@
                                                 </td>
                                               </tr>
                                             </tbody>
-                                          </table>
+                                          </table></div>
                                         </div>
                                       </div>
                                     </div>
@@ -507,7 +507,7 @@
                                           <h6 class="content">{{(dir.pais == '118' ? 'México' : dir.pais)+' '}}<strong>Clase</strong>{{' '+dir.clase+' '}}<strong>Tipo</strong>{{' '+dir.tipo_direccion}}</h6>
                                         </div>
                                         <div class="col-12" style="padding: 0 !important;" *ngIf="dir.pais == '118'">
-                                          <p-table #dt [value]="nuevo_contacto_form" dataKey="id">
+                                          <p-table [scrollable]="true" #dt [value]="nuevo_contacto_form" dataKey="id">
                                             <ng-template pTemplate="header">
                                               <tr>
                                                 <th pSortableColumn="estado_main">Estado&nbsp;<p-sortIcon field="estado_main" /></th>

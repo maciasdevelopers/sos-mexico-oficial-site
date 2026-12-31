@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { RequisicionesService } from '../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
 import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';

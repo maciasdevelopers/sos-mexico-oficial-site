@@ -1,16 +1,16 @@
 <div class="col-12">
   <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'nacional_pf' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('nacional_pf');">
-      Cliente nacional persona física
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'nacional_pf' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('nacional_pf');" pTooltip="Cliente nacional persona física" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Cliente nacional persona física">
+      <i class="fa-solid fa-user"></i>&nbsp;Cliente nacional persona física
     </a>
-    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'nacional_pm' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('nacional_pm');">
-      Cliente nacional persona moral
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'nacional_pm' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('nacional_pm');" pTooltip="Cliente nacional persona moral" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Cliente nacional persona moral">
+      <i class="fa-solid fa-building"></i>&nbsp;Cliente nacional persona moral
     </a>
-    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'extranjero_pf' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('extranjero_pf');">
-      Cliente extranjero persona física
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'extranjero_pf' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('extranjero_pf');" pTooltip="Cliente extranjero persona física" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Cliente extranjero persona física">
+      <i class="fa-solid fa-user-tie"></i>&nbsp;Cliente extranjero persona física
     </a>
-    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'extranjero_pm' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('extranjero_pm');">
-      Cliente extranjero persona moral
+    <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'extranjero_pm' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('extranjero_pm');" pTooltip="Cliente extranjero persona moral" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Cliente extranjero persona moral">
+      <i class="fa-solid fa-globe"></i>&nbsp;Cliente extranjero persona moral
     </a>
   </div>
 </div>

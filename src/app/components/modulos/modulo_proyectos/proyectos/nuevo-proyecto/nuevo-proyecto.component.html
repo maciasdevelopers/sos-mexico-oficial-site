@@ -65,7 +65,7 @@
                           <div class="fw-bold">{{'proy_teamwork' | translate}}</div>
                           <div class="col-12 me-auto" #collapsePanelTeamNewProject="ngbCollapse" [(ngbCollapse)]="isTeamProjectCollapsed">
                             <div class="col-12 row" style="padding: 0;">
-                              <table id="datatable_TeamNewProject" class="display nowrap mdl-data-table white centered table_show_register" style="width:100%!important;margin:0!important;">
+                              <div class="table-responsive"><table id="datatable_TeamNewProject" class="display nowrap mdl-data-table white centered table_show_register" style="width:100%!important;margin:0!important;">
                                 <thead>
                                   <tr>
                                     <th>{{'name' | translate}}</th>
@@ -83,7 +83,7 @@
                                     </td>
                                   </tr>
                                 </tbody>
-                              </table>
+                              </table></div>
                             </div>
                           </div>
                         </div>
@@ -98,7 +98,7 @@
                           <div class="fw-bold">Listado de proyectos registrados anteriormente</div>
                           <div class="col-12 me-auto" #collapsePanelProyectos="ngbCollapse" [(ngbCollapse)]="isProyectosCollapsed">
                             <div class="col-12 row" style="padding: 0;">
-                              <table id="proy_new_datatable" class="display nowrap mdl-data-table white centered table_show_register" style="width:100%!important;margin:0!important;">
+                              <div class="table-responsive"><table id="proy_new_datatable" class="display nowrap mdl-data-table white centered table_show_register" style="width:100%!important;margin:0!important;">
                                 <thead>
                                   <tr>
                                     <th>No</th>
@@ -118,7 +118,7 @@
                                     </td>
                                   </tr>
                                 </tbody>
-                              </table>
+                              </table></div>
                             </div>
                           </div>
                         </div>

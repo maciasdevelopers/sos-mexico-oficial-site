@@ -25,14 +25,14 @@
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
               <a class="btn btn_extend bg-indigo-600"
-                (click)="descarga_centros_de_trabajo();descarga_centros_de_trabajo_activos();descarga_centros_de_trabajo_inactivos();descarga_centros_de_trabajo_eliminados();">
+                (click)="descarga_centros_de_trabajo();descarga_centros_de_trabajo_activos();descarga_centros_de_trabajo_inactivos();descarga_centros_de_trabajo_eliminados();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="catalogo_centros_trabajo.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="catalogo_centros_trabajo.length == 0 ? true : null"
                 [attr.aria-disabled]="catalogo_centros_trabajo.length == 0 ? true : null"
-                (click)="catalogo_centros_trabajo.length > 0 && descarga_excel_centros_de_trabajo();">
+                (click)="catalogo_centros_trabajo.length > 0 && descarga_excel_centros_de_trabajo();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
             </div>
@@ -48,7 +48,7 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #estabTrueList [value]="catalogo_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
+                <p-table [scrollable]="true" #estabTrueList [value]="catalogo_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_centro_trab','fecha_contabilizacion','descripcion','clave_registro_patronal_imss','ubicacion_token','ubicacion_alias']">
                   <ng-template #caption>
@@ -129,7 +129,7 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="1">
-                <p-table #estabAltaStateList [value]="centros_trabajo_aactivos_" dataKey="id" [paginator]="true"
+                <p-table [scrollable]="true" #estabAltaStateList [value]="centros_trabajo_aactivos_" dataKey="id" [paginator]="true"
                   [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_centro_trab','fecha_contabilizacion','descripcion','clave_registro_patronal_imss','ubicacion_token','ubicacion_alias']">
                   <ng-template #caption>
@@ -203,7 +203,7 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="2">
-                <p-table #estabInactList [value]="inactivos_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
+                <p-table [scrollable]="true" #estabInactList [value]="inactivos_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_centro_trab','fecha_contabilizacion','descripcion','clave_registro_patronal_imss','ubicacion_token','ubicacion_alias']">
                   <ng-template #caption>
@@ -274,7 +274,7 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="3">
-                <p-table #estabDeletedList [value]="deleted_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
+                <p-table [scrollable]="true" #estabDeletedList [value]="deleted_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_centro_trab','fecha_contabilizacion','descripcion','clave_registro_patronal_imss','ubicacion_token','ubicacion_alias','centrotrab_fecha_delete']">
                   <ng-template #caption>
@@ -476,14 +476,14 @@
       <textarea id="cenTrabEditDesc" name="cenTrabEditDesc" class="validate" [value]="ctinfo.descripcion"
         (keyup)="keyupCenTrabDescripcion($event.target,ctinfo.centrotrab_uuid);"></textarea>
     </div>
-    <p-table #estabTrueList [value]="catalogo_establecimientos" dataKey="id" [paginator]="true" [rows]="10"
+    <p-table [scrollable]="true" #estabTrueList [value]="catalogo_establecimientos" dataKey="id" [paginator]="true" [rows]="10"
       [rowsPerPageOptions]="[10,20,30,50,100]"
       [globalFilterFields]="['token_establecimiento','estab_folio','estab_alias','estab_tipo','estab_desc','estab_encargado','aplica_ingresos','aplica_egresos','aplica_interno','aplica_almacen']">
       <ng-template #caption>
         <div class="flex"
           style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
           <a class="btn btn_extend bg-blue-600" style="margin-right:5px!important;"
-            (click)="descarga_establecimientos();">
+            (click)="descarga_establecimientos();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
             <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
           </a>
           <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">

@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Usuarios } from '../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';

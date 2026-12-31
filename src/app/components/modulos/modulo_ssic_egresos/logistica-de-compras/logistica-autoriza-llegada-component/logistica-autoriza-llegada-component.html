@@ -86,7 +86,7 @@
   
       <div class="col-12">
         <span class="fw-bold text-secondary">📋 Distribuci&oacute;n de Mercanc&iacute;a para esta Unidad:</span>
-        <p-table #gralBuyList [value]="vUnidad.articulos" [(selection)]="vUnidad.articulos_seleccionados" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+        <p-table [scrollable]="true" #gralBuyList [value]="vUnidad.articulos" [(selection)]="vUnidad.articulos_seleccionados" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
           [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>

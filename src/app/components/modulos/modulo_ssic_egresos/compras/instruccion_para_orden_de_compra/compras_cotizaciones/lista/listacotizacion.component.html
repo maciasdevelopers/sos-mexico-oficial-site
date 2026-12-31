@@ -3,10 +3,10 @@
   <div class="col-12" *ngIf="permiso_consulta">
     <div class="col-12">
       <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-        <a class="btn btn_extend bg-indigo-600" routerLink="../altadeproveedores">
+        <a class="btn btn_extend bg-indigo-600" routerLink="../altadeproveedores" pTooltip="Solicitudes de cotización" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Solicitudes de cotización">
           <i class="fa-solid fa-plus"></i>&nbsp;Solicitudes de cotizaci&oacute;n</a>
 
-        <a class="btn btn_extend bg-indigo-600" (click)="cotizaciones_lista();">
+        <a class="btn btn_extend bg-indigo-600" (click)="cotizaciones_lista();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
           <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
       </div>
     </div>
@@ -60,7 +60,7 @@
 
                     <div [class]="class_lista_cotizaciones">
                       <div id="seccionCotizacionDetalle{{inside.modal_cotizacion}}" class="col-12" style="height: auto!important;padding: 20px;">
-                        <table id="tableCotizacionDetalle{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
+                        <div class="table-responsive"><table id="tableCotizacionDetalle{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
                           <thead>
                             <tr>
                               <th class="ultimo"></th>
@@ -134,7 +134,7 @@
                               <td class="td_roboto">{{rowCot.coti_valoracion}}</td>
                             </tr>
                           </tbody>
-                        </table>
+                        </table></div>
                         <div class="col-12 row">
                           <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
@@ -148,7 +148,7 @@
                       </div>
 
                       <div id="seccionCotizacionDetalleMOpcion{{inside.modal_cotizacion}}" class="col-12 noneView" style="height: auto!important;padding: 20px;">
-                        <table id="tableCotizacionDetalleMOpcion{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
+                        <div class="table-responsive"><table id="tableCotizacionDetalleMOpcion{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
                           <thead>
                             <tr>
                               <th class="ultimo">
@@ -226,7 +226,7 @@
                               <td class="td_roboto">{{rowCotMop.coti_valoracion}}</td>
                             </tr>
                           </tbody>
-                        </table>
+                        </table></div>
                         <div class="col-12 row">
                           <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
@@ -241,7 +241,7 @@
                     </div>
                     <div [class]="class_moore_cotizaciones">
                       <div class="col-12" *ngIf="adicionales_content.length > 0">
-                        <table id="tableCotizacionAdicionales{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
+                        <div class="table-responsive"><table id="tableCotizacionAdicionales{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
                           <thead>
                             <tr>
                               <th class="th_bold">clave</th>
@@ -254,7 +254,7 @@
                               <td class="td_roboto">{{moore.valor}}</td>
                             </tr>
                           </tbody>
-                        </table>
+                        </table></div>
                       </div>
 
                       <div class="col-12 card card_cotizacion_main" *ngIf="requi_tipo_front != ''" style="margin-top: 130px;">
@@ -291,7 +291,7 @@
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
                 </div>
                 <div class="modal-body">
-                  <table id="tableRequisicionDetalle" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                  <div class="table-responsive"><table id="tableRequisicionDetalle" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                     <thead>
                       <tr>
                         <th>tipo de requisici&oacute;n</th>
@@ -357,7 +357,7 @@
                         <td *ngIf="reqrow.char_requi_autorizacion == 'N'">---</td>
                       </tr>
                     </tbody>
-                  </table>
+                  </table></div>
                 </div>
                 <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
               </div>
@@ -366,7 +366,7 @@
         </div>
       </div>
 
-      <table id="buy_table_cotizaciones" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+      <div class="table-responsive"><table id="buy_table_cotizaciones" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
         <thead>
           <tr>
             <th class="ultimo"></th>
@@ -389,7 +389,7 @@
             <td>{{lCot.usuario_expide}}</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </div>
   <div class="col-12" *ngIf="permiso_consulta && lista_cotizaciones.length == 0">
@@ -409,10 +409,10 @@
 					<div class="col-12" *ngIf="permiso_consulta">
 						<div class="col-12">
 							<div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-								<a class="btn btn_extend bg-indigo-600" routerLink="../altadeproveedores">
+								<a class="btn btn_extend bg-indigo-600" routerLink="../altadeproveedores" pTooltip="Solicitudes de cotización" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Solicitudes de cotización">
 									<i class="fa-solid fa-plus"></i>&nbsp;Solicitudes de cotizaci&oacute;n</a>
 	
-								<a class="btn btn_extend bg-indigo-600" (click)="cotizaciones_lista();">
+								<a class="btn btn_extend bg-indigo-600" (click)="cotizaciones_lista();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
 									<i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
 							</div>
 						</div>
@@ -466,7 +466,7 @@
 		
 														<div [class]="class_lista_cotizaciones">
 															<div id="seccionCotizacionDetalle{{inside.modal_cotizacion}}" class="col-12" style="height: auto!important;padding: 20px;">
-																<table id="tableCotizacionDetalle{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
+																<div class="table-responsive"><table id="tableCotizacionDetalle{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
 																	<thead>
 																		<tr>
 																			<th class="ultimo"></th>
@@ -540,7 +540,7 @@
 																			<td class="td_roboto">{{rowCot.coti_valoracion}}</td>
 																		</tr>
 																	</tbody>
-																</table>
+																</table></div>
 																<div class="col-12 row">
 																	<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
 																	<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
@@ -554,7 +554,7 @@
 															</div>
 		
 															<div id="seccionCotizacionDetalleMOpcion{{inside.modal_cotizacion}}" class="col-12 noneView" style="height: auto!important;padding: 20px;">
-																<table id="tableCotizacionDetalleMOpcion{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
+																<div class="table-responsive"><table id="tableCotizacionDetalleMOpcion{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
 																	<thead>
 																		<tr>
 																			<th class="ultimo">
@@ -632,7 +632,7 @@
 																			<td class="td_roboto">{{rowCotMop.coti_valoracion}}</td>
 																		</tr>
 																	</tbody>
-																</table>
+																</table></div>
 																<div class="col-12 row">
 																	<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
 																	<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
@@ -647,7 +647,7 @@
 														</div>
 														<div [class]="class_moore_cotizaciones">
 															<div class="col-12" *ngIf="adicionales_content.length > 0">
-																<table id="tableCotizacionAdicionales{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
+																<div class="table-responsive"><table id="tableCotizacionAdicionales{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
 																	<thead>
 																		<tr>
 																			<th class="th_bold">clave</th>
@@ -660,7 +660,7 @@
 																			<td class="td_roboto">{{moore.valor}}</td>
 																		</tr>
 																	</tbody>
-																</table>
+																</table></div>
 															</div>
 		
 															<div class="col-12 card card_cotizacion_main" *ngIf="requi_tipo_front != ''" style="margin-top: 130px;">
@@ -697,7 +697,7 @@
 													<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
 												</div>
 												<div class="modal-body">
-													<table id="tableRequisicionDetalle" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+													<div class="table-responsive"><table id="tableRequisicionDetalle" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 														<thead>
 															<tr>
 																<th>tipo de requisici&oacute;n</th>
@@ -763,7 +763,7 @@
 																<td *ngIf="reqrow.char_requi_autorizacion == 'N'">---</td>
 															</tr>
 														</tbody>
-													</table>
+													</table></div>
 												</div>
 												<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
 											</div>
@@ -772,7 +772,7 @@
 								</div>
 							</div>
 	
-							<table id="buy_table_cotizaciones" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+							<div class="table-responsive"><table id="buy_table_cotizaciones" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 								<thead>
 									<tr>
 										<th class="ultimo"></th>
@@ -795,7 +795,7 @@
 										<td>{{lCot.usuario_expide}}</td>
 									</tr>
 								</tbody>
-							</table>
+							</table></div>
 						</div>
 					</div>
 					<div class="col-12" *ngIf="permiso_consulta && lista_cotizaciones.length == 0">

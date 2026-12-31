@@ -235,14 +235,14 @@
                                       [ngClass]="conceptList.partida_homologada_token != '' ? 'disabled' : ''"
                                       [attr.disabled]="conceptList.partida_homologada_token != '' ? true : null"
                                       [attr.aria-disabled]="conceptList.partida_homologada_token != '' ? true : null"
-                                      (click)="cancelarArticuloCompra(conceptList);">
+                                      (click)="cancelarArticuloCompra(conceptList);" [pTooltip]="'swal_cancel' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'swal_cancel' | translate">
                                       <i class="fa-solid fa-xmark"></i>&nbsp;{{'swal_cancel' | translate}}
                                     </a>
                                     <a class="btn btn_extend bg-indigo-600"
                                       [ngClass]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? 'disabled' : ''"
                                       [attr.disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
                                       [attr.aria-disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
-                                      (click)="guardaArticuloCompraXML(conceptList);">
+                                      (click)="guardaArticuloCompraXML(conceptList);" [pTooltip]="'sav_cam' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'sav_cam' | translate">
                                       <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                                     </a>
                                   </div>
@@ -434,7 +434,7 @@
                   <h6 class="title">Retenciones</h6>
                   <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_retenidos_total | currency: dataCFDI_comprobante_Moneda}}</h6>
                 </div>
-                <p-table #retenLista [value]="dataCFDI_impuestos_retenidos_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+                <p-table [scrollable]="true" #retenLista [value]="dataCFDI_impuestos_retenidos_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
                   [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex">
@@ -479,7 +479,7 @@
                   <h6 class="title">Traslados</h6>
                   <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_trasladados_total | currency: dataCFDI_comprobante_Moneda}}</h6>
                 </div>
-                <p-table #trasKLista [value]="dataCFDI_impuestos_trasladados_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+                <p-table [scrollable]="true" #trasKLista [value]="dataCFDI_impuestos_trasladados_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
                   [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex">

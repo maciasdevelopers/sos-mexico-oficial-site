@@ -21,7 +21,7 @@
   <h6 class="title">{{'ordens_pag' | translate}}</h6>
 </div>
 
-<p-table [value]="desglose_solicitud_cancel_pago" dataKey="folio_pagos">
+<p-table [scrollable]="true" [value]="desglose_solicitud_cancel_pago" dataKey="folio_pagos">
   <ng-template #header>
     <tr>
       <th class="ultimo"></th>
@@ -52,7 +52,7 @@
         <div class="col-12 field_header">
           <h6 class="title">movimientos relacionados al acreedor</h6>
         </div>
-        <p-table #opMovimientosDone [value]="pag.movimientos_acreedor" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
+        <p-table [scrollable]="true" #opMovimientosDone [value]="pag.movimientos_acreedor" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
           [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['folio_acre_mov','acre_fecha_contabilizacion','movimiento_tipo','movimiento_folio','movimiento_name','monto_aplicado']">
           <ng-template #caption>
             <div class="flex">
@@ -94,7 +94,7 @@
         <div class="col-12 field_header">
           <h6 class="title">movimientos realizados</h6>
         </div>
-        <p-table #opMovimientosDone [value]="pag.lista_actividad_movim" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
+        <p-table [scrollable]="true" #opMovimientosDone [value]="pag.lista_actividad_movim" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
           [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['folio_acre_mov','acre_fecha_contabilizacion','movimiento_tipo','movimiento_folio','movimiento_name','monto_aplicado']">
           <ng-template #caption>
             <div class="flex">

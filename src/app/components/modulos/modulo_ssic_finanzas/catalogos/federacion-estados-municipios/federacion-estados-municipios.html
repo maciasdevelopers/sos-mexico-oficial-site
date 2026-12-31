@@ -8,23 +8,23 @@
           <h4>Federaci&oacute;n estados y municipios</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="listadoCatalogo();listadoDeletedCatalogo();">
+              <a class="btn btn_extend bg-indigo-600" (click)="listadoCatalogo();listadoDeletedCatalogo();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="fedVerFormReg();">
+              <a class="btn btn_extend bg-indigo-600" (click)="fedVerFormReg();" pTooltip="Federacón estados y municipios - registro" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Federacón estados y municipios - registro">
                 <i class="fa-solid fa-plus"></i>&nbsp;Federac&oacute;n estados y municipios - registro
               </a>
               <a class="btn btn_extend bg-indigo-600" [ngClass]="fed_catalogo_eliminados.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="fed_catalogo_eliminados.length == 0 ? true : null"
                 [attr.aria-disabled]="fed_catalogo_eliminados.length == 0 ? true : null"
-                (click)="fed_catalogo_eliminados.length > 0 && listadoDeletedCatalogo();verVentanaFedEliminados();">
+                (click)="fed_catalogo_eliminados.length > 0 && listadoDeletedCatalogo();verVentanaFedEliminados();" pTooltip="Registros eliminados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registros eliminados">
                 <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;Registros eliminados
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="fed_catalogo_activo.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="fed_catalogo_activo.length == 0 ? true : null"
                 [attr.aria-disabled]="fed_catalogo_activo.length == 0 ? true : null"
-                (click)="fed_catalogo_activo.length > 0 && descarga_excel_federaciones();">
+                (click)="fed_catalogo_activo.length > 0 && descarga_excel_federaciones();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
             </div>
@@ -71,7 +71,7 @@
           </p-dialog>
 
           <div class="col-12">
-            <p-table #listFederacionTable id="tabla_federacion_gral" [value]="fed_catalogo_activo" dataKey="id"
+            <p-table [scrollable]="true" #listFederacionTable id="tabla_federacion_gral" [value]="fed_catalogo_activo" dataKey="id"
               [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
               [globalFilterFields]="['fed_est_mun_folio','fed_est_mun_fecha_contabilizacion','fed_est_mun_entidad','fed_est_mun_rfc','fed_est_mun_observaciones']">
               <ng-template #caption>
@@ -188,7 +188,7 @@
 
 <p-dialog header="Informaci&oacute;n de cajas eliminadas" [(visible)]="ver_ventana_fed_deleted" [modal]="true"
   [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <p-table #listCajasTable id="tabla_cajas_gral" [value]="fed_catalogo_eliminados" dataKey="id" [paginator]="true"
+  <p-table [scrollable]="true" #listCajasTable id="tabla_cajas_gral" [value]="fed_catalogo_eliminados" dataKey="id" [paginator]="true"
     [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
     [globalFilterFields]="['fed_est_mun_folio','fed_est_mun_fecha_contabilizacion','fed_est_mun_entidad','fed_est_mun_rfc','fed_est_mun_observaciones']">
     <ng-template #caption>

@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { ProductosService } from '../../../../../servicios/modulo_ssic_inventarios/productos.service';
 import { ActFijosService } from '../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';

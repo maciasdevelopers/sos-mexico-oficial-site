@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { VentasServService } from '../../../../servicios/modulo_ssic_ingresos/ventas-serv.service';
-import { Usuarios } from '../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { ToWords } from 'to-words';
 import Swal from 'sweetalert2';

@@ -8,7 +8,7 @@
       </p-accordion-header>
       <p-accordion-content>
         <div class="col-12">
-          <p-table [value]="lista_cotizaciones_auth" dataKey="code" [tableStyle]="{'min-width': '50rem'}">
+          <p-table [scrollable]="true" [value]="lista_cotizaciones_auth" dataKey="code" [tableStyle]="{'min-width': '50rem'}">
             <ng-template #header>
               <tr>
                 <th pSortableColumn="cotizacion_folio">folio&nbsp;<p-sortIcon field="cotizacion_folio" /></th>
@@ -319,7 +319,7 @@
                   </div>
                 </div>
                 <!--[value]="seriesCatalogoTrue | filter:searchSerieTrue"-->
-                <p-table #dt [value]="seriesCatalogoTrue" dataKey="id" [paginator]="true" [rows]="10"
+                <p-table [scrollable]="true" #dt [value]="seriesCatalogoTrue" dataKey="id" [paginator]="true" [rows]="10"
                   [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
                   <ng-template pTemplate="header">
                     <tr>
@@ -376,10 +376,10 @@
             [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
             <div class="col-12 row">
               <div class="btn-group lista_botones col-12" role="group" aria-label="Basic example">
-                <a class="btn btn_extend bg-indigo-600" target="_blank" routerLink="/egresos_altadelotes">
+                <a class="btn btn_extend bg-indigo-600" target="_blank" routerLink="/egresos_altadelotes" pTooltip="Registrar nuevo lote" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar nuevo lote">
                   <i class="fa-solid fa-plus" style="margin-left: 5px;"></i>&nbsp;Registrar nuevo lote
                 </a>
-                <a class="btn btn_extend bg-indigo-600" (click)="listaLotesTrue();">
+                <a class="btn btn_extend bg-indigo-600" (click)="listaLotesTrue();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                   <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
               </div>
               <div class="col-12">
@@ -393,7 +393,7 @@
                   </div>
                 </div>
                 <!--[value]="listLotesTrue | filter:searchLotesTrue"-->
-                <p-table #dt [value]="listLotesTrue" dataKey="id" [paginator]="true" [rows]="10"
+                <p-table [scrollable]="true" #dt [value]="listLotesTrue" dataKey="id" [paginator]="true" [rows]="10"
                   [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
                   <ng-template pTemplate="header">
                     <tr>
@@ -449,10 +449,10 @@
             [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
             <div class="col-12 row">
               <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-                <a class="btn btn_extend bg-indigo-600" target="_blank" routerLink="/egresos_altadepedimentos">
+                <a class="btn btn_extend bg-indigo-600" target="_blank" routerLink="/egresos_altadepedimentos" pTooltip="Registrar nuevo pedimento" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar nuevo pedimento">
                   <i class="fa-solid fa-plus" style="margin-left: 5px;"></i>&nbsp;Registrar nuevo pedimento
                 </a>
-                <a class="btn btn_extend bg-indigo-600" (click)="pedimentosTrueList();">
+                <a class="btn btn_extend bg-indigo-600" (click)="pedimentosTrueList();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                   <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
               </div>
               <div class="col-12">
@@ -466,7 +466,7 @@
                   </div>
                 </div>
                 <!--[value]="listaPedimentosTrue | filter:searchPedimentosTrue"-->
-                <p-table #dt [value]="listaPedimentosTrue" dataKey="id" [paginator]="true" [rows]="10"
+                <p-table [scrollable]="true" #dt [value]="listaPedimentosTrue" dataKey="id" [paginator]="true" [rows]="10"
                   [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
                   <ng-template pTemplate="header">
                     <tr>
@@ -569,19 +569,19 @@
                           [expandedRowKeys]="conceptList.expandedRowsActivoFijo" rowExpandMode="single">
                           <ng-template #caption>
                             <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_fijos_true('hoy');">
+                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_fijos_true('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                               </a>
-                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_fijos_true('esta_semana');">
+                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_fijos_true('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                               </a>
-                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_fijos_true('este_mes');">
+                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_fijos_true('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                                 <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                               </a>
-                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_fijos_true('mes_anterior');">
+                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="ver_activos_fijos_true('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                                 <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                               </a>
-                              <a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                              <a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                                 <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                               </a>
                               <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -591,7 +591,7 @@
                                     (onSelect)="ver_activos_fijos_true('otras_fechas');" />
                                 </div>
                               </div>
-                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_fijos_true('all_partidas');">
+                              <a class="btn btn_extend" [ngClass]="indicadorFijosActivos == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_fijos_true('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                                 <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                               </a>
                               <p-iconfield iconPosition="left" class="ml-auto">
@@ -661,14 +661,14 @@
                                 [ngClass]="!artActivoFijoValidar(conceptList) ? 'disabled' : ''"
                                 [attr.disabled]="!artActivoFijoValidar(conceptList) ? true : null"
                                 [attr.aria-disabled]="!artActivoFijoValidar(conceptList) ? true : null"
-                                (click)="artActivoFijoValidar(conceptList) && artActivoFijoCancelar(conceptList);">
+                                (click)="artActivoFijoValidar(conceptList) && artActivoFijoCancelar(conceptList);" [pTooltip]="'swal_cancel' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'swal_cancel' | translate">
                                 <i class="fa-solid fa-xmark"></i>&nbsp;{{'swal_cancel' | translate}}
                               </a>
                               <a class="btn btn_extend bg-indigo-600"
                                 [ngClass]="!artActivoFijoValidar(conceptList) ? 'disabled' : ''"
                                 [attr.disabled]="!artActivoFijoValidar(conceptList) ? true : null"
                                 [attr.aria-disabled]="!artActivoFijoValidar(conceptList) ? true : null"
-                                (click)="artActivoFijoValidar(conceptList) && guardartActivoFijo(conceptList)">
+                                (click)="artActivoFijoValidar(conceptList) && guardartActivoFijo(conceptList)" [pTooltip]="'sav_cam' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'sav_cam' | translate">
                                 <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                               </a>
                             </div>
@@ -688,23 +688,23 @@
                     </p-tablist>
                     <p-tabpanels>
                       <p-tabpanel value="0">
-                        <p-table #intanActList [value]="listActivosIntangibles" [globalFilterFields]="['token_act_intang','folio_activo','categoria','tipo_amortizacion_desc','amort_contable','amort_fiscal','periodo_deprec']"
+                        <p-table [scrollable]="true" #intanActList [value]="listActivosIntangibles" [globalFilterFields]="['token_act_intang','folio_activo','categoria','tipo_amortizacion_desc','amort_contable','amort_fiscal','periodo_deprec']"
                           dataKey="num_act" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                           <ng-template #caption>
                             <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('hoy');">
+                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_intang_true('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                               </a>
-                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('esta_semana');">
+                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_intang_true('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                               </a>
-                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('este_mes');">
+                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_intang_true('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                                 <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                               </a>
-                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('mes_anterior');">
+                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="ver_activos_intang_true('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                                 <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                               </a>
-                              <a id="menuDropActfidRangos" class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                              <a id="menuDropActfidRangos" class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                                 <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                               </a>
                               <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActfidRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -714,7 +714,7 @@
                                     (onSelect)="ver_activos_intang_true('otras_fechas');" />
                                 </div>
                               </div>
-                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('all_partidas');">
+                              <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_intang_true('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                                 <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                               </a>
                               <p-iconfield iconPosition="left" class="ml-auto">
@@ -881,13 +881,13 @@
                               <a class="btn btn_extend bg-indigo-600" [ngClass]="!artActivoDiferidoValidar(conceptList) ? 'disabled' : ''"
                                 [attr.disabled]="!artActivoDiferidoValidar(conceptList) ? true : null"
                                 [attr.aria-disabled]="!artActivoDiferidoValidar(conceptList) ? true : null"
-                                (click)="artActivoDiferidoValidar(conceptList) && artActivoDiferidoCancelar(conceptList);">
+                                (click)="artActivoDiferidoValidar(conceptList) && artActivoDiferidoCancelar(conceptList);" [pTooltip]="'swal_cancel' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'swal_cancel' | translate">
                                 <i class="fa-solid fa-xmark"></i>&nbsp;{{'swal_cancel' | translate}}
                               </a>
                               <a class="btn btn_extend bg-indigo-600" [ngClass]="!artActivoDiferidoValidar(conceptList) ? 'disabled' : ''"
                                 [attr.disabled]="!artActivoDiferidoValidar(conceptList) ? true : null"
                                 [attr.aria-disabled]="!artActivoDiferidoValidar(conceptList) ? true : null"
-                                (click)="artActivoDiferidoValidar(conceptList) && guardartActivoDiferido(conceptList)">
+                                (click)="artActivoDiferidoValidar(conceptList) && guardartActivoDiferido(conceptList)" [pTooltip]="'sav_cam' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'sav_cam' | translate">
                                 <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                               </a>
                             </div>

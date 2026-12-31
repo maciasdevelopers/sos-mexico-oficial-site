@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 import { HttpClientModule, HttpClient, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -47,6 +48,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     PerfilUsuarioPermisos,
   ],
   imports: [
+    TooltipModule,
     CommonModule,
     routing,
     FormsModule,

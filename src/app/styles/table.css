@@ -565,3 +565,15 @@ table tfoot{
   }
 
 }
+
+.table-responsive{
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media screen and (max-width: 767.98px) {
+  table thead tr th{
+    font-size: 12px;
+  }
+}

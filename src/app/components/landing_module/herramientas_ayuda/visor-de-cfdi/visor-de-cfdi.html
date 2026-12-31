@@ -261,7 +261,7 @@
               <h6 class="title">Retenciones</h6>
               <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_retenidos_total | currency: dataCFDI_comprobante_Moneda}}</h6>
             </div>
-            <p-table #retenLista [value]="dataCFDI_impuestos_retenidos_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+            <p-table [scrollable]="true" #retenLista [value]="dataCFDI_impuestos_retenidos_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
               [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
               <ng-template #caption>
                 <div class="flex">
@@ -306,7 +306,7 @@
               <h6 class="title">Traslados</h6>
               <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_trasladados_total | currency: dataCFDI_comprobante_Moneda}}</h6>
             </div>
-            <p-table #trasKLista [value]="dataCFDI_impuestos_trasladados_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+            <p-table [scrollable]="true" #trasKLista [value]="dataCFDI_impuestos_trasladados_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
               [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
               <ng-template #caption>
                 <div class="flex">

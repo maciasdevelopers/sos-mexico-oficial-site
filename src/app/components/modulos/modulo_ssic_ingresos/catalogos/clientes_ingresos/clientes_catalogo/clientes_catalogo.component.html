@@ -9,14 +9,14 @@
 
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" href="javascript:void(0)" (click)="verModalEscaneoQR();">
+              <a class="btn btn_extend bg-indigo-600" href="javascript:void(0)" (click)="verModalEscaneoQR();" pTooltip="buscar por código QR" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="buscar por código QR">
                 <i class="fa-solid fa-qrcode"></i>&nbsp;buscar por c&oacute;digo QR
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="listaGeneralClientes();listaMXClientes();listaEXTClientes();listaClientesEliminados();">
+              <a class="btn btn_extend bg-indigo-600" (click)="listaGeneralClientes();listaMXClientes();listaEXTClientes();listaClientesEliminados();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verClientesEliminados();"><i class="fa-solid fa-trash"></i>&nbsp;Clientes eliminados</a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verBitacoraCliente();"><i class="fa-solid fa-timeline"></i>&nbsp;bitacora de actividad</a>
+              <a class="btn btn_extend bg-indigo-600" (click)="verClientesEliminados();" pTooltip="Clientes eliminados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Clientes eliminados"><i class="fa-solid fa-trash"></i>&nbsp;Clientes eliminados</a>
+              <a class="btn btn_extend bg-indigo-600" (click)="verBitacoraCliente();" pTooltip="bitacora de actividad" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="bitacora de actividad"><i class="fa-solid fa-timeline"></i>&nbsp;bitacora de actividad</a>
             </div>
           </div>
 
@@ -29,24 +29,24 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #prvGralList [value]="list_clientes_general" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #prvGralList [value]="list_clientes_general" showGridlines [resizableColumns]="true"
                   columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCatGeneralClientes('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCatGeneralClientes('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCatGeneralClientes('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropClientGralRangos" class="btn btn_extend" [ngClass]="indicador_clientes_general == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropClientGralRangos" class="btn btn_extend" [ngClass]="indicador_clientes_general == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropClientGralRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -56,14 +56,14 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verCatGeneralClientes('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCatGeneralClientes('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                       </a>
                       <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                         [ngClass]="list_clientes_general.length == 0 ? 'disabled' : ''"
                         [attr.disabled]="list_clientes_general.length == 0 ? true : null"
                         [attr.aria-disabled]="list_clientes_general.length == 0 ? true : null"
-                         (click)="list_clientes_general.length > 0 && descarga_excel_clientes_general();">
+                         (click)="list_clientes_general.length > 0 && descarga_excel_clientes_general();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                         <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -148,25 +148,25 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="1">
-                <p-table #mxListProvs [value]="list_clientes_mx" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #mxListProvs [value]="list_clientes_mx" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','rfc_generico','rfc_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMXClientes('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMXClientes('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMXClientes('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropClientMXRangos" class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropClientMXRangos" class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropClientMXRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -176,14 +176,14 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verMXClientes('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMXClientes('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                       </a>
                       <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                         [ngClass]="list_clientes_mx.length == 0 ? 'disabled' : ''"
                         [attr.disabled]="list_clientes_mx.length == 0 ? true : null"
                         [attr.aria-disabled]="list_clientes_mx.length == 0 ? true : null"
-                         (click)="list_clientes_mx.length > 0 && descarga_excel_clientes_mx();">
+                         (click)="list_clientes_mx.length > 0 && descarga_excel_clientes_mx();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                         <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -258,25 +258,25 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="2">
-                <p-table #extListProvs [value]="list_clientes_ext" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #extListProvs [value]="list_clientes_ext" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verEXTClientes('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verEXTClientes('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verEXTClientes('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropClientEXTRangos" class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropClientEXTRangos" class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropClientEXTRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -286,14 +286,14 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verEXTClientes('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verEXTClientes('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                       </a>                      
                       <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                         [ngClass]="list_clientes_ext.length == 0 ? 'disabled' : ''"
                         [attr.disabled]="list_clientes_ext.length == 0 ? true : null"
                         [attr.aria-disabled]="list_clientes_ext.length == 0 ? true : null"
-                         (click)="list_clientes_ext.length > 0 && descarga_excel_clientes_ext();">
+                         (click)="list_clientes_ext.length > 0 && descarga_excel_clientes_ext();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                         <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -427,7 +427,7 @@
 </p-dialog>
                           
 <p-dialog header="Clientes eliminados" [(visible)]="view_bool_deleted_catalogos" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <p-table #prvDeletedList [value]="catClientEliminados" showGridlines [resizableColumns]="true"
+  <p-table [scrollable]="true" #prvDeletedList [value]="catClientEliminados" showGridlines [resizableColumns]="true"
     columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
     [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']">
     <ng-template #caption>

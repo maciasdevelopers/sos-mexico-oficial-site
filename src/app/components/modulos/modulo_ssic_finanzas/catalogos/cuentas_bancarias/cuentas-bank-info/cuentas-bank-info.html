@@ -141,7 +141,7 @@
       </div>
 
       <div class="col-12">
-        <p-table #dt [value]="arrayAdicionales" dataKey="id" [paginator]="true" [rows]="10"
+        <p-table [scrollable]="true" #dt [value]="arrayAdicionales" dataKey="id" [paginator]="true" [rows]="10"
           [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
           <ng-template #header>
             <tr>
@@ -179,7 +179,7 @@
       <div class="field_header">
         <h6 class="title">Medios de operaci&oacute;n registrados</h6>
       </div>
-      <p-table #dt [value]="cuentaBanc.opciones_adicionales" dataKey="id" [paginator]="true" [rows]="10"
+      <p-table [scrollable]="true" #dt [value]="cuentaBanc.opciones_adicionales" dataKey="id" [paginator]="true" [rows]="10"
         [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
         <ng-template #header>
           <tr>

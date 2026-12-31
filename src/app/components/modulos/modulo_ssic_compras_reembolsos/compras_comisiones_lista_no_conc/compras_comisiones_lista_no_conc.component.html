@@ -1,22 +1,22 @@
 @if (!permiso_consulta) {
   <h6 class="access_denied">{{'perm_denied' | translate}}</h6>
 } @else {
-  <p-table #comiListNoConc [value]="array_comisiones_no_concluidas" [globalFilterFields]="comi_nconc_search" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+  <p-table [scrollable]="true" #comiListNoConc [value]="array_comisiones_no_concluidas" [globalFilterFields]="comi_nconc_search" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>
       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('hoy');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_comisiones_no_concluidas('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
         </a>
-        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('esta_semana');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_comisiones_no_concluidas('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
         </a>
-        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('este_mes');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_comisiones_no_concluidas('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
         </a>
-        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('mes_anterior');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
         </a>
-        <a id="menuDropComiNConc" class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+        <a id="menuDropComiNConc" class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
         </a>
         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropComiNConc" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -26,7 +26,7 @@
               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_comisiones_no_concluidas('otras_fechas')" />
           </div>
         </div>
-        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('all_partidas');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_comisiones_no_concluidas('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
         </a>
         <p-iconfield iconPosition="left" class="ml-auto">
@@ -226,7 +226,7 @@
                   </ul>
   
                   @if (dipomex_cod_postal_cp != '' && dipomex_cod_postal_cp == ('unk_nown' | translate)) {
-                    <table class="centered responsive-table">
+                    <div class="table-responsive"><table class="centered responsive-table">
                       <thead>
                         <tr>
                           <th>Estado</th>
@@ -263,7 +263,7 @@
                           </tr>
                         }
                       </tbody>
-                    </table>
+                    </table></div>
                   }
                 </div>
                 <p-divider />
@@ -383,7 +383,7 @@
               <h6 class="content">{{comi_rel.total_importe}}</h6>
             </div>
   
-            <p-table [value]="comi_rel.soliReem" [tableStyle]="{ 'min-width': '50rem' }">
+            <p-table [scrollable]="true" [value]="comi_rel.soliReem" [tableStyle]="{ 'min-width': '50rem' }">
               <ng-template #header>
                 <tr>
                   <th pSortableColumn="folio_solicitud">folio / fecha solicitud&nbsp;<p-sortIcon field="folio_solicitud"/></th>

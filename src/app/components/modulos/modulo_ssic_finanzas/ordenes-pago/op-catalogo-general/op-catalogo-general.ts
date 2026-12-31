@@ -4,7 +4,6 @@ import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { OrdenPagoService } from '../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import Swal from 'sweetalert2';

@@ -1,4 +1,4 @@
-<p-table #opgen [value]="nomina_especie_seguimiento_pagos" [globalFilterFields]="searchPagoGeneral" showGridlines
+<p-table [scrollable]="true" #opgen [value]="nomina_especie_seguimiento_pagos" [globalFilterFields]="searchPagoGeneral" showGridlines
   [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
   [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
@@ -95,7 +95,7 @@
   </ng-template>
 </p-table>
 
-<p-table #lpagos_realizados id="pagos_done_lista_general" [value]="nomina_especie_pagos_historial"
+<p-table [scrollable]="true" #lpagos_realizados id="pagos_done_lista_general" [value]="nomina_especie_pagos_historial"
   [globalFilterFields]="search_pagos_done" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
   [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>

@@ -273,7 +273,7 @@
                           </div>
                         </div>
                         <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6 row">
-                          <table id="table_TeamWorkProy{{proylist.folio_proy}}" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
+                          <div class="table-responsive"><table id="table_TeamWorkProy{{proylist.folio_proy}}" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
                             <thead>
                               <tr>
                                 <th>#</th>
@@ -302,7 +302,7 @@
                                 </td>
                               </tr>
                             </tbody>
-                          </table>
+                          </table></div>
                         </div>
                       </div>
                     </div>
@@ -325,7 +325,7 @@
               
                       <div class="col-12">
                         <h6>Bitacora de recalendarizaci&oacute;n</h6>
-                        <table id="table_RecalendarProy{{proylist.folio_proy}}" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
+                        <div class="table-responsive"><table id="table_RecalendarProy{{proylist.folio_proy}}" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
                           <thead>
                             <tr>
                               <th>#</th>
@@ -342,7 +342,7 @@
                               <td>{{recall.personal_opera}}</td>
                             </tr>
                           </tbody>
-                        </table>
+                        </table></div>
                       </div>
                     </div>
                   </div>
@@ -390,7 +390,7 @@
                         <div #collapseTarListDeleted="ngbCollapse" [(ngbCollapse)]="proylist.isProyTareaDeletedCollapsed" class="card-content desglose_project" style="border-top: 2px solid gray;">
                           <h6 style="text-transform: initial!important;"><strong>Tareas eliminadas</strong></h6>
                           <div class="col-12 form row">
-                            <table  id="tabletarDeletedList_proy{{proylist.folio_proy}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                            <div class="table-responsive"><table  id="tabletarDeletedList_proy{{proylist.folio_proy}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                               <thead>
                                 <tr>
                                   <th>#</th>
@@ -430,7 +430,7 @@
                                   </td>
                                 </tr>
                               </tbody>
-                            </table>
+                            </table></div>
                           </div>
                         </div>
 
@@ -535,7 +535,7 @@
                                       </div>
                                     </div>
                                     
-                                    <table id="table_out_tar_listCRLI{{rowtar.folio_tar+proylist.folio_proy}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                                    <div class="table-responsive"><table id="table_out_tar_listCRLI{{rowtar.folio_tar+proylist.folio_proy}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                                       <thead>
                                         <tr>
                                           <th >{{'tar_name' | translate}}</th>
@@ -556,7 +556,7 @@
                                         </tr>
                                       </tbody>
                                       <tbody *ngIf="rowtar.tareas_enabled_list.length == 0"><tr><td colspan="2">{{'no_rows' | translate}}</td></tr></tbody>
-                                    </table>
+                                    </table></div>
                                     <p-paginator class="pagination_color" [rows]="10" [totalRecords]="rowtar.tareas_enabled_list.length" [rowsPerPageOptions]="[10,20,30,50,100]" (onPageChange)="enabledTareaOnPageChange($event,proy.token_proyecto,rowtar.token_tarea);" 
                                       [showCurrentPageReport]="true" currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords}"></p-paginator>
                                   </div>
@@ -575,7 +575,7 @@
                                       </div>
                                       <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2"></div>
                                     </div>
-                                    <table id="tar_crli_seccion_proyectos_informes{{proylist.folio_proy+rowtar.folio_tar}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;"><!--nowrap mdl-data-table -->
+                                    <div class="table-responsive"><table id="tar_crli_seccion_proyectos_informes{{proylist.folio_proy+rowtar.folio_tar}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;"><!--nowrap mdl-data-table -->
                                       <thead>
                                         <tr>
                                           <th class="ultimo">#</th>
@@ -649,10 +649,10 @@
                                           </td>
                                         </tr>
                                       </tbody>
-                                    </table>
+                                    </table></div>
                                   </div>
                                   <div #collapseTarListInformesFalse="ngbCollapse" [(ngbCollapse)]="rowtar.isTarInformesDeletedCollapsed" class="col-12 row" style="padding: 0!important;">
-                                    <table id="tar_control_proyectos_inf_deleted{{proylist.folio_proy+rowtar.folio_tar}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                                    <div class="table-responsive"><table id="tar_control_proyectos_inf_deleted{{proylist.folio_proy+rowtar.folio_tar}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                                       <thead>
                                         <tr>
                                           <th>#</th>
@@ -685,7 +685,7 @@
                                           </td>
                                         </tr>
                                       </tbody>
-                                    </table>
+                                    </table></div>
                                   </div>
                                   <div #collapseTarInformeNew="ngbCollapse" [(ngbCollapse)]="rowtar.isTarInformesNewCollapsed" class="col-12 row" style="padding: 0!important;">
                                     <div class="col-12 row">
@@ -715,7 +715,7 @@
                                         </ngx-file-drop>
                           
                                         <div class="upload-table">
-                                          <table class="centered white">
+                                          <div class="table-responsive"><table class="centered white">
                                             <thead>
                                               <tr>
                                                 <th>{{'file' | translate}}</th>
@@ -738,7 +738,7 @@
                                                 <td colspan="2">{{'no_rows' | translate}}</td>
                                               </tr>
                                             </tbody>
-                                          </table>
+                                          </table></div>
                                         </div>
                                       </div>
                             
@@ -789,7 +789,7 @@
                                             </div>
                                           </div>
                       
-                                          <table class="white centered tableTeamWork">
+                                          <div class="table-responsive"><table class="white centered tableTeamWork">
                                             <thead>
                                               <tr>
                                                 <th>#</th>
@@ -826,7 +826,7 @@
                                                 <td colspan="4">{{'no_rows' | translate}}</td>
                                               </tr>
                                             </tbody>
-                                          </table>
+                                          </table></div>
                                           <p-paginator class="pagination_color" [rows]="10" [totalRecords]="rowtar.equipoResponsableMax.length" [rowsPerPageOptions]="[10,20,30,50,100]" (onPageChange)="teamTareaOnPageChange($event,proy.token_proyecto,rowtar.token_tarea);" 
                                             [showCurrentPageReport]="true" currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords}"></p-paginator>
                                         </div>
@@ -860,7 +860,7 @@
                                           </div>
                                         </div>
                               
-                                        <table class="white centered responsive-table tableTeamWork">
+                                        <div class="table-responsive"><table class="white centered responsive-table tableTeamWork">
                                           <thead>
                                             <tr>
                                               <th>#</th>
@@ -883,7 +883,7 @@
                                               <td colspan="4">{{'no_rows' | translate}}</td>
                                             </tr>
                                           </tbody>
-                                        </table>
+                                        </table></div>
                                         <p-paginator class="pagination_color" [rows]="10" [totalRecords]="rowtar.tareaRecalendar.length" [rowsPerPageOptions]="[10,20,30,50,100]" (onPageChange)="recalTareaOnPageChange($event,proy.token_proyecto,rowtar.token_tarea);" 
                                           [showCurrentPageReport]="true" currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords}"></p-paginator>
                                       </div>
@@ -1009,7 +1009,7 @@
                                       </ol>
                                     </div>
                                     <div #collapseTarListInformesEqTrue="ngbCollapse" [(ngbCollapse)]="rowtar.isTarInformesListCollapsed" class="col-12 row" style="padding: 0!important;">
-                                      <table id="tar_team_work_seccion_proyectos_informes{{proylist.folio_proy+rowtar.folio_tar}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                                      <div class="table-responsive"><table id="tar_team_work_seccion_proyectos_informes{{proylist.folio_proy+rowtar.folio_tar}}" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                                         <thead>
                                           <tr>
                                             <th class="ultimo">#</th>
@@ -1130,7 +1130,7 @@
                                             </td>
                                           </tr>
                                         </tbody>
-                                      </table>
+                                      </table></div>
                                     </div>
                                     <div #collapseTarInformeEqNew="ngbCollapse" [(ngbCollapse)]="rowtar.isTarInformesNewCollapsed" class="col-12 row" style="padding: 0!important;">
                                       <div class="col-12 row">
@@ -1160,7 +1160,7 @@
                                           </ngx-file-drop>
                                 
                                           <div class="upload-table">
-                                            <table class="centered white">
+                                            <div class="table-responsive"><table class="centered white">
                                               <thead>
                                                 <tr>
                                                   <th>{{'file' | translate}}</th>
@@ -1183,7 +1183,7 @@
                                                   <td colspan="2">{{'no_rows' | translate}}</td>
                                                 </tr>
                                               </tbody>
-                                            </table>
+                                            </table></div>
                                           </div>
                                         </div>
                                 

@@ -1,5 +1,4 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef, signal } from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { InterfUmedida } from '../../../../../interfaces/interf-umedida';
 import { ProveedoresService } from '../../../../../servicios/modulo_ssic_egresos/proveedores.service';

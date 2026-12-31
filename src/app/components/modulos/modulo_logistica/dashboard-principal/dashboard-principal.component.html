@@ -200,7 +200,7 @@
                         </div>
                       </div>
                       <div id="viewEstadoOrden{{i}}" class="col-12 noneView">
-                        <table>
+                        <div class="table-responsive"><table>
                           <thead>
                             <tr>
                               <th class="ultimo">#</th>
@@ -219,7 +219,7 @@
                           <tbody *ngIf="det.estado_orden.length == 0">
                             <tr><td colspan="3">{{'no_rows' | translate}}</td></tr>
                           </tbody>
-                        </table>
+                        </table></div>
                       </div>
                     </div>
                   </div>
@@ -319,7 +319,7 @@
                       </div>
                     </div>
                     <div id="viewtEstadoOrden{{i}}" class="col-12 noneView">
-                      <table>
+                      <div class="table-responsive"><table>
                         <thead>
                           <tr>
                             <th class="ultimo">#</th>
@@ -337,7 +337,7 @@
                         <tbody *ngIf="ord_lt.estado_orden.length == 0">
                           <tr><td colspan="3">{{'no_rows' | translate}}</td></tr>
                         </tbody>
-                      </table>
+                      </table></div>
                     </div>
                   </div>
                 </p-accordion-content>
@@ -558,7 +558,7 @@
             </div>
           </div>
   
-          <table id="tableOrdenEliminadas" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+          <div class="table-responsive"><table id="tableOrdenEliminadas" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
             <thead>
               <tr>
                 <th>folio</th>
@@ -585,7 +585,7 @@
                 </td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
 			<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>

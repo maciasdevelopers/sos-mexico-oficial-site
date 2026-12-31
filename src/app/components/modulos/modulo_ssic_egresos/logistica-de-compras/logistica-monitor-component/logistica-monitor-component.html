@@ -210,7 +210,7 @@
       </span><!-- y Paquetes Físicos-->
     </p-divider>
     
-    <p-table #gralBuyList [value]="unidadSeleccionada.articulos_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
+    <p-table [scrollable]="true" #gralBuyList [value]="unidadSeleccionada.articulos_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
       [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
       <ng-template #caption>
         <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -255,7 +255,7 @@
       </span><!-- y Paquetes Físicos-->
     </p-divider>
     
-    <p-table #gralBuyList [value]="unidadSeleccionada.paquetes_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
+    <p-table [scrollable]="true" #gralBuyList [value]="unidadSeleccionada.paquetes_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
       [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
       <ng-template #caption>
         <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -295,7 +295,7 @@
 
 <p-drawer [(visible)]="verLateralTransbordo" header="Unidad de transporte" styleClass="w-full! md:w-80!">
   @if (transbordoSeleccionado) {
-    <p-table #gralBuyList [value]="transbordoSeleccionado.articulos_transbordo" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad_llego','cantidad_pendiente_transito','unidad_medida']" showGridlines [resizableColumns]="true" 
+    <p-table [scrollable]="true" #gralBuyList [value]="transbordoSeleccionado.articulos_transbordo" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad_llego','cantidad_pendiente_transito','unidad_medida']" showGridlines [resizableColumns]="true" 
       [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
       <ng-template #caption>
         <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>

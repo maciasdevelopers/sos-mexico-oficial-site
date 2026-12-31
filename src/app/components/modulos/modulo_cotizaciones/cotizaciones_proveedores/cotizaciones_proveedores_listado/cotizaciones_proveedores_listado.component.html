@@ -98,7 +98,7 @@
                                     <h6 class="title">Documentaci&oacute;n fiscal</h6>
                                   </div>
                                   <div class="col-12 row" style="padding: 0;">
-                                    <table class="centered white">
+                                    <div class="table-responsive"><table class="centered white">
                                       <thead>
                                         <tr>
                                           <th style="width: 400px!important;"></th>
@@ -136,7 +136,7 @@
                                           </td>
                                         </tr>
                                       </tbody>
-                                    </table>
+                                    </table></div>
                                   </div>
                                 </div>
                                 <div class="col-12" *ngIf="prv.creditos.length > 0" style="border-top: solid 1px lightgray!important;padding:0!important;">
@@ -184,7 +184,7 @@
                                     </div>
                                     <div class="col-12 field_header" *ngIf="form.docs_est_cuenta.length > 0">
                                       <h6 class="title">Estado de cuenta reciente</h6>
-                                      <table class="centered white">
+                                      <div class="table-responsive"><table class="centered white">
                                         <thead>
                                           <tr>
                                             <th colspan="2">Estado de cuenta reciente</th>
@@ -198,7 +198,7 @@
                                             </td>
                                           </tr>
                                         </tbody>
-                                      </table>
+                                      </table></div>
                                     </div>
                                   </div>
                                 </div>
@@ -293,24 +293,24 @@
                       </p-tablist>
                       <p-tabpanels>
                         <p-tabpanel value="0">
-                          <p-table #prvGralList [value]="proveedores_catalogo_general" showGridlines [resizableColumns]="true"
+                          <p-table [scrollable]="true" #prvGralList [value]="proveedores_catalogo_general" showGridlines [resizableColumns]="true"
                             columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
                             [globalFilterFields]="['folio','rfc_prov','nombre','pais','autorizado']">
                             <ng-template #caption>
                               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('hoy');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('esta_semana');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('este_mes');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('mes_anterior');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                                   <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                                 </a>
-                                <a id="menuDropProvGralRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                                <a id="menuDropProvGralRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                                   <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                                 </a>
                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProvGralRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -320,7 +320,7 @@
                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores('otras_fechas');" />
                                   </div>
                                 </div>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('all_partidas');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                                 </a>
                                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -378,23 +378,23 @@
                           </p-table>
                         </p-tabpanel>
                         <p-tabpanel value="1">
-                          <p-table #mxListProvs [value]="proveedores_catalogo_mx" [globalFilterFields]="['folio','rfc_prov','nombre','autorizado']" [paginator]="true"
+                          <p-table [scrollable]="true" #mxListProvs [value]="proveedores_catalogo_mx" [globalFilterFields]="['folio','rfc_prov','nombre','autorizado']" [paginator]="true"
                             [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                             <ng-template #caption>
                               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('hoy');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores_mx('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('esta_semana');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores_mx('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('este_mes');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores_mx('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('mes_anterior');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                                   <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                                 </a>
-                                <a id="menuDropMXProvRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                                <a id="menuDropMXProvRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                                   <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                                 </a>
                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropMXProvRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -404,7 +404,7 @@
                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_mx('otras_fechas');" />
                                   </div>
                                 </div>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('all_partidas');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores_mx('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                                 </a>
                                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -458,23 +458,23 @@
                           </p-table>
                         </p-tabpanel>
                         <p-tabpanel value="2">
-                          <p-table #extListProvs [value]="proveedores_catalogo_ext" [globalFilterFields]="['folio','rfc_prov','nombre','pais','autorizado']" [paginator]="true"
+                          <p-table [scrollable]="true" #extListProvs [value]="proveedores_catalogo_ext" [globalFilterFields]="['folio','rfc_prov','nombre','pais','autorizado']" [paginator]="true"
                             [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                             <ng-template #caption>
                               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('hoy');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores_ext('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('esta_semana');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores_ext('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('este_mes');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores_ext('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('mes_anterior');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                                   <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                                 </a>
-                                <a id="menuDropEXTPRVRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                                <a id="menuDropEXTPRVRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                                   <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                                 </a>
                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropEXTPRVRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -484,7 +484,7 @@
                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_ext('otras_fechas');" />
                                   </div>
                                 </div>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('all_partidas');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_proveedores_ext('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                                 </a>
                                 <p-iconfield iconPosition="left" class="ml-auto">

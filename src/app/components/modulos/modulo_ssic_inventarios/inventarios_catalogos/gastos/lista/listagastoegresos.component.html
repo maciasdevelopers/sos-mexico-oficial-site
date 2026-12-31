@@ -26,7 +26,7 @@
 						</div>
 						<div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2 col-xxl-2"></div>
 						<div class="col-12" *ngIf="view_lista_gastos == true">
-							<table id="list_table_productos" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+							<div class="table-responsive"><table id="list_table_productos" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 								<thead>
 									<tr>
 										<th>folio de gasto</th>
@@ -44,7 +44,7 @@
 										<td><a class="btn btn_extend text-bg-danger rounded-3" (click)="btnDeleteLote(gastolista.token_gasto);"><i class="fa-solid fa-eraser"></i></a></td>
 									</tr>
 								</tbody>
-							</table>
+							</table></div>
 						</div>
 
 						<div class="modal fade bd-example-modal-lg" id="modalProdEliminados" tabindex="-1" role="dialog" aria-labelledby="modalProdEliminadosLabel" aria-hidden="true">
@@ -55,9 +55,9 @@
 										<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
 									</div>
 									<div class="modal-body">
-										<table id="list_table_deleted_productos" class="display nowrap mdl-data-table white striped centered" style="width:100%!important;margin:0!important;">
+										<div class="table-responsive"><table id="list_table_deleted_productos" class="display nowrap mdl-data-table white striped centered" style="width:100%!important;margin:0!important;">
 											
-										</table>
+										</table></div>
 									</div>
 									<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
 								</div>

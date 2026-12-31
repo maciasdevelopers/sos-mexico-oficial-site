@@ -14,16 +14,16 @@
           
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="listando_catalogo_de_usuarios();">
+              <a class="btn btn_extend bg-indigo-600" (click)="listando_catalogo_de_usuarios();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verRegistroUsuarios();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verRegistroUsuarios();" pTooltip="Registro de usuarios" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registro de usuarios">
                 <i class="fa-solid fa-plus"></i>&nbsp;Registro de usuarios
               </a>
             </div>
           </div>
 
-          <p-table [value]="usuarios_catalogo" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" [value]="usuarios_catalogo" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #header>
               <tr>
                 <th class="ultimo"></th>

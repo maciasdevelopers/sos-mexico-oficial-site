@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 import { HttpClientModule, HttpClient, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -31,6 +32,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     RegistroFamActivosDiferidosComponent
   ],
   imports: [
+    TooltipModule,
     //BrowserModule,
     CommonModule,
     HttpClientModule,

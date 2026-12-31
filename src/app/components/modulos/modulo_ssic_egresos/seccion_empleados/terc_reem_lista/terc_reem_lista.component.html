@@ -366,7 +366,7 @@
 
               <div class="card card_main col-12 row">
                 <h6 class="header-black">{{'reem' | translate}}</h6>
-                <p-table #detReemSoli [value]="reembolsoDetallePartidas" [globalFilterFields]="searchReemSoli" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                <p-table [scrollable]="true" #detReemSoli [value]="reembolsoDetallePartidas" [globalFilterFields]="searchReemSoli" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex">
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -477,7 +477,7 @@
                                 </a>
                               </ng-template>
                             </ngx-file-drop>
-                            <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+                            <div class="table-responsive"><table class="white centered" style="margin-top:5px!important;width: 100% !important;">
                               <thead>
                                 <tr>
                                   <th>{{'file' | translate}}</th>
@@ -499,7 +499,7 @@
                                   <td colspan="2">{{'no_rows' | translate}}</td>
                                 </tr>
                               </tbody>
-                            </table>
+                            </table></div>
                             <div class="col-12"
                               style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;">
                               <a class="btn btn_extend text-bg-success rounded-3"
@@ -618,7 +618,7 @@
                     </div>
                     <div class="col-12"
                       style="overflow:overlay!important;padding:0!important;border-radius:8px!important;">
-                      <table class="white centered" style="min-width:max-content!important;">
+                      <div class="table-responsive"><table class="white centered" style="min-width:max-content!important;">
                         <thead>
                           <tr>
                             <th class="ultimo"></th>
@@ -668,7 +668,7 @@
                             <td colspan="11">{{'no_rows' | translate}}</td>
                           </tr>
                         </tbody>
-                      </table>
+                      </table></div>
                     </div>
                     <div class="col-12">
                     </div>

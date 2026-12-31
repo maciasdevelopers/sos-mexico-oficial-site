@@ -254,3 +254,118 @@ a.spanButton span.spanNotificacion{
   border: 1px solid;
   padding: 5px !important;
 }
+
+.btn-group.lista_botones > .btn,
+.lista_botones > .btn{
+  margin-left: 0 !important;
+}
+
+.lista_botones > .btn + .btn{
+  border-left: 1px solid #ffffff !important;
+}
+
+.lista_botones p-divider{
+  position: relative !important;
+  z-index: 5 !important;
+  display: inline-block !important;
+  flex: 0 0 1px !important;
+  width: 1px !important;
+  min-width: 1px !important;
+  height: 25px !important;
+  min-height: 25px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #ffffff !important;
+  align-self: center !important;
+  --p-divider-border-color: #ffffff;
+}
+
+.lista_botones p-divider .p-divider-vertical{
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 1px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+.lista_botones p-divider .p-divider-vertical::before{
+  border-inline-start: 1px solid #ffffff !important;
+  border-left: 1px solid #ffffff !important;
+}
+
+@media screen and (max-width: 991.98px) {
+  .btn-group.lista_botones,
+  .lista_botones{
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    column-gap: 0 !important;
+    row-gap: 5px !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+  }
+
+  .lista_botones > .btn,
+  .lista_botones > a.btn,
+  .lista_botones > button.btn{
+    flex: 0 1 auto !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .lista_botones > .btn:first-of-type,
+  .lista_botones > a.btn:first-of-type,
+  .lista_botones > button.btn:first-of-type{
+    border-radius: 8px 0 0 8px !important;
+  }
+
+  .lista_botones > .btn:last-of-type,
+  .lista_botones > a.btn:last-of-type,
+  .lista_botones > button.btn:last-of-type{
+    border-radius: 0 8px 8px 0 !important;
+  }
+
+  .lista_botones > .btn:only-of-type,
+  .lista_botones > a.btn:only-of-type,
+  .lista_botones > button.btn:only-of-type{
+    border-radius: 8px !important;
+  }
+
+  .lista_botones > p-iconfield{
+    flex: 1 1 200px;
+    max-width: 100% !important;
+  }
+
+  .lista_botones > p-iconfield input{
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+@media screen and (max-width: 767.98px) {
+  .lista_botones > .btn,
+  .lista_botones > a.btn,
+  .lista_botones > button.btn{
+    font-size: 0 !important;
+    gap: 0 !important;
+    padding: 0 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .lista_botones > .btn i,
+  .lista_botones > .btn .p-button-icon,
+  .lista_botones > a.btn i,
+  .lista_botones > button.btn i{
+    font-size: 13px !important;
+    margin: 0 !important;
+  }
+
+  .lista_botones > .btn .p-button-label{
+    display: none !important;
+  }
+}

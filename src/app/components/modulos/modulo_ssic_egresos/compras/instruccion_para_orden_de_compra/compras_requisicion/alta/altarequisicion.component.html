@@ -41,7 +41,7 @@
                           </div>
                           <div class="modal-body">
                             <div class="col-12">
-                              <table id="tableCaracteristicasReqNew" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                              <div class="table-responsive"><table id="tableCaracteristicasReqNew" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                                 <thead>
                                   <tr>
                                     <th>caracter&iacute;stica</th>
@@ -75,7 +75,7 @@
                                   </tr>
                                 </tbody>
                                 <tbody *ngIf="validaReqCaracteristicas.length == 0"><tr><td colspan="3">{{'no_rows' | translate}}</td></tr></tbody>
-                              </table>
+                              </table></div>
                             </div>
                             <div class="input-group col-12">
                               <label for="req_especificacion" class="activeInput">Otras caracter&iacute;sticas</label>
@@ -100,7 +100,7 @@
                                 <h6 class="content">{{reqrow.requi_necesidad}}</h6>
                               </div>
                               <div class="col-12">
-                                <table id="tableCaracteristicasReqList" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                                <div class="table-responsive"><table id="tableCaracteristicasReqList" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                                   <thead>
                                     <tr>
                                       <th>caracter&iacute;stica</th>
@@ -115,7 +115,7 @@
                                       <td>---</td>
                                     </tr>
                                   </tbody>
-                                </table>
+                                </table></div>
                               </div>
                               <div class="cabecera col-12">
                                 <h6 class="title">Otras caracter&iacute;sticas</h6>
@@ -147,7 +147,7 @@
                               </ngx-file-drop>
                             </div>
                             <div class="col-12">
-                              <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+                              <div class="table-responsive"><table class="white centered" style="margin-top:5px!important;width: 100% !important;">
                                 <thead>
                                   <tr>
                                     <th>{{'file' | translate}}</th>
@@ -163,7 +163,7 @@
                                 <tbody *ngIf="filesPartidaNames.length == 0">
                                   <tr><td colspan="2">{{'no_rows' | translate}}</td></tr>
                                 </tbody>
-                              </table>
+                              </table></div>
                             </div>
                             <div class="col-12 row">
                               <div class="col-12 col-sm-12 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
@@ -183,7 +183,7 @@
                     </div>
                   </div>
                   <div class="col-12" id="listaPartidasReqNew" style="padding: 0!important;" *ngIf="vistaPartidas == true">
-                    <table id="tablePartidasReqNew" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                    <div class="table-responsive"><table id="tablePartidasReqNew" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                       <thead>
                         <tr>
                           <th class="ultimo"></th>
@@ -254,7 +254,7 @@
                           <td class="ultimo"><a class="btn btn_extend text-bg-danger rounded-3" (click)="deletePartidaReqNew(reqrow.index_lista_req);"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a></td>
                         </tr>
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 </div>
               </div>
@@ -269,7 +269,7 @@
               </div>
               <div class="col-12 row" *ngIf="detalle_requisicion.length > 0">
                 <div class="cabecera cabecera_opacity col-12">
-                  <table id="tableRequisicionDetalleRegistrar" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                  <div class="table-responsive"><table id="tableRequisicionDetalleRegistrar" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                     <thead>
                       <tr>
                         <th>tipo de requisici&oacute;n</th>
@@ -315,7 +315,7 @@
                         </td>
                       </tr>
                     </tbody>
-                  </table>	
+                  </table></div>	
                 </div>
                 <div class="col-12 col-sm-12 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
                 <div class="col-12 col-sm-12 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
@@ -350,7 +350,7 @@
                       </ng-template>
                     </ngx-file-drop>
                     <div class="upload-table">
-                      <table class="table">
+                      <div class="table-responsive"><table class="table">
                         <thead>
                           <tr>
                             <th>{{'file' | translate}}</th>
@@ -751,7 +751,7 @@
                           </tr>
                         </tbody>
                         <tbody class="upload-name-style" *ngIf="filesPartidaAltaWithDocs.length == 0"><tr><td colspan="2">{{'no_rows' | translate}}</td></tr></tbody>
-                      </table>
+                      </table></div>
                     </div>
                   </div>
                   <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
@@ -821,7 +821,7 @@
 																	</div>
 																	<div class="modal-body">
 																		<div class="col-12">
-																			<table id="tableCaracteristicasReqNew" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+																			<div class="table-responsive"><table id="tableCaracteristicasReqNew" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 																				<thead>
 																					<tr>
 																						<th>caracter&iacute;stica</th>
@@ -855,7 +855,7 @@
 																					</tr>
 																				</tbody>
 																				<tbody *ngIf="validaReqCaracteristicas.length == 0"><tr><td colspan="3">{{'no_rows' | translate}}</td></tr></tbody>
-																			</table>
+																			</table></div>
 																		</div>
 																		<div class="input-group col-12">
 																			<label for="req_especificacion" class="activeInput">Otras caracter&iacute;sticas</label>
@@ -880,7 +880,7 @@
 																				<h6 class="content">{{reqrow.requi_necesidad}}</h6>
 																			</div>
 																			<div class="col-12">
-																				<table id="tableCaracteristicasReqList" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+																				<div class="table-responsive"><table id="tableCaracteristicasReqList" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 																					<thead>
 																						<tr>
 																							<th>caracter&iacute;stica</th>
@@ -895,7 +895,7 @@
 																							<td>---</td>
 																						</tr>
 																					</tbody>
-																				</table>
+																				</table></div>
 																			</div>
 																			<div class="cabecera col-12">
 																				<h6 class="title">Otras caracter&iacute;sticas</h6>
@@ -927,7 +927,7 @@
 																			</ngx-file-drop>
 																		</div>
 																		<div class="col-12">
-																			<table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+																			<div class="table-responsive"><table class="white centered" style="margin-top:5px!important;width: 100% !important;">
 																				<thead>
 																					<tr>
 																						<th>{{'file' | translate}}</th>
@@ -943,7 +943,7 @@
 																				<tbody *ngIf="filesPartidaNames.length == 0">
 																					<tr><td colspan="2">{{'no_rows' | translate}}</td></tr>
 																				</tbody>
-																			</table>
+																			</table></div>
 																		</div>
 																		<div class="col-12 row">
 																			<div class="col-12 col-sm-12 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
@@ -963,7 +963,7 @@
 														</div>
 													</div>
 													<div class="col-12" id="listaPartidasReqNew" style="padding: 0!important;" *ngIf="vistaPartidas == true">
-														<table id="tablePartidasReqNew" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+														<div class="table-responsive"><table id="tablePartidasReqNew" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 															<thead>
 																<tr>
 																	<th class="ultimo"></th>
@@ -1034,7 +1034,7 @@
 																	<td class="ultimo"><a class="btn btn_extend text-bg-danger rounded-3" (click)="deletePartidaReqNew(reqrow.index_lista_req);"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a></td>
 																</tr>
 															</tbody>
-														</table>
+														</table></div>
 													</div>
 												</div>
 											</div>
@@ -1049,7 +1049,7 @@
 											</div>
 											<div class="col-12 row" *ngIf="detalle_requisicion.length > 0">
 												<div class="cabecera cabecera_opacity col-12">
-													<table id="tableRequisicionDetalleRegistrar" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+													<div class="table-responsive"><table id="tableRequisicionDetalleRegistrar" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 														<thead>
 															<tr>
 																<th>tipo de requisici&oacute;n</th>
@@ -1095,7 +1095,7 @@
 																</td>
 															</tr>
 														</tbody>
-													</table>	
+													</table></div>	
 												</div>
 												<div class="col-12 col-sm-12 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
 												<div class="col-12 col-sm-12 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
@@ -1130,7 +1130,7 @@
 															</ng-template>
 														</ngx-file-drop>
 														<div class="upload-table">
-															<table class="table">
+															<div class="table-responsive"><table class="table">
 																<thead>
 																	<tr>
 																		<th>{{'file' | translate}}</th>
@@ -1146,7 +1146,7 @@
 																	</tr>
 																</tbody>
 																<tbody class="upload-name-style" *ngIf="filesPartidaAltaWithDocs.length == 0"><tr><td colspan="2">{{'no_rows' | translate}}</td></tr></tbody>
-															</table>
+															</table></div>
 														</div>
 													</div>
 													<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>

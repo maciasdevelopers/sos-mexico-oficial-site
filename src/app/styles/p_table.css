@@ -580,3 +580,115 @@ table tfoot{
     border-radius: 0 0 8px 0;
   }
 }
+
+/* Ajustes responsivos globales para PrimeNG <p-table> y DataTables */
+p-table,
+.p-datatable{
+  display: block;
+  max-width: 100%;
+}
+
+.p-datatable .p-datatable-table-container,
+.p-datatable .p-datatable-wrapper{
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Botones en cabecera de p-table con estilo unido tipo lista_botones (conservando colores originales) */
+.p-datatable .p-datatable-header .flex{
+  column-gap: 0 !important;
+  row-gap: 6px !important;
+}
+
+.p-datatable .p-datatable-header .flex > .btn,
+.p-datatable .p-datatable-header .flex > a.btn,
+.p-datatable .p-datatable-header .flex > button.btn{
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.p-datatable .p-datatable-header .flex > .btn + .btn,
+.p-datatable .p-datatable-header .flex > a.btn + a.btn,
+.p-datatable .p-datatable-header .flex > button.btn + button.btn,
+.p-datatable .p-datatable-header .flex > a.btn + button.btn,
+.p-datatable .p-datatable-header .flex > button.btn + a.btn{
+  border-left: 1px solid #ffffff !important;
+}
+
+.p-datatable .p-datatable-header .flex > .btn:first-of-type,
+.p-datatable .p-datatable-header .flex > a.btn:first-of-type,
+.p-datatable .p-datatable-header .flex > button.btn:first-of-type{
+  border-radius: 8px 0 0 8px !important;
+}
+
+.p-datatable .p-datatable-header .flex > .btn:last-of-type,
+.p-datatable .p-datatable-header .flex > a.btn:last-of-type,
+.p-datatable .p-datatable-header .flex > button.btn:last-of-type{
+  border-radius: 0 8px 8px 0 !important;
+}
+
+.p-datatable .p-datatable-header .flex > .btn:only-of-type,
+.p-datatable .p-datatable-header .flex > a.btn:only-of-type,
+.p-datatable .p-datatable-header .flex > button.btn:only-of-type{
+  border-radius: 8px !important;
+}
+
+@media screen and (max-width: 767.98px) {
+  .p-datatable .p-datatable-header,
+  .p-datatable .p-datatable-header .flex{
+    flex-wrap: wrap !important;
+    column-gap: 0 !important;
+    row-gap: 6px !important;
+  }
+
+  .p-datatable .p-datatable-header p-iconfield,
+  .p-datatable .p-datatable-header .p-inputtext{
+    width: 100% !important;
+  }
+
+  .p-datatable .p-datatable-header .btn,
+  .p-datatable .p-datatable-header a.btn,
+  .p-datatable .p-datatable-header button.btn{
+    font-size: 0 !important;
+    gap: 0 !important;
+    padding: 0 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .p-datatable .p-datatable-header .btn i,
+  .p-datatable .p-datatable-header .btn .p-button-icon,
+  .p-datatable .p-datatable-header a.btn i,
+  .p-datatable .p-datatable-header button.btn i{
+    font-size: 13px !important;
+    margin: 0 !important;
+  }
+
+  .p-datatable .p-datatable-header .btn.dropdown-toggle::after{
+    font-size: 11px !important;
+    margin-left: 4px !important;
+  }
+
+  .p-datatable .p-datatable-header .btn .p-button-label{
+    display: none !important;
+  }
+
+  .p-datatable .p-paginator{
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 0.25rem;
+    padding: 0.5rem 0.25rem !important;
+  }
+
+  div.data_table_row .dt-layout-row{
+    max-height: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  table thead tr th{
+    font-size: 12px;
+  }
+}

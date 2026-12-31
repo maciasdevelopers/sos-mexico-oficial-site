@@ -17,7 +17,7 @@
             <p-tabpanels>
               <p-tabpanel value="0">
                 <div class="col-12">
-                  <p-table #listSerieTrue [value]="seriesCatalogoTrue"
+                  <p-table [scrollable]="true" #listSerieTrue [value]="seriesCatalogoTrue"
                     [globalFilterFields]="['serie_token','serie_fecha_registro','serie_codigo','uso_unico','comentarios']"
                     dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
@@ -102,7 +102,7 @@
               </p-tabpanel>
               <p-tabpanel value="1">
                 <div class="col-12">
-                  <p-table #deletedSeries [value]="seriesCatalogoPapalera"
+                  <p-table [scrollable]="true" #deletedSeries [value]="seriesCatalogoPapalera"
                     [globalFilterFields]="['serie_fecha_registro','serie_codigo','serie_token']" dataKey="id"
                     [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>

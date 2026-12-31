@@ -10,14 +10,14 @@
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
               <a class="btn btn_extend bg-indigo-600"
-                (click)="listadoReportes();">
+                (click)="listadoReportes();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{ 'list_updt' | translate }}
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="reporteContabilidadComprasCFDI.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="reporteContabilidadComprasCFDI.length == 0 ? true : null"
                 [attr.aria-disabled]="reporteContabilidadComprasCFDI.length == 0 ? true : null"
-                (click)="reporteContabilidadComprasCFDI.length > 0 && descarga_excel_reporte_cont_compras_cfdi()">
+                (click)="reporteContabilidadComprasCFDI.length > 0 && descarga_excel_reporte_cont_compras_cfdi()" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
               </a>
             </div>
@@ -36,22 +36,22 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #listImpDecTable [value]="reporteContabilidadComprasCFDI" [globalFilterFields]="searchPeriodoGeneral" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
+                <p-table [scrollable]="true" #listImpDecTable [value]="reporteContabilidadComprasCFDI" [globalFilterFields]="searchPeriodoGeneral" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verReportes('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verReportes('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verReportes('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropacreGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -61,14 +61,14 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verReportes('otras_fechas');"/>
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verReportes('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                       </a>                      
                       <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                         [ngClass]="reporteContabilidadComprasCFDI.length == 0 ? 'disabled' : ''"
                         [attr.disabled]="reporteContabilidadComprasCFDI.length == 0 ? true : null"
                         [attr.aria-disabled]="reporteContabilidadComprasCFDI.length == 0 ? true : null"
-                        (click)="reporteContabilidadComprasCFDI.length > 0 && descarga_excel_reporte_cont_compras_cfdi()">
+                        (click)="reporteContabilidadComprasCFDI.length > 0 && descarga_excel_reporte_cont_compras_cfdi()" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                         <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -431,7 +431,7 @@
                             </a>
                 
                             <!--<p-dialog header="PAGOS REALIZADOS" [(visible)]="repCont.ordenPago?.[0]?.['orden_pagos_realizados_view_list']" [style]="{ width: '95%' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-                              <p-table #lpagos_realizados id="pagos_done_lista_general" [value]="repCont.ordenPago?.[0]?.['lista_pagos_realizados']" showGridlines [resizableColumns]="true" [paginator]="true"
+                              <p-table [scrollable]="true" #lpagos_realizados id="pagos_done_lista_general" [value]="repCont.ordenPago?.[0]?.['lista_pagos_realizados']" showGridlines [resizableColumns]="true" [paginator]="true"
                                 [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"><!-_-[globalFilterFields]="search_pagos_done"-_->
                                 <ng-template #caption>
                                   <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>

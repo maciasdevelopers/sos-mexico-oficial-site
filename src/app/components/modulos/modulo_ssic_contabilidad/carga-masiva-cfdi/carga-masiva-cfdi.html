@@ -21,25 +21,25 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #nomiReps [value]="catalogo_gral_cfdi_list" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #nomiReps [value]="catalogo_gral_cfdi_list" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_gral_cfdi('hoy');" [pTooltip]="'today' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'today' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_gral_cfdi('esta_semana');" [pTooltip]="'this_week' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_week' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_gral_cfdi('este_mes');" [pTooltip]="'this_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_month' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('mes_anterior');" [pTooltip]="'previous_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'previous_month' | translate">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
                       </a>
-                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle [pTooltip]="'other_dates' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'other_dates' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -49,7 +49,7 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_cat_gral_cfdi('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_gral_cfdi('all_partidas');" [pTooltip]="'all_records' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'all_records' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -165,25 +165,25 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="1">
-                <p-table #nomiReps [value]="catalogo_cfdi_concil_list" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #nomiReps [value]="catalogo_cfdi_concil_list" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_concil_cfdi('hoy');" [pTooltip]="'today' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'today' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_concil_cfdi('esta_semana');" [pTooltip]="'this_week' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_week' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_concil_cfdi('este_mes');" [pTooltip]="'this_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_month' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('mes_anterior');" [pTooltip]="'previous_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'previous_month' | translate">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
                       </a>
-                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle [pTooltip]="'other_dates' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'other_dates' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -193,7 +193,7 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_cat_concil_cfdi('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_concil_cfdi('all_partidas');" [pTooltip]="'all_records' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'all_records' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -309,25 +309,25 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="2">
-                <p-table #nomiReps [value]="catalogo_cfdi_diferencia_list" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #nomiReps [value]="catalogo_cfdi_diferencia_list" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_difer_cfdi('hoy');" [pTooltip]="'today' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'today' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_difer_cfdi('esta_semana');" [pTooltip]="'this_week' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_week' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_difer_cfdi('este_mes');" [pTooltip]="'this_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_month' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('mes_anterior');" [pTooltip]="'previous_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'previous_month' | translate">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
                       </a>
-                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle [pTooltip]="'other_dates' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'other_dates' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -337,7 +337,7 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_cat_difer_cfdi('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_difer_cfdi('all_partidas');" [pTooltip]="'all_records' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'all_records' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -453,25 +453,25 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="3">
-                <p-table #nomiReps [value]="catalogo_cfdi_sin_concil_list" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #nomiReps [value]="catalogo_cfdi_sin_concil_list" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_cfdi_sin_concil('hoy');" [pTooltip]="'today' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'today' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_cfdi_sin_concil('esta_semana');" [pTooltip]="'this_week' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_week' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_cfdi_sin_concil('este_mes');" [pTooltip]="'this_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_month' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('mes_anterior');" [pTooltip]="'previous_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'previous_month' | translate">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
                       </a>
-                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle [pTooltip]="'other_dates' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'other_dates' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -481,7 +481,7 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_cat_cfdi_sin_concil('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_cfdi_sin_concil('all_partidas');" [pTooltip]="'all_records' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'all_records' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -681,7 +681,7 @@
                   <!-- Tabla de Resultados Retornados -->
                   @if (respuestaBackend?.detalles?.length) {
                     @let resp_detalles = respuestaBackend?.detalles?? [];
-                    <p-table #impEsqListTrue [value]="resp_detalles" [globalFilterFields]="['complem_uuid','receptor_rfc','receptor_rfc','comprob_total']" [paginator]="true" 
+                    <p-table [scrollable]="true" #impEsqListTrue [value]="resp_detalles" [globalFilterFields]="['complem_uuid','receptor_rfc','receptor_rfc','comprob_total']" [paginator]="true" 
                       [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                       <ng-template #caption>
                         <div class="flex">
@@ -752,25 +752,25 @@
                 </div>
               </p-tabpanel>
               <p-tabpanel value="5">
-                <p-table #nomiReps [value]="conciliaciones_list" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #nomiReps [value]="conciliaciones_list" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_conciliaciones('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_conciliaciones('hoy');" [pTooltip]="'today' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'today' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_conciliaciones('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_conciliaciones('esta_semana');" [pTooltip]="'this_week' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_week' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_conciliaciones('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_conciliaciones('este_mes');" [pTooltip]="'this_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'this_month' | translate">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_conciliaciones('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_conciliaciones('mes_anterior');" [pTooltip]="'previous_month' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'previous_month' | translate">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
                       </a>
-                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle [pTooltip]="'other_dates' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'other_dates' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -780,7 +780,7 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_cat_conciliaciones('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_conciliaciones('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorConciliaciones == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_cat_conciliaciones('all_partidas');" [pTooltip]="'all_records' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'all_records' | translate">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -842,7 +842,7 @@
 </div>
 
 <p-dialog header="Desglose de concilicación" [(visible)]="desglose_consil_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <p-table #nomiReps [value]="conciliaciones_desglose" showGridlines [resizableColumns]="true"
+  <p-table [scrollable]="true" #nomiReps [value]="conciliaciones_desglose" showGridlines [resizableColumns]="true"
     [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
     [rowsPerPageOptions]="[10,20,30,50,100]"
     [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">

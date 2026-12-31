@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { Usuarios } from '../../../../../../../modelos/Usuarios';
 
 @Component({
   selector: 'ingresos_registro_de_clientes',

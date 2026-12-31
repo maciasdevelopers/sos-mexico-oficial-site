@@ -108,7 +108,7 @@
 							</div>
 
 							<div class="col-12" style="overflow: overlay!important;" *ngIf="bool_cfdi_vinculado == true">
-								<table class="responsive-table centered" style="width: max-content!important;">
+								<div class="table-responsive"><table class="responsive-table centered" style="width: max-content!important;">
 									<thead>
 										<tr>
 											<th>Fecha de emisi&oacute;n</th>
@@ -189,7 +189,7 @@
 									<tbody *ngIf="cfdi_data.length == 0">
 										<tr><td colspan="10">{{'no_rows' | translate}}</td></tr>
 									</tbody>
-								</table>
+								</table></div>
 							</div>
 							
 							<div class="col-12 row">
@@ -203,7 +203,7 @@
 						</div>
 					</div>
 
-					<table class="responsive-table centered">
+					<div class="table-responsive"><table class="responsive-table centered">
 						<thead>
 						  <tr>
 								<th class="ultimo"></th>
@@ -233,7 +233,7 @@
 								<td>{{saldo_cuenta_banc}}</td>
 							</tr>
 						</tfoot>
-					</table>
+					</table></div>
 				</div>
 			</div>
 		</main>

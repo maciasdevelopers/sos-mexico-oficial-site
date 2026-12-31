@@ -3,7 +3,6 @@ import { ValidatorServService } from '../../../../servicios/shared/forms/validat
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../servicios/shared/security/sentinel-ark-manager';
 import { ComunicacionInternaService } from '../../../../servicios/shared/communications/comunicacion-interna.service';
-import { Usuarios } from '../../../../modelos/Usuarios';
 import { EgresosCancelacionesService } from '../../../../servicios/modulo_ssic_egresos/egresos-cancelaciones-service';
 import Swal from 'sweetalert2';
 

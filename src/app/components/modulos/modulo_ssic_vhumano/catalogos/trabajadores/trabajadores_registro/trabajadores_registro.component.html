@@ -263,7 +263,7 @@
             </a>
           </div>
           <div class="col-12">
-            <p-table #emplePasport [value]="modeloTrab.documentacion_pasaporte_list_new" showGridlines
+            <p-table [scrollable]="true" #emplePasport [value]="modeloTrab.documentacion_pasaporte_list_new" showGridlines
               [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
               [rowsPerPageOptions]="[10,20,30,50,100]"
               [globalFilterFields]="['pasaporte_numero','pasaporte_expide','pasaporte_vigencia','pasaporte_estado']">
@@ -353,7 +353,7 @@
             </a>
           </div>
           <div class="col-12">
-            <p-table #empleVigen [value]="modeloTrab.documentacion_visa_list_new" showGridlines
+            <p-table [scrollable]="true" #empleVigen [value]="modeloTrab.documentacion_visa_list_new" showGridlines
               [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
               [rowsPerPageOptions]="[10,20,30,50,100]"
               [globalFilterFields]="['visa_numero','visa_expide','visa_vigencia','visa_estado']">
@@ -473,7 +473,7 @@
             <div class="col-12 field_header">
               <h6 class="title">Licencias para registrar</h6>
             </div>
-            <p-table #empleLicen [value]="modeloTrab.documentacion_licencia_list_new" showGridlines
+            <p-table [scrollable]="true" #empleLicen [value]="modeloTrab.documentacion_licencia_list_new" showGridlines
               [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
               [rowsPerPageOptions]="[10,20,30,50,100]"
               [globalFilterFields]="['visa_numero','visa_expide','visa_vigencia','visa_estado']">
@@ -598,7 +598,7 @@
             <div class="col-12 field_header">
               <h6 class="title">Centro de trabajo</h6>
             </div>
-            <p-table #estabTrueList [value]="catalogo_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
+            <p-table [scrollable]="true" #estabTrueList [value]="catalogo_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
               [rowsPerPageOptions]="[10,20,30,50,100]"
               [globalFilterFields]="['folio_centro_trab','fecha_contabilizacion','descripcion','clave_registro_patronal_imss','ubicacion_token','ubicacion_alias']">
               <ng-template #caption>

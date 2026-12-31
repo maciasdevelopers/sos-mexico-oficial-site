@@ -29,7 +29,7 @@
             </a>
           </p>
         }
-        <table class="centered white" style="width: 100%!important;">
+        <div class="table-responsive"><table class="centered white" style="width: 100%!important;">
           <thead>
             <tr>
               <th colspan="4">Cargar estado de cuenta</th>
@@ -72,12 +72,12 @@
               }
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </p-card>
 
       <p-divider/>
 
-      <table class="centered white" style="width: 100%!important;">
+      <div class="table-responsive"><table class="centered white" style="width: 100%!important;">
         <thead>
           <tr id="trDocEstadoCuenta">
             <th colspan="2">referencia de pago</th>
@@ -112,7 +112,7 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     }
 
     @if (clientInfo.forma_cobro_pref_tipo_referencia_edit == 'ci') {

@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { OrdenPagoService } from '../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';

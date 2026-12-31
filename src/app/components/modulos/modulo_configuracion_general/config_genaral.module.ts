@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { NgModule, LOCALE_ID } from '@angular/core';
 //import { BrowserModule } from '@angular/platform-browser';
@@ -100,6 +101,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     UserPermisosRequest,
   ],
   imports: [
+    TooltipModule,
     //BrowserModule,
     CommonModule,
     routing,

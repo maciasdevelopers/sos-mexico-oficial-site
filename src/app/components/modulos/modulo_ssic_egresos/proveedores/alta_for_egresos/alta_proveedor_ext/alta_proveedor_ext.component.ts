@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewEncapsulation,  ViewChild, ChangeDetectorRef } from '@angular/core';
 import { proveedorModelo } from '../../../../../../modelos/proveedores/proveedorModelo';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
 import { InterfPais } from '../../../../../../interfaces/interf-pais';

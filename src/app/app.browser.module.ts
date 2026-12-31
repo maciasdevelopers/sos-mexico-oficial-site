@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { inject, NgModule, PLATFORM_ID } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppModule } from './app-module';
@@ -15,6 +16,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 
 @NgModule({
   imports: [
+    TooltipModule,
     AppModule,
     BrowserModule,
     TranslateModule.forRoot({

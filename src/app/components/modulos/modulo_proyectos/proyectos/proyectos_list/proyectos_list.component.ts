@@ -1,5 +1,4 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ProyectosService } from '../../../../../servicios/modulo_proyectos/proyectos-service.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';

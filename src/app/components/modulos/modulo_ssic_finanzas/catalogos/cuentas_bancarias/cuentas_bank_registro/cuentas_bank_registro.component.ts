@@ -3,7 +3,6 @@ import { CuentbancService } from '../../../../../../servicios/modulo_ssic_finanz
 import { BancosServService } from '../../../../../../servicios/modulo_ssic_finanzas/bancos-serv.service';
 import { cuentasModelo } from '../../../../../../modelos/cuentasModelo';
 import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';

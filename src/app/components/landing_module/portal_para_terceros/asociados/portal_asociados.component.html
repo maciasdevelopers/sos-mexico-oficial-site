@@ -97,7 +97,7 @@
               <h6 class="content">{{vnt.mx_venta_importe_string+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_importe_string+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <table id="tablaArticulosListadoPVenta" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+            <div class="table-responsive"><table id="tablaArticulosListadoPVenta" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
               <thead>
                 <tr>
                   <th class="ultimo"></th>
@@ -121,7 +121,7 @@
                   <td class="tdImportePartida">{{listaPVentas.importe_total+" "+vnt.moneda_code+" / "+listaPVentas.importe_total_convert+" "+vnt.moneda_conv_code}}</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
             <form class="row formSoliFact" #formSoliFact="ngForm" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="registraSolicitudFactura(formSoliFact);">
 
 							<div class="col-12">

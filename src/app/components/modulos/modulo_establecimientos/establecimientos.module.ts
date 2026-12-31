@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { NgModule, LOCALE_ID } from '@angular/core';
 import { AuthGuardService } from '../../../servicios/shared/security/auth-guard.service';
@@ -76,6 +77,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     RegistroEstablecimientoComponent
   ],
   imports: [
+    TooltipModule,
     //BrowserModule,
     NgxMaterialIntlTelInputComponent,
     CommonModule,

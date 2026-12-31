@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import { ReembolsosService } from '../../../../../servicios/modulo_ssic_vhumano/employees_reembolsos.service';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';

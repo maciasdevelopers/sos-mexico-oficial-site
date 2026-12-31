@@ -18,7 +18,7 @@
 										<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
 									</div>
 									<div class="modal-body">
-										<table id="list_table_impuestos_assoc" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+										<div class="table-responsive"><table id="list_table_impuestos_assoc" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 											<thead>
 												<tr>
 													<th>folio</th>
@@ -47,7 +47,7 @@
 													<td>{{impVig.observaciones}}</td>
 												</tr>
 											</tbody>
-										</table>
+										</table></div>
 									</div>
 									<div class="modal-footer"></div>
 								</div>
@@ -93,7 +93,7 @@
 										<input class="req_uMedida validate" name="req_uMedida" type="text" id="vent_search_articulo" [disabled]="seccionArticulosListadoBool == false" (keyup)="buscaArticulos($event.target);">
 									</div>
 									<div class="col-12 row seccion_table_contents">
-										<table class="tabla_listas_ventas white_inside centered">
+										<div class="table-responsive"><table class="tabla_listas_ventas white_inside centered">
 											<thead>
 												<tr>
 													<th class="ultimo"></th>
@@ -147,11 +147,11 @@
 											<tbody *ngIf="arraylistArticulos.length == 0">
 												<tr><td colspan="10">{{'no_rows' | translate}}</td></tr>
 											</tbody>
-										</table>
+										</table></div>
 									</div>
 									<div *ngIf="lista_articulos_seleccionados.length > 0" class="col-12 row" style="padding: 0!important;">
 										<div class="col-12 row seccion_table_contents">
-											<table class="tabla_listas_ventas white_inside centered"><!-- nowrap mdl-data-table-->
+											<div class="table-responsive"><table class="tabla_listas_ventas white_inside centered"><!-- nowrap mdl-data-table-->
 												<thead>
 													<tr>
 														<th class="ultimo"></th>
@@ -196,27 +196,27 @@
 														</td>
 													</tr>
 												</tbody>
-											</table>
+											</table></div>
 										</div>
 										<div class="col-12 row" style="margin-top: 10px!important;display: flex;flex-wrap: wrap;justify-content: flex-end;">
 											<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6"></div>
 											<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 col-xxl-3">
-												<div class="col-6 field_header"><h6 class="title">Pesos Mexicanos</h6></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Subtotal</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_subtotal}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Descuento total</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_descuento}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Impuestos trasladados</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_traslados}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Impuestos retenidos</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_retenciones}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Importe total</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_importe_total}}</h6></div></div>
+												<div class="col-12 col-md-6 field_header"><h6 class="title">Pesos Mexicanos</h6></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Subtotal</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{mx_venta_subtotal}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Descuento total</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{mx_venta_descuento}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Impuestos trasladados</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{mx_venta_traslados}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Impuestos retenidos</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{mx_venta_retenciones}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Importe total</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{mx_venta_importe_total}}</h6></div></div>
 												<div class="col-12 row"><div class="col-12 field_header"><h6 class="title">{{mx_venta_importe_string}}</h6></div></div>
 											</div>
 				
 											<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 col-xxl-3" *ngIf="cnvr_venta_moneda_codigo != mx_venta_moneda_codigo">
-												<div class="col-6 field_header"><h6 class="content"><strong>Otra Moneda</strong>&nbsp;{{cnvr_venta_moneda_codigo+" Tipo de cambio "+cnvr_venta_tipo_cambio_format}}</h6></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Subtotal</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_subtotal}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Descuento total</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_descuento}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Impuestos trasladados</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_traslados}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Impuestos retenidos</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_retenciones}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Importe total</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_importe_total}}</h6></div></div>
+												<div class="col-12 col-md-6 field_header"><h6 class="content"><strong>Otra Moneda</strong>&nbsp;{{cnvr_venta_moneda_codigo+" Tipo de cambio "+cnvr_venta_tipo_cambio_format}}</h6></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Subtotal</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{cnvr_venta_subtotal}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Descuento total</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{cnvr_venta_descuento}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Impuestos trasladados</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{cnvr_venta_traslados}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Impuestos retenidos</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{cnvr_venta_retenciones}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 col-md-6 field_header"><h6 class="title">Importe total</h6></div><div class="col-12 col-md-6 field_header"><h6 class="content content_importes">{{cnvr_venta_importe_total}}</h6></div></div>
 												<div class="col-12 row"><div class="col-12 field_header"><h6 class="title">{{cnvr_venta_importe_string}}</h6></div></div>
 											</div>
 										</div>
@@ -358,7 +358,7 @@
 						<p>Caja: {{puntoventa_seleccionado_alias}}</p>
 						<p>Vendedor: {{puntoventa_seleccionado_responsable}}</p>
 						<div class="col-12 row">
-							<table id="tablaArticulosSeleccionadoPVenta" class="display white centered" style="width:100%!important;margin:0!important;"><!-- nowrap mdl-data-table-->
+							<div class="table-responsive"><table id="tablaArticulosSeleccionadoPVenta" class="display white centered" style="width:100%!important;margin:0!important;"><!-- nowrap mdl-data-table-->
 								<thead>
 									<tr>
 										<th>Articulo</th>
@@ -373,7 +373,7 @@
 										<td class="tdImportePartida">${{lv.importePartida}}</td>
 									</tr>
 								</tbody>
-							</table>
+							</table></div>
 						</div>
 						<p>Forma de pago: {{venta_cobro_forma_generada}}</p>
 						<div class="totales col-12 row">

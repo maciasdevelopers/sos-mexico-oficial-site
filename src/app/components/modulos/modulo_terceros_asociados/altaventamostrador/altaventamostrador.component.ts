@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@angular/core';
 import { MonedasService } from '../../../../servicios/shared/catalogos/monedas.service';
 import { VentasServService } from '../../../../servicios/modulo_ssic_ingresos/ventas-serv.service';
-import { Usuarios } from '../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { ClientesService } from '../../../../servicios/modulo_ssic_ingresos/clientes.service';
 import { BancosServService } from '../../../../servicios/modulo_ssic_finanzas/bancos-serv.service';

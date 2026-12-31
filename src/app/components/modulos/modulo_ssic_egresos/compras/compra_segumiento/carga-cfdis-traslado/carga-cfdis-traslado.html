@@ -216,7 +216,7 @@
                 <h6 class="title">Retenciones</h6>
                 <h6 class="content">Total&nbsp;{{modeloTrasladoCFDI.dataCFDI_impuestos_retenidos_total | currency: modeloTrasladoCFDI.dataCFDI_comprobante_Moneda}}</h6>
               </div>
-              <p-table #retenLista [value]="modeloTrasladoCFDI.dataCFDI_impuestos_retenidos_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+              <p-table [scrollable]="true" #retenLista [value]="modeloTrasladoCFDI.dataCFDI_impuestos_retenidos_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
                 [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                 <ng-template #caption>
                   <div class="flex">
@@ -261,7 +261,7 @@
                 <h6 class="title">Traslados</h6>
                 <h6 class="content">Total&nbsp;{{modeloTrasladoCFDI.dataCFDI_impuestos_trasladados_total | currency: modeloTrasladoCFDI.dataCFDI_comprobante_Moneda}}</h6>
               </div>
-              <p-table #trasKLista [value]="modeloTrasladoCFDI.dataCFDI_impuestos_trasladados_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+              <p-table [scrollable]="true" #trasKLista [value]="modeloTrasladoCFDI.dataCFDI_impuestos_trasladados_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
                 [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                 <ng-template #caption>
                   <div class="flex">
@@ -1161,23 +1161,23 @@
           </p-accordion-header>
           <p-accordion-content>
             <div class="col-12">
-              <p-table #gralBuyList [value]="arrayComprasGeneral" [globalFilterFields]="searchComprasGeneral" showGridlines [resizableColumns]="true" 
+              <p-table [scrollable]="true" #gralBuyList [value]="arrayComprasGeneral" [globalFilterFields]="searchComprasGeneral" showGridlines [resizableColumns]="true" 
                 [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" selectionMode="multiple" [(selection)]="comprasSeleccionadas" [metaKeySelection]="false" dataKey="folio_compra">
                 <ng-template #caption>
                   <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('hoy');">
+                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_general_compras('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                       <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                     </a>
-                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('esta_semana');">
+                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_general_compras('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                       <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                     </a>
-                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('este_mes');">
+                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_general_compras('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                       <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                     </a>
-                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('mes_anterior');">
+                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                       <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                     </a>
-                    <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                    <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                       <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                     </a>
                     <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -1187,7 +1187,7 @@
                           placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_general_compras('otras_fechas');" />
                       </div>
                     </div>
-                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('all_partidas');">
+                    <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="lista_general_compras('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                       <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                     </a>
                     <p-iconfield iconPosition="left" class="ml-auto">

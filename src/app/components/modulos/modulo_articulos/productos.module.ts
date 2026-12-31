@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -45,6 +46,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     InventServComprasAltaComponent,
   ],
   imports: [
+    TooltipModule,
     //BrowserModule,
     CommonModule,
     HttpClientModule,

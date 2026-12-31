@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { Subject, takeUntil } from 'rxjs';
 import { NominaDispersionService } from '../../../../../servicios/modulo_ssic_finanzas/nomina-dispersion-service';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';

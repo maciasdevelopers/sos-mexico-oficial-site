@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component,OnInit, Renderer2 } from '@angular/core';
 import Swal from 'sweetalert2';
 import { PromocionesService } from '../../../../../../servicios/modulo_ssic_ingresos/promociones.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 

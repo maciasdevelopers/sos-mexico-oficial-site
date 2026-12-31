@@ -220,7 +220,7 @@
             </a>
           </ng-template>
         </ngx-file-drop>
-        <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+        <div class="table-responsive"><table class="white centered" style="margin-top:5px!important;width: 100% !important;">
           <thead>
             <tr>
               <th>{{'file' | translate}}</th>
@@ -241,7 +241,7 @@
           <tbody *ngIf="filesAporSSOCIAL.length == 0">
             <tr><td colspan="2">{{'no_rows' | translate}}</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
     

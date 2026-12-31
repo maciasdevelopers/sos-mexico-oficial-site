@@ -1,5 +1,4 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, HostListener, AfterViewInit, ViewEncapsulation, Input } from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';

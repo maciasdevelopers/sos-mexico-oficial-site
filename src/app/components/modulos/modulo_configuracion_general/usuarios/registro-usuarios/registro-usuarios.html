@@ -17,7 +17,7 @@
     <h6 class="title">Jerarqu&iacute;a de usuario</h6>
   </div>
   <div class="col-12">
-    <p-table #user_levels id="pagos_done_lista_general" [value]="jerarquias_usuario" [globalFilterFields]="['title','descripcion']" showGridlines [resizableColumns]="true" [paginator]="true"
+    <p-table [scrollable]="true" #user_levels id="pagos_done_lista_general" [value]="jerarquias_usuario" [globalFilterFields]="['title','descripcion']" showGridlines [resizableColumns]="true" [paginator]="true"
       [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
       <ng-template #caption>
         <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>

@@ -9,16 +9,16 @@
           <h4>{{'ordens_pag' | translate}}</h4>
 					<div class="col-12">
 						<div class="btn-group lista_botones col" role="group" arial-label="Basic example">
-							<a class="btn btn_extend bg-indigo-600" (click)="verRegistroPublocacion();">
+							<a class="btn btn_extend bg-indigo-600" (click)="verRegistroPublocacion();" pTooltip="Registrar publicación" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar publicación">
 								<i class="fa-solid fa-plus"></i>&nbsp;Registrar publicaci&oacute;n 
 							</a>
-							<!--<a class="btn btn_extend bg-indigo-600" >
+							<!--<a class="btn btn_extend bg-indigo-600"  pTooltip="Registrar declaración de aportaciones de Seguridad Social" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar declaración de aportaciones de Seguridad Social">
 								<i class="fa-solid fa-plus"></i>&nbsp;Registrar declaraci&oacute;n de aportaciones de Seguridad Social
 							</a>-->
 						</div>
 					</div>
           
-          <p-table #prvGralList [value]="lista_publicaciones" showGridlines [resizableColumns]="true" columnResizeMode="expand" 
+          <p-table [scrollable]="true" #prvGralList [value]="lista_publicaciones" showGridlines [resizableColumns]="true" columnResizeMode="expand" 
             [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
             [globalFilterFields]="['folio_publicacion','fecha_publicacion','encabezado']">
             <ng-template #caption>

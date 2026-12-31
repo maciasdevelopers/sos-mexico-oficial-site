@@ -94,7 +94,7 @@
                           </div>
       
                           <div class="col-12">
-                            <table class="responsive-table centered tableXmlSoli">
+                            <div class="table-responsive"><table class="responsive-table centered tableXmlSoli">
                               <thead>
                                 <tr>
                                   <th>Sat</th>
@@ -251,11 +251,11 @@
                                   <td colspan="2">${{vlast.importe_total}}</td>
                                 </tr>
                               </tfoot>
-                            </table>
+                            </table></div>
                           </div>
       
                           <div class="col-12">
-                            <table class="responsive-table centered" style="margin-top:5px!important;">
+                            <div class="table-responsive"><table class="responsive-table centered" style="margin-top:5px!important;">
                               <thead>
                                 <tr>
                                   <th>{{'file' | translate}}</th>
@@ -277,7 +277,7 @@
                               <tbody class="upload-name-style" *ngIf="docsAnexos.length == 0">
                                 <tr><td colspan="3">{{'no_rows' | translate}}</td></tr>
                               </tbody>
-                            </table>
+                            </table></div>
                           </div>
                         </div>
                       </div>
@@ -323,7 +323,7 @@
                               </div>
       
                               <div class="col-12" style="overflow:overlay!important;">
-                                <table class="responsive-table centered tableXmlSoli" style="width:max-content!important;">
+                                <div class="table-responsive"><table class="responsive-table centered tableXmlSoli" style="width:max-content!important;">
                                   <thead>
                                     <tr>
                                       <th>Sat</th>
@@ -481,11 +481,11 @@
                                       <td colspan="2">{{vLst.importe_total}}</td>
                                     </tr>
                                   </tfoot>
-                                </table>
+                                </table></div>
                               </div>
       
                               <div class="col-12">
-                                <table class="responsive-table centered" style="margin-top:5px!important;">
+                                <div class="table-responsive"><table class="responsive-table centered" style="margin-top:5px!important;">
                                   <thead>
                                     <tr>
                                       <th>{{'file' | translate}}</th>
@@ -507,7 +507,7 @@
                                   <tbody class="upload-name-style" *ngIf="docsAnexos.length == 0">
                                     <tr><td colspan="3">{{'no_rows' | translate}}</td></tr>
                                   </tbody>
-                                </table>
+                                </table></div>
                               </div>
                             </div>
                           </div>
@@ -546,7 +546,7 @@
                                 </ngx-file-drop>
                               </div>
       
-                              <table class="responsive-table centered" style="margin-top:5px!important;">
+                              <div class="table-responsive"><table class="responsive-table centered" style="margin-top:5px!important;">
                                 <thead>
                                   <tr>
                                     <th>{{'file' | translate}}</th>
@@ -569,7 +569,7 @@
                                 <tbody class="upload-name-style" *ngIf="docsAnexos.length == 0 && files.length == 0">
                                   <tr><td colspan="4">{{'no_rows' | translate}}</td></tr>
                                 </tbody>
-                              </table>
+                              </table></div>
                             </div>
       
                             <div class="col-12 spaceButton" style="margin-bottom:10px!important;">
@@ -578,7 +578,7 @@
                           </div>
                         </form>
       
-                        <table class="responsive-table centered">
+                        <div class="table-responsive"><table class="responsive-table centered">
                           <thead>
                             <tr>
                               <th>folio</th>
@@ -607,7 +607,7 @@
                               </td>
                             </tr>
                           </tbody>
-                        </table>
+                        </table></div>
                       </div>
                     </p-tabpanel>
                     <p-tabpanel value="2">
@@ -620,7 +620,7 @@
                             <input class="datasearch" style="border-radius: 25px!important;" type="text" autocomplete="on" [(ngModel)]="searchSoliCancel" placeholder="{{'bus_car' | translate}}">
                           </div>
                         </div>
-                        <table class="responsive-table centered">
+                        <div class="table-responsive"><table class="responsive-table centered">
                           <thead>
                             <tr>
                               <th>folio</th>
@@ -646,7 +646,7 @@
                               </td>
                             </tr>
                           </tbody>
-                        </table>
+                        </table></div>
       
                         <div class="busqueda row">
                           <div class="col-12 col-sm-7 col-md-3 col-lg-2 col-xl-2 col-xxl-2"><h6>{{'prev_cfdi_can' | translate}}</h6></div>
@@ -655,7 +655,7 @@
                           </div>
                         </div>
       
-                        <table class="responsive-table centered">
+                        <div class="table-responsive"><table class="responsive-table centered">
                           <thead>
                             <tr>
                               <th>folio</th>
@@ -687,7 +687,7 @@
                           <tbody *ngIf="detcfdi.auth_cancelaciones.length == 0">
                             <tr><td colspan="9">{{'no_rows' | translate}}</td></tr>
                           </tbody>
-                        </table>
+                        </table></div>
                       </div>
                     </p-tabpanel>
                     <p-tabpanel value="3">
@@ -700,7 +700,7 @@
                             <input class="datasearch" style="border-radius: 25px!important;" type="text" autocomplete="on" [(ngModel)]="searchVersions" placeholder="{{'bus_car' | translate}}">
                           </div>
                         </div>
-                        <table class="responsive-table centered">
+                        <div class="table-responsive"><table class="responsive-table centered">
                           <thead>
                             <tr>
                               <th>folio de solicitud</th>
@@ -726,7 +726,7 @@
                               </td>
                             </tr>
                           </tbody>
-                        </table>
+                        </table></div>
                       </div>
                     </p-tabpanel>
                   </p-tabpanels>

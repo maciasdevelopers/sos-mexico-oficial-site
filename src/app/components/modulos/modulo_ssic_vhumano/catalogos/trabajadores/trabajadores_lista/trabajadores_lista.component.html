@@ -24,17 +24,17 @@
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
               <a class="btn btn_extend bg-indigo-600"
-                (click)="listando_catalogo_trabajadores();listando_catalogo_trab_eliminados();">
+                (click)="listando_catalogo_trabajadores();listando_catalogo_trab_eliminados();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verRegistroEmpleado();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verRegistroEmpleado();" pTooltip="Registrar trabajador" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar trabajador">
                 <i class="fa-solid fa-plus"></i>&nbsp;Registrar trabajador
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="catalogo_trabajadores_list.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="catalogo_trabajadores_list.length == 0 ? true : null"
                 [attr.aria-disabled]="catalogo_trabajadores_list.length == 0 ? true : null"
-                (click)="catalogo_trabajadores_list.length > 0 && descarga_excel_trabajadores();">
+                (click)="catalogo_trabajadores_list.length > 0 && descarga_excel_trabajadores();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
             </div>
@@ -49,7 +49,7 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #empleadosCat [value]="catalogo_trabajadores_list" showGridlines [resizableColumns]="true"
+                <p-table [scrollable]="true" #empleadosCat [value]="catalogo_trabajadores_list" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_empleado','paterno','materno','nombres','nombre_completo']">
@@ -138,7 +138,7 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="1">
-                <p-table #empleadosActivosCat [value]="catalogo_trabajadores_activos_list" showGridlines
+                <p-table [scrollable]="true" #empleadosActivosCat [value]="catalogo_trabajadores_activos_list" showGridlines
                   [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_empleado','paterno','materno','nombres','nombre_completo']">
@@ -219,7 +219,7 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="2">
-                <p-table #empleadosInactivosCat [value]="catalogo_trabajadores_inactivos_list" showGridlines
+                <p-table [scrollable]="true" #empleadosInactivosCat [value]="catalogo_trabajadores_inactivos_list" showGridlines
                   [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_empleado','paterno','materno','nombres','nombre_completo']">
@@ -294,7 +294,7 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="3">
-                <p-table #empleadosDeleted [value]="catalogo_trabajadores_eliminados_list" showGridlines
+                <p-table [scrollable]="true" #empleadosDeleted [value]="catalogo_trabajadores_eliminados_list" showGridlines
                   [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_empleado','paterno','materno','nombres','nombre_completo']">
@@ -723,7 +723,7 @@
                     <div class="col-12 field_header">
                       <h6 class="title">Pasaportes para registrar</h6>
                     </div>
-                    <p-table #emplePasport [value]="modeloTrab.documentacion_pasaporte_list_new" showGridlines
+                    <p-table [scrollable]="true" #emplePasport [value]="modeloTrab.documentacion_pasaporte_list_new" showGridlines
                       [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                       [rowsPerPageOptions]="[10,20,30,50,100]"
                       [globalFilterFields]="['pasaporte_numero','pasaporte_expide','pasaporte_vigencia','pasaporte_estado']">
@@ -778,7 +778,7 @@
                     <div class="col-12 field_header">
                       <h6 class="title">Pasaportes registrados</h6>
                     </div>
-                    <p-table #emplePasport [value]="modeloTrab.documentacion_pasaporte_list_registrados" showGridlines
+                    <p-table [scrollable]="true" #emplePasport [value]="modeloTrab.documentacion_pasaporte_list_registrados" showGridlines
                       [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                       [rowsPerPageOptions]="[10,20,30,50,100]"
                       [globalFilterFields]="['pasaporte_numero','pasaporte_expide','pasaporte_vigencia','pasaporte_estado']">
@@ -789,7 +789,7 @@
                             [ngClass]="trabDocsPasaporteRegistradosEliminados == 0 ? 'disabled' : ''"
                             [attr.disabled]="trabDocsPasaporteRegistradosEliminados == 0 ? true : null"
                             [attr.aria-disabled]="trabDocsPasaporteRegistradosEliminados == 0 ? true : null"
-                            (click)="trabDocsPasaporteRegistradosEliminados > 0 && trabDocsPasaporteRegistradosdeshacerCambios($event);">
+                            (click)="trabDocsPasaporteRegistradosEliminados > 0 && trabDocsPasaporteRegistradosdeshacerCambios($event);" pTooltip="deshacer cambios" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="deshacer cambios">
                             <i class="fa-solid fa-rotate-left"></i>&nbsp;deshacer cambios
                           </a>
                           <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
@@ -880,7 +880,7 @@
                     <div class="col-12 field_header">
                       <h6 class="title">Visas para registrar</h6>
                     </div>
-                    <p-table #emplePasport [value]="modeloTrab.documentacion_visa_list_new" showGridlines
+                    <p-table [scrollable]="true" #emplePasport [value]="modeloTrab.documentacion_visa_list_new" showGridlines
                       [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                       [rowsPerPageOptions]="[10,20,30,50,100]"
                       [globalFilterFields]="['visa_numero','visa_expide','visa_vigencia','visa_estado']">
@@ -935,7 +935,7 @@
                     <div class="col-12 field_header">
                       <h6 class="title">Visas registradas</h6>
                     </div>
-                    <p-table #emplePasport [value]="modeloTrab.documentacion_visa_list_registrados" showGridlines
+                    <p-table [scrollable]="true" #emplePasport [value]="modeloTrab.documentacion_visa_list_registrados" showGridlines
                       [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                       [rowsPerPageOptions]="[10,20,30,50,100]"
                       [globalFilterFields]="['visa_numero','visa_expide','visa_vigencia','visa_estado']">
@@ -946,7 +946,7 @@
                             [ngClass]="trabDocsVisaRegistradosEliminados == 0 ? 'disabled' : ''"
                             [attr.disabled]="trabDocsVisaRegistradosEliminados == 0 ? true : null"
                             [attr.aria-disabled]="trabDocsVisaRegistradosEliminados == 0 ? true : null"
-                            (click)="trabDocsVisaRegistradosEliminados > 0 && trabDocsVisaRegistradosdeshacerCambios($event);">
+                            (click)="trabDocsVisaRegistradosEliminados > 0 && trabDocsVisaRegistradosdeshacerCambios($event);" pTooltip="deshacer cambios" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="deshacer cambios">
                             <i class="fa-solid fa-rotate-left"></i>&nbsp;deshacer cambios
                           </a>
                           <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
@@ -1067,7 +1067,7 @@
                     <div class="col-12 field_header">
                       <h6 class="title">Licencias para registrar</h6>
                     </div>
-                    <p-table #emplePasport [value]="modeloTrab.documentacion_licencia_list_new" showGridlines
+                    <p-table [scrollable]="true" #emplePasport [value]="modeloTrab.documentacion_licencia_list_new" showGridlines
                       [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                       [rowsPerPageOptions]="[10,20,30,50,100]"
                       [globalFilterFields]="['visa_numero','visa_expide','visa_vigencia','visa_estado']">
@@ -1137,7 +1137,7 @@
                     <div class="col-12 field_header">
                       <h6 class="title">Licencias registradas</h6>
                     </div>
-                    <p-table #emplePasport [value]="modeloTrab.documentacion_licencia_list_registrados" showGridlines
+                    <p-table [scrollable]="true" #emplePasport [value]="modeloTrab.documentacion_licencia_list_registrados" showGridlines
                       [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                       [rowsPerPageOptions]="[10,20,30,50,100]"
                       [globalFilterFields]="['visa_numero','visa_expide','visa_vigencia','visa_estado']">
@@ -1148,7 +1148,7 @@
                             [ngClass]="trabDocsLicenciaRegistradasEliminadas == 0 ? 'disabled' : ''"
                             [attr.disabled]="trabDocsLicenciaRegistradasEliminadas == 0 ? true : null"
                             [attr.aria-disabled]="trabDocsLicenciaRegistradasEliminadas == 0 ? true : null"
-                            (click)="trabDocsLicenciaRegistradasEliminadas > 0 && trabDocsLicenciaRegistradasdeshacerCambios($event);">
+                            (click)="trabDocsLicenciaRegistradasEliminadas > 0 && trabDocsLicenciaRegistradasdeshacerCambios($event);" pTooltip="deshacer cambios" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="deshacer cambios">
                             <i class="fa-solid fa-rotate-left"></i>&nbsp;deshacer cambios
                           </a>
                           <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
@@ -1277,7 +1277,7 @@
                     <h6 class="content">Esta empresa no gestiona centros de trabajo</h6>
                     }
                   </div>
-                  <p-table #estabTrueList [value]="catalogo_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
+                  <p-table [scrollable]="true" #estabTrueList [value]="catalogo_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
                     [rowsPerPageOptions]="[10,20,30,50,100]"
                     [globalFilterFields]="['folio_centro_trab','fecha_contabilizacion','descripcion','clave_registro_patronal_imss','ubicacion_token','ubicacion_alias']">
                     <ng-template #caption>
@@ -1530,7 +1530,7 @@
       </p-tabpanel>
       <p-tabpanel value="1">
         @for (pers of tinfo.informacion_personal; track pers.token_empleado_vhum;) {
-        <p-table #empleadosInactivosCat [value]="tinfo.historial_de_sueldos" showGridlines [resizableColumns]="true"
+        <p-table [scrollable]="true" #empleadosInactivosCat [value]="tinfo.historial_de_sueldos" showGridlines [resizableColumns]="true"
           [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
           [rowsPerPageOptions]="[10,20,30,50,100]"
           [globalFilterFields]="['folio_empleado','paterno','materno','nombres','nombre_completo']">

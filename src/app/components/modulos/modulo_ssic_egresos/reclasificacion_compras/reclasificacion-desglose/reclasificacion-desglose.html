@@ -66,7 +66,7 @@
           <div class="col-12 field_header" style="padding: 5px!important;">
             <h6 class="title">Concepto del CFDI</h6>
           </div>
-          <p-table #dt [value]="conceptList.conceptoCFDI_referido">
+          <p-table [scrollable]="true" #dt [value]="conceptList.conceptoCFDI_referido">
             <ng-template pTemplate="header">
               <tr>
                 <th pSortableColumn="Descripcion">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
@@ -117,7 +117,7 @@
               @if (cfdlist === concepto_cfdiSeleccionadoRetenciones) {
                 <tr>
                   <td colspan="13" style="padding: 0!important;">
-                    <p-table [value]="cfdlist.cfdi_retenciones">
+                    <p-table [scrollable]="true" [value]="cfdlist.cfdi_retenciones">
                       <ng-template pTemplate="header">
                         <tr>
                           <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
@@ -153,7 +153,7 @@
               @if (cfdlist === concepto_cfdiSeleccionadoTraslados) {
                 <tr>
                   <td colspan="13" style="padding: 0!important;">
-                    <p-table [value]="cfdlist.cfdi_traslados">
+                    <p-table [scrollable]="true" [value]="cfdlist.cfdi_traslados">
                       <ng-template pTemplate="header">
                         <tr>
                           <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>

@@ -1,6 +1,5 @@
 import { FormBuilder, FormGroup, NgForm, ReactiveFormsModule } from '@angular/forms';
 import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, ChangeDetectorRef, OnDestroy } from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { ActFijosService } from '../../../../../../servicios/modulo_ssic_activos_registro/act-fijos.service';
 import { activoFijoAngularModelo } from '../../../../../../modelos/activoFijoAngularModelo';

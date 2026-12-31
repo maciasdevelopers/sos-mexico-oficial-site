@@ -1,5 +1,4 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input } from "@angular/core";
-import { Usuarios } from "../../../../../modelos/Usuarios";
 
 @Component({
   selector: 'contab_seccion_polit_home',

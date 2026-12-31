@@ -1,5 +1,4 @@
 import { Component,OnInit } from '@angular/core';
-import { Usuarios } from '../../../../../../../modelos/Usuarios';
 import { RequisicionesService } from '../../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
 import { CotizacionesService } from '../../../../../../../servicios/modulo_cotizaciones/cotizaciones.service';
 import Swal from 'sweetalert2';

@@ -1,7 +1,6 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input} from "@angular/core";
 import '../../../../../assets/js/zxcvbn.js';
 import { SentinelArkManager } from "../../../../servicios/shared/security/sentinel-ark-manager.js";
-import { Usuarios } from "../../../../modelos/Usuarios.js";
 import { ComunicacionInternaService } from "../../../../servicios/shared/communications/comunicacion-interna.service.js";
 
 @Component({

@@ -39,7 +39,7 @@
                           </div>
 
                           <div class="col-12" *ngIf="comi_all_view == true">
-                            <p-table #comiGralAll [value]="array_comisiones_all" [globalFilterFields]="searchComi"
+                            <p-table [scrollable]="true" #comiGralAll [value]="array_comisiones_all" [globalFilterFields]="searchComi"
                               dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                               <ng-template #caption>
                                 <div class="flex">
@@ -199,7 +199,7 @@
                             <div class="col-12 col-sm-9 col-md-3 col-lg-20col-xl-2 col-xxl-20"></div>
                           </div>
                           <div class="col-12" *ngIf="comi_disabled_view == true">
-                            <table id="terc_table_comissiones_disabled" class="display nowrap white centered"
+                            <div class="table-responsive"><table id="terc_table_comissiones_disabled" class="display nowrap white centered"
                               style="width:100%!important;margin:0!important;">
                               <thead>
                                 <tr>
@@ -262,7 +262,7 @@
                                   <td>{{dcomi.fecha_delete_comission}}</td>
                                 </tr>
                               </tbody>
-                            </table>
+                            </table></div>
                           </div>
                         </p-tabpanel>
                       </p-tabpanels>
@@ -411,7 +411,7 @@
                       </div>
 
                       <div class="col-12">
-                        <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+                        <div class="table-responsive"><table class="white centered" style="margin-top:5px!important;width: 100% !important;">
                           <thead>
                             <tr>
                               <th>{{'ubica_loca' | translate}}</th>
@@ -439,7 +439,7 @@
                               <td colspan="3">{{'no_rows' | translate}}</td>
                             </tr>
                           </tbody>
-                        </table>
+                        </table></div>
                       </div>
 
                       <div class="col-12 spaceButton" style="margin: 0;padding-top: 3px;padding-bottom: 3px;">
@@ -586,7 +586,7 @@
                     </div>
 
                     <div class="col-12">
-                      <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+                      <div class="table-responsive"><table class="white centered" style="margin-top:5px!important;width: 100% !important;">
                         <thead>
                           <tr>
                             <th>{{'ubica_loca' | translate}}</th>
@@ -626,7 +626,7 @@
                             <td colspan="3">{{'no_rows' | translate}}</td>
                           </tr>
                         </tbody>
-                      </table>
+                      </table></div>
                     </div>
 
                     <div class="col-12 spaceButton" style="margin: 0;padding-top: 3px;padding-bottom: 3px;">

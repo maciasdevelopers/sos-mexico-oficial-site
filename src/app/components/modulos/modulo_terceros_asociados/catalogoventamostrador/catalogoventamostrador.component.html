@@ -19,7 +19,7 @@
 							<p-tabpanels>
 								<p-tabpanel value="0">
 									<div class="col-12 row" *ngIf="view_true_ventas == true">
-										<table id="list_table_cat_ventas" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+										<div class="table-responsive"><table id="list_table_cat_ventas" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 											<thead>
 												<tr>
 													<th class="ultimo"></th>
@@ -63,12 +63,12 @@
 													</td>
 												</tr>
 											</tbody>
-										</table>
+										</table></div>
 									</div>
 								</p-tabpanel>
 								<p-tabpanel value="1">
 									<div class="col-12 row" *ngIf="view_cancel_ventas == true">
-										<table id="list_table_cancel_ventas" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+										<div class="table-responsive"><table id="list_table_cancel_ventas" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 											<thead>
 												<tr>
 													<th class="ultimo"></th>
@@ -103,7 +103,7 @@
 													</td>
 												</tr>
 											</tbody>
-										</table>
+										</table></div>
 									</div>
 								</p-tabpanel>
 							</p-tabpanels>
@@ -125,7 +125,7 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
 			</div>
 			<div class="modal-body" *ngFor="let vnt of catalogoVentasDetail">
-				<table id="list_table_ventas_detail" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+				<div class="table-responsive"><table id="list_table_ventas_detail" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 					<thead>
 						<tr>
 							<th class="ultimo"></th>
@@ -149,7 +149,7 @@
 							<td class="tdImportePartida">{{listaPVentas.importe_total+" "+vnt.moneda_code+" / "+listaPVentas.importe_total_convert+" "+vnt.moneda_conv_code}}</td>
 						</tr>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 			<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
 		</div>

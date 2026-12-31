@@ -201,7 +201,7 @@
         </p-tabpanel>
         <p-tabpanel value="1">
           <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
-          <p-table #PrdCatGralDesc [value]="prodDetalleDesc" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" #PrdCatGralDesc [value]="prodDetalleDesc" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -248,7 +248,7 @@
           
           <p-divider/>
           <div class="col-12 field_header"><h6 class="title">Productos vinculados</h6></div>    
-          <p-table #prdDescVinc [value]="prodDetalleVinculados" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" #prdDescVinc [value]="prodDetalleVinculados" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -290,7 +290,7 @@
           
           <p-divider/>
           <div class="col-12 field_header"><h6 class="title">Productos desvinculados recientemente</h6></div> 
-          <p-table #prdDescUnVinc [value]="prodDetalleDeleted" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" #prdDescUnVinc [value]="prodDetalleDeleted" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -332,7 +332,7 @@
         </p-tabpanel>
         <p-tabpanel value="2">
           <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
-          <p-table #servGralCatDesc [value]="servDetalleDesc" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" #servGralCatDesc [value]="servDetalleDesc" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -379,7 +379,7 @@
           
           <p-divider/>
           <div class="col-12 field_header"><h6 class="title">Servicios vinculados</h6></div>
-          <p-table #conceptCFDIList [value]="servDetalleVinculados" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" #conceptCFDIList [value]="servDetalleVinculados" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -427,7 +427,7 @@
           
           <p-divider/>
           <div class="col-12 field_header"><h6 class="title">Servicios desvinculados recientemente</h6></div>
-          <p-table #conceptCFDIList [value]="servDetalleDeleted" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" #conceptCFDIList [value]="servDetalleDeleted" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -474,7 +474,7 @@
         </p-tabpanel>
         <p-tabpanel value="3">
           <div class="col-12 field_header"><h6 class="title"></h6></div>
-          <p-table #ventasVinc [value]="ventasVincDescuentos" [globalFilterFields]="['folio_vent_general','folio_vent_serie','fecha']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" #ventasVinc [value]="ventasVincDescuentos" [globalFilterFields]="['folio_vent_general','folio_vent_serie','fecha']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">

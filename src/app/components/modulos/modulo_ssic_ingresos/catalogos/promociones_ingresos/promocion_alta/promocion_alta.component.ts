@@ -5,7 +5,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { PromocionesService } from '../../../../../../servicios/modulo_ssic_ingresos/promociones.service';
 import { promocionesAngularModelo } from '../../../../../../modelos/promocionesAngularModelo';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 
 @Component({
   selector: 'ingr_catalogos_promociones_registro',

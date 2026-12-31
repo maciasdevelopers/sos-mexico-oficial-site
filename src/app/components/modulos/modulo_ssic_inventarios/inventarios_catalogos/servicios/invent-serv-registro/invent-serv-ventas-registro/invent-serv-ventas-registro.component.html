@@ -52,7 +52,7 @@
         </div>
       </div>
 
-      <p-table #tableClientServ [value]="arrayCatClient" [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']" [paginator]="true"
+      <p-table #tableClientServ [value]="arrayCatClient" [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']" [scrollable]="true" [paginator]="true"
         [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #caption>
           <div class="flex">

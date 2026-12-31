@@ -4,7 +4,6 @@ import { descuentosAngularModelo } from '../../../../../../modelos/descuentosAng
 import { DescuentosService } from '../../../../../../servicios/modulo_ssic_ingresos/descuentos.service';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 
 @Component({
   selector: 'ingr_catalogos_descuentos_registro',

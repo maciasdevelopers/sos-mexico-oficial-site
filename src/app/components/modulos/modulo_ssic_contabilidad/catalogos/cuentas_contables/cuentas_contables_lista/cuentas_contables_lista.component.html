@@ -9,13 +9,13 @@
 
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="ver_window_registro_ccontable();">
+              <a class="btn btn_extend bg-indigo-600" (click)="ver_window_registro_ccontable();" [pTooltip]="'c_contable_reg' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'c_contable_reg' | translate">
                 <i class="fa-solid fa-plus"></i>&nbsp;{{'c_contable_reg' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="lista_cuentas_contables();">
+              <a class="btn btn_extend bg-indigo-600" (click)="lista_cuentas_contables();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600">
+              <a class="btn btn_extend bg-indigo-600" pTooltip="Cuentas contables eliminadas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Cuentas contables eliminadas">
                 <i class="fa-solid fa-trash"></i>&nbsp;Cuentas contables eliminadas
               </a>
             </div>

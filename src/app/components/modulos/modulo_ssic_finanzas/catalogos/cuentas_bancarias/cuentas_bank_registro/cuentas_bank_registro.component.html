@@ -150,7 +150,7 @@
         </a>
       </div>
       <div class="col-12">
-        <p-table #dt [value]="arrayAdicionales" dataKey="id" [paginator]="true" [rows]="10"
+        <p-table [scrollable]="true" #dt [value]="arrayAdicionales" dataKey="id" [paginator]="true" [rows]="10"
           [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
           <ng-template #header>
             <tr>

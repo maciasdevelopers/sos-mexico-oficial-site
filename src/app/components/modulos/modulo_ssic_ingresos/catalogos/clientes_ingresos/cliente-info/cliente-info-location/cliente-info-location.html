@@ -8,7 +8,7 @@
         <p class="m-0">Pa&iacute;s:&nbsp;{{dir.pais}}</p>
         <p class="m-0">Clase:&nbsp;{{dir.clase}}</p>
         @if (dir.pais == 'México') {
-          <p-table #dt [value]="nuevo_contacto_form" dataKey="id">
+          <p-table [scrollable]="true" #dt [value]="nuevo_contacto_form" dataKey="id">
             <ng-template pTemplate="header">
               <tr>
                 <th pSortableColumn="estado_main">Estado&nbsp;<p-sortIcon field="estado_main" /></th>
@@ -89,7 +89,7 @@
               </div>
             </div>
             @if (dipomex_cod_postal_cp != '' && dipomex_cod_postal_cp == ('unk_nown' | translate)) {
-              <p-table #dt [value]="nuevo_contacto_form" dataKey="id">
+              <p-table [scrollable]="true" #dt [value]="nuevo_contacto_form" dataKey="id">
                 <ng-template pTemplate="header">
                   <tr>
                     <th pSortableColumn="estado_main">Estado&nbsp;<p-sortIcon field="estado_main" /></th>

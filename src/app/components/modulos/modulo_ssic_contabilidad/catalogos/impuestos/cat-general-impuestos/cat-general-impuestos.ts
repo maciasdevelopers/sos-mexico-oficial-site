@@ -5,7 +5,6 @@ import { ValidatorServService } from '../../../../../../servicios/shared/forms/v
 import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
 import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import { DescargaExcel } from '../../../../../../servicios/shared/ui/descarga-excel';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';

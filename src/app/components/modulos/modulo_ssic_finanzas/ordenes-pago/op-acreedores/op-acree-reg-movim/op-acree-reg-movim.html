@@ -81,13 +81,13 @@
         <div class="buscador row" style="margin-top: 10px!important">
           <div class="content">
             <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group" aria-label="ejemplo">
-              <a class="btn btn_extend bg-indigo-600" (click)="showCajasRegistradas();">
+              <a class="btn btn_extend bg-indigo-600" (click)="showCajasRegistradas();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
               </a>
             </div>
           </div>
         </div>
-        <p-table #acrCajasLista [value]="listaCajasRegistradas" [globalFilterFields]="search_cajas_registradas" dataKey="id" showGridlines [resizableColumns]="true" 
+        <p-table [scrollable]="true" #acrCajasLista [value]="listaCajasRegistradas" [globalFilterFields]="search_cajas_registradas" dataKey="id" showGridlines [resizableColumns]="true" 
           [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">
@@ -141,13 +141,13 @@
         <div class="buscador row" style="margin-top: 10px!important">
           <div class="content">
             <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group" aria-label="ejemplo">
-              <a class="btn btn_extend bg-indigo-600" (click)="getCuentasBancarias();">
+              <a class="btn btn_extend bg-indigo-600" (click)="getCuentasBancarias();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
               </a>
             </div>
           </div>
         </div>
-        <p-table #acrCuentasBancarias [value]="listaCuentasBancarias" [globalFilterFields]="search_cuentas_bancarias" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
+        <p-table [scrollable]="true" #acrCuentasBancarias [value]="listaCuentasBancarias" [globalFilterFields]="search_cuentas_bancarias" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
           [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">
@@ -212,13 +212,13 @@
           <div class="content">
             <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col"
               role="group" aria-label="ejemplo">
-              <a class="btn btn_extend bg-indigo-600" (click)="getMonederosElectronicos();">
+              <a class="btn btn_extend bg-indigo-600" (click)="getMonederosElectronicos();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
               </a>
             </div>
           </div>
         </div>
-        <p-table #acrCuentasMonElect [value]="listaCuentasMonederoElectronico" [globalFilterFields]="search_cuentas_monedero_electronico" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
+        <p-table [scrollable]="true" #acrCuentasMonElect [value]="listaCuentasMonederoElectronico" [globalFilterFields]="search_cuentas_monedero_electronico" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
           [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">
@@ -274,7 +274,7 @@
       </div>
 
       <div class="col-12" [ngClass]="acree_pago_forma_pago == 'por-compensacion' || acree_pago_movi_debe_haber == 'debe' ? 'noneView' : ''" style="margin-top: 5px!important;">
-        <p-table #acrPagosListaXMov [value]="acree_pagos_lista_for_movimientos" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_acreedor_lista_for_movimientos">
+        <p-table [scrollable]="true" #acrPagosListaXMov [value]="acree_pagos_lista_for_movimientos" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_acreedor_lista_for_movimientos">
           <ng-template #caption>
             <div class="flex">
               <p-iconfield iconPosition="left" class="ml-auto">
@@ -388,7 +388,7 @@
             </a>
           </ng-template>
         </ngx-file-drop>
-        <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+        <div class="table-responsive"><table class="white centered" style="margin-top:5px!important;width: 100% !important;">
           <thead>
             <tr>
               <th>{{'file' | translate}}</th>
@@ -410,7 +410,7 @@
               <td colspan="2">{{'no_rows' | translate}}</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">

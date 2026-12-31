@@ -147,7 +147,7 @@
         </a>
       </div>
   
-      <p-table #decDesNew [value]="modelDeclaraciones.declaraciones_lista_pagar" showGridlines [resizableColumns]="true"
+      <p-table [scrollable]="true" #decDesNew [value]="modelDeclaraciones.declaraciones_lista_pagar" showGridlines [resizableColumns]="true"
         [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
         [globalFilterFields]="['concepto_pago_name','a_cargo','actualizaciones','recargos','otros_cargos','otros_abonos','cantidad_a_pagar']">
         <ng-template #caption>
@@ -231,7 +231,7 @@
 						</a>
 					</ng-template>
         </ngx-file-drop>
-        <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+        <div class="table-responsive"><table class="white centered" style="margin-top:5px!important;width: 100% !important;">
           <thead>
             <tr>
               <th>{{'file' | translate}}</th>
@@ -253,7 +253,7 @@
               <td colspan="2">{{'no_rows' | translate}}</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
   
       <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">

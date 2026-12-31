@@ -1,9 +1,9 @@
 <div class="col-12">
   <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-    <a (click)="esquemaImpuestosCatalogoTrue();" class="btn btn_extend bg-indigo-600">
+    <a (click)="esquemaImpuestosCatalogoTrue();" class="btn btn_extend bg-indigo-600" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
       <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
     </a>
-    <a class="btn btn_extend bg-indigo-600" (click)="ver_esquemas_eliminados();">
+    <a class="btn btn_extend bg-indigo-600" (click)="ver_esquemas_eliminados();" pTooltip="Esquemas de impuestos eliminados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esquemas de impuestos eliminados">
       <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;Esquemas de impuestos eliminados
     </a>
     @if (impEsquemasListaFalse.length > 0) {
@@ -16,7 +16,7 @@
     <div class="card card_main col-12" style="padding: 0!important;">
       <div class="card-body" style="padding: 10px!important;">
         <h5 class="card-title">Catalogo de esquema de impuestos</h5>
-        <p-table #impEsqListTrue [value]="impEsquemasListaTrue" [globalFilterFields]="['esquema_token','esquema_folio','esquema_concepto']" [paginator]="true" 
+        <p-table [scrollable]="true" #impEsqListTrue [value]="impEsquemasListaTrue" [globalFilterFields]="['esquema_token','esquema_folio','esquema_concepto']" [paginator]="true" 
           [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">
@@ -73,7 +73,7 @@
             <label for="req_especificacion" class="activeInput textAreaLabel">Descripci&oacute;n</label>
             <textarea class="materialize-textarea validate" name="descripcion" (keyup)="keyupImpuestoEsquemaDescripcion($event.target);"></textarea>
           </div>
-          <p-table #impEnabledList [value]="impuestosListaEnabled" [paginator]="true" [rows]="10"
+          <p-table [scrollable]="true" #impEnabledList [value]="impuestosListaEnabled" [paginator]="true" [rows]="10"
             [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
             [globalFilterFields]="['vinculacion','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
             <ng-template #caption>
@@ -167,7 +167,7 @@
         </div>
         <div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
       </div>
-      <p-table #detEsqImp [value]="detEsq.impuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+      <p-table [scrollable]="true" #detEsqImp [value]="detEsq.impuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
         [globalFilterFields]="['vinculado','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
         <ng-template #caption>
           <div class="flex">
@@ -219,7 +219,7 @@
 </p-dialog>
 
 <p-dialog header="Informaci&oacute;n de esquemas de impuestos eliminados" [(visible)]="window_lista_esquemas_delete" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
-  <p-table #impEsqListDeleted [value]="impEsquemasListaFalse" [globalFilterFields]="['esquema_folio','esquema_concepto','esquema_date_delete']" [paginator]="true" 
+  <p-table [scrollable]="true" #impEsqListDeleted [value]="impEsquemasListaFalse" [globalFilterFields]="['esquema_folio','esquema_concepto','esquema_date_delete']" [paginator]="true" 
     [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>
       <div class="flex">

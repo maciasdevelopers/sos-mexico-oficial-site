@@ -1,6 +1,5 @@
 import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';
 import Swal from 'sweetalert2';

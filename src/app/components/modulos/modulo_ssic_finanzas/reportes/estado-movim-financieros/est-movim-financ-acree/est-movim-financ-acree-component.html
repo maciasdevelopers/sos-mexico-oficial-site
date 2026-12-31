@@ -46,14 +46,14 @@
     </a>
   </div>
   <div class="report-container grid p-3 bg-white border-bottom-1 border-300 row" id="reporte_estado_cuent_acreedor" #reporte_estado_cuent_acreedor>
-    <div class="col-6">
+    <div class="col-12 col-md-6">
       <span class="estado_cuenta text-gray-600 uppercase font-bold m-0">Estado de cuenta</span>
       <div class="mt-4">
         <span class="block font-bold text-sm">{{'acree_name' | translate}}</span>
         <span class="text-xl font-mono">{{name_acreedor}}</span>
       </div>
     </div>
-    <div class="col-6 p-3 border-round">
+    <div class="col-12 col-md-6 p-3 border-round">
       <h3 class="text-sm uppercase border-bottom-1 border-400 pb-1">Resumen de Saldo</h3>
 
       <div class="flex justify-content-between py-1">
@@ -79,7 +79,7 @@
         <h3 class="m-0 text-sm uppercase orange-800">Registro de movimientos</h3>
       </div>
 
-      <p-table #listCuentBanc [value]="acreedorMovimientos" dataKey="id" styleClass="p-datatable-sm custom-extract-table"
+      <p-table [scrollable]="true" #listCuentBanc [value]="acreedorMovimientos" dataKey="id" styleClass="p-datatable-sm custom-extract-table"
         [globalFilterFields]="['folio_movimiento','fecha_movimiento','documento_anterior_asociado','parte_relacionada','mov_monto_debe_format','mov_monto_haber_format','mov_monto_saldo_format']">
         <ng-template #caption>
           <div class="flex">

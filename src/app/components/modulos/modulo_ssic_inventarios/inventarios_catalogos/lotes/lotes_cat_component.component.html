@@ -8,10 +8,10 @@
           <h4 class="col-12">CAT&Aacute;LOGO DE LOTES</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="listaLotesTrue();listaLotesDeleted();">
+              <a class="btn btn_extend bg-indigo-600" (click)="listaLotesTrue();listaLotesDeleted();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
               <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#modalEliminadosLotes"
-                (click)="listaLotesDeleted();">
+                (click)="listaLotesDeleted();" pTooltip="Lotes eliminados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Lotes eliminados">
                 <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;Lotes eliminados
               </a>
             </div>
@@ -25,7 +25,7 @@
                 <p-tabpanels>
                   <p-tabpanel value="0">
                     <div class="col-12">
-                      <p-table #lotesListOne [value]="listLotesTrue" dataKey="id" [paginator]="true" [rows]="10"
+                      <p-table [scrollable]="true" #lotesListOne [value]="listLotesTrue" dataKey="id" [paginator]="true" [rows]="10"
                         [rowsPerPageOptions]="[10,20,30,50,100]"
                         [globalFilterFields]="['token_lote','folio_lote','numero_lote','fecha_lote']">
                         <ng-template #caption>
@@ -140,7 +140,7 @@
                         <p-panel header="Evidencia"
                           [attr.style]="'margin-top: 10px!important;margin-bottom: 10px!important;'">
                           <p class="m-0">
-                            <p-table #dt [value]="[1]" dataKey="id" [globalFilterFields]="['nombre']">
+                            <p-table [scrollable]="true" #dt [value]="[1]" dataKey="id" [globalFilterFields]="['nombre']">
                               <ng-template #header>
                                 <tr>
                                   <th class="ultimo"></th>
@@ -233,7 +233,7 @@
       </div>
       <div class="modal-body">
         <div class="col-12" *ngIf="view_lotes_deleted">
-          <table id="list_table_deleted_lotes" class="display nowrap mdl-data-table white striped centered"
+          <div class="table-responsive"><table id="list_table_deleted_lotes" class="display nowrap mdl-data-table white striped centered"
             style="width:100%!important;margin:0!important;">
             <thead>
               <tr>
@@ -263,7 +263,7 @@
                 </td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
       <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

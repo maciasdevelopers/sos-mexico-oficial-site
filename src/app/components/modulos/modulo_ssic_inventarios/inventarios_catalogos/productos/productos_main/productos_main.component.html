@@ -11,19 +11,19 @@
           <h4 class="col-12">CAT&Aacute;LOGO DE PRODUCTOS</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" href="javascript:void(0)" (click)="verModalEscaneoQR();">
+              <a class="btn btn_extend bg-indigo-600" href="javascript:void(0)" (click)="verModalEscaneoQR();" pTooltip="buscar por código QR" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="buscar por código QR">
                 <i class="fa-solid fa-qrcode"></i>&nbsp;buscar por c&oacute;digo QR
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verWindowProdCategorias();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verWindowProdCategorias();" pTooltip="Categorías de productos" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Categorías de productos">
                 <i class="fa-solid fa-plus"></i>&nbsp;Categor&iacute;as de productos
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verWindowRegistroProdInventario();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verWindowRegistroProdInventario();" pTooltip="Registrar nuevo producto para inventarios" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar nuevo producto para inventarios">
                 <i class="fa-solid fa-plus"></i>&nbsp;Registrar nuevo producto para inventarios
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verWindowRegistroProdMostrador();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verWindowRegistroProdMostrador();" pTooltip="Registrar nuevo producto para ventas a mostrador" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar nuevo producto para ventas a mostrador">
                 <i class="fa-solid fa-plus"></i>&nbsp;Registrar nuevo producto para ventas a mostrador
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="lista_productos_eliminados();">
+              <a class="btn btn_extend bg-indigo-600" (click)="lista_productos_eliminados();" pTooltip="productos eliminados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="productos eliminados">
                 <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;productos eliminados
               </a>
               <p-iconfield iconPosition="left">
@@ -47,24 +47,24 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #productosTrueList id="tabla_productos_list_general" [value]="listaProductosTRUE"
+                <p-table [scrollable]="true" #productosTrueList id="tabla_productos_list_general" [value]="listaProductosTRUE"
                   [globalFilterFields]="buscarProductosTRUE" dataKey="id" [paginator]="true" [rows]="10"
                   [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listProductosGeneral('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listProductosGeneral('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listProductosGeneral('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                         <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="listProductosGeneral('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropProdRangos" class="btn btn_extend" [ngClass]="indicadorProductosList == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropProdRangos" class="btn btn_extend" [ngClass]="indicadorProductosList == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProdRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -76,14 +76,14 @@
                             (onSelect)="listProductosGeneral('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listProductosGeneral('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                       </a>
                       <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                         [ngClass]="listaProductosTRUE.length == 0 ? 'disabled' : ''"
                         [attr.disabled]="listaProductosTRUE.length == 0 ? true : null"
                         [attr.aria-disabled]="listaProductosTRUE.length == 0 ? true : null"
-                        (click)="listaProductosTRUE.length > 0 && descarga_excel_lgeneral();">
+                        (click)="listaProductosTRUE.length > 0 && descarga_excel_lgeneral();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                         <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -322,7 +322,7 @@
 </p-dialog>
 
 <p-dialog header="Informaci&oacute;n de productos eliminados" [(visible)]="listaPrdDeletedWindow" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <p-table #productosDeletedList [value]="listaProductosFALSE" [globalFilterFields]="['folio_prod','producto','sat_clave_code','modulo_destino','token_cat_productos']"
+  <p-table [scrollable]="true" #productosDeletedList [value]="listaProductosFALSE" [globalFilterFields]="['folio_prod','producto','sat_clave_code','modulo_destino','token_cat_productos']"
     dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>
       <div class="flex">

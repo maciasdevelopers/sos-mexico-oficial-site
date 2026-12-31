@@ -11,7 +11,7 @@
   </ng-template>
 </p-confirmpopup>
 
-<p-table [value]="permisosArea" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+<p-table [scrollable]="true" [value]="permisosArea" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #header>
     <tr>
       <th>folio</th>

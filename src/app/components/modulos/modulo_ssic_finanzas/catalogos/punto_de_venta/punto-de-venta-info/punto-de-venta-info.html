@@ -48,7 +48,7 @@
               }
               <div id="seccion_lista_fondo_caja" class="col-12 row" [ngClass]="pvtaDet.vinculado_con_fondo_caja ? '' : 'noneView'" style="padding: 0;">
                 <p-card class="card_panel_main max-w-sm w-full" header="Cajas vinculadas" styleClass="mt-2 mb-3 shadow-1">
-                  <p-table #listCajasVinc [value]="pvtaDet.cajas_vinculadas" [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
+                  <p-table [scrollable]="true" #listCajasVinc [value]="pvtaDet.cajas_vinculadas" [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
                     [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex">
@@ -94,23 +94,23 @@
                 </p-card>
                 <p-divider/>
                 <p-card class="card_panel_main max-w-sm w-full" header="Cajas para vincular" styleClass="mt-2 mb-3 shadow-1">
-                  <p-table #listCajasTable id="tabla_cajas_gral" [value]="listaCajasRegistradas" [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
+                  <p-table [scrollable]="true" #listCajasTable id="tabla_cajas_gral" [value]="listaCajasRegistradas" [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
                     [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('hoy');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('esta_semana');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('este_mes');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('mes_anterior');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                         </a>
-                        <a id="menuDropCajaRangos" class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <a id="menuDropCajaRangos" class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                         </a>
                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropCajaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -120,7 +120,7 @@
                               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="listadoCajas('otras_fechas');" />
                           </div>
                         </div>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('all_partidas');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                         </a>
                         <p-iconfield iconPosition="left" class="ml-auto">
@@ -181,7 +181,7 @@
               </div>
               <div id="seccion_lista_cuentas_bancarias" class="col-12" [ngClass]="pvtaDet.vinculado_con_cuentas_banc ? '' : 'noneView'" style="padding: 0;">
                 <p-card class="card_panel_main max-w-sm w-full" header="Cuentas bancarias vinculadas" styleClass="mt-2 mb-3 shadow-1">
-                  <p-table #cuentBancVinc id="lisCuentBancos" [value]="pvtaDet.cuentas_banc_vinculadas" dataKey="id" [paginator]="true"
+                  <p-table [scrollable]="true" #cuentBancVinc id="lisCuentBancos" [value]="pvtaDet.cuentas_banc_vinculadas" dataKey="id" [paginator]="true"
                     [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
                     [globalFilterFields]="['token_cuenta','folio_cuenta','banco_clave','banco_nombre_comercial','cuenta_bancaria','cuenta_view','cuenta_time','egresos','ingresos','v_humano']">
                     <ng-template #caption>
@@ -241,24 +241,24 @@
                 </p-card>
                 <p-divider/>
                 <p-card class="card_panel_main max-w-sm w-full" header="Cuentas bancarias para vincular" styleClass="mt-2 mb-3 shadow-1">
-                  <p-table #listCuentBanc id="lisCuentBancos" [value]="arrayCuentBanc" dataKey="id" [paginator]="true"
+                  <p-table [scrollable]="true" #listCuentBanc id="lisCuentBancos" [value]="arrayCuentBanc" dataKey="id" [paginator]="true"
                     [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
                     [globalFilterFields]="['token_cuenta','folio_cuenta','banco_clave','banco_nombre_comercial','cuenta_bancaria','cuenta_view','cuenta_time','egresos','ingresos','v_humano']">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('hoy');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('esta_semana');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('este_mes');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('mes_anterior');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                         </a>
-                        <a id="menuDroAccountBank" class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <a id="menuDroAccountBank" class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                         </a>
                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroAccountBank" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -268,7 +268,7 @@
                               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verCuentasBancariaTRUE('otras_fechas');"/>
                           </div>
                         </div>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('all_partidas');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                         </a>
                         <p-iconfield iconPosition="left" class="ml-auto">
@@ -345,7 +345,7 @@
               </div>
               <div id="seccion_lista_monederos" class="col-12" [ngClass]="pvtaDet.vinculado_con_monederos_electr ? '' : 'noneView'" style="padding: 0;">
                 <p-card class="card_panel_main max-w-sm w-full" header="Monederos electr&oacute;nicos vinculados" styleClass="mt-2 mb-3 shadow-1">
-                  <p-table #monElectVinc id="tableMonederoElectro" [value]="pvtaDet.monederos_electr_vinculados" [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
+                  <p-table [scrollable]="true" #monElectVinc id="tableMonederoElectro" [value]="pvtaDet.monederos_electr_vinculados" [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
                     dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex">
@@ -398,23 +398,23 @@
                 </p-card>
                 <p-divider/>
                 <p-card class="card_panel_main max-w-sm w-full" header="Monederos electr&oacute;nicos para vincular" styleClass="mt-2 mb-3 shadow-1">
-                  <p-table #monElectList id="tableMonederoElectro" [value]="listMonederoElectro" [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
+                  <p-table [scrollable]="true" #monElectList id="tableMonederoElectro" [value]="listMonederoElectro" [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
                     dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('hoy');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('esta_semana');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('este_mes');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('mes_anterior');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                         </a>
-                        <a id="menuDroElectMoned" class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <a id="menuDroElectMoned" class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                         </a>
                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroElectMoned" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -424,7 +424,7 @@
                               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verMonederosElect('otras_fechas');"/>
                           </div>
                         </div>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('all_partidas');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                         </a>
                         <p-iconfield iconPosition="left" class="ml-auto">
@@ -490,7 +490,7 @@
               </div>
               <div id="seccion_lista_dispositivos" class="col-12" [ngClass]="pvtaDet.vinculado_con_dispositivos ? '' : 'noneView'" style="padding: 0;">
                 <p-card class="card_panel_main max-w-sm w-full" header="Dispositivos vinculados" styleClass="mt-2 mb-3 shadow-1">
-                  <p-table #deviceVincList [value]="pvtaDet.dispositivos_vinculados" [globalFilterFields]="['token_dispositivos','folio','tipo','alias']" dataKey="id" [paginator]="true"
+                  <p-table [scrollable]="true" #deviceVincList [value]="pvtaDet.dispositivos_vinculados" [globalFilterFields]="['token_dispositivos','folio','tipo','alias']" dataKey="id" [paginator]="true"
                     [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex">
@@ -538,24 +538,24 @@
                 </p-card>
                 <p-divider/>
                 <p-card class="card_panel_main max-w-sm w-full" header="Dispositivos para vincular" styleClass="mt-2 mb-3 shadow-1">
-                  <p-table #deviceLista [value]="listaDispositivosRegistrados"
+                  <p-table [scrollable]="true" #deviceLista [value]="listaDispositivosRegistrados"
                     [globalFilterFields]="['token_dispositivos','folio','tipo','alias']" dataKey="id" [paginator]="true"
                     [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('hoy');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('esta_semana');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('este_mes');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('mes_anterior');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                         </a>
-                        <a id="menuDroDevices" class="btn btn_extend" [ngClass]="indicadorDevices == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <a id="menuDroDevices" class="btn btn_extend" [ngClass]="indicadorDevices == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                         </a>
                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroDevices" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -565,7 +565,7 @@
                               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verDispositivosTRUE('otras_fechas');"/>
                           </div>
                         </div>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('all_partidas');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                         </a>
                         <p-iconfield iconPosition="left" class="ml-auto">

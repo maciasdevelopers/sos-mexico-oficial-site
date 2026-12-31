@@ -3,7 +3,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { ImpuestosServService } from '../../../../../../servicios/shared/catalogos/impuestos-serv.service';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Subject, takeUntil } from 'rxjs';

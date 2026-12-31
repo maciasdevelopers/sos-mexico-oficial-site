@@ -1,20 +1,20 @@
-<p-table #buyNoFact [value]="listaComprasSinFactura" [globalFilterFields]="searchComprasSinFactura"
+<p-table [scrollable]="true" #buyNoFact [value]="listaComprasSinFactura" [globalFilterFields]="searchComprasSinFactura"
   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verComprasRecibeFacturaDespues('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasRecibeFacturaDespues('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verComprasRecibeFacturaDespues('esta_semana');">
+      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasRecibeFacturaDespues('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verComprasRecibeFacturaDespues('este_mes');">
+      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasRecibeFacturaDespues('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verComprasRecibeFacturaDespues('mes_anterior');">
+      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verComprasRecibeFacturaDespues('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
-      <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorCompras == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+      <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorCompras == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -24,7 +24,7 @@
             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verComprasRecibeFacturaDespues('otras_fechas');" />
         </div>
       </div>
-      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verComprasRecibeFacturaDespues('all_partidas');">
+      <a class="btn btn_extend" [ngClass]="indicadorCompras == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verComprasRecibeFacturaDespues('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       <p-iconfield iconPosition="left" class="ml-auto">

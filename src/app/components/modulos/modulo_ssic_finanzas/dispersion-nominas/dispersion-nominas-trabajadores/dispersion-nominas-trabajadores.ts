@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { Subject } from 'rxjs';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { NominaDispersionService } from '../../../../../servicios/modulo_ssic_finanzas/nomina-dispersion-service';

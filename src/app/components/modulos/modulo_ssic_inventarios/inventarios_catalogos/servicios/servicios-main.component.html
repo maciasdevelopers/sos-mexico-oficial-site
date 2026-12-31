@@ -8,19 +8,23 @@
           <h4 class="col-12">SERVICIOS</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example" style="margin-bottom: 5px!important;">
-              <a class="btn btn_extend bg-indigo-600" href="javascript:void(0)" (click)="verModalEscaneoQR();">
+              <a class="btn btn_extend bg-indigo-600" href="javascript:void(0)" pTooltip="Buscar por código QR" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Buscar por código QR" (click)="verModalEscaneoQR();">
                 <i class="fa-solid fa-qrcode"></i>&nbsp;buscar por c&oacute;digo QR
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verSeccionServiciosInventarioComprasReg()">
-                <i class="fa-solid fa-plus" style="margin-left: 5px;"></i>&nbsp;Registrar servicio para compras
+              <p-divider layout="vertical" />
+              <a class="btn btn_extend bg-indigo-600" pTooltip="Registrar servicio para compras" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar servicio para compras" (click)="verSeccionServiciosInventarioComprasReg()">
+                <i class="fa-solid fa-cart-plus" style="margin-left: 5px;"></i>&nbsp;Registrar servicio para compras
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verSeccionServiciosInventarioVentasReg()">
-                <i class="fa-solid fa-plus" style="margin-left: 5px;"></i>&nbsp;Registrar servicio para ventas
+              <p-divider layout="vertical" />
+              <a class="btn btn_extend bg-indigo-600" pTooltip="Registrar servicio para ventas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar servicio para ventas" (click)="verSeccionServiciosInventarioVentasReg()">
+                <i class="fa-solid fa-tags" style="margin-left: 5px;"></i>&nbsp;Registrar servicio para ventas
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verSeccionServiciosInventarioMostradorVentasReg()">
-                <i class="fa-solid fa-plus" style="margin-left: 5px;"></i>&nbsp;Registrar servicio para ventas de mostrador
+              <p-divider layout="vertical" />
+              <a class="btn btn_extend bg-indigo-600" pTooltip="Registrar servicio para ventas de mostrador" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar servicio para ventas de mostrador" (click)="verSeccionServiciosInventarioMostradorVentasReg()">
+                <i class="fa-solid fa-store" style="margin-left: 5px;"></i>&nbsp;Registrar servicio para ventas de mostrador
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verEliminadosServicios();">
+              <p-divider layout="vertical" />
+              <a class="btn btn_extend bg-indigo-600" pTooltip="Servicios eliminados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Servicios eliminados" (click)="verEliminadosServicios();">
                 <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;Servicios eliminados
               </a>
               <p-iconfield iconPosition="left">
@@ -128,7 +132,7 @@
 </p-dialog>
 
 <p-dialog header="Servicios eliminados" class="window_qr_data" [(visible)]="viewServDeleted" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
-  <p-table #servDeletedList [value]="listaServiciosDeleted"
+  <p-table #servDeletedList [value]="listaServiciosDeleted" [scrollable]="true"
     [globalFilterFields]="['folio_sistema','servicio','catalogo_sat','token_cat_servicios']" dataKey="id"
     [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>

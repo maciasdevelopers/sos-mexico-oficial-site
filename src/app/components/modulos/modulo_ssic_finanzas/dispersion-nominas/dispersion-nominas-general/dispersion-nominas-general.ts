@@ -4,7 +4,6 @@ import { NominaDispersionService } from '../../../../../servicios/modulo_ssic_fi
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
 import Swal from 'sweetalert2';
 import { OrdenPagoService } from '../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';

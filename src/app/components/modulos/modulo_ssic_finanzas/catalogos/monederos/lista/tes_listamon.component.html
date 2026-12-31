@@ -8,41 +8,41 @@
           <h4>CATALOGO DE MONEDERO ELECTR&Oacute;NICO</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="listaMonederosElect();listarMonederosElectDelete();">
+              <a class="btn btn_extend bg-indigo-600" (click)="listaMonederosElect();listarMonederosElectDelete();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="openFormNuevoMonElectronico();">
+              <a class="btn btn_extend bg-indigo-600" (click)="openFormNuevoMonElectronico();" pTooltip="Registrar nuevo monedero electrónico" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar nuevo monedero electrónico">
                 <i class="fa-solid fa-plus"></i>&nbsp;Registrar nuevo monedero electr&oacute;nico
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="openListMonederosElectDelete();">
+              <a class="btn btn_extend bg-indigo-600" (click)="openListMonederosElectDelete();" pTooltip="Monederos electrónicos eliminados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Monederos electrónicos eliminados">
                 <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;Monederos electr&oacute;nicos eliminados
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="listMonederoElectro.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="listMonederoElectro.length == 0 ? true : null"
                 [attr.aria-disabled]="listMonederoElectro.length == 0 ? true : null"
-                (click)="listMonederoElectro.length > 0 && descarga_excel_monedero();">
+                (click)="listMonederoElectro.length > 0 && descarga_excel_monedero();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
             </div>
           </div>
-          <p-table #monElectList id="tableMonederoElectro" [value]="listMonederoElectro" [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
+          <p-table [scrollable]="true" #monElectList id="tableMonederoElectro" [value]="listMonederoElectro" [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
             dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('hoy');">
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('esta_semana');">
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('este_mes');">
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('mes_anterior');">
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                   <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                 </a>
-                <a id="menuDroElectMoned" class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                <a id="menuDroElectMoned" class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroElectMoned" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -52,10 +52,10 @@
                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verMonederosElect('otras_fechas');"/>
                   </div>
                 </div>
-                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('all_partidas');">
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                 </a>
-                <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar"><!-- (click)="descarga_excel_pagos();"-->
                   <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
                 </a>
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -238,7 +238,7 @@
         <h6 class="title">Registrados</h6>
       </div>
       <div class="col-12" style="margin-top: 5px;">
-        <p-table #dt [value]="listMediosOperacionRegistrados" dataKey="id" [paginator]="true" [rows]="10"
+        <p-table [scrollable]="true" #dt [value]="listMediosOperacionRegistrados" dataKey="id" [paginator]="true" [rows]="10"
           [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
           <ng-template #header>
             <tr>
@@ -303,7 +303,7 @@
       </div>
 
       <div class="col-12" style="margin-top: 5px;">
-        <p-table #dt [value]="listMediosOperacionNew" dataKey="id" [paginator]="true" [rows]="10"
+        <p-table [scrollable]="true" #dt [value]="listMediosOperacionNew" dataKey="id" [paginator]="true" [rows]="10"
           [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
           <ng-template #header>
             <tr>
@@ -413,7 +413,7 @@
 <p-dialog header="Informaci&oacute;n de monederos electr&oacute;nicos eliminados"
   [(visible)]="verlistaMonElectronicoDeleted" [modal]="true" [style]="{ width: '50rem' }"
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <p-table #monElectDel [value]="listMonederoElectDel"
+  <p-table [scrollable]="true" #monElectDel [value]="listMonederoElectDel"
     [globalFilterFields]="['folio_cuenta','monedero','cuenta_frontend','egresos','ingresos','v_humano','token_cuentaMon']"
     dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>

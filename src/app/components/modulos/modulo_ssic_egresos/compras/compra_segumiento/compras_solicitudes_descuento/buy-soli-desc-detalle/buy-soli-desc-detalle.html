@@ -310,7 +310,7 @@
                             </div>
                             
                             <div class="col-12">
-                              <p-table #dt [value]="conceptList.partida_relacionada">
+                              <p-table [scrollable]="true" #dt [value]="conceptList.partida_relacionada">
                                 <ng-template pTemplate="header">
                                   <tr>
                                     <th pSortableColumn="Descripcion">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
@@ -362,7 +362,7 @@
                                   @if (cfdlist === partidaVinculadaCFDIRetenciones) {
                                     <tr>
                                       <td colspan="13" style="padding: 0!important;">
-                                        <p-table [value]="cfdlist.retenciones">
+                                        <p-table [scrollable]="true" [value]="cfdlist.retenciones">
                                           <ng-template pTemplate="header">
                                             <tr>
                                               <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
@@ -398,7 +398,7 @@
                                   @if (cfdlist === partidaVinculadaCFDITraslados) {
                                     <tr>
                                       <td colspan="13" style="padding: 0!important;">
-                                        <p-table [value]="cfdlist.traslados">
+                                        <p-table [scrollable]="true" [value]="cfdlist.traslados">
                                           <ng-template pTemplate="header">
                                             <tr>
                                               <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
@@ -518,7 +518,7 @@
                   <h6 class="title">Retenciones</h6>
                   <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_retenidos_total | currency: dataCFDI_comprobante_Moneda}}</h6>
                 </div>
-                <p-table #retenLista [value]="dataCFDI_impuestos_retenidos_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+                <p-table [scrollable]="true" #retenLista [value]="dataCFDI_impuestos_retenidos_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
                   [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex">
@@ -563,7 +563,7 @@
                   <h6 class="title">Traslados</h6>
                   <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_trasladados_total | currency: dataCFDI_comprobante_Moneda}}</h6>
                 </div>
-                <p-table #trasKLista [value]="dataCFDI_impuestos_trasladados_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+                <p-table [scrollable]="true" #trasKLista [value]="dataCFDI_impuestos_trasladados_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
                   [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex">

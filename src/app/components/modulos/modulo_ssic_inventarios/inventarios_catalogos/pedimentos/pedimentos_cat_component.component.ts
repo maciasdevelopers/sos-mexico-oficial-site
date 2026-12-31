@@ -1,7 +1,6 @@
 import { NgForm,ReactiveFormsModule } from '@angular/forms';
 import { FormControl,FormGroup,Validators } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { PedimentosService } from '../../../../../servicios/modulo_ssic_egresos/pedimentos-serv.service';
 import { pedimentoAngularModelo } from '../../../../../modelos/pedimentoAngularModelo';

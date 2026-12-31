@@ -93,7 +93,7 @@
                 </tr>
                 <tr *ngIf="cancd === solicitudSeleccionadaDocs">
                   <td colspan="10">
-                    <p-table [value]="cancd.anexos">
+                    <p-table [scrollable]="true" [value]="cancd.anexos">
                       <ng-template pTemplate="header">
                         <tr>
                           <th style="text-align: right;">Nombre del Documento</th>

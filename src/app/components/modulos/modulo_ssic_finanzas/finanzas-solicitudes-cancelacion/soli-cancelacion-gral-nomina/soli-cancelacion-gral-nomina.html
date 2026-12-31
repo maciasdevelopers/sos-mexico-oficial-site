@@ -21,7 +21,7 @@
 </div>
 <p-divider />
 
-<p-table [value]="desgloseSoliCancelacionDispersionPago" dataKey="folio_pagos">
+<p-table [scrollable]="true" [value]="desgloseSoliCancelacionDispersionPago" dataKey="folio_pagos">
   <ng-template #header>
     <tr>
       <th class="ultimo"></th>
@@ -56,7 +56,7 @@
     <tr>
       <td colspan="7">
         @if (pag.mostrarTipo === 'movimientos') {
-          <p-table #opMovimientosDone [value]="pag.lista_actividad_movim" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
+          <p-table [scrollable]="true" #opMovimientosDone [value]="pag.lista_actividad_movim" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
             [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['folio_acre_mov','acre_fecha_contabilizacion','movimiento_tipo','movimiento_folio','movimiento_name','monto_aplicado']">
             <ng-template #caption>
               <div class="flex">
@@ -98,7 +98,7 @@
         }
 
         @if (pag.mostrarTipo === 'trabajadores') {
-          <p-table #opMovimientosDone [value]="pag.lista_trabajadores_dispersados" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
+          <p-table [scrollable]="true" #opMovimientosDone [value]="pag.lista_trabajadores_dispersados" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
             [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['folio_dispersion','nombre_completo','monto']">
             <ng-template #caption>
               <div class="flex">

@@ -1,5 +1,5 @@
 <div class="col-12">
-  <p-table [value]="provDetalleSaldoAFavor" [tableStyle]="{ 'min-width': '50rem' }" dataKey="id" [paginator]="true"
+  <p-table [scrollable]="true" [value]="provDetalleSaldoAFavor" [tableStyle]="{ 'min-width': '50rem' }" dataKey="id" [paginator]="true"
     [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
     <ng-template #header>
       <tr>

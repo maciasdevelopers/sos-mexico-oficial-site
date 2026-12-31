@@ -98,13 +98,13 @@
                     [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('hoy');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('hoy');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('esta_semana');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('esta_semana');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('este_mes');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('este_mes');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
                         <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('mes_anterior');">
@@ -120,7 +120,7 @@
                               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="listadoCajas('otras_fechas');" />
                           </div>
                         </div>
-                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('all_partidas');">
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listadoCajas('all_partidas');">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                         </a>
                         <p-iconfield iconPosition="left" class="ml-auto">
@@ -246,13 +246,13 @@
                     [globalFilterFields]="['token_cuenta','folio_cuenta','banco_clave','banco_nombre_comercial','cuenta_bancaria','cuenta_view','cuenta_time','egresos','ingresos','v_humano']">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('hoy');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('hoy');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('esta_semana');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('esta_semana');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('este_mes');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('este_mes');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
                         <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('mes_anterior');">
@@ -268,7 +268,7 @@
                               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verCuentasBancariaTRUE('otras_fechas');"/>
                           </div>
                         </div>
-                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('all_partidas');">
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verCuentasBancariaTRUE('all_partidas');">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                         </a>
                         <p-iconfield iconPosition="left" class="ml-auto">
@@ -402,13 +402,13 @@
                     dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('hoy');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('hoy');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('esta_semana');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('esta_semana');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('este_mes');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('este_mes');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
                         <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('mes_anterior');">
@@ -424,7 +424,7 @@
                               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verMonederosElect('otras_fechas');"/>
                           </div>
                         </div>
-                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('all_partidas');">
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verMonederosElect('all_partidas');">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                         </a>
                         <p-iconfield iconPosition="left" class="ml-auto">
@@ -543,13 +543,13 @@
                     [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('hoy');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('hoy');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('esta_semana');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('esta_semana');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                         </a>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('este_mes');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('este_mes');">
                           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                         </a>
                         <a class="btn btn_extend" [ngClass]="indicadorDevices == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('mes_anterior');">
@@ -565,7 +565,7 @@
                               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verDispositivosTRUE('otras_fechas');"/>
                           </div>
                         </div>
-                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('all_partidas');">
+                        <a class="btn btn_extend" [ngClass]="indicadorDevices == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verDispositivosTRUE('all_partidas');">
                           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                         </a>
                         <p-iconfield iconPosition="left" class="ml-auto">

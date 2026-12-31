@@ -8,43 +8,43 @@
           <h4 class="col-12">CAT&Aacute;LOGO DE ACTIVOS DIFERIDOS</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="listar_activos_intang_true();listar_activos_intang_deleted();">
+              <a class="btn btn_extend bg-indigo-600" (click)="listar_activos_intang_true();listar_activos_intang_deleted();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verRegistroFamiliaActivos();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verRegistroFamiliaActivos();" pTooltip="Registrar familia de activos" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar familia de activos">
                 <i class="fa-solid fa-plus"></i>&nbsp;Registrar familia de activos
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="verDeletedFamActFijos();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verDeletedFamActFijos();" pTooltip="Familia de activos eliminadas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Familia de activos eliminadas">
                 <i class="fa-solid fa-trash"></i>&nbsp;Familia de activos eliminadas
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="listActivosTrue.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="listActivosTrue.length == 0 ? true : null"
                 [attr.aria-disabled]="listActivosTrue.length == 0 ? true : null"
-                (click)="listActivosTrue.length > 0 && descarga_excel_activos_diferidos();">
+                (click)="listActivosTrue.length > 0 && descarga_excel_activos_diferidos();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
             </div>
           </div>
           
-          <p-table #intanListTrue [value]="listActivosTrue"
+          <p-table [scrollable]="true" #intanListTrue [value]="listActivosTrue"
             [globalFilterFields]="['token_act_intang','folio_activo','categoria','tipo_amortizacion_desc','amort_contable','amort_fiscal','periodo_deprec']"
             showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('hoy');">
+                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_intang_true('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('esta_semana');">
+                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_intang_true('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('este_mes');">
+                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_intang_true('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                   <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                 </a>
-                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('mes_anterior');">
+                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="ver_activos_intang_true('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                   <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                 </a>
-                <a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                <a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -55,7 +55,7 @@
                       (onSelect)="ver_activos_intang_true('otras_fechas');" />
                   </div>
                 </div>
-                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('all_partidas');">
+                <a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_activos_intang_true('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                 </a>
                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -323,7 +323,7 @@
 
 <p-dialog header="Familia de activos eliminados" [(visible)]="modal_activo_familia_deleted" [modal]="true"
   [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <p-table #fijListDel [value]="listDeletedActivos" datakey="id" [paginator]="true" [rows]="10"
+  <p-table [scrollable]="true" #fijListDel [value]="listDeletedActivos" datakey="id" [paginator]="true" [rows]="10"
     [rowsPerPageOptions]="[10,20,30,50,100]"
     [globalFilterFields]="['token_act_intang','folio_activo','categoria','tipo_depreciacion_desc','deprec_contable','deprec_fiscal','periodo_deprec','fecha_delete']">
     <ng-template #caption>

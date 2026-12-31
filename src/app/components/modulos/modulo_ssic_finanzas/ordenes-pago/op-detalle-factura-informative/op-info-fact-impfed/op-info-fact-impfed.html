@@ -50,7 +50,7 @@
       <div class="col-12 field_header">
         <h6 class="title">Impuestos que declara:</h6>
       </div>
-      <p-table #decDesReg [value]="modelDeclaraciones.declaraciones_lista_registrada" showGridlines [resizableColumns]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 20, 30, 50, 100]" 
+      <p-table [scrollable]="true" #decDesReg [value]="modelDeclaraciones.declaraciones_lista_registrada" showGridlines [resizableColumns]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 20, 30, 50, 100]" 
         [paginator]="true" [globalFilterFields]="['concepto_pago_name','a_cargo_format','actualizaciones_format','recargos_format','otros_cargos_format','otros_abonos_format','cantidad_a_pagar_format',]">
         <ng-template #caption>
           <div class="flex" style="display: flex !important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row !important;align-content: center;" ngbDropdown>
@@ -119,7 +119,7 @@
       <div class="col-12 field_header">
         <h6 class="title">Anexos:</h6>
       </div>
-      <p-table #decDesReg [value]="modelDeclaraciones.anexos_registrados" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+      <p-table [scrollable]="true" #decDesReg [value]="modelDeclaraciones.anexos_registrados" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
         [rowsPerPageOptions]="[10, 20, 30, 50, 100]" [globalFilterFields]="['name_documento']">
         <ng-template #caption>
           <div class="flex" style="display: flex !important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row !important;align-content: center;" ngbDropdown>

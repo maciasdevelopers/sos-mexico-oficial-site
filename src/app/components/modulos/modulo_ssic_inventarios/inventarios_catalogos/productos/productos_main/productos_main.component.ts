@@ -1,5 +1,4 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, HostListener, signal, ComponentFactoryResolver, ChangeDetectorRef, OnDestroy, NgZone} from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ProductosService } from '../../../../../../servicios/modulo_ssic_inventarios/productos.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';

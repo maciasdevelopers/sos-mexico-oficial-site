@@ -1,6 +1,5 @@
 import { NgForm,ReactiveFormsModule } from '@angular/forms';
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 
 @Component({
   selector: 'app-departamentos',

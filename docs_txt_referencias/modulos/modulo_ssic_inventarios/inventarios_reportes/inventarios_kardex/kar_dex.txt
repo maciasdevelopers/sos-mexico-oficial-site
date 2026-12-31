@@ -269,13 +269,13 @@ export class InventKardexComponent implements OnInit {
 									showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
 									<ng-template #caption>
 										<div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-											<a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosTrue('este_mes');">
+											<a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listActFijosTrue('este_mes');">
 												<i class="fa-solid fa-calendar"></i>&nbsp;Este mes
 											</a>
-											<a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosTrue('mes_anterior');">
+											<a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="listActFijosTrue('mes_anterior');">
 												<i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
 											</a>
-											<a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+											<a id="menuDropActRangos" class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle>
 												<i class="fa-solid fa-list-ul" ></i>&nbsp;otras fechas
 											</a>
 											<div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -284,7 +284,7 @@ export class InventKardexComponent implements OnInit {
 													<p-datepicker id="act_otras_fechas" name="act_otras_fechas" [(ngModel)]="rangoPeriodoActivos" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="listActFijosTrue('otras_fechas');"/>
 												</div>
 											</div>
-											<a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosTrue('all_partidas');">
+											<a class="btn btn_extend" [ngClass]="indicadorActivosGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listActFijosTrue('all_partidas');">
 												<i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
 											</a>
 											<p-iconfield iconPosition="left" class="ml-auto">

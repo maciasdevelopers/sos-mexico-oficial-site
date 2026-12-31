@@ -24,7 +24,7 @@
               <li *ngFor="let requisito of configuracionSat.missing_configuration">{{ requisito }}</li>
             </ul>
             <p *ngIf="errorFacturasSat" class="alert alert-danger" role="alert">{{ errorFacturasSat }}</p>
-            <table class="responsive-table centered">
+            <div class="table-responsive"><table class="responsive-table centered">
               <thead>
                 <tr>
                   <th>Folio</th>
@@ -54,14 +54,14 @@
                   <td colspan="7">No hay facturas timbradas registradas.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </section>
 
           <hr class="col-12">
           <h4>SOLICITUDES DE CFDI</h4>
           <p *ngIf="errorSolicitudes" class="alert alert-danger" role="alert">{{ errorSolicitudes }}</p>
 
-          <table class="responsive-table centered">
+          <div class="table-responsive"><table class="responsive-table centered">
             <thead>
               <tr>
                 <th>folio</th>
@@ -85,7 +85,7 @@
             <tbody *ngIf="listSoliFact.length == 0">
               <tr><td colspan="5">{{'no_rows' | translate}}</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </main>

@@ -9,18 +9,18 @@
 
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="verWindowRegsitroAcreedor();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verWindowRegsitroAcreedor();" [pTooltip]="'acree_reg' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'acree_reg' | translate">
                 <i class="fa-solid fa-plus"></i>&nbsp;{{'acree_reg' | translate}}</a>
-              <a class="btn btn_extend bg-indigo-600" (click)="lista_acreedores();lista_acreedores_mx();lista_acreedores_ext();">
+              <a class="btn btn_extend bg-indigo-600" (click)="lista_acreedores();lista_acreedores_mx();lista_acreedores_ext();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
-              <a class="btn btn_extend bg-indigo-600" (click)="ver_acredores_eliminados();">
+              <a class="btn btn_extend bg-indigo-600" (click)="ver_acredores_eliminados();" pTooltip="acreedores eliminados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="acreedores eliminados">
                 <i class="fa-solid fa-trash"></i>&nbsp;acreedores eliminados
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="list_acreedores_general.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="list_acreedores_general.length == 0 ? true : null"
                 [attr.aria-disabled]="list_acreedores_general.length == 0 ? true : null"
-                (click)="list_acreedores_general.length > 0 && descarga_excel_acreedores();">
+                (click)="list_acreedores_general.length > 0 && descarga_excel_acreedores();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
             </div>
@@ -34,24 +34,24 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #acrGralList id="listAcrGral" [value]="list_acreedores_general"
+                <p-table [scrollable]="true" #acrGralList id="listAcrGral" [value]="list_acreedores_general"
                   [globalFilterFields]="search_acree_filtro" [paginator]="true" [rows]="10"
                   [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="catalogo_acreedores('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="catalogo_acreedores('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="catalogo_acreedores('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorAcree == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorAcree == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropacreGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -61,10 +61,10 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="catalogo_acreedores('otras_fechas');"/>
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="catalogo_acreedores('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                       </a>
-                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar"><!-- (click)="descarga_excel_pagos();"-->
                         <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -132,24 +132,24 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="1">
-                <p-table #acrMxList [value]="list_acreedores_mx" [globalFilterFields]="search_acree_filtro"
+                <p-table [scrollable]="true" #acrMxList [value]="list_acreedores_mx" [globalFilterFields]="search_acree_filtro"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_acreedores_mx('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_acreedores_mx('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_acreedores_mx('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropAcreeMX" class="btn btn_extend" [ngClass]="indicadorMXAcree == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropAcreeMX" class="btn btn_extend" [ngClass]="indicadorMXAcree == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropAcreeMX" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -159,10 +159,10 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_acreedores_mx('otras_fechas')" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_acreedores_mx('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                       </a>
-                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_lgeneral();"-->
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar"><!-- (click)="descarga_excel_lgeneral();"-->
                         <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -226,24 +226,24 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="2">
-                <p-table #acrExtList [value]="list_acreedores_ext" [globalFilterFields]="search_acree_filtro"
+                <p-table [scrollable]="true" #acrExtList [value]="list_acreedores_ext" [globalFilterFields]="search_acree_filtro"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_acreedores_ext('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_acreedores_ext('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_acreedores_ext('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropExtAcree" class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropExtAcree" class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropExtAcree" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -253,10 +253,10 @@
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_acreedores_ext('otras_fechas')" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_acreedores_ext('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                       </a>
-                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_lgeneral();"-->
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar"><!-- (click)="descarga_excel_lgeneral();"-->
                         <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -473,7 +473,7 @@
           <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
         </div>
         <div id="decideinfoDetWorker" class="col-12" [ngClass]="acreeModelo.trabajador_vinculado != '' ? '' : 'noneView'" style="padding: 0;">
-          <p-table #acrRelTrab [value]="listaRelationsTrab" [paginator]="true" [rows]="10"
+          <p-table [scrollable]="true" #acrRelTrab [value]="listaRelationsTrab" [paginator]="true" [rows]="10"
             [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
             [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
             <ng-template #caption>
@@ -533,7 +533,7 @@
           <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
         </div>
         <div id="decideinfoDetProv" class="col-12" [ngClass]="acreeModelo.proveedor_vinculado != '' ? '' : 'noneView'" style="padding: 0;">
-          <p-table #acrRelProv [value]="listaRelationsProv" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+          <p-table [scrollable]="true" #acrRelProv [value]="listaRelationsProv" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
             [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
             <ng-template #caption>
               <div class="flex">
@@ -592,7 +592,7 @@
           <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
         </div>
         <div id="decideinfoDetDeu" class="col-12" [ngClass]="acreeModelo.deudor_vinculado != '' ? '' : 'noneView'" style="padding: 0;">
-          <p-table #acrRelDeudor [value]="listaRelationsDeu" [paginator]="true" [rows]="10"
+          <p-table [scrollable]="true" #acrRelDeudor [value]="listaRelationsDeu" [paginator]="true" [rows]="10"
             [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
             [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
             <ng-template #caption>
@@ -664,7 +664,7 @@
 </p-dialog>
 
 <p-dialog header="Acreedores eliminados" [(visible)]="acreedores_deleted_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <p-table #acrDeletedList [value]="arrayCatacreeDeleted" [globalFilterFields]="search_acree_filtro"
+  <p-table [scrollable]="true" #acrDeletedList [value]="arrayCatacreeDeleted" [globalFilterFields]="search_acree_filtro"
     [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
     [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>

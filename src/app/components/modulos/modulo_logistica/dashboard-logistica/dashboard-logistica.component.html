@@ -477,7 +477,7 @@
                     </div>
         
                     <div id="viewEstadoOrden{{i}}" class="col-12 noneView">
-                      <table>
+                      <div class="table-responsive"><table>
                         <thead>
                           <tr>
                             <th class="ultimo">#</th>
@@ -495,7 +495,7 @@
                         <tbody *ngIf="ord_lt.estado_orden.length == 0">
                           <tr><td colspan="3">{{'no_rows' | translate}}</td></tr>
                         </tbody>
-                      </table>
+                      </table></div>
                     </div>
                   </div>
                 </p-accordion-content>
@@ -639,7 +639,7 @@
                       </div>
                     </div>
                     <div id="viewEstadoOrden{{i}}" class="col-12 noneView">
-                      <table>
+                      <div class="table-responsive"><table>
                         <thead>
                           <tr>
                             <th class="ultimo">#</th>
@@ -657,7 +657,7 @@
                         <tbody *ngIf="ord_lt.estado_orden.length == 0">
                           <tr><td colspan="3">{{'no_rows' | translate}}</td></tr>
                         </tbody>
-                      </table>
+                      </table></div>
                     </div>
                   </div>
                 </p-accordion-content>

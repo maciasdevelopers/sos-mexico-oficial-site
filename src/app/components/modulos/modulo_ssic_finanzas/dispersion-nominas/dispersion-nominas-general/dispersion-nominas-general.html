@@ -1,24 +1,24 @@
-<p-table #odgen id="tabla_ord_disper_gral" [value]="ordenes_disper_general" [globalFilterFields]="searchPagoGeneral"
+<p-table [scrollable]="true" #odgen id="tabla_ord_disper_gral" [value]="ordenes_disper_general" [globalFilterFields]="searchPagoGeneral"
   showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
   [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ord_gral_dispersion('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
       <a class="btn btn_extend"
-        [ngClass]="indicadorDisperNomOrdGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('esta_semana');">
+        [ngClass]="indicadorDisperNomOrdGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ord_gral_dispersion('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('este_mes');">
+      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ord_gral_dispersion('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
       <a class="btn btn_extend"
-        [ngClass]="indicadorDisperNomOrdGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('mes_anterior');">
+        [ngClass]="indicadorDisperNomOrdGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
       <a id="menuDropDispNominaGral" class="btn btn_extend"
-        [ngClass]="indicadorDisperNomOrdGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+        [ngClass]="indicadorDisperNomOrdGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDispNominaGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -27,15 +27,15 @@
           <p-datepicker id="disper_otras_fechas" name="disper_otras_fechas" [(ngModel)]="rangoPeriodoNomGralOrd" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_ord_gral_dispersion('otras_fechas');" />
         </div>
       </div>
-      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('all_partidas');">
+      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ord_gral_dispersion('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       @if (ordenes_disper_general.length > 0) {
-        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_dispersion_general();">
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_dispersion_general();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
           <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       } @else {
-        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
           <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       }
@@ -148,7 +148,7 @@
             </a>
 
             <p-dialog header="PAGOS REALIZADOS" [(visible)]="disp_ord_item.orden_pagos_realizados_view_list" [style]="{ width: '95%' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-              <p-table #lpagos_realizados id="pagos_done_lista_general" [value]="disp_ord_item.lista_pagos_realizados" [globalFilterFields]="search_pagos_done" showGridlines [resizableColumns]="true" [paginator]="true"
+              <p-table [scrollable]="true" #lpagos_realizados id="pagos_done_lista_general" [value]="disp_ord_item.lista_pagos_realizados" [globalFilterFields]="search_pagos_done" showGridlines [resizableColumns]="true" [paginator]="true"
                 [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                 <ng-template #caption>
                   <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>

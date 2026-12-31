@@ -1,7 +1,6 @@
 import { FormBuilder, NgForm, ReactiveFormsModule } from '@angular/forms';
 import { FormGroup, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
-import { Usuarios } from '../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../servicios/shared/forms/validator-serv.service';
 import { PaisService } from '../../../../servicios/shared/catalogos/pais.service';
 import { DireccionesService } from '../../../../servicios/shared/catalogos/direcciones.service';

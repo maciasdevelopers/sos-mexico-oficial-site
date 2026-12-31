@@ -1,5 +1,4 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, HostListener, AfterViewInit, ViewEncapsulation, Input } from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
 import { ActivatedRoute } from '@angular/router';
 import { SsicComisionesService } from '../../../../../../servicios/modulo_ssic_compras_reembolsos/ssic-comisiones.service';

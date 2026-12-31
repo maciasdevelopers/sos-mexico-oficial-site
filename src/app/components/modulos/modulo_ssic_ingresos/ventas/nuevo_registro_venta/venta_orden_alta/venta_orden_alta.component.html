@@ -1,8 +1,8 @@
 <!-- Botones de acción -->
 <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-  <button class="btn btn_extend bg-indigo-600" pButton pRipple type="button" icon="pi pi-refresh" (click)="lista_clientes()">Actualizar</button>
-  <button class="btn btn_extend bg-indigo-600" pButton pRipple type="button" icon="pi pi-users" (click)="btnVentaPubGeneral()">P&uacute;blico General</button>
-  <button class="btn btn_extend bg-indigo-600" pButton pRipple type="button" icon="pi pi-address-book" (click)="mostrarModalClientes()">Clientes Registrados</button>
+  <button class="btn btn_extend bg-indigo-600" pButton pRipple type="button" icon="pi pi-refresh" (click)="lista_clientes()" pTooltip="Actualizar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Actualizar">Actualizar</button>
+  <button class="btn btn_extend bg-indigo-600" pButton pRipple type="button" icon="pi pi-users" (click)="btnVentaPubGeneral()" pTooltip="Público General" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Público General">P&uacute;blico General</button>
+  <button class="btn btn_extend bg-indigo-600" pButton pRipple type="button" icon="pi pi-address-book" (click)="mostrarModalClientes()" pTooltip="Clientes Registrados" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Clientes Registrados">Clientes Registrados</button>
 </div>
 
 <!-- Buscador -->
@@ -16,7 +16,7 @@
 </div>-->
 
 <div class="col-12">
-  <p-table [value]="clientListaPag" [paginator]="true" [rows]="clientRows" [totalRecords]="clientTotalRecords" [rowsPerPageOptions]="[10,20,30,50,100]" styleClass="p-datatable-sm"
+  <p-table [scrollable]="true" [value]="clientListaPag" [paginator]="true" [rows]="clientRows" [totalRecords]="clientTotalRecords" [rowsPerPageOptions]="[10,20,30,50,100]" styleClass="p-datatable-sm"
     (onPageChange)="clientPaginador($event)" [showCurrentPageReport]="true" currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros">
     <ng-template pTemplate="header">
       <tr>
@@ -60,7 +60,7 @@
 
 <!-- Modal de Lista de Clientes -->
 <p-dialog header="Lista de Clientes" [(visible)]="modalClientesVisible" [modal]="true" [style]="{width: '75vw', height: '70vh'}" [maximizable]="true">
-  <p-table [value]="arrayvClientes" [paginator]="true" [rows]="10" [globalFilterFields]="['cancel_soli_cancel_realizada','cancel_soli_cancel_realizada','cancel_soli_folio']" [showCurrentPageReport]="true" styleClass="p-datatable-sm">
+  <p-table [scrollable]="true" [value]="arrayvClientes" [paginator]="true" [rows]="10" [globalFilterFields]="['cancel_soli_cancel_realizada','cancel_soli_cancel_realizada','cancel_soli_folio']" [showCurrentPageReport]="true" styleClass="p-datatable-sm">
     <ng-template pTemplate="header">
       <tr>
         <th>Folio</th>
@@ -189,7 +189,7 @@
         </div>
 
         <!-- Tabla de Productos -->
-        <p-table [value]="arrayListaPVentas" [paginator]="true" [rows]="10" [globalFilterFields]="['cancel_soli_cancel_realizada','cancel_soli_cancel_realizada','cancel_soli_folio']" [showCurrentPageReport]="true">
+        <p-table [scrollable]="true" [value]="arrayListaPVentas" [paginator]="true" [rows]="10" [globalFilterFields]="['cancel_soli_cancel_realizada','cancel_soli_cancel_realizada','cancel_soli_folio']" [showCurrentPageReport]="true">
           <ng-template pTemplate="header">
             <tr>
               <th></th>
@@ -511,7 +511,7 @@
       <div class="card-body">
         <div class="row mb-3">
           <div class="col-12">
-            <p-table [value]="datosCaja" [paginator]="true" [rows]="5" 
+            <p-table [scrollable]="true" [value]="datosCaja" [paginator]="true" [rows]="5" 
                      styleClass="p-datatable-sm">
               <ng-template pTemplate="header">
                 <tr>
@@ -569,7 +569,7 @@
   <!-- Series -->
   <div class="mb-3" *ngIf="productoSeleccionado?.arraySerieLoteImport?.serie?.length > 0">
     <h6>SERIES</h6>
-    <p-table [value]="productoSeleccionado.arraySerieLoteImport.serie" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+    <p-table [scrollable]="true" [value]="productoSeleccionado.arraySerieLoteImport.serie" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
         <tr>
           <th>Serie</th>
@@ -595,7 +595,7 @@
   <!-- Lotes -->
   <div class="mb-3" *ngIf="productoSeleccionado?.arraySerieLoteImport?.lote?.length > 0">
     <h6>LOTES</h6>
-    <p-table [value]="productoSeleccionado.arraySerieLoteImport.lote" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+    <p-table [scrollable]="true" [value]="productoSeleccionado.arraySerieLoteImport.lote" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
         <tr>
           <th>Lote</th>
@@ -621,7 +621,7 @@
   <!-- Pedimentos Aduanales -->
   <div class="mb-3" *ngIf="productoSeleccionado?.arraySerieLoteImport?.pedimento?.length > 0">
     <h6>PEDIMENTOS ADUANALES</h6>
-    <p-table [value]="productoSeleccionado.arraySerieLoteImport.pedimento" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+    <p-table [scrollable]="true" [value]="productoSeleccionado.arraySerieLoteImport.pedimento" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
         <tr>
           <th>Número de Pedimento</th>
@@ -660,7 +660,7 @@
     </div>
   </div>
 
-  <p-table [value]="descuentoSeleccionado?.arrayDescuentos" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+  <p-table [scrollable]="true" [value]="descuentoSeleccionado?.arrayDescuentos" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
     <ng-template pTemplate="header">
       <tr>
         <th>Folio</th>
@@ -708,7 +708,7 @@
     </div>
   </div>
 
-  <p-table [value]="promocionSeleccionada?.arrayPromociones" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+  <p-table [scrollable]="true" [value]="promocionSeleccionada?.arrayPromociones" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
     <ng-template pTemplate="header">
       <tr>
         <th>Folio</th>

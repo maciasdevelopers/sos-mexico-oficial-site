@@ -1,21 +1,21 @@
-<p-table #serviciosBuyList [value]="listaServiciosComprasTrue" dataKey="id" [paginator]="true" [rows]="10"
+<p-table #serviciosBuyList [value]="listaServiciosComprasTrue" dataKey="id" [scrollable]="true" [paginator]="true" [rows]="10"
   [rowsPerPageOptions]="[10,20,30,50,100]"
   [globalFilterFields]="['token_cat_servicios','folio_sistema','servicio','catalogo_sat','utilizado']">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosComprasList('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verServiciosComprasList('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosComprasList('esta_semana');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verServiciosComprasList('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosComprasList('este_mes');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verServiciosComprasList('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
         <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosComprasList('mes_anterior');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="verServiciosComprasList('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
-      <a id="menuDropRangosServGral" class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+      <a id="menuDropRangosServGral" class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropRangosServGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -26,11 +26,11 @@
             (onSelect)="verServiciosComprasList('otras_fechas');" />
         </div>
       </div>
-      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verServiciosComprasList('all_partidas');">
+      <a class="btn btn_extend" [ngClass]="indicadorServiciosCompras == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="verServiciosComprasList('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       
-      <!--<a class="btn btn_extend bg-green-600 descarga_lista_excel" (click)="descarga_excel_servicios();">
+      <!--<a class="btn btn_extend bg-green-600 descarga_lista_excel" (click)="descarga_excel_servicios();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
         <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
       </a>-->
       
@@ -38,7 +38,7 @@
         [ngClass]="listaServiciosComprasTrue.length == 0 ? 'disabled' : ''"
         [attr.disabled]="listaServiciosComprasTrue.length == 0 ? true : null"
         [attr.aria-disabled]="listaServiciosComprasTrue.length == 0 ? true : null"
-        (click)="listaServiciosComprasTrue.length > 0 && descarga_excel_servs_compras();">
+        (click)="listaServiciosComprasTrue.length > 0 && descarga_excel_servs_compras();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
         <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
       </a>
       

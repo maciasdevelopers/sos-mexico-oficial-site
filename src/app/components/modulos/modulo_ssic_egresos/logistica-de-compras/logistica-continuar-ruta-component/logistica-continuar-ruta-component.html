@@ -217,7 +217,7 @@
       <p-divider/>
       <h4 class="titulador_paquete m-0 text-base font-semibold">articulos</h4>
 
-      <p-table #gralBuyList [value]="punto.articulos" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+      <p-table [scrollable]="true" #gralBuyList [value]="punto.articulos" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
         [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #caption>
           <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -327,7 +327,7 @@
               </a>
 
               <p-drawer [(visible)]="cBuy.ver_paquetes_unidad" header="Paquete" styleClass="w-full! md:w-80!">
-                <p-table #gralBuyList [value]="cBuy.paquetes_por_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
+                <p-table [scrollable]="true" #gralBuyList [value]="cBuy.paquetes_por_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -457,7 +457,7 @@
             <!-- Tabla de artículos contenidos dentro de ESTE paquete -->
             <div class="col-12 mt-2">
               <span class="text-xs font-bold text-secondary">Contenido del Bulto</span>
-              <p-table [value]="transito_puntos_productos" styleClass="p-datatable-sm p-datatable-gridlines">
+              <p-table [scrollable]="true" [value]="transito_puntos_productos" styleClass="p-datatable-sm p-datatable-gridlines">
                 <ng-template #header>
                   <tr>
                     <th>ARTICLE</th>
@@ -1789,7 +1789,7 @@
                   </span><!-- y Paquetes Físicos-->
                 </p-divider>
                 <div class="col-12">
-                  <p-table #gralBuyList [value]="transporte.articulos_por_unidad" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+                  <p-table [scrollable]="true" #gralBuyList [value]="transporte.articulos_por_unidad" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
                     [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>

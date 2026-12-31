@@ -12,7 +12,7 @@
 					<div class="col-12 col-sm-9 col-md-3 col-lg-20col-xl-2 col-xxl-20"></div>
 				</div>
 				<div class="col-12" *ngIf="bool_list_prov == true">
-					<table id="cont_table_politics_prov" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
+					<div class="table-responsive"><table id="cont_table_politics_prov" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
 						<thead>
 							<tr>
 								<th>folio</th>
@@ -27,7 +27,7 @@
 							<td><a class="btn waves-effect waves-light blue darken-1"><i class="fa-solid fa-file"></i></a></td>
 							</tr>
 						</tbody>
-					</table>					
+					</table></div>					
 				</div>
 			</div>
 		</div>
@@ -51,7 +51,7 @@
 						</a>
 					</ng-template>
 				</ngx-file-drop>
-				<table class="white centered" style="margin-top: 5px!important; width: 100% !important;">
+				<div class="table-responsive"><table class="white centered" style="margin-top: 5px!important; width: 100% !important;">
 					<thead>
 						<tr>
 							<th>{{'file' | translate}}</th>
@@ -72,7 +72,7 @@
 					<tbody *ngIf="new_politica_prov_files.length == 0">
 						<tr><td colspan="2">{{'no_rows' | translate}}</td></tr>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 
 			<div class="col-12">

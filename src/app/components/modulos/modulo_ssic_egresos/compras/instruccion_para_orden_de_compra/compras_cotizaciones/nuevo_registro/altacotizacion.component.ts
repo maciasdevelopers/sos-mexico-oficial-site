@@ -1,5 +1,4 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, Input } from '@angular/core';
-import { Usuarios } from '../../../../../../../modelos/Usuarios';
 import { RequisicionesService } from '../../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
 import { SentinelArkManager } from '../../../../../../../servicios/shared/security/sentinel-ark-manager';
 import { UniMedServService } from '../../../../../../../servicios/shared/catalogos/uni-med-serv.service';

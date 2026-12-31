@@ -54,7 +54,7 @@
   </div>
 
   <div class="col-12">
-    <p-table [value]="nomina_arreglo_vacio" dataKey="id" [paginator]="true" [rows]="10"
+    <p-table [scrollable]="true" [value]="nomina_arreglo_vacio" dataKey="id" [paginator]="true" [rows]="10"
       [rowsPerPageOptions]="[10,20,30,50,100]"
       [globalFilterFields]="['token_establecimiento','estab_folio','estab_alias','estab_tipo','estab_desc','estab_encargado','aplica_ingresos','aplica_egresos','aplica_interno','aplica_almacen']">
       <ng-template #header>
@@ -233,7 +233,7 @@
     </p-table>
   </div>
   <div class="col-12">
-    <p-table #listNewReporteTrabs [value]="lista_nomina_reportada" dataKey="nomina_clave" [paginator]="true" [rows]="10"
+    <p-table [scrollable]="true" #listNewReporteTrabs [value]="lista_nomina_reportada" dataKey="nomina_clave" [paginator]="true" [rows]="10"
       [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="nomina_busqueda_filtro">
       <ng-template #caption>
         <div class="flex"
@@ -529,13 +529,13 @@
         [ngClass]="!validaRegistroNominaReport || existeBorrador ? 'disabled' : ''"
         [attr.disabled]="!validaRegistroNominaReport || existeBorrador ? true : null"
         [attr.aria-disabled]="!validaRegistroNominaReport || existeBorrador ? true : null"
-        (click)="(validaRegistroNominaReport && !existeBorrador) && guardarBorrador();">
+        (click)="(validaRegistroNominaReport && !existeBorrador) && guardarBorrador();" [pTooltip]="'sav_borrad' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'sav_borrad' | translate">
         <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_borrad' | translate}}
       </a>
       <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroNominaReport ? 'disabled' : ''"
         [attr.disabled]="!validaRegistroNominaReport ? true : null"
         [attr.aria-disabled]="!validaRegistroNominaReport ? true : null"
-        (click)="validaRegistroNominaReport && registraNominaReporte();">
+        (click)="validaRegistroNominaReport && registraNominaReporte();" [pTooltip]="'sav_cam' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'sav_cam' | translate">
         <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam' | translate}}
       </a>
     </div>

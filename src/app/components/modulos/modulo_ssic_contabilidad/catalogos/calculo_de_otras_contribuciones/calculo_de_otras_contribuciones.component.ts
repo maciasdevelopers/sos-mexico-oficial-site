@@ -1,7 +1,6 @@
 //import { Component, OnInit } from '@angular/core';
 import { Component,OnInit, Input, ElementRef, Renderer2, ViewChild } from '@angular/core';
 import { InterfServicios } from '../../../../../interfaces/intef-servicios';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 
 @Component({
   selector: 'contabilidad_calculo_de_otras_contribuciones',

@@ -7,23 +7,23 @@
   </p-tablist>
   <p-tabpanels>
     <p-tabpanel value="0">
-      <p-table #priceListGralTable [value]="lista_precios_general" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+      <p-table [scrollable]="true" #priceListGralTable [value]="lista_precios_general" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
         [globalFilterFields]="['concepto','lp_moneda_homologada','lp_precio_base_format','lp_pub_gen_precio_format','lp_medio_mayoreo_precio_format','lp_mayoreo_distribuidor_precio_format','lp_esp_corpo_precio_format','lp_promo_liquida_precio_format']">
         <ng-template #caption>
           <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-            <!--<a class="btn btn_extend" [ngClass]="indicadorProductosList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('hoy');">
+            <!--<a class="btn btn_extend" [ngClass]="indicadorProductosList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listProductosGeneral('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
               <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
             </a>
-            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('esta_semana');">
+            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listProductosGeneral('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
               <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
             </a>
-            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('este_mes');">
+            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listProductosGeneral('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
               <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
             </a>
-            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('mes_anterior');">
+            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" (click)="listProductosGeneral('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
               <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
             </a>
-            <a id="menuDropProdRangos" class="btn btn_extend" [ngClass]="indicadorProductosList == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+            <a id="menuDropProdRangos" class="btn btn_extend" [ngClass]="indicadorProductosList == 'otras_fechas' ? ' bg-indigo-600' : 'bg-blue-600'" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
               <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
             </a>
             <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProdRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -35,14 +35,14 @@
                   (onSelect)="listProductosGeneral('otras_fechas');" />
               </div>
             </div>
-            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosGeneral('all_partidas');">
+            <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="listProductosGeneral('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
               <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
             </a>
             <a class="btn btn_extend bg-green-600 descarga_lista_excel"
               [ngClass]="listaProductosTRUE.length == 0 ? 'disabled' : ''"
               [attr.disabled]="listaProductosTRUE.length == 0 ? true : null"
               [attr.aria-disabled]="listaProductosTRUE.length == 0 ? true : null"
-              (click)="listaProductosTRUE.length > 0 && descarga_excel_lgeneral();">
+              (click)="listaProductosTRUE.length > 0 && descarga_excel_lgeneral();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
               <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
             </a>-->
             <p-iconfield iconPosition="left" class="ml-auto">
@@ -236,7 +236,7 @@
       </p-table>
     </p-tabpanel>
     <p-tabpanel value="1">
-      <p-table #priceListMercTable [value]="lista_precios_mercancias" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+      <p-table [scrollable]="true" #priceListMercTable [value]="lista_precios_mercancias" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
         [globalFilterFields]="['concepto','lp_moneda_homologada','lp_precio_base_format','lp_pub_gen_precio_format','lp_medio_mayoreo_precio_format','lp_mayoreo_distribuidor_precio_format','lp_esp_corpo_precio_format','lp_promo_liquida_precio_format']">
         <ng-template #caption>
           <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -431,7 +431,7 @@
       </p-table>
     </p-tabpanel>
     <p-tabpanel value="2">
-      <p-table #priceListServTable [value]="lista_precios_servicios" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+      <p-table [scrollable]="true" #priceListServTable [value]="lista_precios_servicios" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
         [globalFilterFields]="['concepto','lp_moneda_homologada','lp_precio_base_format','lp_pub_gen_precio_format','lp_medio_mayoreo_precio_format','lp_mayoreo_distribuidor_precio_format','lp_esp_corpo_precio_format','lp_promo_liquida_precio_format']">
         <ng-template #caption>
           <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -771,7 +771,7 @@
             </div>
           </p-tabpanel>
           <p-tabpanel value="1">
-            <p-table [value]="esquemasImpuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <p-table [scrollable]="true" [value]="esquemasImpuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
               <ng-template #header>
                 <tr>
                   <th class="ultimo"></th>
@@ -844,7 +844,7 @@
       <h6 class="content">{{detEsq.esquema_concepto}}</h6>
     </div>
 
-    <p-table #detEsqImp [value]="detEsq.impuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+    <p-table [scrollable]="true" #detEsqImp [value]="detEsq.impuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
       [globalFilterFields]="['vinculado','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
       <ng-template #caption>
         <div class="flex">

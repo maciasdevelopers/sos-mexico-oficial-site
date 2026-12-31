@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 import { HttpClientModule, HttpClient, HTTP_INTERCEPTORS, provideHttpClient } from '@angular/common/http';
@@ -38,6 +39,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AltaVentasMostradorComponent,
   ],
   imports: [
+    TooltipModule,
     CommonModule,
     routing,
     HttpClientModule,

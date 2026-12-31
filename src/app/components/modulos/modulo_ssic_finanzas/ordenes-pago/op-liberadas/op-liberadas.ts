@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/shared/security/sentinel-ark-manager';
 import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { NgForm } from '@angular/forms';
 

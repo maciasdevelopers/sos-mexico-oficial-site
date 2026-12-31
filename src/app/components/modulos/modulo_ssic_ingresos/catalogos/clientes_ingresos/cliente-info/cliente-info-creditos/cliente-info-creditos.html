@@ -59,11 +59,11 @@
             <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!creditosValidate(clientInfo) ? 'disabled' : ''"
               [attr.disabled]="!creditosValidate(clientInfo) ? true : null"
               [attr.aria-disabled]="!creditosValidate(clientInfo) ? true : null"
-              (click)="creditosValidate(clientInfo) && actualizaCreditosCliente(clientInfo);">
+              (click)="creditosValidate(clientInfo) && actualizaCreditosCliente(clientInfo);" [pTooltip]="'sav_cam' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'sav_cam' | translate">
               <i class="fa-solid fa-floppy-disk"></i>&nbsp;
               {{'sav_cam' | translate}}
             </a>
-            <a class="btn btn_extend text-bg-success rounded-3" (click)="eliminaCreditosCliente(clientInfo.token_cliente,clientInfo.creditos_token_creditos);">
+            <a class="btn btn_extend text-bg-success rounded-3" (click)="eliminaCreditosCliente(clientInfo.token_cliente,clientInfo.creditos_token_creditos);" pTooltip="eliminar crédito" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="eliminar crédito">
               <i class="fa-solid fa-solid fa-eraser"></i>&nbsp;eliminar cr&eacute;dito
             </a>
           </div>

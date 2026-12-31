@@ -99,6 +99,7 @@ import { TagModule } from 'primeng/tag';
 import { ButtonModule } from 'primeng/button';
 import { TabsModule } from 'primeng/tabs';
 import { DividerModule } from 'primeng/divider';
+import { TooltipModule } from 'primeng/tooltip';
 import { Toast } from 'primeng/toast';
 import { PanelModule } from 'primeng/panel';
 import { AccordionModule } from 'primeng/accordion';
@@ -226,6 +227,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxMaterialIntlTelInputComponent,
     TabsModule,
     DividerModule,
+    TooltipModule,
     Toast,
     PanelModule,
     AccordionModule,

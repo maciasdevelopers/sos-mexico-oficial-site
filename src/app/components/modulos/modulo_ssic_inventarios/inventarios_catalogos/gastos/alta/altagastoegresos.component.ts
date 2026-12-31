@@ -1,5 +1,4 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input,ChangeDetectionStrategy} from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { loteAngularModelo } from '../../../../../../modelos/loteAngularModelo';
 import { LotesServService } from '../../../../../../servicios/modulo_ssic_inventarios/lotes-serv.service';

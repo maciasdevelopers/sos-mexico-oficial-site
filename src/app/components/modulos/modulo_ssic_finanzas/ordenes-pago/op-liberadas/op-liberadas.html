@@ -1,21 +1,21 @@
-<p-table #opliberadas id="tabla_order_pago_list_liberadas" [value]="ordenes_pago_lista_liberadas"
+<p-table [scrollable]="true" #opliberadas id="tabla_order_pago_list_liberadas" [value]="ordenes_pago_lista_liberadas"
   [globalFilterFields]="searchPagoLiberadas" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
   [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_liberadas('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ordenes_pago_liberadas('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_liberadas('esta_semana');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ordenes_pago_liberadas('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_liberadas('este_mes');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ordenes_pago_liberadas('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_liberadas('mes_anterior');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_liberadas('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
-      <a id="menuDropOPLiberadas" class="btn btn_extend" [ngClass]="indicadorOrdLib == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+      <a id="menuDropOPLiberadas" class="btn btn_extend" [ngClass]="indicadorOrdLib == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropOPLiberadas" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -25,19 +25,19 @@
             dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_ordenes_pago_liberadas('otras_fechas');" />
         </div>
       </div>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_liberadas('all_partidas');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdLib == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ordenes_pago_liberadas('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       @if (ordenes_pago_lista_liberadas.length > 0) {
-        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;margin-right:5px!important;" (click)="descarga_excel_llib();">
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;margin-right:5px!important;" (click)="descarga_excel_llib();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
           <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       } @else {
-        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;margin-right:5px!important;">
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;margin-right:5px!important;" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
           <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       }
-      <a class="btn btn_extend text-bg-success rounded-3" (click)="activar_seccion_multipagos();">
+      <a class="btn btn_extend text-bg-success rounded-3" (click)="activar_seccion_multipagos();" pTooltip="Multipago" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Multipago">
         <i class="fa-solid fa-money-bill-wave"></i>&nbsp;Multipago
       </a>
       <p-iconfield iconPosition="left" class="ml-auto">

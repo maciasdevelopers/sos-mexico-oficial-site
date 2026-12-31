@@ -22,7 +22,7 @@
                   <div class="col-12 form row">
                     <div class="col-12 col-sm-1 col-md-3 col-lg-2 col-xl-2 col-xxl-2"></div>
                     <div class="col-12 col-sm-10 col-md-3 col-lg-20col-xl-2 col-xxl-20">
-                      <table id="datatable_TeamNewProject" class="display nowrap mdl-data-table white centered table_show_register" style="width:100%!important;margin:0!important;">
+                      <div class="table-responsive"><table id="datatable_TeamNewProject" class="display nowrap mdl-data-table white centered table_show_register" style="width:100%!important;margin:0!important;">
                         <thead>
                           <tr>
                             <th>{{'name' | translate}}</th>
@@ -35,7 +35,7 @@
                             <td class="ultimo ultimo-buttons"><p class="radio"><label><input type="checkbox" (click)="validaEquipoProyecto($event.target);" [value]="people.token_empleado_inside"/></label></p></td>
                           </tr>
                         </tbody>
-                      </table>
+                      </table></div>
                     </div>
                     <div class="col-12 col-sm-1 col-md-3 col-lg-2 col-xl-2 col-xxl-2"></div>
                   </div>
@@ -120,7 +120,7 @@
                     </div>
           
                     <div class="col-12" style="margin-bottom: 10px;">
-                      <table id="datatable_ListaTareas" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                      <div class="table-responsive"><table id="datatable_ListaTareas" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
                         <thead>
                           <tr>
                             <th>No.</th>
@@ -237,7 +237,7 @@
                             <td class="ultimo"><a (click)="removerTarea(tar.posicion);"class="btn btn_extend text-bg-danger rounded-3 btnRemoveTarea"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a></td>
                           </tr>
                         </tbody>
-                      </table>
+                      </table></div>
                     </div>
                   </div>
           

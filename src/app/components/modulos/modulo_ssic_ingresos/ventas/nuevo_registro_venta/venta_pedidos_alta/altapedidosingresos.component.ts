@@ -2,7 +2,6 @@ import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@ang
 import { InterfMonedas } from '../../../../../../interfaces/interf-monedas';
 import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
 import { VentasServService } from '../../../../../../servicios/modulo_ssic_ingresos/ventas-serv.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { ClientesService } from '../../../../../../servicios/modulo_ssic_ingresos/clientes.service';

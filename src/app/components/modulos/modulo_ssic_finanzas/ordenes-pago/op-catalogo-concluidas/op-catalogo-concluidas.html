@@ -1,21 +1,21 @@
-<p-table #opconcluidas id="tabla_order_pago_list_concluidas" [value]="ordenes_pago_concluidas_lista"
+<p-table [scrollable]="true" #opconcluidas id="tabla_order_pago_list_concluidas" [value]="ordenes_pago_concluidas_lista"
   [globalFilterFields]="searchPagoConcluidas" showGridlines [resizableColumns]="true" [paginator]="true"
   [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ordenes_pago_concluidas('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('esta_semana');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ordenes_pago_concluidas('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('este_mes');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ordenes_pago_concluidas('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('mes_anterior');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
-      <a id="menuDropOPConcluidas" class="btn btn_extend" [ngClass]="indicadorOrdConc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+      <a id="menuDropOPConcluidas" class="btn btn_extend" [ngClass]="indicadorOrdConc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropOPConcluidas" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -25,15 +25,15 @@
             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_ordenes_pago_concluidas('otras_fechas')" />
         </div>
       </div>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('all_partidas');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_ordenes_pago_concluidas('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       @if (ordenes_pago_concluidas_lista.length > 0) {
-        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_lconc();">
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_lconc();" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
           <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       } @else {
-        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;" pTooltip="descargar" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="descargar">
           <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       }
@@ -177,7 +177,7 @@
 }
 
 <p-dialog header="Confirmaci&oacute;n de pago de orden" [(visible)]="pagos_realizados_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <p-table #tablePagosRealizadosList [value]="pagos_realizados_array" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
+  <p-table [scrollable]="true" #tablePagosRealizadosList [value]="pagos_realizados_array" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
     [globalFilterFields]="['pagos_folio','pagos_fecha','pagos_fecha','pagos_monto','pagos_obser','pagos_persp','pagos_pauth','pagos_persa']" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>
       <div class="flex">
@@ -231,7 +231,7 @@
       </tr>
       <tr *ngIf="prow === pagos_realizadosSeleccionadaDocs">
         <td colspan="9">
-          <p-table [value]="prow.pagos_anexos">
+          <p-table [scrollable]="true" [value]="prow.pagos_anexos">
             <ng-template pTemplate="header">
               <tr>
                 <th style="text-align: right;">Nombre del Documento</th>

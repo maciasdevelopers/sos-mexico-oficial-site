@@ -1,19 +1,19 @@
-<p-table #reemGralList [value]="reembolsos_list_general" [globalFilterFields]="reem_general_search" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+<p-table [scrollable]="true" #reemGralList [value]="reembolsos_list_general" [globalFilterFields]="reem_general_search" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="reembolsos_lista_general('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="reembolsos_lista_general('hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="reembolsos_lista_general('esta_semana');">
+      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="reembolsos_lista_general('esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="reembolsos_lista_general('este_mes');">
+      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="reembolsos_lista_general('este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="reembolsos_lista_general('mes_anterior');">
+      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="reembolsos_lista_general('mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
-      <a id="menuDropComiGral" class="btn btn_extend" [ngClass]="indicadorReemList == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+      <a id="menuDropComiGral" class="btn btn_extend" [ngClass]="indicadorReemList == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropComiGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -23,7 +23,7 @@
             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="reembolsos_lista_general('otras_fechas')" />
         </div>
       </div>
-      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="reembolsos_lista_general('all_partidas');">
+      <a class="btn btn_extend" [ngClass]="indicadorReemList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="reembolsos_lista_general('all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       <p-iconfield iconPosition="left" class="ml-auto">
@@ -341,19 +341,19 @@
         <p-table #reemBuyGralVincBuy [value]="reem_soli_compras_vincular" [globalFilterFields]="search_compras_vincular_cfdi" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
           <ng-template #caption>
             <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'hoy');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'hoy');" pTooltip="Hoy" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Hoy">
                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
               </a>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'esta_semana');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'esta_semana');" pTooltip="Esta semana" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Esta semana">
                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
               </a>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'este_mes');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'este_mes');" pTooltip="Este mes" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Este mes">
                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
               </a>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'mes_anterior');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'mes_anterior');" pTooltip="mes anterior" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="mes anterior">
                 <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
               </a>
-              <a id="menuDropReemGBuyVinc" class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+              <a id="menuDropReemGBuyVinc" class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle pTooltip="otras fechas" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="otras fechas">
                 <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
               </a>
               <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropReemGBuyVinc" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
@@ -363,7 +363,7 @@
                     placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'otras_fechas')" />
                 </div>
               </div>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'all_partidas');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'all_partidas');" pTooltip="todos los registros" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="todos los registros">
                 <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
               </a>
               <p-iconfield iconPosition="left" class="ml-auto">
@@ -427,7 +427,7 @@
 <p-dialog header="Listado de autorizaciones {{folio_reembolso_main}} solicitud {{folio_reembolso_solicitud}}" [(visible)]="viewModalListadoDeAutorizaciones" 
   [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (byid of reembolsoPerfilAutorizaciones; track $index) {
-    <p-table #authEgrList [value]="byid.auth_egr_list_array" [globalFilterFields]="['autorizacion_egr','registro_auth_egr','comentarios']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+    <p-table [scrollable]="true" #authEgrList [value]="byid.auth_egr_list_array" [globalFilterFields]="['autorizacion_egr','registro_auth_egr','comentarios']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
       <ng-template #caption>
         <div class="flex">
           <p-iconfield iconPosition="left" class="ml-auto">

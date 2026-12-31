@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { OrdenPagoService } from '../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
 import { NominaDispersionService } from '../../../../../servicios/modulo_ssic_finanzas/nomina-dispersion-service';
 import Swal from 'sweetalert2';

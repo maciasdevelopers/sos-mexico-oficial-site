@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
@@ -12,6 +13,7 @@ import { FooterComponent } from './footer_inside/footer_inside.component';
     FooterComponent
   ],
   imports: [
+    TooltipModule,
     CommonModule,
     FormsModule,
     NgbPaginationModule,

@@ -45,7 +45,7 @@
       </p-accordion-header>
       <p-accordion-content>
         <div class="col-12 row">
-          <p-table #prodListSearch [value]="productos_lista" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" 
+          <p-table [scrollable]="true" #prodListSearch [value]="productos_lista" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" 
             [globalFilterFields]="['folio_articulo','articulo','cantidad','unidad_medida','fecha_recep','folio_recep','unidad_observaciones']">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;margin-bottom: 5px;">
@@ -261,7 +261,7 @@
       </p-accordion-header>
       <p-accordion-content>
         <div class="col-12 row">
-          <p-table #activFijListSearch [value]="activos_fijos_lista" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <p-table [scrollable]="true" #activFijListSearch [value]="activos_fijos_lista" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;margin-bottom: 5px;">
                 <p-iconfield iconPosition="left" class="ml-auto">

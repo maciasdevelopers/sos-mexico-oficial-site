@@ -1,3 +1,4 @@
+import { TooltipModule } from 'primeng/tooltip';
 import { CommonModule } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 
@@ -61,6 +62,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NavegadorPrincipalComponent
   ],
   imports: [
+    TooltipModule,
     CommonModule,
     FormsModule,
     //TooltipModule,

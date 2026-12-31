@@ -21,7 +21,7 @@
   <h6 class="title">Compra vinculada</h6>
 </div>
 
-<p-table [value]="desglose_solicitud_cancel_isn" dataKey="folio_pagos">
+<p-table [scrollable]="true" [value]="desglose_solicitud_cancel_isn" dataKey="folio_pagos">
   <ng-template #header>
     <tr>
       <th rowspan="2" pResizableColumn pSortableColumn="nomi_imp_folio">folio&nbsp;<p-sortIcon field="nomi_imp_folio"/></th>

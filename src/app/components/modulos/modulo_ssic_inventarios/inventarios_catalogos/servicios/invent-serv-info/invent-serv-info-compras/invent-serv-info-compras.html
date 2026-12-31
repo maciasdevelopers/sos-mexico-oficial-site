@@ -64,7 +64,7 @@
         <p-tabpanels>
           <p-tabpanel value="0">
             <div class="col-12">
-              <p-table #srvProvVinc [value]="srv.proveedores" dataKey="id" [paginator]="true" [rows]="10"
+              <p-table #srvProvVinc [value]="srv.proveedores" dataKey="id" [scrollable]="true" [paginator]="true" [rows]="10"
                 [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="buscarSRVPrvVinc">
                 <ng-template #caption>
                   <div class="flex">
@@ -147,13 +147,13 @@
               <div class="buscador row" style="margin-top: 10px!important">
                 <div class="content content_light">
                   <div class="col-12 col-sm-6 col-md-3 col-lg-2 btn-group lista_botones">
-                    <a class="btn btn_extend bg-indigo-600" (click)="llenarProvClavesNuevasList();">
+                    <a class="btn btn_extend bg-indigo-600" (click)="llenarProvClavesNuevasList();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                       <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
                     </a>
                   </div>
                 </div>
               </div>
-              <p-table #servProvNewClav [value]="catProvNewClaves" [globalFilterFields]="buscarSRVPrvList"
+              <p-table #servProvNewClav [value]="catProvNewClaves" [globalFilterFields]="buscarSRVPrvList" [scrollable]="true"
                 dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                 <ng-template #caption>
                   <div class="flex">

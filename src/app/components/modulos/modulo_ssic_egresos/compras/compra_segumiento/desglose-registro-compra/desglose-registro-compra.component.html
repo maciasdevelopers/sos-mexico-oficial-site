@@ -1,7 +1,7 @@
 @for (info of compras_desglose; track $index) {
   <div class="col-12" style="overflow-x: auto;padding: 5px!important; max-width: 95vw; overflow-x: auto;">
     <div class="col-12" style="margin-bottom: 5px!important;">
-      <table class="col-12 centered white">
+      <div class="table-responsive"><table class="col-12 centered white">
         <thead>
           <tr>
             <th>{{'fecha_cont' | translate}}</th>
@@ -16,7 +16,7 @@
             <td>{{info.folio_compras}}</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   
     <div class="col-12 row">
@@ -33,7 +33,7 @@
       <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
     </div>
     <div class="col-12" style="margin-bottom: 5px!important;">
-      <table class="col-12 centered white">
+      <div class="table-responsive"><table class="col-12 centered white">
         <tbody>
           <tr>
             <td><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</td>
@@ -92,7 +92,7 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
     <div class="col-12 field_header">
       <h6 class="title">Informaci&oacute;n del CFDI</h6>
@@ -284,7 +284,7 @@
                       <tr>
                         <td colspan="13" style="padding: 0!important;">
                           @if (info.dataCFDI_comprobante.length > 0) {
-                            <p-table #dt [value]="conceptList.conceptoCFDI_referido">
+                            <p-table [scrollable]="true" #dt [value]="conceptList.conceptoCFDI_referido">
                               <ng-template pTemplate="header">
                                 <tr>
                                   <!--<th>NoIdentificacion</th>-->
@@ -342,7 +342,7 @@
                                 @if (cfdlist === concepto_cfdiSeleccionadoRetenciones) {
                                   <tr>
                                     <td colspan="13" style="padding: 0!important;">
-                                      <p-table [value]="cfdlist.cfdi_retenciones">
+                                      <p-table [scrollable]="true" [value]="cfdlist.cfdi_retenciones">
                                         <ng-template pTemplate="header">
                                           <tr>
                                             <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
@@ -378,7 +378,7 @@
                                 @if (cfdlist === concepto_cfdiSeleccionadoTraslados) {
                                   <tr>
                                     <td colspan="13" style="padding: 0!important;">
-                                      <p-table [value]="cfdlist.cfdi_traslados">
+                                      <p-table [scrollable]="true" [value]="cfdlist.cfdi_traslados">
                                         <ng-template pTemplate="header">
                                           <tr>
                                             <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
@@ -424,7 +424,7 @@
                               </ng-template>
                             </p-table>
                           } @else {
-                            <p-table #dt [value]="conceptList.conceptoCFDI_listas">
+                            <p-table [scrollable]="true" #dt [value]="conceptList.conceptoCFDI_listas">
                               <ng-template pTemplate="header">
                                 <tr>
                                   <!--<th>NoIdentificacion</th>-->
@@ -491,7 +491,7 @@
                                 @if (cfdlist === concepto_cfdiSeleccionadoRetenciones) {
                                   <tr>
                                     <td colspan="13" style="padding: 0!important;">
-                                      <p-table [value]="cfdlist.cfdi_retenciones">
+                                      <p-table [scrollable]="true" [value]="cfdlist.cfdi_retenciones">
                                         <ng-template pTemplate="header">
                                           <tr>
                                             <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
@@ -527,7 +527,7 @@
                                 @if (cfdlist === concepto_cfdiSeleccionadoTraslados) {
                                   <tr>
                                     <td colspan="13" style="padding: 0!important;">
-                                      <p-table [value]="cfdlist.cfdi_traslados">
+                                      <p-table [scrollable]="true" [value]="cfdlist.cfdi_traslados">
                                         <ng-template pTemplate="header">
                                           <tr>
                                             <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
@@ -580,7 +580,7 @@
                       <tr>
                         <td colspan="13" style="padding: 0!important;">
                           <div class="col-12">
-                            <p-table #retenBuyDesg [value]="conceptList.retenciones" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe','impuesto_relacionado_folio','impuesto_relacionado_abreviacion']" 
+                            <p-table [scrollable]="true" #retenBuyDesg [value]="conceptList.retenciones" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe','impuesto_relacionado_folio','impuesto_relacionado_abreviacion']" 
                               dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                               <ng-template #caption>
                                 <div class="flex">
@@ -631,7 +631,7 @@
                       <tr>
                         <td colspan="13" style="padding: 0!important;">
                           <div class="col-12">
-                            <p-table #buyDesgTras [value]="conceptList.traslados" [globalFilterFields]="[ 'Base','Impuesto','TipoFactor','TasaOCuota','Importe','impuesto_relacionado_folio','impuesto_relacionado_abreviacion']"
+                            <p-table [scrollable]="true" #buyDesgTras [value]="conceptList.traslados" [globalFilterFields]="[ 'Base','Impuesto','TipoFactor','TasaOCuota','Importe','impuesto_relacionado_folio','impuesto_relacionado_abreviacion']"
                               dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                               <ng-template #caption>
                                 <div class="flex">
@@ -819,7 +819,7 @@
                     <h6 class="title">Retenciones</h6>
                     <!--<h6 class="content">{{"Total "+dataCFDI_impuestos_retenidos_total}}</h6>-->
                   </div>
-                  <p-table [value]="dataCFDI_impuestos_retenidos_lista">
+                  <p-table [scrollable]="true" [value]="dataCFDI_impuestos_retenidos_lista">
                     <ng-template #header>
                       <tr>
                         <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
@@ -856,7 +856,7 @@
                     <h6 class="title">Traslados</h6>
                     <!--<h6 class="content">{{"Total "+dataCFDI_impuestos_trasladados_total}}</h6>-->
                   </div>
-                  <p-table [value]="dataCFDI_impuestos_trasladados_lista">
+                  <p-table [scrollable]="true" [value]="dataCFDI_impuestos_trasladados_lista">
                     <ng-template #header>
                       <tr>
                         <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
@@ -995,7 +995,7 @@
                   <div class="col-12">
                     <div class="col-12">
                       @if (provDir.nationality == 118) {
-                        <p-table #dt [value]="provDir.arrayUbicacion" dataKey="id">
+                        <p-table [scrollable]="true" #dt [value]="provDir.arrayUbicacion" dataKey="id">
                           <ng-template pTemplate="header">
                             <tr>
                               <th pSortableColumn="estado_main">Estado&nbsp;<p-sortIcon field="estado_main" /></th>
@@ -1026,7 +1026,7 @@
                           </ng-template>
                         </p-table>
                       } @else {
-                        <p-table #dt [value]="provDir.arrayUbicacion" dataKey="id">
+                        <p-table [scrollable]="true" #dt [value]="provDir.arrayUbicacion" dataKey="id">
                           <ng-template pTemplate="header">
                             <tr>
                               <th pSortableColumn="clase">alias&nbsp;<p-sortIcon field="clase" /></th>
@@ -1068,7 +1068,7 @@
               </div>
             } @else if (tipoLugarRecepcion == 'establecimiento' && arrayEstablecCompras.length > 0) {
               <div class="col-12">
-                <p-table #dt [value]="arrayEstablecCompras" dataKey="id">
+                <p-table [scrollable]="true" #dt [value]="arrayEstablecCompras" dataKey="id">
                   <ng-template pTemplate="header">
                     <tr>
                       <th pSortableColumn="estab_alias">alias&nbsp;<p-sortIcon field="estab_alias" /></th>

@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { global } from '../../../../../../servicios/shared/configuracion/global_ssic';
 import { RequisicionesService } from '../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
 import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';

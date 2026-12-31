@@ -3,7 +3,7 @@
   <div class="col-12" *ngIf="permiso_consulta">
     <div class="col-12">
       <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-        <a class="btn btn_extend bg-indigo-600" (click)="listarRequisicionesDone();">
+        <a class="btn btn_extend bg-indigo-600" (click)="listarRequisicionesDone();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
           <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
       </div>
     </div>
@@ -28,7 +28,7 @@
                       <div class="col-12" *ngIf="empresa_data.conf_egresos[0]['jerarquia'] == 'P'">
                         <div class="col-12" style="overflow: overlay;">
                           <!--<table class="transparent_table centered" style="width: 100%!important;box-shadow: 2px 2px 5px #353535 !important;">-->
-                          <p-table #dt [value]="lReq.desglose_true" dataKey="id" [paginator]="true" [rows]="10"
+                          <p-table [scrollable]="true" #dt [value]="lReq.desglose_true" dataKey="id" [paginator]="true" [rows]="10"
                             [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
                             <ng-template pTemplate="header">
                               <tr>
@@ -175,7 +175,7 @@
                               </tr>
                               <tr *ngIf="reqrow === requisicionDocs">
                                 <td colspan="8">
-                                  <p-table [value]="reqrow.archivosPartida">
+                                  <p-table [scrollable]="true" [value]="reqrow.archivosPartida">
                                     <ng-template pTemplate="header">
                               <tr>
                                 <th style="text-align: right;" pSortableColumn="nombre_documento">Nombre del
@@ -242,7 +242,7 @@
                       <div class="col-12" *ngIf="empresa_data.conf_egresos[0]['jerarquia'] == 'D'"
                         style="overflow: overlay;">
                         <!--<table class="transparent_table centered" style="width: 100%!important;box-shadow: 2px 2px 5px #353535 !important;">-->
-                        <table id="buy_table_requisicionDetalleD" class="display nowrap mdl-data-table white centered"
+                        <div class="table-responsive"><table id="buy_table_requisicionDetalleD" class="display nowrap mdl-data-table white centered"
                           style="width:100%!important;margin:0!important;">
                           <thead>
                             <tr>
@@ -329,7 +329,7 @@
                               <td *ngIf="reqrow.char_requi_autorizacion == 'N'">---</td>
                             </tr>
                           </tbody>
-                        </table>
+                        </table></div>
                       </div>
                     </div>
                   </div>
@@ -345,7 +345,7 @@
 
     <div class="col-12" *ngIf="vistaRequisiciones == true">
       <div class="card">
-        <p-table #dt1 [value]="customers" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]"
+        <p-table [scrollable]="true" #dt1 [value]="customers" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]"
           [loading]="loading" [paginator]="true"
           [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']">
           <ng-template #caption>
@@ -472,7 +472,7 @@
         </p-table>
       </div>
 
-      <table id="buy_table_requisiciones" class="display nowrap mdl-data-table white centered"
+      <div class="table-responsive"><table id="buy_table_requisiciones" class="display nowrap mdl-data-table white centered"
         style="width:100%!important;margin:0!important;">
         <thead>
           <tr>
@@ -513,7 +513,7 @@
             <td>{{lReq.cotizacionesAuth+"/"+lReq.cotizaciones_solicitud}}</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </div>
   <div class="col-12" *ngIf="permiso_consulta && listaRequisiciones.length == 0">
@@ -536,9 +536,9 @@
           <div class="col-12" *ngIf="permiso_consulta">
             <div class="col-12">
               <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-                <a class="btn btn_extend bg-indigo-600" routerLink="../../../compras/requisiciones/registro">
+                <a class="btn btn_extend bg-indigo-600" routerLink="../../../compras/requisiciones/registro" pTooltip="Registrar requisición" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" aria-label="Registrar requisición">
                   <i class="fa-solid fa-plus"></i>&nbsp;Registrar requisici&oacute;n</a>
-                <a class="btn btn_extend bg-indigo-600" (click)="listarRequisicionesDone();">
+                <a class="btn btn_extend bg-indigo-600" (click)="listarRequisicionesDone();" [pTooltip]="'list_updt' | translate" tooltipPosition="bottom" tooltipStyleClass="tooltip-mobile-only" [attr.aria-label]="'list_updt' | translate">
                   <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
               </div>
             </div>
@@ -567,7 +567,7 @@
                               <div class="col-12" *ngIf="empresa_data.conf_egresos[0]['jerarquia'] == 'P'">
                                 <div class="col-12" style="overflow: overlay;">
                                   <!--<table class="transparent_table centered" style="width: 100%!important;box-shadow: 2px 2px 5px #353535 !important;">-->
-                                  <p-table #dt [value]="lReq.desglose_true" dataKey="id" [paginator]="true" [rows]="10"
+                                  <p-table [scrollable]="true" #dt [value]="lReq.desglose_true" dataKey="id" [paginator]="true" [rows]="10"
                                     [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
                                     <ng-template pTemplate="header">
                                       <tr>
@@ -735,7 +735,7 @@
                                       </tr>
                                       <tr *ngIf="reqrow === requisicionDocs">
                                         <td colspan="8">
-                                          <p-table [value]="reqrow.archivosPartida">
+                                          <p-table [scrollable]="true" [value]="reqrow.archivosPartida">
                                             <ng-template pTemplate="header">
                                       <tr>
                                         <th style="text-align: right;">Nombre del Documento</th>
@@ -801,7 +801,7 @@
                               <div class="col-12" *ngIf="empresa_data.conf_egresos[0]['jerarquia'] == 'D'"
                                 style="overflow: overlay;">
                                 <!--<table class="transparent_table centered" style="width: 100%!important;box-shadow: 2px 2px 5px #353535 !important;">-->
-                                <table id="buy_table_requisicionDetalleD"
+                                <div class="table-responsive"><table id="buy_table_requisicionDetalleD"
                                   class="display nowrap mdl-data-table white centered"
                                   style="width:100%!important;margin:0!important;">
                                   <thead>
@@ -894,7 +894,7 @@
                                       <td *ngIf="reqrow.char_requi_autorizacion == 'N'">---</td>
                                     </tr>
                                   </tbody>
-                                </table>
+                                </table></div>
                               </div>
                             </div>
                           </div>
@@ -910,7 +910,7 @@
 
             <div class="col-12" *ngIf="vistaRequisiciones == true">
               <div class="card">
-                <p-table #dt1 [value]="customers" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]"
+                <p-table [scrollable]="true" #dt1 [value]="customers" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]"
                   [loading]="loading" [paginator]="true"
                   [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']">
                   <ng-template #caption>
@@ -1035,7 +1035,7 @@
                 </p-table>
               </div>
 
-              <table id="buy_table_requisiciones" class="display nowrap mdl-data-table white centered"
+              <div class="table-responsive"><table id="buy_table_requisiciones" class="display nowrap mdl-data-table white centered"
                 style="width:100%!important;margin:0!important;">
                 <thead>
                   <tr>
@@ -1077,7 +1077,7 @@
                     <td>{{lReq.cotizacionesAuth+"/"+lReq.cotizaciones_solicitud}}</td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </div>
           <div class="col-12" *ngIf="permiso_consulta && listaRequisiciones.length == 0">

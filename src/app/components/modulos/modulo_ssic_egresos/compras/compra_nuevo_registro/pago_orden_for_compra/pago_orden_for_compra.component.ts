@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SentinelArkManager } from '../../../../../../servicios/shared/security/sentinel-ark-manager';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import Swal from 'sweetalert2';
 import { OrdenPagoService } from '../../../../../../servicios/modulo_ssic_finanzas/orden-pago.service';
 import { CajaServService } from '../../../../../../servicios/modulo_ssic_finanzas/caja-serv.service';

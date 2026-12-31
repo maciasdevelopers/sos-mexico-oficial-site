@@ -1,6 +1,5 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
 import { provRfcTipoModelo } from '../../../../../modelos/provRfcTipoModelo';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { global } from '../../../../../servicios/shared/configuracion/global_ssic';
 import { InterfPais } from '../../../../../interfaces/interf-pais';

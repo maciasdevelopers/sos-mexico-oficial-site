@@ -111,7 +111,7 @@
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
     <div id="decideinfotrabajador" class="col-12 noneView" style="padding: 0;">
-      <p-table #deuRelTrab [value]="listaRelationsTrab" [paginator]="true" [rows]="10"
+      <p-table [scrollable]="true" #deuRelTrab [value]="listaRelationsTrab" [paginator]="true" [rows]="10"
         [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
         [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
         <ng-template #caption>
@@ -172,7 +172,7 @@
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
     <div id="decideinfoproveedor" class="col-12 noneView" style="padding: 0;">
-      <p-table #deuRelProv [value]="listaRelationsProv" [paginator]="true" [rows]="10"
+      <p-table [scrollable]="true" #deuRelProv [value]="listaRelationsProv" [paginator]="true" [rows]="10"
         [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
         [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
         <ng-template #caption>
@@ -233,7 +233,7 @@
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
     <div id="decideinfoacreedor" class="col-12 noneView" style="padding: 0;">
-      <p-table #deuRelAcr [value]="listaRelationsAcr" [paginator]="true" [rows]="10"
+      <p-table [scrollable]="true" #deuRelAcr [value]="listaRelationsAcr" [paginator]="true" [rows]="10"
         [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
         [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
         <ng-template #caption>
