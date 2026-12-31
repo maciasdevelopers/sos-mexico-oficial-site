@@ -3,7 +3,7 @@ import { ValidatorServService } from '../../../../servicios/shared/forms/validat
 import { ClasificacionService } from '../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
 import { UniMedServService } from '../../../../servicios/shared/catalogos/uni-med-serv.service';
 import { ServiciosComprasService } from '../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
-import { servicioAngularModelo } from '../../../../modelos/servicioAngularModelo';
+import { servicioComprasAngularModelo } from '../../../../modelos/servicios/servicioComprasAngularModelo';
 import { ProveedoresService } from '../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
@@ -44,14 +44,12 @@ export class InventServComprasAltaComponent implements OnInit {
   //public usuario: Usuarios;
   catalogoMonedasApi:any = [];
 
-  public modelServ: servicioAngularModelo;
+  public modelServ: servicioComprasAngularModelo;
   arrayClasifServicios:any = [];
   catalogoUnidadesMedINVENT:any = [];
   buscarCatProv:any = [];
   arrayCatProv:any = [];
   public view_proveedores:boolean = false;
-  arrayClaveProvServ:any = [];
-  public validateServ:boolean = false;
   public progressBarRegistro:boolean = false;
   public vista_formulario:boolean = true;
 
@@ -71,7 +69,10 @@ export class InventServComprasAltaComponent implements OnInit {
     private relInterna:ComunicacionInternaService,
     private _provServ: ProveedoresService) {
     //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-    this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
+    this.modelServ = new servicioComprasAngularModelo({
+      clasificacion: 'L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4',
+      unidad_medida_clave: 'ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4'
+    });
   }
 
   ngOnInit(): void {
@@ -101,17 +102,7 @@ export class InventServComprasAltaComponent implements OnInit {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
-          //console.log(response.monedas);
           this.catalogoMonedasApi = response.monedas;
-          /*
-            "number": 784,
-            "code": "AED",
-            "decimales": "2",
-            "langEN": "United Arab Emirates dirham",
-            "langIT": "Dirham degli Emirati Arabi Uniti",
-            "symbol_decimal": "1583;46;1573",
-            "symbol_hex": "062F;002E;0625"
-          */
         }
       },
       error => {
@@ -150,7 +141,6 @@ export class InventServComprasAltaComponent implements OnInit {
       response => {
         this.view_proveedores = true;
         if (response.status == 'success') {
-          //console.log(response.proveedores);
           this.arrayCatProv = response.proveedores;
         }
       },
@@ -168,14 +158,15 @@ export class InventServComprasAltaComponent implements OnInit {
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
     this.modelServ.concepto = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    this.servicioValidate();
   }
 
-  selectGeneroServ(event:any){
-    //console.log(event.value);
-    this.modelServ.genero = event.value != '' ? event.value : '';
-    event.value != '' ? this.validator.correctoSelectBrowser(event) : this.validator.errorSelectBrowser(event);
-    this.servicioValidate();
+  selectGeneroServ(genero:any){
+    var selectedClasificacion = document.getElementById("selectedClasificacion");
+    //console.log(opcion);
+    const classif = this.arrayClasifServicios.find((row:any) => row.token_genero === genero);
+    const validacion = genero != "" && typeof classif !== 'undefined'; 
+    this.modelServ.genero = validacion ? classif.token_genero : "";
+    validacion ? this.validator.correctoSelectBrowser(selectedClasificacion) : this.validator.errorSelectBrowser(selectedClasificacion);
   }
 
   //unidades de medida
@@ -183,7 +174,7 @@ export class InventServComprasAltaComponent implements OnInit {
       var selectedUnidadMedidaSAT = document.getElementById("selectedUnidadMedidaSAT");
       //console.log(opcion);
       const umed = this.catalogoUnidadesMedINVENT.find((row:any) => row.nombre === opcion.nombre);
-      const validacion = opcion.nombre != "" && this.validator.filtroAlfaNumerico(opcion.nombre) == true && typeof umed !== 'undefined'; 
+      const validacion = opcion.nombre != "" && this.validator.filtroAlfaNumerico(opcion.nombre) && typeof umed !== 'undefined'; 
       this.modelServ.unidad_medida_clave = validacion ? umed.nombre : "";
       validacion ? this.validator.correctoSelectBrowser(selectedUnidadMedidaSAT) : this.validator.errorSelectBrowser(selectedUnidadMedidaSAT);
     }
@@ -199,26 +190,22 @@ export class InventServComprasAltaComponent implements OnInit {
       const validacion = event.value != '' && this.validator.filtroNumericoSat(event.value) == true && (event.value.length == 7 || event.value.length == 8);
       this.modelServ.clave_sat = validacion ? event.value : "";
       validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-      this.servicioValidate();
     }
 
-  apagar_encender(event:any,token_cat_proveedores:any){
-    const prov_row = this.arrayCatProv.find((row:any) => row.token_cat_proveedores === token_cat_proveedores);
-    prov_row.encendido = event.checked;
-    prov_row.tiene_clave = event.checked ? 'false' : null;
-    prov_row.asigned_clave = event.checked ? '' : null;
+  apagar_encender(event:any,proveedor:any){
+    proveedor.encendido = event.checked;
+    proveedor.tiene_clave = event.checked ? 'false' : null;
+    proveedor.asigned_clave = event.checked ? '' : null;
     //console.log(token_cat_proveedores);
   }
 
-  decideHabilitaClave(event:any,token_cat_proveedores:any){
-    const prov_row = this.arrayCatProv.find((row:any) => row.token_cat_proveedores === token_cat_proveedores);
-    prov_row.tiene_clave = event.checked == true ? 'true' : 'false';
+  decideHabilitaClave(event:any,proveedor:any){
+    proveedor.tiene_clave = event.checked == true ? 'true' : 'false';
   }
 
-  keyupProvServClave(event:any,token_cat_proveedores:any){
+  keyupProvServClave(event:any,proveedor:any){
     const validar = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
-    const prov_row = this.arrayCatProv.find((row:any) => row.token_cat_proveedores === token_cat_proveedores);
-    prov_row.asigned_clave = validar ? event.value : '';
+    proveedor.asigned_clave = validar ? event.value : '';
     validar ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     //console.log(prov_row);
   }
@@ -230,74 +217,100 @@ export class InventServComprasAltaComponent implements OnInit {
     }
   }
 
-  //registro
-    servicioValidate(){
-      //console.log(this.modelServ);
-      const validacion = this.modelServ.concepto != '' && this.validator.filtroAlfaNumerico(this.modelServ.concepto) == true && this.modelServ.genero != '' && this.modelServ.unidad_medida_clave != '';
-      this.validateServ = validacion ? true : false;
-    }
+  servicioObservaFinales(event: any) {
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
+    this.modelServ.observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
 
-    registraServ(form:{reset:() => void;}):void{
-      Swal.fire({
-        title: this.translate.instant("swal_attenc"),
-        text: this.translate.instant("swal_insert"),
-        icon: 'warning',
-        confirmButtonColor: '#388E3C',
-        confirmButtonText: this.translate.instant("swal_yes_insert"),
-        showCancelButton: true,
-        cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
-      }).then((result) => {
-        if (result.isConfirmed) {
-          this.progressBarRegistro = true;
-          this.arrayClaveProvServ = this.arrayCatProv.filter((row:any) => row.encendido == true).map((row:any) => ({token_cat_proveedores:row.token_cat_proveedores,encendido:row.encendido,tiene_clave:row.tiene_clave,clave:row.asigned_clave}));
-          this.modelServ.proveedor = this.arrayClaveProvServ;
-          //console.log(this.modelServ.proveedor);
-          this._servicioServ.servicioComprasRegistro(
-            this.modelServ.concepto,
-            this.modelServ.clasificacion,
-            this.modelServ.genero,
-            this.modelServ.cuenta_contable,
-            this.modelServ.clave_sat,
-            this.modelServ.unidad_medida_clave,
-            this.modelServ.proveedor).subscribe(
-            response => {
-              let translate_response = this.translate.instant(response.message);
-              if (response.status == 'success') {
-                this.progressBarRegistro = false;
-                form.reset();
-                this.vista_formulario = false;
-                setTimeout(() => {
-                  Swal.fire({
-                    position:'center',
-                    icon: 'success',
-                    title: translate_response,
-                    showConfirmButton:false,
-                    timer: 3000
-                  });
-                  this.vista_formulario = true;
-                  this.validateServ = false;
-                  this.proveedoresLista();
-                  this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
-                  this.relInterna.mensajeInsertServCompras("servicio registrado");
-                },1000);
-              }
-              if (response.status == 'error') {
-                this.progressBarRegistro = false;
+  //registro
+  get validateServ(): boolean {
+    const { concepto, genero, unidad_medida_clave,observaciones } = this.modelServ;
+  
+    const okConcepto = Boolean(concepto && this.validator.filtroAlfaNumerico(concepto));
+    const okGenero = Boolean(genero) && this.arrayClasifServicios.some((row: any) => row.token_genero === genero);
+    const okUniMed = Boolean(
+      unidad_medida_clave &&
+      this.validator.filtroAlfaNumerico(unidad_medida_clave) &&
+      this.catalogoUnidadesMedINVENT.some((row: any) => row.nombre === unidad_medida_clave)
+    );
+    const okObserv = Boolean(observaciones && this.validator.strFilter(observaciones) && observaciones.length >= 4);
+  
+    const okProveedores = this.arrayCatProv.every((prov: any) => {
+      if (!prov.encendido) return true; // No se activó vinculación -> true
+      if (prov.tiene_clave === 'true') {
+        return Boolean(prov.asigned_clave?.trim()); // Se pide clave -> false si está vacía
+      }
+      return true; // No se va a asignar clave -> true
+    });
+  
+    return okConcepto && okGenero && okUniMed && okProveedores && okObserv;
+  }
+  
+  registraServ(form:{reset:() => void;}):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.progressBarRegistro = true;
+        this.modelServ.proveedor = this.arrayCatProv.filter((row:any) => row.encendido == true).map((row:any) => ({token_cat_proveedores:row.token_cat_proveedores,encendido:row.encendido,tiene_clave:row.tiene_clave,clave:row.asigned_clave}));
+        //console.log(this.modelServ.proveedor);
+        this._servicioServ.servicioComprasRegistro(
+          this.modelServ.concepto,
+          this.modelServ.clasificacion,
+          this.modelServ.genero,
+          this.modelServ.cuenta_contable,
+          this.modelServ.clave_sat,
+          this.modelServ.unidad_medida_clave,
+          this.modelServ.proveedor,
+          this.modelServ.observaciones
+        ).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              this.progressBarRegistro = false;
+              form.reset();
+              this.vista_formulario = false;
+              setTimeout(() => {
                 Swal.fire({
-                  position:'top-end',
-                  icon: 'warning',
+                  position:'center',
+                  icon: 'success',
                   title: translate_response,
                   showConfirmButton:false,
                   timer: 3000
-                })
-              }
-            },
-            error => {
-              console.log(error);
+                });
+                this.vista_formulario = true;
+                this.proveedoresLista();
+                this.modelServ = new servicioComprasAngularModelo({
+                  clasificacion: 'L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4',
+                  unidad_medida_clave: 'ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4'
+                });
+                this.relInterna.mensajeInsertServCompras("servicio registrado");
+              },1000);
             }
-          );
-        }
-      });
-    }
+            if (response.status == 'error') {
+              this.progressBarRegistro = false;
+              Swal.fire({
+                position:'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    });
+  }
 }

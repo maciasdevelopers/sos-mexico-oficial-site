@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, shareReplay, tap} from 'rxjs/operators';
 import { global } from '../shared/configuracion/global_ssic';
 import { Usuarios } from '../../modelos/Usuarios';
 
@@ -10,6 +10,8 @@ import { Usuarios } from '../../modelos/Usuarios';
 })
 export class ClientesService {
   public url: string;
+  private cache = new Map<string, Observable<any>>();
+
   httpOptions:any = {
     Headers: new HttpHeaders({
       'Content-Type': 'application/json'
@@ -261,6 +263,31 @@ export class ClientesService {
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this._httpClient.post(this.url+'ingresos_catalogos_clientes_extranjeros',data)
     .pipe(catchError(this.handlerError))
+  }
+
+  catalogoClientesForProcesos() :Observable<any>{
+    const link = this.url + 'ingresos_catalogos_clientes_general';//egresos_catalogos_proveedores_for_procesos
+    //const token = sessionStorage.getItem('inside_session_code');
+    //const body = 'json=' + JSON.stringify({ user_token: token });
+    //const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
+    //const cacheKlave = link+'|'+token;
+    //this.cache.delete(link + '|' + token);
+    let data = {"periodo":'all_partidas',"periodo_inicio":'',"periodo_fin":''};
+    const cacheKlave = link;    
+
+    if (this.cache.has(cacheKlave)) {
+      return this.cache.get(cacheKlave)!;
+    }
+
+    const peticion$ = this._httpClient.post(link,data).pipe(
+      shareReplay(1),
+      catchError(err => {
+        console.error('Error en la petición:', err);
+        return this.handlerError(err);
+      })
+    );
+    this.cache.set(cacheKlave,peticion$);
+    return peticion$;
   }
 
   listaclientesPublicoGeneral():Observable<any>{

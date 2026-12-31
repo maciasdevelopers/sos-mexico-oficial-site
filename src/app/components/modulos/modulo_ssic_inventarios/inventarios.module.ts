@@ -35,9 +35,9 @@ import { ProductosCategoriasComponent } from './inventarios_catalogos/productos/
 //servicios
 import { InventServiciosMainComponent } from './inventarios_catalogos/servicios/servicios-main.component';
 import { InventServComprasListaComponent } from './inventarios_catalogos/servicios/invent-serv-catalogos/invent-serv-compras-lista/invent-serv-compras-lista.component';
-import { InventServVentasRegistroComponent } from './inventarios_catalogos/servicios/invent-serv-ventas-registro/invent-serv-ventas-registro.component';
+import { InventServVentasRegistroComponent } from './inventarios_catalogos/servicios/invent-serv-registro/invent-serv-ventas-registro/invent-serv-ventas-registro.component';
 import { InventServVentasListaComponent } from './inventarios_catalogos/servicios/invent-serv-catalogos/invent-serv-ventas-lista/inventservventas_lista.component';
-import { InventServVentasMostradorRegistroComponent } from './inventarios_catalogos/servicios/invent-serv-ventas-mostrador-registro/invent-serv-ventas-mostrador-registro.component';
+import { InventServVentasMostradorRegistroComponent } from './inventarios_catalogos/servicios/invent-serv-registro/invent-serv-ventas-mostrador-registro/invent-serv-ventas-mostrador-registro.component';
 import { InventServVentasMostradorListaComponent } from './inventarios_catalogos/servicios/invent-serv-catalogos/invent-serv-ventas-lista-mostrador/invent-serv-ventas-lista-mostrador.component';
 //import { InventServComprasDetalleComponent } from './servicios_compras/invent-serv-compras-detalle/invent-serv-compras-detalle.component';
 //import { InventServVentasDetalleComponent } from './servicios_ventas/detalle/inventservventas_detalle.component';

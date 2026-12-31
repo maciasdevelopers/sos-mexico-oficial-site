@@ -3,7 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { global } from '../../shared/configuracion/global_ssic';
-import { servicioAngularModelo } from '../../../modelos/servicioAngularModelo';
+import { servicioVentasAngularModelo } from '../../../modelos/servicios/servicioVentasAngularModelo';
 
 @Injectable({
   providedIn: 'root'
@@ -33,13 +33,10 @@ export class ServiciosVentasService {
       .pipe(catchError(this.errorHandler));
   }
 
-  servicioVentasCatalogo(): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code') });
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'inventarios_servicios_ventas_catalogo', parametros, { headers: headers })
-      .pipe(catchError(this.errorHandler));
+  servicioVentasCatalogo(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url + 'inventarios_servicios_ventas_catalogo', data)
+    .pipe(catchError(this.errorHandler));
   }
 
   servicioVentasDesglose(servicio_token: string): Observable<any> {

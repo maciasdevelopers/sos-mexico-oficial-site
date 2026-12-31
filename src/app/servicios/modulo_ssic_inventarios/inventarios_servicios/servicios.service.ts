@@ -4,7 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { global } from '../../shared/configuracion/global_ssic';
 import { Usuarios } from '../../../modelos/Usuarios';
-import { servicioAngularModelo } from '../../../modelos/servicioAngularModelo';
+import { servicioAngularModelo } from '../../../modelos/servicios/servicioAngularModelo';
 import { fileAngularModelo } from '../../../modelos/fileAngularModelo';
 
 @Injectable({
@@ -23,30 +23,20 @@ export class ServiciosService {
   }
 
   inventariosServiciosNotAutorizados(): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code') });
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'inventarios_catalogos_servicios_no_autorizados', parametros, { headers: headers })
-      .pipe(catchError(this.errorHandler));
+    return this._httpClient.post(this.url + 'inventarios_catalogos_servicios_no_autorizados', null)
+    .pipe(catchError(this.errorHandler));
   }
 
   solicitarValidateServicio(token_cat_servicios: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicios": token_cat_servicios });
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'inventarios_catalogos_servicios_solicita_valid', parametros, { headers: headers })
-      .pipe(catchError(this.errorHandler));
+    let data = { "token_cat_servicios": token_cat_servicios };
+    return this._httpClient.post(this.url + 'inventarios_catalogos_servicios_solicita_valid', data)
+    .pipe(catchError(this.errorHandler));
   }
 
   servicioAutorizar(token_cat_servicios: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicios": token_cat_servicios });
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'inventarios_catalogos_validacion_proceso_servicios', parametros, { headers: headers })
-      .pipe(catchError(this.errorHandler));
+    let data = { "token_cat_servicios": token_cat_servicios };
+    return this._httpClient.post(this.url + 'inventarios_catalogos_validacion_proceso_servicios', data)
+    .pipe(catchError(this.errorHandler));
   }
 
   serviciosCatalogoGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
@@ -86,24 +76,19 @@ export class ServiciosService {
 
   //procesos relacionados con ventas
   vinculaImpuestoServicio(token_cat_servicio: any, token_cat_impuestos: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio, "token_cat_impuestos": token_cat_impuestos });
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'ingresos_catalogos_vincimpuestoservicio', parametros, { headers: headers })
-      .pipe(catchError(this.errorHandler));
+    let data = {"token_cat_servicio": token_cat_servicio, "token_cat_impuestos": token_cat_impuestos};
+    return this._httpClient.post(this.url + 'ingresos_catalogos_vincimpuestoservicio', data)
+    .pipe(catchError(this.errorHandler));
   }
 
   desvinculaImpuestoServicio(token_cat_servicio: any, token_cat_impuestos: any, imp_art_token: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token": sessionStorage.getItem('inside_session_code'), "token_cat_servicio": token_cat_servicio,
-      "token_cat_impuestos": token_cat_impuestos, "imp_art_token": imp_art_token
-    });
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'ingresos_catalogos_desvincimpuestoservicio', parametros, { headers: headers })
-      .pipe(catchError(this.errorHandler));
+    let data = {
+      "token_cat_servicio": token_cat_servicio,
+      "token_cat_impuestos": token_cat_impuestos, 
+      "imp_art_token": imp_art_token
+    };
+    return this._httpClient.post(this.url + 'ingresos_catalogos_desvincimpuestoservicio', data)
+    .pipe(catchError(this.errorHandler));
   }
 
   errorHandler(error: { error: { message: string; }; status: any; message: any; }) {

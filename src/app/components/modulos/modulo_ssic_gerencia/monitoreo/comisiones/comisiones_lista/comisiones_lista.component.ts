@@ -419,7 +419,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
 
   keyupComisionUpdate_observaciones(event: any) {
     this.comi_especificaciones = event.value;
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+    if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
       this.validator.correctoTextarea(event, this.translate.instant("observ"));
     } else {
       this.validator.errorTextarea(event, this.translate.instant("observ_fail"));
@@ -664,7 +664,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
   }
 
   keyupObservaComision(event: any) {
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+    if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
       this.comi_especificaciones = event.value;
       this.validator.correctoTextarea(event, this.translate.instant("observ"));
     } else {

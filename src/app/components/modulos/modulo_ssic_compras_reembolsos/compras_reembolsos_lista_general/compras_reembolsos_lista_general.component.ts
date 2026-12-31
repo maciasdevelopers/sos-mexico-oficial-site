@@ -438,7 +438,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
 
   keyupObservaReemComprasUNVincular(event: any, token_solicitud_reem: any) {
     const canc_soli = this.reembolsos_list_general.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
     canc_soli.soli_cancela_vinc_comentarios = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     //console.log(canc_soli.soli_cancela_vinc_comentarios);

@@ -2,11 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { InterfServicios } from '../../../interfaces/intef-servicios';
 import { global } from '../../shared/configuracion/global_ssic';
-import { Usuarios } from '../../../modelos/Usuarios';
-import { servicioAngularModelo } from '../../../modelos/servicioAngularModelo';
-import { fileAngularModelo } from '../../../modelos/fileAngularModelo';
 
 @Injectable({
   providedIn: 'root'

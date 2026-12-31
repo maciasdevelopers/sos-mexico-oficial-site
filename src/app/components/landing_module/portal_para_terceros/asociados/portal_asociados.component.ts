@@ -392,7 +392,7 @@ export class PortalAsociadosComponent implements OnInit {
 
   soliFactura_rfcKeyUp(event:any){
     if (this.razon_social_tipo == "rsFisica") {
-      if (event.value != "" && this.validator.filtroRfcPersFisica(event.value) == true && event.value.length == 13) {
+      if (event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13) {
         this.validator.correctoInputRow(event);
         this.razon_social_rfc = event.value;
       } else {
@@ -401,7 +401,7 @@ export class PortalAsociadosComponent implements OnInit {
       }
     }
     if (this.razon_social_tipo == "rsMoral") {
-      if (event.value != "" && this.validator.filtroRfcPersMoral(event.value) == true && event.value.length == 12) {
+      if (event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12) {
         this.validator.correctoInputRow(event);
         this.razon_social_rfc = event.value;
       }
@@ -413,7 +413,7 @@ export class PortalAsociadosComponent implements OnInit {
   }
 
   soliFactura_rsocialKeyUp(event:any){
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+    if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
       this.validator.correctoInputRow(event);
       this.razon_social_name = event.value;
     } else {

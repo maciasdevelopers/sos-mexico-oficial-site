@@ -329,7 +329,7 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
   }
 
   soliDescAprovObserva(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
     this.procesos_descuento_solicitud_observ = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     //console.log(this.procesos_descuento_solicitud_observ);

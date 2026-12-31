@@ -4,8 +4,6 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { deudoresModelo } from '../../../../../../modelos/deudoresModelo';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
-import { EmpleadosService } from '../../../../../../servicios/modulo_ssic_vhumano/empleados.service';
-import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Table } from 'primeng/table';

@@ -71,13 +71,11 @@
 			</div>
 		</div>
 		
-		<div class="col-12 row">
-			<div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-9"></div>
-			<div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-3" style="display: flex !important;justify-content: end!important;">
-				<button class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2" [ngClass]="!validaFormCaja ? 'disabled' : ''" [attr.disabled]="!validaFormCaja ? true : null" 
-					[attr.aria-disabled]="!validaFormCaja ? true : null">
-					<i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}</button>
-			</div>
+		<div class="col-12" style="display: flex !important;justify-content: end!important;">
+			<button class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2" [ngClass]="!validaFormCaja ? 'disabled' : ''" [attr.disabled]="!validaFormCaja ? true : null" 
+				[attr.aria-disabled]="!validaFormCaja ? true : null">
+				<i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+			</button>
 		</div>
 	</div>
 </form>

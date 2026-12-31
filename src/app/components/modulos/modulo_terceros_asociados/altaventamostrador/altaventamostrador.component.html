@@ -72,7 +72,7 @@
 								<input class="vent_pventa_selected validate" name="vent_pventa_selected" type="text" id="vent_pventa_selected" list="dataListPV" (change)="seleccionPuntoDVenta($event.target);">
 							</div>
 							<div class="input-group col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-9">
-								<label class="activeInput">{{'mon_name' | translate}}</label><!-- {{reem_moneda_entrante_nombre}}-->
+								<label class="activeInput">{{'mon_name' | translate}}</label>
 								<datalist id="dataListMonedaNewVenta"><option *ngFor="let arraMon of catalogoMonedasApi" [value]="arraMon.langEN">{{"código "+arraMon.code+", "+arraMon.decimales+" decimales"}}</option></datalist>
 								<input class="validate" list="dataListMonedaNewVenta" type="text" id="vent_monedaventa_selected" (change)="keyupValidateMonedaApi($event.target);">
 							</div>

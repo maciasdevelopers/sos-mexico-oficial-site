@@ -1,15 +1,16 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, NgZone, signal, ChangeDetectorRef, OnDestroy} from '@angular/core';
-import { Usuarios } from '../../../../../../../modelos/Usuarios';
+import { Component,OnInit, signal, ChangeDetectorRef, OnDestroy} from '@angular/core';
 import { ServiciosService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
 import { DescargaExcel } from '../../../../../../../servicios/shared/ui/descarga-excel';
-import { Table } from 'primeng/table';
 import { ExcelColumnas } from '../../../../../../../interfaces/ExcelColumnas';
 import { Subject, takeUntil } from 'rxjs';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
+import { ServiciosComprasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
+import { ServiciosVentasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-ventas-service';
+import { ServiciosMostradorVentasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-mostrador-ventas-service';
 
 @Component({
   selector: 'inventarios_serv_general_lista',
@@ -44,22 +45,30 @@ export class InventServGeneralLista implements OnInit, OnDestroy{
   constructor(
     private translate:TranslateService,
     private _servicioServ:ServiciosService,
+    private comprasServServ:ServiciosComprasService,
+    private ventServServ:ServiciosVentasService,
+    private mostrServicioServ:ServiciosMostradorVentasService,
     private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
     private servXlsx:DescargaExcel,
-    private cd: ChangeDetectorRef, 
-    private ngZone: NgZone
+    private cd: ChangeDetectorRef
   ) {
   }
 
-
   ngOnInit(): void {
     this.getRespuestaRegistroINVENT();
-    //this.getRespuestaServicioComprasVer();
-    //this.getRespuestaServicioVentasVer();
-    //this.getRespuestaServicioMostradorVer();
-
+    this.getRespuestaRestoreServ();
     this.verServiciosGralList('hoy');
+  }
+
+  getRespuestaRestoreServ(){
+    this.relInterna.mensajeRestoreServ$.subscribe(
+      (mensaje:any) => {
+        if (mensaje == "servicio_restaurado_compras" || mensaje == "servicio_restaurado_ventas" || mensaje == "servicio_restaurado_mostrador") {
+          this.listaGeneralServicios();
+        }
+      }
+    );
   }
 
   listaGeneralServicios(){
@@ -148,18 +157,17 @@ export class InventServGeneralLista implements OnInit, OnDestroy{
     this.folioInfoServ = servicio.folio_sistema;
   }
   
-    cargarEImprimirQr(tokenServicios: string): void {
-      this.windowServViewQRGenerado = false;
-      this._servicioServ.getQrServImagen(tokenServicios).subscribe({
-        next: (blob) => {
-          const url = URL.createObjectURL(blob);
-          this.qrUrl.set(url);
-          this.windowServViewQRGenerado = true;
-        },
-        error: (err) => console.error(err),
-      });
-    }
-
+  cargarEImprimirQr(tokenServicios: string): void {
+    this.windowServViewQRGenerado = false;
+    this._servicioServ.getQrServImagen(tokenServicios).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        this.qrUrl.set(url);
+        this.windowServViewQRGenerado = true;
+      },
+      error: (err) => console.error(err),
+    });
+  }
 
   getRespuestaRegistroINVENT(){
     this.relInterna.mensajeInsertServCompras$.subscribe(
@@ -171,21 +179,24 @@ export class InventServGeneralLista implements OnInit, OnDestroy{
       }
     );
   }
-  
-    funcDeleteServEgr(token_cat_servicios:any){
-      Swal.fire({
-        title: this.translate.instant("swal_attenc"),
-        text: "¿Desea eliminar este servicio?",
-        icon: 'warning',
-        confirmButtonColor: '#388E3C',
-        confirmButtonText: this.translate.instant("swal_yes_delete"),
-        showCancelButton: true,
-        cancelButtonColor: '#D32F2F',
-          cancelButtonText: this.translate.instant("swal_cancel"),
-      }).then((result) => {
-        if (result.isConfirmed) {
-          //alert(dattknprod);
-          /*this._servicioServ.servicioComprasEliminar(token_cat_servicios).subscribe(
+
+  funcDeleteServEgr(servicio:any){
+    if (!servicio) return;    
+
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: "¿Desea eliminar este servicio?",
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_delete"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Asignar ventana según el proceso (evitando else anidados)
+        if (servicio.proceso === 'compra') {
+          this.comprasServServ.servicioComprasEliminar(servicio.token_cat_servicios).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
@@ -197,7 +208,7 @@ export class InventServGeneralLista implements OnInit, OnDestroy{
                   timer: 3000
                 })
                 this.listaGeneralServicios();
-                this.listaEliminadosServicios();
+                //this.listaEliminadosServicios();
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -212,10 +223,69 @@ export class InventServGeneralLista implements OnInit, OnDestroy{
             error => {
               console.log(error);
             }
-          );*/
+          );
+        } else if (servicio.modulo_mostrador) {
+          this.ventServServ.servicioVentasEliminar(servicio.token_cat_servicios).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                Swal.fire({
+                  position:'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+                this.listaGeneralServicios();
+                //this.listaEliminadosServicios();
+              }
+              if (response.status == 'error') {
+                Swal.fire({
+                  position:'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+              }
+            },
+            error => {
+              console.log(error);
+            }
+          );
+        } else {
+          this.mostrServicioServ.servicioMostradorVentasEliminar(servicio.token_cat_servicios).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                Swal.fire({
+                  position:'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+                this.listaGeneralServicios();
+                //this.listaEliminadosServicios();
+              }
+              if (response.status == 'error') {
+                Swal.fire({
+                  position:'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+              }
+            },
+            error => {
+              console.log(error);
+            }
+          );
         }
-      });
-    }
+      }
+    });
+  }
 
   ngOnDestroy() {
     this.destruir$.next();

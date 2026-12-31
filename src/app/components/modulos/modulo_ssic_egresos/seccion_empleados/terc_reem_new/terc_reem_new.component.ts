@@ -932,7 +932,7 @@ export class TercReemRegistrarComponent implements OnInit {
   }
 
   keyupObservaReemSave(event: any) {
-    const validarcion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+    const validarcion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
     this.newFaseDOS.reem_observacion = validarcion ? event.value : "";
     validarcion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }

@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { CuentbancService } from '../../../../../../servicios/modulo_ssic_finanzas/cuentbanc.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
 import { ServEncryptService } from '../../../../../../servicios/shared/security/serv-encrypt.service';
 import Swal from 'sweetalert2';

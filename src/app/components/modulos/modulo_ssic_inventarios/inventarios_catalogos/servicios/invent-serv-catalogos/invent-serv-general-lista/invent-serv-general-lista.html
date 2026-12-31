@@ -30,9 +30,14 @@
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       
-      <a class="btn btn_extend bg-green-600 descarga_lista_excel" (click)="descarga_excel_servicios();">
+      <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+        [ngClass]="listaGeneralServiciosTRUE.length == 0 ? 'disabled' : ''"
+        [attr.disabled]="listaGeneralServiciosTRUE.length == 0 ? true : null"
+        [attr.aria-disabled]="listaGeneralServiciosTRUE.length == 0 ? true : null"
+        (click)="listaGeneralServiciosTRUE.length > 0 && descarga_excel_servicios();">
         <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
       </a>
+
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
         <input pInputText type="text"
@@ -78,7 +83,7 @@
         <a class="btn btn_extend text-bg-danger rounded-3" [ngClass]="srv.utilizado ? 'disabled' : ''"
           [attr.disabled]="srv.utilizado ? true : null"
           [attr.aria-disabled]="srv.utilizado ? true : null"
-          (click)="!srv.utilizado && funcDeleteServEgr(srv.token_cat_servicios);">
+          (click)="!srv.utilizado && funcDeleteServEgr(srv);">
           <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
       </td>
     </tr>

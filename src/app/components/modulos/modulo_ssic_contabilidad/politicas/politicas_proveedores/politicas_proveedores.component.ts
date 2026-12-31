@@ -71,7 +71,7 @@ export class ContabPoliticProvComponent implements OnInit {
   }
 
   keyupConceptoPoliticaProv(event:any){
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+    if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
       this.new_politica_prov_concepto = event.value;
       this.validator.correctoInput(event,this.translate.instant("observ"));
     } else {

@@ -8,7 +8,7 @@ import { MonedasService } from '../../../../../../../servicios/shared/catalogos/
 import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { ProveedoresService } from '../../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { servicioAngularModelo } from '../../../../../../../modelos/servicioAngularModelo';
+import { servicioVentasAngularModelo } from '../../../../../../../modelos/servicios/servicioVentasAngularModelo';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -44,9 +44,9 @@ import Swal from 'sweetalert2';
 export class InventServInfoVentas implements OnInit{
   public tokenServicioInfo:string = "";
 
-  public servicioModelo: servicioAngularModelo;
-  public modelServ: servicioAngularModelo;
-  public modelServBack: servicioAngularModelo;
+  public servicioModelo: servicioVentasAngularModelo;
+  public modelServ: servicioVentasAngularModelo;
+  public modelServBack: servicioVentasAngularModelo;
   infoForm: FormGroup;
   datosDetalleServVentas:any = [];
   catProvLista:any = [];
@@ -66,9 +66,16 @@ export class InventServInfoVentas implements OnInit{
     private relInterna:ComunicacionInternaService,
     private _provServ: ProveedoresService,
     private fb: FormBuilder) {
-    this.servicioModelo = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
-    this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','','',[],0.00,'','','');
-    this.modelServBack = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','','',[],0.00,'','','');
+    this.servicioModelo = new servicioVentasAngularModelo({
+      clasificacion: 'L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4',
+      unidad_medida_clave: 'ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4'
+    });
+    this.modelServ = new servicioVentasAngularModelo({
+      clasificacion: 'L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4'
+    });
+    this.modelServBack = new servicioVentasAngularModelo({
+      clasificacion: 'L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4'
+    });
 
     this.infoForm = this.fb.group({
       serv_medida_unidad: [this.servicioModelo.unidad_medida_clave || null],
@@ -131,7 +138,7 @@ export class InventServInfoVentas implements OnInit{
             this.servicioModelo.unidad_medida_clave = row.unidad_medida_clave;
             this.servicioModelo.unidad_medida_homologada = row.unidad_medida_homologada;
             this.servicioModelo.clave_sat = row.sat_clave_code;
-            this.servicioModelo.proveedor = row.proveedores;
+            this.servicioModelo.cliente = row.clientes ?? row.proveedores ?? [];
             //console.log(this.catProvLista);
           });
           this.llenarProvClavesNuevasList();
@@ -151,7 +158,7 @@ export class InventServInfoVentas implements OnInit{
           //console.log(response.proveedores);
           this.catProvLista = response.proveedores;
           this.catProvLista.forEach((rowMax:any) => {
-            let coinciden:any = this.servicioModelo.proveedor.find((rowMin:any) => rowMin.token_cat_proveedores === rowMax.token_cat_proveedores);
+            let coinciden:any = this.servicioModelo.cliente.find((rowMin:any) => rowMin.token_cat_proveedores === rowMax.token_cat_proveedores);
             if (!coinciden) {
               //console.log(rowMax)
               this.catProvNewClaves.push(rowMax);

@@ -20,8 +20,7 @@
               <a class="btn btn_extend bg-indigo-600" (click)="verSeccionServiciosInventarioMostradorVentasReg()">
                 <i class="fa-solid fa-plus" style="margin-left: 5px;"></i>&nbsp;Registrar servicio para ventas de mostrador
               </a>
-              <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#infoServComprasEliminados"
-                (click)="listaEliminadosServicios();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verEliminadosServicios();">
                 <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;Servicios eliminados
               </a>
               <p-iconfield iconPosition="left">
@@ -36,22 +35,7 @@
               </p-iconfield>
             </div>
 
-            <p-dialog header="Registrar nuevo servicio para compras" [(visible)]="viewSeccionServInventComprasReg"
-              [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }"
-              [draggable]="false" [resizable]="false">
-              <app-invent-serv-compras-alta></app-invent-serv-compras-alta>
-            </p-dialog>
-            <p-dialog header="Registrar nuevo servicio para ventas" [(visible)]="viewSeccionServInventVentasReg"
-              [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }"
-              [draggable]="false" [resizable]="false">
-              <app-inventarios-servicios-ventas-registro></app-inventarios-servicios-ventas-registro>
-            </p-dialog>
-            <p-dialog header="Registrar nuevo servicio para ventas a mostrador"
-              [(visible)]="viewSeccionServInventMostradorVentasReg" [modal]="true"
-              [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }" [draggable]="false"
-              [resizable]="false">
-              <app-inventarios-servicios-ventas-mostrador-registro></app-inventarios-servicios-ventas-mostrador-registro>
-            </p-dialog>
+
 
             <p-tabs value="0">
               <p-tablist>
@@ -83,6 +67,28 @@
   </div>
 </div>
 
+<p-dialog header="Registrar nuevo servicio para compras" [(visible)]="viewSeccionServInventComprasReg"
+  [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }"
+  [draggable]="false" [resizable]="false">
+  @if (viewSeccionServInventComprasReg) {
+    <app-invent-serv-compras-alta></app-invent-serv-compras-alta>
+  }
+</p-dialog>
+<p-dialog header="Registrar nuevo servicio para ventas" [(visible)]="viewSeccionServInventVentasReg"
+  [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }"
+  [draggable]="false" [resizable]="false">
+  @if (viewSeccionServInventVentasReg) {
+    <app-inventarios-servicios-ventas-registro></app-inventarios-servicios-ventas-registro>
+  }
+</p-dialog>
+<p-dialog header="Registrar nuevo servicio para ventas a mostrador" [(visible)]="viewSeccionServInventMostradorVentasReg"
+  [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }" [draggable]="false"
+  [resizable]="false">
+  @if (viewSeccionServInventMostradorVentasReg) {
+    <app-inventarios-servicios-ventas-mostrador-registro></app-inventarios-servicios-ventas-mostrador-registro>
+  }
+</p-dialog>
+
 <p-dialog
   header="Escaneo de QR para servicios"
   class="window_qr_data"
@@ -96,26 +102,15 @@
 >
   <div class="qr-scanner-panel">
     <div class="qr-actions">
-      <a
-        *ngIf="qrScanner"
-        href="javascript:void(0)"
-        class="btn btn_extend btn-outline-secondary"
-        (click)="limpiarScanner()"
-      >
+      <a *ngIf="qrScanner" href="javascript:void(0)" class="btn btn_extend btn-outline-secondary" (click)="limpiarScanner()">
         Cerrar cámara
       </a>
     </div>
 
     <!-- Contenedor obligatorio para Html5QrcodeScanner -->
-    <div
-      id="viewScannerQrRfcClient"
-      class="qr-scanner-box"
-      [class.d-none]="hayVentanaServicioAbierta()"
-    ></div>
+    <div id="viewScannerQrRfcClient" class="qr-scanner-box" [class.d-none]="hayVentanaServicioAbierta()"></div>
 
-    <div *ngIf="procesandoQrServ" class="qr-status">
-      Validando firma del QR y consultando servicio...
-    </div>
+    <div *ngIf="procesandoQrServ" class="qr-status">Validando firma del QR y consultando servicio...</div>
 
     <div *ngIf="hayVentanaServicioAbierta() && validateQRcodeServ" class="qr-cliente-card">
       <div class="qr-cliente-header">
@@ -124,11 +119,7 @@
       </div>
 
       <div class="qr-actions">
-        <a
-          href="javascript:void(0)"
-          class="btn btn-sm btn-primary"
-          (click)="reintentarEscaneoServ()"
-        >
+        <a href="javascript:void(0)" class="btn btn-sm btn-primary" (click)="reintentarEscaneoServ()">
           Escanear otro QR
         </a>
       </div>
@@ -136,119 +127,60 @@
   </div>
 </p-dialog>
 
-
-
-<div class="modal fade bd-example-modal-lg" id="infoServComprasEliminados" tabindex="-1" role="dialog" aria-labelledby="infoServComprasEliminadosLabel" aria-hidden="true">
-  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="infoServComprasEliminadosLabel">INFORMACI&Oacute;N DE
-          SERVICIOS ELIMINADOS</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
-          style="background-color: transparent !important;"></button>
+<p-dialog header="Servicios eliminados" class="window_qr_data" [(visible)]="viewServDeleted" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+  <p-table #servDeletedList [value]="listaServiciosDeleted"
+    [globalFilterFields]="['folio_sistema','servicio','catalogo_sat','token_cat_servicios']" dataKey="id"
+    [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+    <ng-template #caption>
+      <div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="servDeletedList.filterGlobal($event.target.value, 'contains')"
+            placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
       </div>
-      <div class="modal-body">
-        <div class="col-12">
-          <p-table #servDeletedList [value]="listaServiciosDeleted"
-            [globalFilterFields]="['folio_sistema','servicio','catalogo_sat','token_cat_servicios']" dataKey="id"
-            [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-            <ng-template #caption>
-              <div class="flex">
-                <p-iconfield iconPosition="left" class="ml-auto">
-                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                  <input pInputText type="text" (input)="servDeletedList.filterGlobal($event.target.value, 'contains')"
-                    placeholder="{{'bus_car' | translate}}" />
-                </p-iconfield>
-              </div>
-            </ng-template>
-            <ng-template #header>
-              <tr>
-                <th class="ultimo"></th>
-                <th pSortableColumn="folio_sistema">folio&nbsp;<p-sortIcon field="folio_sistema" /></th>
-                <th pSortableColumn="servicio">servicio&nbsp;<p-sortIcon field="servicio" /></th>
-                <th pSortableColumn="catalogo_sat">catalogo de sat&nbsp;<p-sortIcon field="catalogo_sat" /></th>
-                <th class="ultimo"></th>
-                <th class="ultimo"></th>
-              </tr>
-            </ng-template>
-            <ng-template #body let-srvDel>
-              <tr>
-                <td class="img_dat">
-                  <div class="col-12">
-                    <img clas="circle optimizedImage" fill ngSrc="{{srvDel.logotipo}}" alt="Contact Person">
-                  </div>
-                </td>
-                <td>{{srvDel.folio_sistema}}</td>
-                <td>{{srvDel.servicio}}</td>
-                <td>{{srvDel.catalogo_sat}}</td>
-                <td>
-                  <a class="btn btn_extend text-bg-success rounded-3"
-                    (click)="funcRestoreServEgr(srvDel.token_cat_servicios);">
-                    <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
-                  </a>
-                </td>
-                <td>
-                  <a class="btn btn_extend text-bg-danger rounded-3"
-                    (click)="funcDeleteTotalServEgr($event.target,srvDel.token_cat_servicios);">
-                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                  </a>
-                </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="6" class="text-center py-4">
-                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                    {{'no_rows' | translate}}
-                  </p>
-                </td>
-              </tr>
-            </ng-template>
-          </p-table>
-        </div>
-      </div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal fade bd-example-modal-lg" id="bitacoraModalComprasServ" tabindex="-1" role="dialog" aria-labelledby="bitacoraModalComprasServLabel" aria-hidden="true">
-  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="bitacoraModalComprasServLabel">BITACORA DE ACTIVIDAD</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
-          style="background-color: transparent !important;"></button>
-      </div>
-      <div class="modal-body">
-        <div id="tabProvEliminados" class="col-12">
-          <table id="tabBitacoraServicios" class="display nowrap mdl-data-table white centered"
-            style="width:100%!important;margin:0!important;">
-            <thead>
-              <tr>
-                <th>folio</th>
-                <th>fecha</th>
-                <th>prov relacionado</th>
-                <th>actividad</th>
-                <th>realizo</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let bita_act of arrayBitacoraServ">
-                <td>{{bita_act.folio_bitacora}}</td>
-                <td>{{bita_act.fecha_bitacora}}</td>
-                <td>{{bita_act.folio_relacionado}}</td>
-                <td>{{bita_act.actividad}}</td>
-                <td>{{bita_act.usuario_relacionado}}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th class="ultimo"></th>
+        <th pSortableColumn="folio_sistema">folio&nbsp;<p-sortIcon field="folio_sistema" /></th>
+        <th pSortableColumn="servicio">servicio&nbsp;<p-sortIcon field="servicio" /></th>
+        <th pSortableColumn="catalogo_sat">catalogo de sat&nbsp;<p-sortIcon field="catalogo_sat" /></th>
+        <th class="ultimo"></th>
+        <th class="ultimo"></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-srvDel>
+      <tr>
+        <td class="img_dat">
+          <div class="col-12">
+            <img clas="circle optimizedImage" fill ngSrc="{{srvDel.logotipo}}" alt="Contact Person">
+          </div>
+        </td>
+        <td>{{srvDel.folio_sistema}}</td>
+        <td>{{srvDel.servicio}}</td>
+        <td>{{srvDel.catalogo_sat}}</td>
+        <td>
+          <a class="btn btn_extend text-bg-success rounded-3" (click)="procesoRestauracionServicio(srvDel);">
+            <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
+          </a>
+        </td>
+        <td>
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="procesoEliminacionServicio(srvDel);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>

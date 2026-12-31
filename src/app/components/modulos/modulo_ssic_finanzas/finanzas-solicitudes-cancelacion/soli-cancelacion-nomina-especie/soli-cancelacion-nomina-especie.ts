@@ -90,7 +90,7 @@ export class SoliCancelacionNominaEspecie implements OnInit{
 
   confirmaCancelacionObserva(event: any, cancel_soli_token: any) {
     const canc_comfirm = this.desglose_solicitud_cancelacion.find((canc: any) => canc.cancel_soli_token === cancel_soli_token);
-    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
     canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     //console.log(canc_comfirm.comentarios_confirma_cancelacion);

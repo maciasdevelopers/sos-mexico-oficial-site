@@ -42,24 +42,13 @@ export class ComunicacionInternaService {
   //servicios
   private respuestaInsertServCompras = new Subject<string>();
   mensajeInsertServCompras$ = this.respuestaInsertServCompras.asObservable();
-  private respuestaVerServCompras = new Subject<string>();
-  mensajeVerServCompras$ = this.respuestaVerServCompras.asObservable();
-  private respuestaVerServComprasToken = new Subject<string>();
-  token_cat_servicios_compras$ = this.respuestaVerServComprasToken.asObservable();
-
   private respuestaInsertServVentas = new Subject<string>();
   mensajeInsertServVentas$ = this.respuestaInsertServVentas.asObservable();
-  private respuestaVerServVentas = new Subject<string>();
-  mensajeVerServVentas$ = this.respuestaVerServVentas.asObservable();
-  private respuestaVerServVentasToken = new Subject<string>();
-  token_cat_servicios_ventas$ = this.respuestaVerServVentasToken.asObservable();
-
   private respuestaInsertServMostrador = new Subject<string>();
   mensajeInsertServMostrador$ = this.respuestaInsertServMostrador.asObservable();
-  private respuestaVerServMostrador = new Subject<string>();
-  mensajeVerServMostrador$ = this.respuestaVerServMostrador.asObservable();
-  private respuestaVerServMostradorToken = new Subject<string>();
-  token_cat_servicios_mostrador$ = this.respuestaVerServMostradorToken.asObservable();
+  private respuestaRestoreServ = new Subject<string>();
+  mensajeRestoreServ$ = this.respuestaRestoreServ.asObservable();
+
   private respuestaInsertEstablecimiento = new Subject<string>();
   mensajeInsertEstablecimiento$ = this.respuestaInsertEstablecimiento.asObservable();
 
@@ -260,27 +249,16 @@ export class ComunicacionInternaService {
     this.respuestaInsertServCompras.next(mensaje);
   }
 
-  mensajeVerServCompras(mensaje: any, cat_servicios: any) {
-    this.respuestaVerServCompras.next(mensaje);
-    this.respuestaVerServComprasToken.next(cat_servicios);
-  }
-
   mensajeInsertServVentas(mensaje: any) {
     this.respuestaInsertServCompras.next(mensaje);
-  }
-
-  mensajeVerServVentas(mensaje: any, cat_servicios: any) {
-    this.respuestaVerServVentas.next(mensaje);
-    this.respuestaVerServVentasToken.next(cat_servicios);
   }
 
   mensajeInsertServMostrador(mensaje: any) {
     this.respuestaInsertServCompras.next(mensaje);
   }
 
-  mensajeVerServMostrador(mensaje: any, cat_servicios: any) {
-    this.respuestaVerServMostrador.next(mensaje);
-    this.respuestaVerServMostradorToken.next(cat_servicios);
+  mensajeRestoreServ(mensaje: any) {
+    this.respuestaRestoreServ.next(mensaje);
   }
 
   mensajeInsertEstablecimiento(mensaje: any) {

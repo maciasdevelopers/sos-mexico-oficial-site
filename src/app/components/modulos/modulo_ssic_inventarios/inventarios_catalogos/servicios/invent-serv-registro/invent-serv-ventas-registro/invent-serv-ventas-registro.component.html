@@ -1,0 +1,141 @@
+<form class="formAddServCat" #formAddServCat="ngForm" autocomplete="off" name="formAddServCat" enctype="multipart/form-data" (ngSubmit)="registraServ(formAddServCat);">
+  <div class="col-12 row">
+    <div class="col-12 input-group conceptoServ">
+      <label for="servRegConcepto" class="activeInput">Concepto / Descripci&oacute;n</label>
+      <input id="servRegConcepto" name="servRegConcepto" class="validate" type="text" required (keyup)="conceptoKeyup($event.target);">
+    </div>
+    <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
+      <label for="servRegPriceSinImp" class="activeInput">Precio sin impuestos</label>
+      <input id="servRegPriceSinImp" name="servRegPriceSinImp" class="validate" type="number" (keyup)="keyupPrecioAplicableServ($event.target);">
+    </div>
+    <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
+      <label for="servRegMonedaCode" class="activeInput">{{'mon_name' | translate}}</label>
+      <p-select id="servRegMonedaCode" name="servRegMonedaCode" [options]="catalogoMonedasApi" optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" optionValue="code" 
+        [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="validaMonedaServicio($event.value);">
+        <ng-template #selectedItem let-selectedOption>
+          <div class="flex items-center gap-2"><div>{{selectedOption.code+" "+selectedOption.langEN}}</div></div>
+        </ng-template>
+        <ng-template let-mon #item>
+          <div class="flex items-center gap-2"><div>{{mon.code+" "+mon.langEN}}</div></div>
+        </ng-template>
+      </p-select>
+    </div>
+    <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
+      <label for="servRegUnidadMedida" class="activeInput">Vinculaci&oacute;n al catalogo de unidades de medida</label>
+      <p-select id="servRegUnidadMedida" name="servRegUnidadMedida" [options]="catalogoUnidadesMedINVENT" optionLabel="concepto" [filter]="true" filterBy="nombre,simbolo,categoria" optionValue="nombre" 
+        [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="keyupUnidadMedidaSalidaApiServ($event.value);">
+        <ng-template #selectedItem let-selectedOption>
+          <div class="flex items-center gap-2">
+            <div>{{ selectedOption.nombre+" "+selectedOption.simbolo+" ("+selectedOption.categoria+")" }}</div>
+          </div>
+        </ng-template>
+        <ng-template let-medU #item>
+          <div class="flex items-center gap-2">
+            <div>{{medU.nombre+" "+medU.simbolo+" ("+medU.categoria+")"}}</div>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
+
+    <div class="col-12">
+      <div class="col-12 field_header">
+        <h6 class="title">Vinculaci&oacute;n a clientes</h6>
+      </div>
+      
+      <div class="buscador row" style="margin-top: 10px!important">
+        <div class="content">
+          <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador">
+            <a class="btn btn_extend bg-indigo-600" (click)="clientesLista();">
+              <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p-table #tableClientServ [value]="arrayCatClient" [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','cuenta_contable_anticipos','autorizado','auth_fecha']" [paginator]="true"
+        [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="tableClientServ.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pSortableColumn="folio_client">Folio&nbsp;<p-sortIcon field="folio_client" /></th>
+            <th pSortableColumn="rfc_client">rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
+            <th pSortableColumn="nombre">{{'client' | translate}}&nbsp;<p-sortIcon field="nombre" /></th>
+            <th pSortableColumn="encendido">Activar vinculaci&oacute;n a {{'client' | translate}} &nbsp;<p-sortIcon field="encendido" /></th>
+            <th pSortableColumn="tiene_clave">Cuenta con clave alterna&nbsp;<p-sortIcon field="tiene_clave" /></th>
+            <th pSortableColumn="asigned_clave">Clave alterna (asignada por el cliente)&nbsp;<p-sortIcon field="asigned_clave" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cliRow>
+          <tr>
+            <td>{{cliRow.folio_client}}</td>
+            <td>{{cliRow.rfc_client}}</td>
+            <td class="name">{{cliRow.nombre}}</td>
+            <td class="ultimo">
+              <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" style="width: 80%!important;"
+                  [checked]="cliRow.encendido" (click)="apagar_encender($event.target,cliRow);">
+                <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+              </div>
+            </td>
+            <td>
+              @if (cliRow.encendido) {
+                <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                  <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox"
+                    [checked]="cliRow.tiene_clave == 'true'"
+                    (click)="decideHabilitaClave($event.target,cliRow);"
+                    style="width: 80%!important;">
+                  <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                </div>
+              } @else {
+                <p>---</p>
+              }
+            </td>
+            <td>
+              <input class="claveServProvAlta txtClave validate" type="text"
+                *ngIf="cliRow.encendido == true && cliRow.tiene_clave != '' && cliRow.tiene_clave == 'true'"
+                (keyup)="keyupClientServClave($event.target,cliRow);"
+                (keypress)="keypressClientServClave($event);">
+              <p
+                *ngIf="cliRow.encendido == false || (cliRow.encendido == true && cliRow.tiene_clave == '') || (cliRow.encendido == true && cliRow.tiene_clave != '' && cliRow.tiene_clave == 'false')">
+                ---</p>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  
+    <div class="col-12" style="display: flex !important;justify-content: end!important;">
+      <button class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaServicio2" [ngClass]="!validaDataServ ? 'disabled' : ''" [attr.disabled]="!validaDataServ ? true : null" 
+        [attr.aria-disabled]="!validaDataServ ? true : null">
+        <!--[disabled]="modelServ.genero == '' || modelServ.marca == '' || modelServ.clasificacion == '' || modelServ.stock_max < modelServ.stock_min"-->
+        <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+      </button>
+  
+      <div class="demo-container" *ngIf="progressBarRegistro == true">
+        <div class="progress-bar">
+          <div class="progress-bar-value"></div>
+        </div>
+      </div>
+    </div>      
+  </div>
+</form>

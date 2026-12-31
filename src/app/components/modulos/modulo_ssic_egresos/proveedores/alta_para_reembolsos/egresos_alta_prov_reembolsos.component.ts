@@ -1014,7 +1014,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
 
     validaNewRfcProv(event:any){
       if (this.vSubClasificacionProv == "provFisica") {
-        if (event.value != "" && this.validator.filtroRfcPersFisica(event.value) == true && event.value.length == 13) {
+        if (event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13) {
           this.validator.correctoInput(event,"Escriba su rfc con Homoclave");
           this.provModelo.rfc_back = event.value;
         } else {
@@ -1023,7 +1023,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
         }
       }
       if (this.vSubClasificacionProv == "provMoral") {
-        if (event.value != "" && this.validator.filtroRfcPersMoral(event.value) == true && event.value.length == 12) {
+        if (event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12) {
           this.validator.correctoInput(event,"Escriba su rfc con Homoclave");
           this.provModelo.rfc_back = event.value;
         }
@@ -1422,14 +1422,14 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
     }
 
     keyupPersContPaterno(event:any){
-      const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+      const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
       this.txtContactoPaternoProvv_reg = validacion ? event.value : '';
       validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
       this.validaFormContacto();
     }
 
     keyupPersContMaterno(event:any){
-      const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+      const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
       this.txtContactoMaternoProvv_reg = validacion ? event.value : '';
       validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
       this.validaFormContacto();

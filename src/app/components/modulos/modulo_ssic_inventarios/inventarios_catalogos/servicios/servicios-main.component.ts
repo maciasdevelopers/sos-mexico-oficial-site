@@ -1,15 +1,16 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, NgZone, signal, ChangeDetectorRef, OnDestroy} from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ServiciosService } from '../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { ValidatorServService } from '../../../../../servicios/shared/forms/validator-serv.service';
 import { DescargaExcel } from '../../../../../servicios/shared/ui/descarga-excel';
-import { Table } from 'primeng/table';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { Subject, takeUntil } from 'rxjs';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
+import { ServiciosComprasService } from '../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-compras-service';
+import { ServiciosVentasService } from '../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-ventas-service';
+import { ServiciosMostradorVentasService } from '../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-mostrador-ventas-service';
 
 @Component({
   selector: 'app-invent-serv-main',
@@ -42,23 +43,15 @@ import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
   ],
 })
 export class InventServiciosMainComponent implements OnInit, OnDestroy {
-
-  listaServiciosDeleted:any = [];
-  viewServBitacora:boolean = false;
-  arrayBitacoraServ:any = [];
-
   public viewSeccionServInventComprasReg:boolean = false;
   public viewSeccionServInventVentasReg:boolean = false;
   public viewSeccionServInventMostradorVentasReg:boolean = false;
-  
-  private destruir$ = new Subject<void>();
   
   //escaneo
   codigoLeido = '';
   error = '';
   buscando = false;
   escaneando = false;
-  //articulo: ArticuloPorCodigo | null = null;
   
   private buffer = '';
   private lastKeyTime = 0;
@@ -78,15 +71,24 @@ export class InventServiciosMainComponent implements OnInit, OnDestroy {
 
   readonly qrUrl = signal<string | null>(null);
   qrScanner?: Html5QrcodeScanner;
-
   private abrirModalTimer?: ReturnType<typeof setTimeout>;
+
+  viewServDeleted:boolean = false;
+  listaServiciosDeleted:any = [];
+
+  viewServBitacora:boolean = false;
+
+  private destruir$ = new Subject<void>();
 
   constructor(
     private translate:TranslateService,
-    private _servicioServ:ServiciosService,
-    private validator:ValidatorServService,
+    private servMainServ:ServiciosService,
+
+    private comprasServServ:ServiciosComprasService,
+    private ventServServ:ServiciosVentasService,
+    private mostrServicioServ:ServiciosMostradorVentasService,
+
     private relInterna:ComunicacionInternaService,
-    private servXlsx:DescargaExcel,
     private cd: ChangeDetectorRef, 
     private ngZone: NgZone
   ) {
@@ -96,9 +98,6 @@ export class InventServiciosMainComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.getRespuestaServicioComprasVer();
-    this.getRespuestaServicioVentasVer();
-    this.getRespuestaServicioMostradorVer();
     this.listaEliminadosServicios();
     this.scan$.pipe(takeUntil(this.destruir$)).subscribe((codigo_barras:string) => {
       console.log('Código escaneado:', codigo_barras);
@@ -150,7 +149,7 @@ export class InventServiciosMainComponent implements OnInit, OnDestroy {
   }
 
   leerServicioByBarCODE(codigo: string) {
-    this._servicioServ.viewInventariosServEgresosDetalleByCodeBarras(codigo).subscribe(
+    this.servMainServ.viewInventariosServEgresosDetalleByCodeBarras(codigo).subscribe(
       response => {
         //console.log(response);
         if (response.status === 'success') {
@@ -221,7 +220,7 @@ export class InventServiciosMainComponent implements OnInit, OnDestroy {
     this.procesandoQrServ = true;
     this.limpiarScanner();
     
-    this._servicioServ.verificarQrServ(payload).subscribe({
+    this.servMainServ.verificarQrServ(payload).subscribe({
       next: (res: any) => {
         const tokenServicio = res?.data?.token_cat_servicios;
         const objetoServicio = res?.data;
@@ -298,47 +297,13 @@ export class InventServiciosMainComponent implements OnInit, OnDestroy {
     this.viewSeccionServInventMostradorVentasReg = true;
   }
 
-  getRespuestaServicioComprasVer(){
-    this.relInterna.mensajeVerServCompras$.subscribe(
-      (mensaje:any) => {
-        //console.log(mensaje)
-        this.relInterna.token_cat_servicios_compras$.subscribe(
-          (mensaje_serv:any) => {
-            //this.verServicioCompras(mensaje_serv);
-          }
-        );
-      }
-    );
-  }
-
-  getRespuestaServicioVentasVer(){
-    this.relInterna.mensajeVerServVentas$.subscribe(
-      (mensaje:any) => {
-        //console.log(mensaje)
-        this.relInterna.token_cat_servicios_ventas$.subscribe(
-          (mensaje_serv:any) => {
-            //this.verServicioVentasAll(mensaje_serv);
-          }
-        );
-      }
-    );
-  }
-
-  getRespuestaServicioMostradorVer(){
-    this.relInterna.mensajeVerServMostrador$.subscribe(
-      (mensaje:any) => {
-        //console.log(mensaje)
-        this.relInterna.token_cat_servicios_mostrador$.subscribe(
-          (mensaje_serv:any) => {
-            //this.verServicioVentasMostrador(mensaje_serv);
-          }
-        );
-      }
-    );
+  verEliminadosServicios(){
+    this.viewServDeleted = true;
+    if (this.listaServiciosDeleted.length === 0) this.listaEliminadosServicios();
   }
 
   listaEliminadosServicios(){
-    this._servicioServ.servEgresosEliminados().subscribe(
+    this.servMainServ.servEgresosEliminados().subscribe(
       response => {
         //console.log(response)
         if (response.status == 'success') {
@@ -351,7 +316,10 @@ export class InventServiciosMainComponent implements OnInit, OnDestroy {
     )
   }
 
-  funcRestoreServEgr(token_cat_servicios:any){
+  procesoRestauracionServicio(servicio:any){
+    console.log(servicio.proceso);
+    if (!servicio) return;
+  
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea restaurar este servicio?",
@@ -363,40 +331,114 @@ export class InventServiciosMainComponent implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        //alert(dattknprod);
-        /*this._servicioServ.servicioComprasRestaurar(token_cat_servicios).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              Swal.fire({
-                position:'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-              this.listaGeneralServicios();
-              this.listaEliminadosServicios();
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position:'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        );*/
+        if (servicio.proceso === 'compra') {
+          this.restoreServCompras(servicio.token_cat_servicios);
+        } else if (!servicio.modulo_mostrador) {
+          this.restoreServVentas(servicio.token_cat_servicios);
+        } else {
+          this.restoreServMostradorVent(servicio.token_cat_servicios);
+        }
       }
     });
   }
 
-  funcDeleteTotalServEgr(event:any,token_cat_servicios:any){
+  restoreServCompras(token_cat_servicios:any){
+    this.comprasServServ.servicioComprasRestaurar(token_cat_servicios).subscribe(
+      response => {
+        let translate_response = this.translate.instant(response.message);
+        if (response.status == 'success') {
+          Swal.fire({
+            position:'center',
+            icon: 'success',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+          this.relInterna.mensajeRestoreServ("servicio_restaurado_compras");
+          this.listaEliminadosServicios();
+        }
+        if (response.status == 'error') {
+          Swal.fire({
+            position:'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  restoreServVentas(token_cat_servicios:any){
+    this.ventServServ.servicioVentasRestaurar(token_cat_servicios).subscribe(
+      response => {
+        let translate_response = this.translate.instant(response.message);
+        if (response.status == 'success') {
+          Swal.fire({
+            position:'center',
+            icon: 'success',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+          this.relInterna.mensajeRestoreServ("servicio_restaurado_ventas");
+          this.listaEliminadosServicios();
+        }
+        if (response.status == 'error') {
+          Swal.fire({
+            position:'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  restoreServMostradorVent(token_cat_servicios:any){
+    this.mostrServicioServ.servicioMostradorVentasRestaurar(token_cat_servicios).subscribe(
+      response => {
+        let translate_response = this.translate.instant(response.message);
+        if (response.status == 'success') {
+          Swal.fire({
+            position:'center',
+            icon: 'success',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+          this.relInterna.mensajeRestoreServ("servicio_restaurado_mostrador");
+          this.listaEliminadosServicios();
+        }
+        if (response.status == 'error') {
+          Swal.fire({
+            position:'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  procesoEliminacionServicio(servicio:any){
+    console.log(servicio.proceso);
+    if (!servicio) return;
+  
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea eliminar definitivamente este servicio?",
@@ -409,36 +451,105 @@ export class InventServiciosMainComponent implements OnInit, OnDestroy {
     }).then((result) => {
       if (result.isConfirmed) {
         //alert(dattknprod);
-        /*this._servicioServ.servicioComprasDeletePerm(token_cat_servicios).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              Swal.fire({
-                position:'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-              this.listaGeneralServicios();
-              this.listaEliminadosServicios();
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position:'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        )*/
+        if (servicio.proceso === 'compra') {
+          this.deleteServCompras(servicio.token_cat_servicios);
+        } else if (!servicio.modulo_mostrador) {
+          this.deleteServVentas(servicio.token_cat_servicios);
+        } else {
+          this.deleteServMostradorVent(servicio.token_cat_servicios);
+        }
       }
     });
+  }
+
+  deleteServCompras(token_cat_servicios:any){
+    this.comprasServServ.servicioComprasDeletePerm(token_cat_servicios).subscribe(
+      response => {
+        let translate_response = this.translate.instant(response.message);
+        if (response.status == 'success') {
+          Swal.fire({
+            position:'center',
+            icon: 'success',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          });
+          this.listaEliminadosServicios();
+        }
+        if (response.status == 'error') {
+          Swal.fire({
+            position:'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  deleteServVentas(token_cat_servicios:any){
+    this.ventServServ.servicioVentasDeletePerm(token_cat_servicios).subscribe(
+      response => {
+        let translate_response = this.translate.instant(response.message);
+        if (response.status == 'success') {
+          Swal.fire({
+            position:'center',
+            icon: 'success',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          });
+          this.listaEliminadosServicios();
+        }
+        if (response.status == 'error') {
+          Swal.fire({
+            position:'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  deleteServMostradorVent(token_cat_servicios:any){
+    this.mostrServicioServ.servicioMostradorVentasDeletePerm(token_cat_servicios).subscribe(
+      response => {
+        let translate_response = this.translate.instant(response.message);
+        if (response.status == 'success') {
+          Swal.fire({
+            position:'center',
+            icon: 'success',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          });
+          this.listaEliminadosServicios();
+        }
+        if (response.status == 'error') {
+          Swal.fire({
+            position:'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   ngOnDestroy() {

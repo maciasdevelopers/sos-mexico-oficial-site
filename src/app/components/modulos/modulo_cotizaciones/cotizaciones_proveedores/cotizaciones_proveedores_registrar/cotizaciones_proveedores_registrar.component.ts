@@ -991,7 +991,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     }
 
     keyupPaterno(event:any){
-      if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+      if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
         this.paterno = event.value;
         this.validator.correctoInputRow(event);
         this.verificaEmpIguales();
@@ -1003,7 +1003,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     }
 
     keyupMaterno(event:any){
-      if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+      if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
         this.materno = event.value;
         this.validator.correctoInputRow(event);
         this.verificaEmpIguales();
@@ -1343,7 +1343,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     }
 
     keyupPersContPaterno(event:any){
-      if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+      if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
         this.validator.correctoInputRow(event);
       } else {
         this.validator.errorInputRow(event);
@@ -1352,7 +1352,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     }
 
     keyupPersContMaterno(event:any){
-      if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+      if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
         this.validator.correctoInputRow(event);
       } else {
         this.validator.errorInputRow(event);

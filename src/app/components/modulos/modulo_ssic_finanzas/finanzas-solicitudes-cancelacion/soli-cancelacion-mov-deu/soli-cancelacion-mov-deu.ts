@@ -106,7 +106,7 @@ export class SoliCancelacionMovDeu implements OnInit{
     }
   
     confirmaCancelacionObserva(event: any, canc_mov: any) {//cancel_soli_token
-      const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+      const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
       canc_mov.comentarios_confirma_cancelacion = validacion ? event.value : "";
       validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
       //console.log(canc_mov.comentarios_confirma_cancelacion);

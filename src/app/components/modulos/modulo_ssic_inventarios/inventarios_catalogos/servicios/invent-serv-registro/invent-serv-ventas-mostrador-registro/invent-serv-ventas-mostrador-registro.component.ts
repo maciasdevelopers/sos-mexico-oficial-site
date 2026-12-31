@@ -1,43 +1,42 @@
 import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input} from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../../servicios/shared/forms/validator-serv.service';
-import { ClasificacionService } from '../../../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
-import { UniMedServService } from '../../../../../../servicios/shared/catalogos/uni-med-serv.service';
-import { ServiciosMostradorVentasService } from '../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-mostrador-ventas-service';
-import { servicioAngularModelo } from '../../../../../../modelos/servicioAngularModelo';
-import { ProveedoresService } from '../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
+import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
+import { ClasificacionService } from '../../../../../../../servicios/modulo_ssic_inventarios/clasificacion.service';
+import { UniMedServService } from '../../../../../../../servicios/shared/catalogos/uni-med-serv.service';
+import { ServiciosMostradorVentasService } from '../../../../../../../servicios/modulo_ssic_inventarios/inventarios_servicios/servicios-mostrador-ventas-service';
+import { servicioVentasAngularModelo } from '../../../../../../../modelos/servicios/servicioVentasAngularModelo';
+import { ProveedoresService } from '../../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { MonedasService } from '../../../../../../servicios/shared/catalogos/monedas.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/shared/communications/comunicacion-interna.service';
+import { MonedasService } from '../../../../../../../servicios/shared/catalogos/monedas.service';
+import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 
 @Component({
   selector: 'app-inventarios-servicios-ventas-mostrador-registro',
   templateUrl: './invent-serv-ventas-mostrador-registro.component.html',
   standalone:false,
   styleUrls: [
-    '../../../../../../styles/listas_ps.css',
-    '../../../../../../styles/dropdown.css',
-    '../../../../../../styles/tabs.css',
-    '../../../../../../styles/input_group.css',
-    '../../../../../../styles/file_input.css',
-    '../../../../../../styles/buttons.css',
-    '../../../../../../styles/modals.css',
-    '../../../../../../styles/cabecera.css',
-    '../../../../../../styles/cards.css',
-    '../../../../../../styles/clientes.css',
-    '../../../../../../styles/collapsible.css',
-    '../../../../../../styles/row.css',
-    '../../../../../../styles/encabezados.css',
-    '../../../../../../styles/buscador.css',
-    '../../../../../../styles/radioButtons.css',
-    '../../../../../../styles/paginador.css',
-    '../../../../../../styles/landing.css',
-    '../../../../../../styles/loading.css',
-    '../../../../../../styles/colores.css',
-    '../../../../../../styles/field_header.css',
-    '../../../../../../styles/switches.css',
-    '../../../inventarios.css',
+    '../../../../../../../styles/listas_ps.css',
+    '../../../../../../../styles/dropdown.css',
+    '../../../../../../../styles/tabs.css',
+    '../../../../../../../styles/input_group.css',
+    '../../../../../../../styles/file_input.css',
+    '../../../../../../../styles/buttons.css',
+    '../../../../../../../styles/modals.css',
+    '../../../../../../../styles/cabecera.css',
+    '../../../../../../../styles/cards.css',
+    '../../../../../../../styles/clientes.css',
+    '../../../../../../../styles/collapsible.css',
+    '../../../../../../../styles/row.css',
+    '../../../../../../../styles/encabezados.css',
+    '../../../../../../../styles/buscador.css',
+    '../../../../../../../styles/radioButtons.css',
+    '../../../../../../../styles/paginador.css',
+    '../../../../../../../styles/landing.css',
+    '../../../../../../../styles/loading.css',
+    '../../../../../../../styles/colores.css',
+    '../../../../../../../styles/field_header.css',
+    '../../../../../../../styles/switches.css',
+    '../../../../inventarios.css',
     './invent-serv-ventas-mostrador-registro.component.css'
   ],
   encapsulation: ViewEncapsulation.None,
@@ -47,7 +46,7 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
   //public usuario: Usuarios;
   catalogoMonedasApi:any = [];
 
-  public modelServ: servicioAngularModelo;
+  public modelServ: servicioVentasAngularModelo;
   arrayClasifServicios:any = [];
   catalogoUnidadesMedidaAPI:any = [];
   catalogoUnidadesMedidaSAT:any = [];
@@ -75,7 +74,10 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
     private _monedasServ: MonedasService,
     private _provServ: ProveedoresService) {
     //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-    this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
+    this.modelServ = new servicioVentasAngularModelo({
+      clasificacion: 'L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4',
+      unidad_medida_clave: 'ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4'
+    });
     this.validateServ = false;
     this.progressBarRegistro = false;
   }

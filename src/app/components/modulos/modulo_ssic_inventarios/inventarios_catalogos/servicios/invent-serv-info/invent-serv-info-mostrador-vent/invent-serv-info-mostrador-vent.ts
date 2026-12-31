@@ -8,7 +8,7 @@ import { MonedasService } from '../../../../../../../servicios/shared/catalogos/
 import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { ProveedoresService } from '../../../../../../../servicios/modulo_ssic_egresos/proveedores.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { servicioAngularModelo } from '../../../../../../../modelos/servicioAngularModelo';
+import { servicioVentasAngularModelo } from '../../../../../../../modelos/servicios/servicioVentasAngularModelo';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -20,9 +20,9 @@ import Swal from 'sweetalert2';
 export class InventServInfoMostradorVent implements OnInit{
   public tokenServicioInfo:string = "";
 
-  public servicioModelo: servicioAngularModelo;
-  public modelServ: servicioAngularModelo;
-  public modelServBack: servicioAngularModelo;
+  public servicioModelo: servicioVentasAngularModelo;
+  public modelServ: servicioVentasAngularModelo;
+  public modelServBack: servicioVentasAngularModelo;
   infoForm: FormGroup;
   datosDetalleServMostrador:any = [];
   catalogoUnidadesMedINVENT:any = [];
@@ -42,9 +42,16 @@ export class InventServInfoMostradorVent implements OnInit{
     private relInterna:ComunicacionInternaService,
     private _provServ: ProveedoresService,
     private fb: FormBuilder) {
-    this.servicioModelo = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
-    this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','','',[],0.00,'','','');
-    this.modelServBack = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','','',[],0.00,'','','');
+    this.servicioModelo = new servicioVentasAngularModelo({
+      clasificacion: 'L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4',
+      unidad_medida_clave: 'ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4'
+    });
+    this.modelServ = new servicioVentasAngularModelo({
+      clasificacion: 'L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4'
+    });
+    this.modelServBack = new servicioVentasAngularModelo({
+      clasificacion: 'L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4'
+    });
 
     this.infoForm = this.fb.group({
       serv_medida_unidad: [this.servicioModelo.unidad_medida_clave || null],

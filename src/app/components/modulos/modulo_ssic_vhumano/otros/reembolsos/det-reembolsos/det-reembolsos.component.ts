@@ -346,7 +346,7 @@ export class VHumReemDetComponent implements OnInit {
   }
 
   keyupObservaReem(event: any, posicion: any) {
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+    if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
       this.arrayReembolsosDetalle[0]["soliReem"][posicion]["comments_auth_vh_write"] = event.value;
       this.validator.correctoInputRow(event);
     } else {

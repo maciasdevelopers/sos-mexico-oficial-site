@@ -3,7 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { global } from '../../shared/configuracion/global_ssic';
-import { servicioAngularModelo } from '../../../modelos/servicioAngularModelo';
+import { servicioComprasAngularModelo } from '../../../modelos/servicios/servicioComprasAngularModelo';
 
 @Injectable({
   providedIn: 'root'
@@ -20,7 +20,16 @@ export class ServiciosComprasService {
     this.url = global.urlApi;
   }
  
-  servicioComprasRegistro(concepto: any, clasificacion: any, genero: any,cuenta_contable:any, clave_sat: any, unidad_medida_clave: any, proveedor: any): Observable<any> {
+  servicioComprasRegistro(
+    concepto:string, 
+    clasificacion:string, 
+    genero:string,
+    cuenta_contable:string, 
+    clave_sat:string, 
+    unidad_medida_clave:string, 
+    proveedor:any, 
+    observaciones:string
+  ): Observable<any> {
     let data = { 
       "concepto": concepto, 
       "clasificacion": clasificacion, 
@@ -28,7 +37,8 @@ export class ServiciosComprasService {
       "cuenta_contable":cuenta_contable,
       "clave_sat": clave_sat, 
       "unidad_medida_clave": unidad_medida_clave, 
-      "proveedor": proveedor
+      "proveedor": proveedor, 
+      "observaciones": observaciones
     };
     return this._httpClient.post(this.url + 'inventarios_servicios_compras_registrar', data)
     .pipe(catchError(this.errorHandler));

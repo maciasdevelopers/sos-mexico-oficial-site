@@ -88,7 +88,7 @@ export class ProveedorInfoContactos {
     //const index = this.provDetalleData[0]["contacto_registrado"].findIndex((cont: any) => cont.token_contacto === token_contacto);
     //let pos_contacto = this.provDetalleData[0]["contacto_registrado"][index];
     contacto.paterno_edit = event.value;
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4 && event.value != contacto.paterno) {
+    if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4 && event.value != contacto.paterno) {
       this.validator.correctoInputRow(event);
     } else {
       this.validator.errorInputRow(event);
@@ -97,7 +97,7 @@ export class ProveedorInfoContactos {
 
   keyupPersListContMaterno(contacto: any, event: any) {
     contacto.materno_edit = event.value;
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4 && event.value != contacto.materno) {
+    if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4 && event.value != contacto.materno) {
       this.validator.correctoInputRow(event);
     } else {
       this.validator.errorInputRow(event);

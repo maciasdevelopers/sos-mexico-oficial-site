@@ -1,9 +1,7 @@
 import { Component,OnInit } from '@angular/core';
-import { Usuarios } from '../../../../../../../modelos/Usuarios';
 import { RequisicionesService } from '../../../../../../../servicios/modulo_ssic_egresos/requisiciones.service';
 import Swal from 'sweetalert2';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
-import {Html5QrcodeScanner, Html5QrcodeScannerState} from "html5-qrcode";
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { SentinelArkManager } from '../../../../../../../servicios/shared/security/sentinel-ark-manager';
 import { TranslateService } from '@ngx-translate/core';
@@ -392,7 +390,7 @@ export class ListaRequisicionComponent implements OnInit {
         for (let b = 0; b < requi["desglose_true"].length; b++) {
           const desglose = requi["desglose_true"][b];
           if (desglose["token_detalle_requisicion"] == token_detalle_requisicion){
-            if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+            if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
               desglose["requi_autorizacion_coments_write"] = event.value;
               this.validator.correctoInputRow(event);
             } else {
@@ -412,7 +410,7 @@ export class ListaRequisicionComponent implements OnInit {
     for (let a = 0; a < this.listaRequisiciones.length; a++) {
       const requi = this.listaRequisiciones[a];
       if (requi["requisicion_token"] == requisicion_token) {
-        if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
+        if (event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4) {
           requi["coments_rechazo_text"] = event.value;
           this.validator.correctoInputRow(event);
         } else {

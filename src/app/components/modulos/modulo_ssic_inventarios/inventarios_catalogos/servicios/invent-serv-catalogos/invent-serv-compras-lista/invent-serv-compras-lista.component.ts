@@ -6,6 +6,8 @@ import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../../servicios/shared/communications/comunicacion-interna.service';
 import { Subject, takeUntil } from 'rxjs';
 import { ValidatorServService } from '../../../../../../../servicios/shared/forms/validator-serv.service';
+import { ExcelColumnas } from '../../../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../../../servicios/shared/ui/descarga-excel';
 @Component({
   selector: 'app-invent-serv-compras-lista',
   templateUrl: './invent-serv-compras-lista.component.html',
@@ -53,15 +55,27 @@ export class InventServComprasListaComponent implements OnInit, OnDestroy {
     private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
     private cd: ChangeDetectorRef,
+    private servXlsx:DescargaExcel,
     private _servicioServ:ServiciosComprasService
   ) {
     //this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
-    this.verServiciosComprasList('hoy');//this.listaServicios();
+    this.getRespuestaRestoreServ();
+    this.verServiciosComprasList('hoy');
   }
-  
+
+  getRespuestaRestoreServ(){
+    this.relInterna.mensajeRestoreServ$.subscribe(
+      (mensaje:any) => {
+        if (mensaje == "servicio_restaurado_compras") {
+          this.listaServiciosCompras();
+        }
+      }
+    );
+  }
+
   listaServiciosCompras(){
    this.verServiciosComprasList(this.indicadorServiciosCompras);
   }
@@ -115,16 +129,18 @@ export class InventServComprasListaComponent implements OnInit, OnDestroy {
       }
     });
   }
-
-  //mensajeVerServCompras(mensaje:any,cat_servicios:any){
-  //  this.respuestaVerServCompras.next(mensaje);
-  //  this.respuestaVerServToken.next(cat_servicios);
-  //  private respuestaVerServToken = new Subject<string>();
-  //  token_cat_servicios$ = this.respuestaVerServToken.asObservable();
-  //}
+  
+  descarga_excel_servs_compras(){
+    const columnas:ExcelColumnas[] = [
+      {label: "folio", field: "folio_sistema", align: "left"},
+      {label: "servicio", field: "servicio", align: "left"},
+      {label: "catalogo de sat", field: "catalogo_sat", align: "center"},
+      {label: "Cuenta contable", field: "cuenta_contable", align: "center"},
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.listaServiciosComprasTrue,columnas,'Servicios','catálogo de servicios.xlsx');
+  }
 
   verServicioCompras(servicio:any){
-    //this.relInterna.mensajeVerServCompras("ver servicio",token_cat_servicios);
     this.windowInfoServCompras = true;
   
     // Asignar datos del servicio
